@@ -54,3 +54,25 @@ debe incluir las siguientes secciones:
 - 3 dificultades encontradas, y cómo se resolvieron
 - referentes con análisis
 - bibliografía en apa
+
+## taxonomía proyectos
+
+leyenda: ✅ sí, ❌ no, ? por confirmar.
+
+| criterio | grupo-01 | grupo-02 | grupo-03 | grupo-04 | grupo-05 | grupo-06 | grupo-07 | grupo-08 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nombre del proyecto | ? | ? | ? | ? | ? | ? | ? | ? |
+| es interactivo | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa audios pregrabados | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa síntesis de sonido en tiempo real | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa micrófono | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa sensores (distancia, luz, movimiento, etc.) | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa botones o perillas | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa luces o pantallas | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa motores u otros actuadores | ? | ? | ? | ? | ? | ? | ? | ? |
+| cantidad de parlantes | ? | ? | ? | ? | ? | ? | ? | ? |
+| placa usada | ? | ? | ? | ? | ? | ? | ? | ? |
+| usa conexión inalámbrica (wifi, bluetooth) | ? | ? | ? | ? | ? | ? | ? | ? |
+| alimentación (batería, usb, red eléctrica) | ? | ? | ? | ? | ? | ? | ? | ? |
+| formato (objeto, instrumento, instalación, wearable) | ? | ? | ? | ? | ? | ? | ? | ? |
+| pensado para una o varias personas | ? | ? | ? | ? | ? | ? | ? | ? |
