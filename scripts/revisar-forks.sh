@@ -35,6 +35,10 @@ abiertos=()
 comentados=()
 con_errores=()
 
+# archivo temporal para guardar los errores de gh
+archivo_error=$(mktemp)
+trap 'rm -f "$archivo_error"' EXIT
+
 # mensaje para el estudiante cuando su pull request tiene conflictos
 mensaje_conflicto() {
   local usuario=$1 rama=$2
@@ -80,8 +84,20 @@ while read -r usuario rama; do
     '[.[] | select(.headRepositoryOwner.login == $u and .headRefName == $r)] | length')
   [[ "$ya_existe" != "0" ]] && continue
 
-  if ! comparacion=$(gh api "repos/$repositorio/compare/$rama_base...$usuario:$rama" 2>/dev/null); then
-    con_errores+=("$usuario: no se pudo comparar el fork")
+  # la api de github a veces falla de forma pasajera, asi que se reintenta
+  comparacion=""
+  error_comparacion=""
+  for intento in 1 2 3; do
+    if comparacion=$(gh api "repos/$repositorio/compare/$rama_base...$usuario:$rama" 2>"$archivo_error"); then
+      error_comparacion=""
+      break
+    fi
+    error_comparacion=$(tr '\n' ' ' < "$archivo_error")
+    [[ $intento -lt 3 ]] && sleep $((intento * 5))
+  done
+  if [[ -n "$error_comparacion" ]]; then
+    echo "!! $usuario: no se pudo comparar el fork: $error_comparacion" >&2
+    con_errores+=("$usuario: no se pudo comparar el fork ($error_comparacion)")
     continue
   fi
 
