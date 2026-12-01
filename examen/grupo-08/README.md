@@ -1,4 +1,4 @@
-# 9db - memoria residual 
+# 9dB - memoria residual 
 
 *Integrantes*
 
@@ -10,7 +10,7 @@
 
 ☆ Angel Sabogal / [*angel-udp*](https://github.com/angel-udp) [rol]
 
-## sobre el proyecto
+## Sobre el proyecto
 
 9dB es una cápsula sonora interactiva, la cual busca reconocer, resignificar y preservar el paisaje auditivo cotidiano de la vida universitaria, desde la experiencia de quienes habitamos la universidad como estudiantes de diseño. El proyecto nace de la observación de aquellos sonidos que nos acompañan constantemente en nuestras jornadas académicas, pero que, debido a su repetición y familiaridad, forman parte de un segundo plano perceptivo. Estos sonidos constituyen una identidad sonora que, aunque pocas veces es reconocida conscientemente, forman parte de nuestra manera de experimentar y recordar la universidad.
 
@@ -18,7 +18,15 @@ Mediante una interfaz física compuesta por tres botones y un potenciómetro, el
 
 De esta manera, 9dB transforma los sonidos aparentemente insignificantes de la rutina en un archivo sonoro interactivo, capaz de otorgarles una nueva presencia y significado fuera de su contexto original.
 
-### conceptual
+## ¿Por qué 9dB?
+
+El nombre de nuestro proyecto nace de la estructura la cual organiza nuestros archivos sonoros en el dispositivo: tres botones, tres registros, conformando una matriz de nueves fragmentos auditivos.
+
+Además utilizamos la abreviatura de db correspondiente a decibeles para utilizarlo como un recurso conceptual, el cual relaciona la materialidad acústica con la percepción humana.
+
+9dB - memorias de lo audible propone que incluso los sonidos más pequeños e inadvertidos sean capaces de contener una representación gráfica en nuestra experiencia y vida cotidiana.
+
+### Conceptual
 
 *sonido como registro de nuestra existencia cotidiana*
 
@@ -38,7 +46,7 @@ Oír corresponde a la recepción de estímulos auditivos, mientras que escuchar 
 
 Dentro del contexto universitario estamos constantemente expuestos a múltiples estímulos sonoros. Sin embargo, gran parte de ellos son desplazados a un segundo plano debido a que nuestra atención se encuentra enfocada en otras actividades. Nuestra cápsula sonora propone invertir esta relación. Aquello que normalmente permanece en el fondo pasa a convertirse en lo central de la experiencia. Al presionar un botón, el usuario realiza una acción intencional de escucha. El sonido deja de ser una consecuencia involuntaria del entorno y este se convierte en un acontecimiento que es seleccionado, observado y experimentado.
 
-*paisaje sonoro como identidad universitaria¨*
+*paisaje sonoro como identidad universitaria*
 
 Cada espacio posee una identidad acústica particular, determinada por las actividades que ocurren en él, las personas que lo habitan, los objetos que lo componen y las relaciones que se establecen entre estos elementos.
 
@@ -55,7 +63,7 @@ Desde este punto, 9dB funciona como una cápsula temporal que es capaz de conser
 La nostalgia del significado que este adquiere cuando es escuchado nuevamente desde otro momento o contexto.
 
 
-### interfaz
+### Interfaz
 
 El dispositivo presenta una interfaz física que permite acceder a diferentes registros sonoros mediante acciones manuales.
 
@@ -66,7 +74,8 @@ La interfaz está conformada por tres botones pulsadores y un potenciómetro, pe
 | **Botones** | Activar registros correspondientes a cada instancia de la vida universitaria, cada pulsación consecutiva de un mismo botón permite avanzar en los 3 registros, generando ciclo de reproducción |
 | **Potenciómetro** | Herramienta de exploración auditiva, regula frecuencias graves y agudas, transforma usuario de un receptor pasivo a un participante activo dentro de la experiencia sonora |
 
-### funcionamiento
+### Funcionamiento
+
 | Control | Función definida |
 | --------- | ------------------ |
 | **Botón 1** | Reproduce las tres grabaciones en orden: 1, 2, 3 y 1. |
@@ -75,24 +84,84 @@ La interfaz está conformada por tres botones pulsadores y un potenciómetro, pe
 | **Perilla de tono** | A la izquierda, más grave. Al centro, tono original. A la derecha, más agudo. Se puede ajustar antes de pulsar cualquier botón y el ajuste se aplica a la pista que empieza. |
 | **Tres botones juntos** | Reproducen la grabación sorpresa una vez, sin avanzar las secuencias. Para volver a activarla, se deben soltar los tres botones. |
 
-### lógica funcionamiento
+### Lógica funcionamiento
 
 La cápsula permanece inicialmente en un estado de silencio, a la espera de que el usuario decida activar uno de sus registros. Luego una vez presionado un botón, el sistema inicia la reproducción del sonido correspondiente. Durante esta reproducción, el usuario puede modificar su balance de frecuencias mediante el potenciómetro. Si se presiona nuevamente el mismo botón o se activa otro, la reproducción en curso se interrumpe y el sistema comienza a reproducir el registro siguiente desde el inicio, después de una breve transición. Al finalizar la reproducción, la consola retorna automáticamente a su estado de espera silenciosa.
 
-*décimo registro: una memoria oculta*
+*décimo registro: una memoria oculta* [PENDIENTE]
 
 Además de los nueve registros principales, el proyecto contempla una décima grabación oculta, activada mediante la pulsación simultánea de los tres botones.
 
 ## diagrama
 
-## proceso
+## pseudo código
+
+## proceso investigativo
+
 - Durante el proyecto, dividimos nuestras horas de trabajo en instancias y etapas de proceso.
 
 1. Reconocer y observar nuestro entorno
+- la primera etapa durante el desarrollo de nuestro proyecto consiste en observar nuestra rutina universitaria desde una perspectiva auditiva. Buscamos identificar los sonidos presentes en las actividades que realizamos diariamente. Según nuestro trabajo realizado en proyecto-03 decidimos modificar ciertos aspectos según correcciones, los cuales harían que nuestro proyecto tuviese un trasfondo del por qué realizábamos esta temática. Quisimos darle una mayor profundidad a los sonidos escogidos, los cuales antes solo eran temáticas que clasificábamos, ahora serían sonidos los cuales nos recuerdan a ciertas experiencias de nuestro entorno universitario que solemos normalizar en nuestra rutina diaria.
 
-## horas de trabajo
+2. Investigación de la memoria sonora
+- consideramos pertinente la realización de una investigación profunda en base a referentes sobre la memoria sonora. [PONER REFERENTES DE APOYO]
 
-## bom
+3. Registro
+- realizar grabaciones de los sonidos los cuales permitan capturar características acústicas particulares y que estas sean parte de nuestra vida rutinaria como estudiantes de diseño, permitiendo entender el contexto general. De esta forma podemos realizar el proceso de escucha y clasificación de estos, los cuales sean capaces de representar experiencias profundas, evocar espacios, relación con el contexto estudiantil. Finalmente cada sonido adquiere una función narrativa dentro del archivo.
+
+4. Experimentación
+- Los sonidos seleccionados los sometemos a su posibilidad de adaptación mediante su duración y el funcionamiento que tienen dentro de nuestra cápsula. Considerando ajustes de niveles, eliminación de ciertos fragmentos, pero conservando siempre la autenticidad del entorno y que el usuario también pueda explorar sus características mediante el control de las frecuencias.
+
+ 5. Interacción y materialización
+- Mediante la interfaz buscamos traducir los conceptos de memoria, nostalgia y escucha a acciones físicas comprensibles. Según nuestra elección de botones y perilla permiten recuperar esta experiencia tangible con el sonido, en donde presionar, girar, esperar y escuchar son parte de los gestos fundamentales de la experiencia.
+
+6. Prototipado
+- Integrar componentes electrónicos, programación y los archivos sonoros, permitiendo evaluar nuestro prototipo, ya sea la respuesta eficiente de los botones, el cambio entre registros, comportamiento de la perilla, fluidez y claridad de los audios y estabilidad en general de nuestro proyecto. Acá se aplica la iteración y cómo las decisiones técnicas se ajustan en el desarrollo que buscamos construir.
+
+7. Experiencia
+- Durante la observación de nuestro proyecto final, queremos identificar en cómo la gente interactúa con 9db. Evaluar si los registros son capaces de generar reconocimiento, recuerdos, emociones o asociaciones para percibir el entorno universitario.
+  
+## Horas de trabajo
+- Desde el inicio planificamos un plan de trabajo para distribuirlo en días. El cual nos pudiese permitir una mayor organización de nuestros tiempos y el flujo de trabajo. 
+
+| Martes 1 |                            
+| --------- | 
+| definir nombre proyecto | 
+| descripción proyecto | 
+| tabla materiales | 
+| referentes | 
+| grabar sonidos | 
+| carcasa (ideas) | 
+| wokwi | 
+| código |
+| fotos proceso |
+
+| Miércoles 2 | 
+| --------- | 
+| imprimir carcasa | 
+| pruebas en físico proyecto (conexiones) | 
+| diagrama | 
+| esquemático | 
+| pseudocódigo | 
+| funcionamiento proyecto | 
+| fotos proceso |
+
+| Jueves 3 | 
+| --------- | 
+| profundizar referente | 
+| últimas conexiones | 
+| ajustes readme | 
+| documentación ia | 
+| fotos proceso |
+
+| Días | Horas de trabajo | Total horas diarias
+| --------- | --------- | --------- | 
+| Martes 02 | 10:30 -  | x |
+| Miércoles 03 | x | x |
+| Jueves 04 | x | x |
+| Viernes 05 | x | x |
+
+## BOM
 
 |Componente|Cantidad|Precio|Link|
 |---|---|---|---|
@@ -108,16 +177,18 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Almacenamiento (Tarjeta MicroSD)|1|$x|[pendiente]|
 |Botones|3|$300|<https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=2ce280b32&_ss=r>|
 
-## wokwi
+## Proceso físico
+
+## Wokwi
 
 <https://wokwi.com/projects/480948910221458433> wokwi anterior
 
-## documentación ia
+## Documentación ia
 
 ## 3 aprendizajes importantes y cómo se aplican a su vida post taller
 ## 3 dificultades encontradas, y cómo se resolvieron
 
-## referentes con análisis
+## Referentes con análisis
 
 ### Sound Diaries
 
@@ -173,4 +244,4 @@ Adafruit Audio FX Sound Board es un dispositivo que permite reproducir sonidos m
 
 Lady Ada. (2014, 23 de septiembre). Adafruit Audio FX Sound Board. Adafruit Learning System. <https://learn.adafruit.com/adafruit-audio-fx-sound-board>
 
-## bibliografía en apa
+## Bibliografía en apa
