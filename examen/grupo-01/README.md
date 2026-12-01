@@ -39,7 +39,7 @@ A partir de estas ideas, comprendemos que el significado de un sonido está rela
 Desde esta perspectiva, entendemos el dispositivo como un medio de exploración en el que cada persona construye su propia interpretación a partir de las transformaciones y el nivel de acumulación alcanzado. Así, un sonido puede dejar de representar aquello que lo originó y comenzar a percibirse como música, ruido, una textura o una nueva composición sonora.
 
 
-### Interfaz
+### Interfaz [revisar]
 
 El dispositivo presenta una interfaz organizada en tres zonas principales: reproducción, grabación y edición, dispuestas de izquierda a derecha para establecer un recorrido visual y facilitar la identificación de sus funciones.
 
@@ -58,7 +58,7 @@ El dispositivo presenta una interfaz organizada en tres zonas principales: repro
 | | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
 | | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
 
-#### Coreografía
+#### Coreografía [revisar]
 
 ##### 01. Encendido del dispositivo
 
