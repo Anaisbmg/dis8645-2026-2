@@ -54,11 +54,9 @@ El dispositivo presenta una interfaz organizada en tres zonas principales: repro
 | **Grabación** | Micrófono | Medio de entrada por donde se captura el sonido. |
 | | Botón GRABAR | Activa la captura de sonido durante 10 segundos. |
 | | Pantalla | Muestra la cuenta regresiva de grabación. |
-| **Edición** | 9 botones de efectos | Permiten seleccionar los nueve efectos disponibles. |
-| | 3 perillas | Una por sección, permiten modificar los parámetros de los efectos seleccionados. |
-| | 9 luces LED | Indican el estado de cada efecto: disponible, en edición o aplicado. |
-| | Control de volumen | Regula el volumen específico del audio grabado. |
-| | Botón guardar | Almacena el audio modificado junto con los registros anteriores. |
+| **Edición** | Perilla Encoder | Permite seleccionar los 8 efectos disponibles. |
+| | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
+| | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
 
 #### Coreografía [revisar]
 
