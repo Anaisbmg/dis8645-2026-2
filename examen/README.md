@@ -61,18 +61,18 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 
 | criterio | grupo-01 | grupo-02 | grupo-03 | grupo-04 | grupo-05 | grupo-06 | grupo-07 | grupo-08 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| nombre del proyecto | ? | ? | ? | ? | Te escucho sonar, Santiago. | ? | ? | ? |
-| es interactivo | ? | ? | ? | ? | ✅ | ? | ? | ? |
-| usa audios pregrabados | ? | ? | ? | ? | ✅ | ? | ? | ? |
+| nombre del proyecto | ? | ? | Bio-Synth | ? | Te escucho sonar, Santiago. | ? | ? | ? |
+| es interactivo | ? | ? | ✅  | ? | ✅ | ? | ? | ? |
+| usa audios pregrabados | ? | ? | ✅  | ? | ✅ | ? | ? | ? |
 | usa síntesis de sonido en tiempo real | ? | ? | ? | ? | ❌ | ? | ? | ? |
-| usa micrófono | ? | ? | ? | ? | ❌ | ? | ? | ? |
-| usa sensores (distancia, luz, movimiento, etc.) | ? | ? | ? | ? | ✅ | ? | ? | ? |
-| usa botones o perillas | ? | ? | ? | ? | ✅ | ? | ? | ? |
-| usa luces o pantallas | ? | ? | ? | ? | ✅ | ? | ? | ? |
-| usa motores u otros actuadores | ? | ? | ? | ? | ❌ | ? | ? | ? |
-| cantidad de parlantes | ? | ? | ? | ? | 1 | ? | ? | ? |
-| placa usada | ? | ? | ? | ? | Raspberry pi pico 2 w | ? | ? | ? |
-| usa conexión inalámbrica (wifi, bluetooth) | ? | ? | ? | ? | ❌ | ? | ? | ? |
+| usa micrófono | ? | ? | ❌ | ? | ❌ | ? | ? | ? |
+| usa sensores (distancia, luz, movimiento, etc.) | ? | ? | ❌ | ? | ✅ | ? | ? | ? |
+| usa botones o perillas | ? | ? | ✅ | ? | ✅ | ? | ? | ? |
+| usa luces o pantallas | ? | ? | ❌ | ? | ✅ | ? | ? | ? |
+| usa motores u otros actuadores | ❌ | ? |  ❌ | ? | ❌ | ? | ? | ? |
+| cantidad de parlantes | ? | ? | 1 | ? | 1 | ? | ? | ? |
+| placa usada | ? | ? | Raspberry pi pico 2 w | ? | Raspberry pi pico 2 w | ? | ? | ? |
+| usa conexión inalámbrica (wifi, bluetooth) | ? | ? | ❌ | ? | ❌ | ? | ? | ? |
 | alimentación (batería, usb, red eléctrica) | ? | ? | ? | ? | usb | ? | ? | ? |
-| formato (objeto, instrumento, instalación, wearable) | ? | ? | ? | ? | instalación | ? | ? | ? |
-| pensado para una o varias personas | ? | ? | ? | ? | 1 | ? | ? | ? |
+| formato (objeto, instrumento, instalación, wearable) | ? | ? | objeto/experiencia | ? | instalación | ? | ? | ? |
+| pensado para una o varias personas | ? | ? | 1 | ? | 1 | ? | ? | ? |
