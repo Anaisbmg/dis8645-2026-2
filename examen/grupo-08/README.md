@@ -2,13 +2,13 @@
 
 *Integrantes*
 
-☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [rol]
+☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [carcasa, readme]
 
 ☆ Isidora Pérez / [*isipm08*](https://github.com/isipm08) [readme]
 
-☆ Narely Riquelme / [*Narelyriquelme*](https://github.com/Narelyriquelme) [rol]
+☆ Narely Riquelme / [*Narelyriquelme*](https://github.com/Narelyriquelme) [carcasa, esquemático]
 
-☆ Angel Sabogal / [*angel-udp*](https://github.com/angel-udp) [rol]
+☆ Angel Sabogal / [*angel-udp*](https://github.com/angel-udp) [código, wokwi]
 
 ## Sobre el proyecto
 
@@ -62,7 +62,6 @@ Desde este punto, 9dB funciona como una cápsula temporal que es capaz de conser
 
 La nostalgia del significado que este adquiere cuando es escuchado nuevamente desde otro momento o contexto.
 
-
 ### Interfaz
 
 El dispositivo presenta una interfaz física que permite acceder a diferentes registros sonoros mediante acciones manuales.
@@ -92,7 +91,7 @@ La cápsula permanece inicialmente en un estado de silencio, a la espera de que 
 
 Además de los nueve registros principales, el proyecto contempla una décima grabación oculta, activada mediante la pulsación simultánea de los tres botones.
 
-## diagrama
+## diagrama flujo
 
 ## pseudo código
 
@@ -156,8 +155,8 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 
 | Días | Horas de trabajo | Total horas diarias
 | --------- | --------- | --------- | 
-| Martes 02 | 10:30 -  | x |
-| Miércoles 03 | x | x |
+| Martes 02 | 10:30 -  | 17:00 |
+| Miércoles 03 | 11:00 | x |
 | Jueves 04 | x | x |
 | Viernes 05 | x | x |
 
@@ -174,18 +173,40 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Pack 20 Cables de Conexión Macho Hembra|20|$1.000|<https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra?_pos=1&_sid=bff72fae6&_ss=r>
 |Potenciómetro B100k|1|$500|<https://afel.cl/products/potenciometro-100k-ohm?_pos=1&_sid=bf28d7357&_ss=r>|
 |Cable micro usb|1|$x|<https://www.masterg.cl/mgcamic/p?idsku=6>|
-|Almacenamiento (Tarjeta MicroSD)|1|$x|[pendiente]|
+|Almacenamiento (Tarjeta MicroSD)|1|$5.900|<https://triacs.cl/almacenamiento/1339-memoria-micro-sd-kingston-16gb-.html>
 |Botones|3|$300|<https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=2ce280b32&_ss=r>|
+|Filamento PLA |1|$15.000|<https://afel.cl/products/filamento-pla-seda-tricolor-rojo-verde-y-azul-artillery-1-75mm-1kg?variant=45366222848152>|
+
+## Carcasa
 
 ## Proceso físico
 
+**Martes 01**
+- El día de hoy según lo que teníamos en base a nuestro proyecto-03 y correcciones, fuimos modificando nuestro examen. Primero definimos de mejor forma a lo que queríamos llegar con el proyecto, dando énfasis en una descripción más profunda y con contexto (que es lo que nos corrigieron en proyecto-03), así definimos que nuestra idea principal o a lo que queríamos llegar era evocar cierta nostalgia en los sonidos que normalmente asumimos como parte de nuestra vida cotidiana como estudiantes de diseño. Luego a la par llenando nuestro readme de forma más profunda, realizando y buscando ideas para nuestra carcasa y realizar wokwi, además de ir siempre viendo referentes para el respaldo del proyecto.
+  
+**Miércoles 02**
+- Hoy afinamos detalles del proyecto, realizar código y conexiones en físico, seguir llenando readme, imprimir carcasa en 3D, esquemático y diagrama de flujo, los cuales tuvimos que ir modifcando e ir registrando el proceso mediante fotos.
+  
+**Jueves 03**
+
+## Fotos proceso
+
 ## Wokwi
 
-<https://wokwi.com/projects/480948910221458433> wokwi anterior
+**Versión-01**
+- Este es el wokwi que realizamos en el proyecto-03, el cual se mantenían dos perillas y en este no teníamos incluido los sonidos que serían parte de nuestro repertorio.
+
+<https://wokwi.com/projects/480948910221458433> 
+
+**Versión-02**
+- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de volumen.
+
+<https://wokwi.com/projects/482233139740825601>
 
 ## Documentación ia
 
 ## 3 aprendizajes importantes y cómo se aplican a su vida post taller
+
 ## 3 dificultades encontradas, y cómo se resolvieron
 
 ## Referentes con análisis
