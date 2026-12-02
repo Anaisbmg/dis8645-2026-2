@@ -126,7 +126,14 @@ se detiene el sonido
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
 
 ## 3 aprendizajes 
-*importantes y cómo se aplican a su vida post taller
+**Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
+
+**Toma de decisiones** entendemos como influye la necesidad y capacidad de priorizar, al priorizar ganamos tiempo para concentramos en lo que humanamente consideramos más importante 
+
+**Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
+
+**Equivocarse o fallar esta bien y este es parte del proceso**
+
 
 ## 3 dificultades 
 *encontradas, y cómo se resolvieron
