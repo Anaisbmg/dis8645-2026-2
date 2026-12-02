@@ -38,6 +38,15 @@ A partir de estas ideas, comprendemos que el significado de un sonido está rela
 
 Desde esta perspectiva, entendemos el dispositivo como un medio de exploración en el que cada persona construye su propia interpretación a partir de las transformaciones y el nivel de acumulación alcanzado. Así, un sonido puede dejar de representar aquello que lo originó y comenzar a percibirse como música, ruido, una textura o una nueva composición sonora.
 
+##### Términos
+
+**Sonido:** antes de ser grabado
+
+**Audio:** cuando ya fue grabado y está en modo edición
+
+**Audio guardado:** fue editado/ o no y ya está guardado en el conjunto de sonidos
+
+**Mezcla:** todos los audios guardados sonando
 
 ### Interfaz
 
@@ -350,6 +359,21 @@ Se establece que el limite de audios guardados es 200
 En este modo quedan bloqueados cualquier otra interacción que no sea grabar, además que si se presiona grabar durante la reproducción, se detiene está y se inicia el modo grabar. 
 
 ##### Modo Editar
+
+###### pseudocódigo efectos
+
+**Estado inicial**
+
+* El audio grabado está sonando en bucle, esperando para ser editado.
+* El audio se escucha a velocidad normal y sin ninguna alteración.
+* El encoder parte en la primera posición y ningún efecto está guardado todavía.
+
+**Modificar efectos**
+
+* Para elegir un efecto se puede recorrer 9 posiciones girando el encoder, siendo la primera el estado neutro del audio sin efectos y las siguientes 8 corresponden a cada uno de los efectos.
+* Cuando se entra a la posición de un efecto, este se activa y transforma el sonido que está en bucle.
+* Mientras se está posicionado en ese efecto, las **dos perillas** modifican dos parámetros correspondientes a cada efecto.
+* Para guardar el efecto se presiona el botón del encoder.
 
 Al entrar a esta sección el sonido grabado se reproduce en bucle para notar como los efectos interfieren en tiempo real, además el brillo de los leds subirá y disminuira una sola vez al inicio por 1.5s para indicar que es esta la sección en la que se debe trabajar. Para seleccionar alguno de estos efectos se seleccionará cualquier botón asociado, su led se encenderá y se bloquearan todos las opciones fuera de este modo. 
 
