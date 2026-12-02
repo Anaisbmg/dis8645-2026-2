@@ -2,13 +2,13 @@
 
 *Integrantes*
 
-☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [rol]
+☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [carcasa,]
 
 ☆ Isidora Pérez / [*isipm08*](https://github.com/isipm08) [readme]
 
-☆ Narely Riquelme / [*Narelyriquelme*](https://github.com/Narelyriquelme) [rol]
+☆ Narely Riquelme / [*Narelyriquelme*](https://github.com/Narelyriquelme) [carcasa, esquemático]
 
-☆ Angel Sabogal / [*angel-udp*](https://github.com/angel-udp) [rol]
+☆ Angel Sabogal / [*angel-udp*](https://github.com/angel-udp) [código, wokwi]
 
 ## Sobre el proyecto
 
@@ -62,7 +62,6 @@ Desde este punto, 9dB funciona como una cápsula temporal que es capaz de conser
 
 La nostalgia del significado que este adquiere cuando es escuchado nuevamente desde otro momento o contexto.
 
-
 ### Interfaz
 
 El dispositivo presenta una interfaz física que permite acceder a diferentes registros sonoros mediante acciones manuales.
@@ -92,7 +91,7 @@ La cápsula permanece inicialmente en un estado de silencio, a la espera de que 
 
 Además de los nueve registros principales, el proyecto contempla una décima grabación oculta, activada mediante la pulsación simultánea de los tres botones.
 
-## diagrama
+## diagrama flujo
 
 ## pseudo código
 
@@ -156,8 +155,8 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 
 | Días | Horas de trabajo | Total horas diarias
 | --------- | --------- | --------- | 
-| Martes 02 | 10:30 -  | x |
-| Miércoles 03 | x | x |
+| Martes 02 | 10:30 -  | 17:00 |
+| Miércoles 03 | 11:00 | x |
 | Jueves 04 | x | x |
 | Viernes 05 | x | x |
 
@@ -174,14 +173,32 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Pack 20 Cables de Conexión Macho Hembra|20|$1.000|<https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra?_pos=1&_sid=bff72fae6&_ss=r>
 |Potenciómetro B100k|1|$500|<https://afel.cl/products/potenciometro-100k-ohm?_pos=1&_sid=bf28d7357&_ss=r>|
 |Cable micro usb|1|$x|<https://www.masterg.cl/mgcamic/p?idsku=6>|
-|Almacenamiento (Tarjeta MicroSD)|1|$x|[pendiente]|
+|Almacenamiento (Tarjeta MicroSD)|1|$5.900|<https://triacs.cl/almacenamiento/1339-memoria-micro-sd-kingston-16gb-.html>
 |Botones|3|$300|<https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=2ce280b32&_ss=r>|
+
+## Carcasa
 
 ## Proceso físico
 
+**Martes 01**
+
+**Miércoles 02**
+
+**Jueves 03**
+
+## Fotos proceso
+
 ## Wokwi
 
-<https://wokwi.com/projects/480948910221458433> wokwi anterior
+**Versión-01**
+- Este es el wokwi que realizamos en el proyecto-03, el cual se mantenían dos perillas y en este no teníamos incluido los sonidos que serían parte de nuestro repertorio.
+
+<https://wokwi.com/projects/480948910221458433> 
+
+**Versión-02**
+- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de volumen.
+
+<https://wokwi.com/projects/482233139740825601>
 
 ## Documentación ia
 
