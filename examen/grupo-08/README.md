@@ -2,7 +2,7 @@
 
 *Integrantes*
 
-☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [carcasa,]
+☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [carcasa, readme]
 
 ☆ Isidora Pérez / [*isipm08*](https://github.com/isipm08) [readme]
 
@@ -175,15 +175,18 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Cable micro usb|1|$x|<https://www.masterg.cl/mgcamic/p?idsku=6>|
 |Almacenamiento (Tarjeta MicroSD)|1|$5.900|<https://triacs.cl/almacenamiento/1339-memoria-micro-sd-kingston-16gb-.html>
 |Botones|3|$300|<https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=2ce280b32&_ss=r>|
+|Filamento PLA |1|$15.000|<https://afel.cl/products/filamento-pla-seda-tricolor-rojo-verde-y-azul-artillery-1-75mm-1kg?variant=45366222848152>|
 
 ## Carcasa
 
 ## Proceso físico
 
 **Martes 01**
-
+- El día de hoy según lo que teníamos en base a nuestro proyecto-03 y correcciones, fuimos modificando nuestro examen. Primero definimos de mejor forma a lo que queríamos llegar con el proyecto, dando énfasis en una descripción más profunda y con contexto (que es lo que nos corrigieron en proyecto-03), así definimos que nuestra idea principal o a lo que queríamos llegar era evocar cierta nostalgia en los sonidos que normalmente asumimos como parte de nuestra vida cotidiana como estudiantes de diseño. Luego a la par llenando nuestro readme de forma más profunda, realizando y buscando ideas para nuestra carcasa y realizar wokwi, además de ir siempre viendo referentes para el respaldo del proyecto.
+  
 **Miércoles 02**
-
+- Hoy afinamos detalles del proyecto, realizar código y conexiones en físico, seguir llenando readme, imprimir carcasa en 3D, esquemático y diagrama de flujo, los cuales tuvimos que ir modifcando e ir registrando el proceso mediante fotos.
+  
 **Jueves 03**
 
 ## Fotos proceso
@@ -203,6 +206,7 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 ## Documentación ia
 
 ## 3 aprendizajes importantes y cómo se aplican a su vida post taller
+
 ## 3 dificultades encontradas, y cómo se resolvieron
 
 ## Referentes con análisis
