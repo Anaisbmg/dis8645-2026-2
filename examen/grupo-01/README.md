@@ -375,11 +375,18 @@ En este modo quedan bloqueados cualquier otra interacción que no sea grabar, ad
 * Mientras se está posicionado en ese efecto, las **dos perillas** modifican dos parámetros correspondientes a cada efecto.
 * Para guardar el efecto se presiona el botón del encoder.
 
-Al entrar a esta sección el sonido grabado se reproduce en bucle para notar como los efectos interfieren en tiempo real, además el brillo de los leds subirá y disminuira una sola vez al inicio por 1.5s para indicar que es esta la sección en la que se debe trabajar. Para seleccionar alguno de estos efectos se seleccionará cualquier botón asociado, su led se encenderá y se bloquearan todos las opciones fuera de este modo. 
+**Guardar en la mezcla**
 
-Con el efecto deseado listo a editar se cambiará el valor del potenciómetro deslizable y se oíra su intervención en el sonido de manera inmediata, al seleccionar el mismo efecto u otro el valor del pote se guardará automáticamente y como respuesta visual se tendrá su led asociado encendido de manera constante
+* Para guardar dicho audio en la mezcla se debe presionar el mismo botón que sirve para grabar y para terminar la grabación, generando así una secuencia bloqueante con la acción de grabar un sonido.
+* Una vez guardado en la mezcla ya no se puede revertir la acción.
 
-Una vez se hayan hecho los cambios deseados, se podrá presionar el botón de `guardarEdicion` lo que hace que el sónido editado ingrese a uno de los 60 puntos posibles en los que inicia a sonar con la mezcla / conjunto
+Al entrar a esta sección el audio grabado se reproduce en bucle para notar como los efectos interfieren en tiempo real, además el brillo del led asociado al botón de este modo oscilará continuamente para indicar que es esta la sección en la que se debe trabajar. Para recorrer por los efectos se gira la perilla asociada (encoder).
+
+Al posicionarse en un efecto se podrán modificar 2 parámetros de cada efecto mediante potenciómetros y se oirá su intervención en el sonido de manera inmediata.
+
+Una vez se hayan cambiado los parámetros del efecto se podrá presionar el botón del encoder: `guardarEdicion`, guardando las modificaciones que se hayan hecho, si el usuario giró la perilla pero no presionó antes el botón respectivo, los cambios se perderán y el audio entrará limpio a otro efecto. Y así consecutivamente.
+
+lo que hace que el audio editado ingrese a uno de los puntos posibles en los que inicia a sonar con la mezcla
 
 Siempre que se cambie de efecto o se salga con el botón guardar efectos se deberá guardar el valor asociado al efecto que se estaba editando
 
