@@ -1,5 +1,7 @@
 # grupo-02
 
+# Lenguaje que existe solo cuando nos encontramos
+
 ![nombre](link) hola foto proyecto aca
 
 ## Integrantes y roles
@@ -112,6 +114,7 @@ se detiene el sonido
 //cada figura es distinta e irrepetible
 ```
 
+## Esquemático  
 
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
@@ -119,11 +122,14 @@ se detiene el sonido
 
 ## Horas de trabajo
 
-## Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
+## Uso de ia
+*Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
 
-## 3 aprendizajes importantes y cómo se aplican a su vida post taller
+## 3 aprendizajes 
+*importantes y cómo se aplican a su vida post taller
 
-## 3 dificultades encontradas, y cómo se resolvieron
+## 3 dificultades 
+*encontradas, y cómo se resolvieron
 *que parte debería ser humano y que parte ia
 
 ## Referentes
