@@ -38,15 +38,15 @@ A partir de estas ideas, comprendemos que el significado de un sonido está rela
 
 Desde esta perspectiva, entendemos el dispositivo como un medio de exploración en el que cada persona construye su propia interpretación a partir de las transformaciones y el nivel de acumulación alcanzado. Así, un sonido puede dejar de representar aquello que lo originó y comenzar a percibirse como música, ruido, una textura o una nueva composición sonora.
 
-##### Términos
+#### Termilogía
 
 **Sonido:** antes de ser grabado
 
 **Audio:** cuando ya fue grabado y está en modo edición
 
-**Audio guardado:** fue editado/ o no y ya está guardado en el conjunto de sonidos
+**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
 
-**Mezcla:** todos los audios guardados sonando
+**Mezcla:** todo el conjunto de audios guardados sonando
 
 ### Interfaz [revisar]
 
