@@ -10,7 +10,7 @@
 
 | Criterios | Descargables  | 
 |---|---|
-| Alimentación por USB (5 V) y lógica de 3.3 V. | [croquis-mapa-de-santiago.dxf](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/descargables/croquis-mapa-de-santiago.dxf)
+| Alimentación por USB (5 V) y lógica de 3.3 V. |  [croquis-mapa-de-santiago.dxf](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/descargables/croquis-mapa-de-santiago.dxf)
 Fuente abierta
 Bajo licencia del MIT
 Lenguaje C++
@@ -23,6 +23,40 @@ Artesanal.
 Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
 
 Este proyecto nace desde la rutina que se crea en torno a los medios de transporte y el trazo que se vuelve hábito en nuestro día a día cuando vamos de un lugar a otro. Tanto así que solemos anticipar sonidos en nuestras cabezas para adelantarnos, como el "se inicia el cierre de puertas" o el chillido del frenazo del metro cuando comienza a detenerse y, en vez de ser incómodo, es la antítesis de la felicidad de saber que es tu turno de ir a casa. Pero esa misma costumbre tiene otra cara: lo que se repite todos los días se vuelve invisible, y terminamos aprendiendo a vivir con ruidos que nunca elegimos. Se vuelve un hábito adquirido, no elegido.
+
+## ¿Cómo funciona este sampler?
+
+El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
+
+**Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
+
+## Paso a paso
+
+1. **Encender.** Al mover el switch a ON, la máquina se prepara y enciende un LED verde si todo funciona bien. El instrumento queda en silencio.
+2. **Tocar.** La persona toca con el dedo un punto de una línea de cobre, o el punto República. El dedo actúa como conductor.
+3. **Detectar el punto.** Cada línea tiene detrás una *escalera de resistencias* (resistor ladder): varias resistencias iguales conectadas una tras otra. Funciona como una escalera cuyas escalas tienen números distintos. Cada punto de cobre está conectado a un peldaño diferente, y cuando alguien lo toca, la Raspberry Pi Pico 2 W lee ese número con una entrada analógica y sabe qué punto fue. Por ejemplo, el punto 1 entrega un valor bajo y el punto 5 uno alto. El punto República funciona igual, pero con su propia entrada.
+
+4. **Reproducir.** La Pico le ordena al módulo DFPlayer Mini qué pista tocar. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED de la línea tocada.
+5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar, el sonido se corta y vuelve el silencio.
+6. **Volumen.** La Pico lee la posición de la perilla y ajusta el volumen, pero solo de los sonidos tranquilos. Los sonidos ruidosos tienen un volumen fijo.
+7. **Error.** Si se tocan dos puntos a la vez, el sonido se detiene y se enciende el LED rojo. Al soltar y volver a tocar un solo punto, el instrumento sigue funcionando normal.
+
+## Reglas del instrumento
+
+- **Un solo sonido a la vez.** El instrumento no mezcla audios.
+- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
+- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
+
+**A manera de resumen:**
+
+1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
+2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
+3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
+4. El dedo toca el cobre y la Raspberry Pi Pico 2 W identifica el punto por su voltaje, gracias a las escaleras de resistencias.
+5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
+6. **Perilla = volumen** de los sonidos tranquilos.
+7. **Switch = on/off.** Enciende o apaga la máquina.
+8. **LEDs de retroalimentación.** Cada línea tiene un LED que se enciende mientras alguien toca uno de sus puntos. Un LED verde indica que todo funciona bien y uno rojo indica un error.
 
 ---
 
@@ -62,41 +96,6 @@ Con esto, el proyecto busca responder: ¿cómo se habita y se experimenta el son
 ---
 
 # Proceso de desarrollo
-
-## ¿Cómo funciona este sampler?
-
-El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
-
-**Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
-
-## Paso a paso
-
-1. **Encender.** Al mover el switch a ON, la máquina se prepara y enciende un LED verde si todo funciona bien. El instrumento queda en silencio.
-2. **Tocar.** La persona toca con el dedo un punto de una línea de cobre, o el punto República. El dedo actúa como conductor.
-3. **Detectar el punto.** Cada línea tiene detrás una *escalera de resistencias* (resistor ladder): varias resistencias iguales conectadas una tras otra. Funciona como una escalera cuyas escalas tienen números distintos. Cada punto de cobre está conectado a un peldaño diferente, y cuando alguien lo toca, la Raspberry Pi Pico 2 W lee ese número con una entrada analógica y sabe qué punto fue. Por ejemplo, el punto 1 entrega un valor bajo y el punto 5 uno alto. El punto República funciona igual, pero con su propia entrada.
-4. **Reproducir.** La Pico le ordena al módulo DFPlayer Mini qué pista tocar. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED de la línea tocada.
-5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar, el sonido se corta y vuelve el silencio.
-6. **Volumen.** La Pico lee la posición de la perilla y ajusta el volumen, pero solo de los sonidos tranquilos. Los sonidos ruidosos tienen un volumen fijo.
-7. **Error.** Si se tocan dos puntos a la vez, el sonido se detiene y se enciende el LED rojo. Al soltar y volver a tocar un solo punto, el instrumento sigue funcionando normal.
-
-## Reglas del instrumento
-
-- **Un solo sonido a la vez.** El instrumento no mezcla audios.
-- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
-- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
-
-**A manera de resumen:**
-
-1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
-2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
-3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
-4. El dedo toca el cobre y la Raspberry Pi Pico 2 W identifica el punto por su voltaje, gracias a las escaleras de resistencias.
-5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
-6. **Perilla = volumen** de los sonidos tranquilos.
-7. **Switch = on/off.** Enciende o apaga la máquina.
-8. **LEDs de retroalimentación.** Cada línea tiene un LED que se enciende mientras alguien toca uno de sus puntos. Un LED verde indica que todo funciona bien y uno rojo indica un error.
-
-
 ## Registro sonoro
 
 Cada integrante grabó su recorrido casa-universidad en un medio de transporte distinto:
@@ -374,48 +373,49 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 ## Pseudocódigo
 
 ```text
-AL MOVER EL INTERRUPTOR A ON
-    La máquina prepara el DFPlayer Mini y revisa la tarjeta microSD
-    con las 21 grabaciones:
-        20 grabaciones táctiles, cinco por cada recorrido
-        1 grabación del punto general República
+AL MOVER EL INTERRUPTOR A ON [PENDIENTE DE IMPLEMENTAR]
+    Inicia el sampler. Por ahora, el equipo arranca al recibir alimentación.
 
-    SI todo funciona
-        Enciende el LED verde.
-    SI NO
-        Enciende el LED rojo y se mantiene en silencio.
+AL ARRANCAR
+    La Raspberry Pi Pico 2 W prepara los dos sensores táctiles MPR121
+    y el reproductor DFPlayer Mini.
+    La tarjeta microSD contiene 21 grabaciones, una por punto:
+         1–5  Nicolás · Micro
+        6–10  Santiago Cifuentes Vélez · Bicicleta
+       11–15  Francisca Palma · Metro
+       16–20  Tomaz · Colectivo
+          21  República · Punto común
 
-    Los LEDs de las líneas quedan apagados y no suena nada.
+    El audio queda detenido y los seis LEDs quedan apagados.
 
-MIENTRAS LA MÁQUINA ESTÉ ENCENDIDA
-    Lee el voltaje de las escaleras de resistencias de las cuatro líneas
-    (metro, micro, colectivo y bicicleta) y del punto República.
-    Usa los umbrales de voltaje para identificar qué punto se está tocando.
-    Lee la posición de la perilla de volumen.
+MIENTRAS EL SAMPLER ESTÉ ENCENDIDO
+    Lee los dos MPR121 para identificar los puntos tocados.
+    Enciende el LED de cada módulo mientras detecte contacto en él.
 
     SI NO HAY NINGÚN PUNTO TOCADO
-        Detiene el audio y apaga los LEDs.
-        La máquina permanece en silencio.
+        Detiene el audio y apaga los cuatro LEDs de recorrido.
 
     SI HAY UN SOLO PUNTO TOCADO
-        Si el punto es nuevo, le ordena al DFPlayer reproducir
-        la grabación de ese punto desde el inicio.
-        Enciende el LED correspondiente y apaga los demás.
+        Selecciona ese punto.
 
-        Mientras se mantenga el contacto, la grabación se repite en bucle.
-        Si la grabación es tranquila, ajusta su volumen con la perilla.
-        Si la grabación es ruidosa, conserva un volumen fijo.
+    SI HAY DOS O MÁS PUNTOS TOCADOS
+        Selecciona el último punto que se tocó y sigue presionado.
+        Si se suelta, selecciona el más reciente de los que siguen tocados.
 
-    SI SE DETECTAN DOS O MÁS PUNTOS TOCADOS
-        Detiene el audio y enciende el LED rojo.
-        Cuando vuelve a quedar un solo punto tocado,
-        reproduce su grabación desde el inicio.
+    SI HAY UN PUNTO SELECCIONADO
+        Si acaba de cambiar el punto seleccionado, ajusta su volumen
+        y reproduce su grabación desde el inicio.
+        Mientras el punto siga seleccionado, repite su grabación en bucle.
 
-    CUANDO SE SUELTA EL PUNTO
-        La grabación se corta de inmediato y vuelve el silencio.
+        Si el punto pertenece a un recorrido, enciende solo el LED de ese recorrido.
+        Si el punto es República, enciende los cuatro LEDs de recorrido.
 
-AL MOVER EL INTERRUPTOR A OFF
-    La máquina detiene el audio y apaga los LEDs.
+        Los puntos 4, 5, 10, 11, 14, 15 y 19 tienen volumen fijo.
+        República tiene volumen fijo en 17/30.
+        En los demás puntos, la perilla ajusta el volumen durante la reproducción.
+
+AL MOVER EL INTERRUPTOR A OFF [PENDIENTE DE IMPLEMENTAR]
+    Se detiene la reproducción y se apagan los seis LEDs.
 ```
 
 # 3 aprendizajes importantes y cómo se aplican a su vida post taller
