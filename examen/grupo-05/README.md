@@ -369,6 +369,9 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 
 - Hey claude, I want to turn on and off a LED using a MPR121 and a copper wire as a conductual switch and a Raspberry pi pico 2 w en visual studio. Can u help me doing it in my protoboard please.
 
+| Versiones de código | Imágenes del proceso tangible |
+|---|---|
+|[V1-ejercicio-de-encender-LED](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| ![v1](./imagenes/v1-1.jpeg)|
 
 ## Pseudocódigo
 
