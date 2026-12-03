@@ -378,7 +378,8 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 **Observaciones que descubrimos en esta primera fase:**
 - Estas dos líneas, al inicio del código, son las que nos permiten variar la sensibilidad al tacto del MPR121.
 
-```static constexpr uint8_t TOUCH_THRESHOLD   = 60; //umbral de toque
+```
+static constexpr uint8_t TOUCH_THRESHOLD   = 60; //umbral de toque
 static constexpr uint8_t RELEASE_THRESHOLD = 20; //umbral de liberación 
 ```
 
