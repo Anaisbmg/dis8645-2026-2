@@ -50,7 +50,10 @@ Desde esta perspectiva, entendemos el dispositivo como un medio de exploración 
 
 ### Interfaz [revisar]
 
-El dispositivo presenta una interfaz organizada en tres zonas principales: reproducción, grabación y edición, dispuestas de izquierda a derecha para establecer un recorrido visual y facilitar la identificación de sus funciones.
+El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se deglosan en dos flujos de operación: 
+
+1. reproducción
+2. secuencia de grabación, edición y guardado.
 
 ![](./imagenes/interfaz-coreografia.png)
 
