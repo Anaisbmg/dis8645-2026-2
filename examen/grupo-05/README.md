@@ -1,20 +1,35 @@
 # Te escucho sonar, Santiago
 
 **Realizado por:**  
-*Tomás Antonio Catrileo Curihual (tomascatri)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*Santiago Cifuentes Vélez (santiagocifuvelez)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Francisca Jesús Palma Cuevas (frannciscapalma)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Nicolás Elías Valdés Greve (nicolasvaldesgreve)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Santiago Cifuentes Vélez (santiagocifuvelez)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Tomás Antonio Catrileo Curihual (tomascatri)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-## Descripción del trabajo
+### Decisiones  de diseño
+
+| Criterios | Descargables  | 
+|---|---|
+| Alimentación por USB (5 V) y lógica de 3.3 V. | croquis-mapa-de-santiago.dxf
+Fuente abierta
+Bajo licencia del MIT
+Lenguaje C++
+Artesanal.
+
+---
+
+# Descripción técnica del proyecto
 
 Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
 
 Este proyecto nace desde la rutina que se crea en torno a los medios de transporte y el trazo que se vuelve hábito en nuestro día a día cuando vamos de un lugar a otro. Tanto así que solemos anticipar sonidos en nuestras cabezas para adelantarnos, como el "se inicia el cierre de puertas" o el chillido del frenazo del metro cuando comienza a detenerse y, en vez de ser incómodo, es la antítesis de la felicidad de saber que es tu turno de ir a casa. Pero esa misma costumbre tiene otra cara: lo que se repite todos los días se vuelve invisible, y terminamos aprendiendo a vivir con ruidos que nunca elegimos. Se vuelve un hábito adquirido, no elegido.
 
-### Justicia acústica
+---
 
-Este proyecto parte del concepto de *justicia acústica* de Brandon LaBelle. Según el autor, "las modulaciones de volúmenes o la intensificación de ciertas reverberaciones o transmisiones contribuyen a quién o qué se escucha y cómo, y de qué manera un oír diferente se convierte en un lugar de expresividad y lucha cultural" (LaBelle, 2021, cap. 1, p. 5, traducción propia). El volumen, entonces, no es neutro: quien puede modularlo decide qué se escucha y cómo. En la ciudad, ese volumen lo deciden otros: el tráfico, la infraestructura, la cantidad de gente y el medio en el que viajamos.
+# Descripción conceptual del proyecto
+## Justicia acústica
+
+Este proyecto parte del concepto de *justicia acústica* de Brandon LaBelle. Según el autor, "las modulaciones de volúmenes o la intensificación de ciertas reverberaciones o transmisiones contribuyen a quién o qué se escucha y cómo, y de qué manera un oír diferente se convierte en un lugar de expresividad y lucha cultural" (LaBelle, 2021, cap. 1, p. 5, traducción propia). El volumen, entonces, no es neutro: quien puede modularlo decide qué se escucha y cómo. En la ciudad, ese volumen lo deciden otros: el tráfico, la infraestructura, la cantidad de gente y el vehículo en el que viajamos.
 
 Nuestra experiencia de escuchar está mediada por muchos factores que a veces no podemos controlar, por ejemplo:
 
@@ -27,6 +42,7 @@ Desde esa idea, nos hacemos dos preguntas:
 
 1. **Control: ¿quién puede bajar el volumen de lo que escucha?**
 Quien viaja en un vagón lleno o en una micro no puede bajar el ruido de la ciudad, mientras que otras personas, en otras condiciones, a veces sí pueden alejarse de él. La desigualdad no está solo en cuánto ruido hay, sino en quién puede escapar de él.
+
 2. **Reconocimiento: ¿qué sonidos se tratan como ruido y cuáles se reconocen como parte de la ciudad?**
 Las vendedoras, la cantante de la micro o el "permiso" son sonidos de personas que trabajan o piden paso, y no por eso son ruido.
 
@@ -43,26 +59,30 @@ Para hacerlo sentir, el instrumento traspasa esa desigualdad al cuerpo de quien 
 
 Con esto, el proyecto busca responder: ¿cómo se habita y se experimenta el sonido dependiendo de dónde habitamos y de cómo nos movemos?
 
+---
+
+# Proceso de desarrollo
+
 ## ¿Cómo funciona este sampler?
 
 El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
 
 **Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
 
-### Paso a paso
+## Paso a paso
 
 1. **Encender.** Al mover el switch a ON, la máquina se prepara y enciende un LED verde si todo funciona bien. El instrumento queda en silencio.
 2. **Tocar.** La persona toca con el dedo un punto de una línea de cobre, o el punto República. El dedo actúa como conductor.
-3. **Detectar el punto.** Cada punto de la línea de cobre está conectado a una entrada del sensor MPR121, el cual hace que cuando toques un punto en específico, la Raspberry Pi Pico 2w reconoce qué entrada se está activando mediante el tacto y manda la señal de hacer sonar el audio asignado a ese punto. Esto es gracias a que el sensor MPR121 es un sensor capacitivo el cual contiene 12 entradas capacitivas independientes, cosa que facilita el poder crear interfaces táctiles sin tener la necesidad de crear umbrales para crear distintos puntos.
+3. **Detectar el punto.** Cada línea tiene detrás una *escalera de resistencias* (resistor ladder): varias resistencias iguales conectadas una tras otra. Funciona como una escalera cuyas escalas tienen números distintos. Cada punto de cobre está conectado a un peldaño diferente, y cuando alguien lo toca, la Raspberry Pi Pico 2 W lee ese número con una entrada analógica y sabe qué punto fue. Por ejemplo, el punto 1 entrega un valor bajo y el punto 5 uno alto. El punto República funciona igual, pero con su propia entrada.
 
-   ![dibujo explicativo del resistor ladder](./imagenes/dibujo.jpeg) // ESTO HAY QUE CAMBIARLO A UNA FOTO DEL SENSOR CON LAS ENTRADAS ACTIVAS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   ![dibujo explicativo del resistor ladder](./imagenes/dibujo.jpeg)
 
-4. **Reproducir.** La Raspberry Pi Pico 2w le ordena al módulo DFPlayer Mini qué pista tocar. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED de la línea tocada.
+4. **Reproducir.** La Pico le ordena al módulo DFPlayer Mini qué pista tocar. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED de la línea tocada.
 5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar, el sonido se corta y vuelve el silencio.
 6. **Volumen.** La Pico lee la posición de la perilla y ajusta el volumen, pero solo de los sonidos tranquilos. Los sonidos ruidosos tienen un volumen fijo.
 7. **Error.** Si se tocan dos puntos a la vez, el sonido se detiene y se enciende el LED rojo. Al soltar y volver a tocar un solo punto, el instrumento sigue funcionando normal.
 
-### Reglas del instrumento
+## Reglas del instrumento
 
 - **Un solo sonido a la vez.** El instrumento no mezcla audios.
 - **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
@@ -79,25 +99,17 @@ El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 
 7. **Switch = on/off.** Enciende o apaga la máquina.
 8. **LEDs de retroalimentación.** Cada línea tiene un LED que se enciende mientras alguien toca uno de sus puntos. Un LED verde indica que todo funciona bien y uno rojo indica un error.
 
-## Características de diseño
-
-1. Alimentación por USB (5 V) y lógica de 3.3 V
-2. Fuente abierta
-3. Bajo licencia del MIT
-4. Lenguaje C++
-5. Retroalimentación mediante LEDs
-6. Artesanal
 
 ## Registro sonoro
 
 Cada integrante grabó su recorrido casa-universidad en un medio de transporte distinto:
 
 1. Metro (Fran): Línea 1 y 5, Maipú - República
-2. Micro (Nico): E03 y 210, La Florida - República
+2. Micro (Nico): 210 y E07, La Florida - República
 3. Colectivo (Tomás): Cerro Navia - República
 4. Bicicleta (Santi): San Miguel - República
 
-#### Criterios de grabación
+## Criterios de grabación
 
 Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general República tiene un sonido común a los cuatro trayectos.
 
@@ -106,14 +118,53 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 | Sonido 1 | perro | pájaros | sonidos de las llaves | Reja de la casa al cerrarse para salir |
 | Sonido 2 | torniquete | tintineo micro | hola se paga | La cadena de la bicicleta al pedalear |
 | Sonido 3 | inicio metro | "permiso"s | radio sonando | La respiración agitada |
-| Sonido 4 | vendedores ambulantes | cantante micro (en su defecto, alguien predicando) | direccionales sonando | Tomar agua |
+| Sonido 4 | vendedores <br> ambulantes | cantante micro <br> (en su defecto, <br> alguien predicando) | direccionales sonando | Tomar agua |
 | Sonido 5 | Estación Central | sonido motor micro (ayuda) | se sube un pasajero | Los autos en la avenida |
 
 **Punto general, República** 
 
-#### Clasificación de los sonidos
+## Simulación  en Wokwi
 
-Clasificación hecha por el grupo (ver la sección de justicia acústica).
+Prompt usado en Chat gpt sol 6.2:
+
+Crea en Wokwi un codigo de «Te escucho sonar, Santiago» con una Raspberry Pi Pico 2 W. El circuito debe tener 21 puntos de contacto: cinco para Metro, cinco para Micro, cinco para Colectivo, cinco para Bicicleta y un botón común llamado República.
+
+Al presionar un punto, muestra de inmediato su nombre en la consola serial, por ejemplo Metro | Punto 1. Repite el mensaje cada tres segundos mientras siga presionado y detén la repetición al soltarlo. República debe comportarse igual. Si se presionan dos o más puntos, enciende el LED rojo y muestra un aviso de error. Esta versión de prueba funciona en silencio.
+
+Incluye un interruptor de encendido, un LED de estado, un LED de error y un LED por carril. Conecta todos los retornos al mismo pin GND.2 de la Pico. Representa las escaleras de resistencias con un componente personalizado llamado Escaleras.
+
+Organiza el firmware en C++ con Pico SDK. Usa main.cpp como único punto de entrada y separa la lectura de los contactos y el control del panel en sus propios módulos.
+
+https://wokwi.com/projects/481200503805492225
+
+## Carcasa
+
+La carcasa de *Te escucho sonar Santiago* fue inspirada por el proyecto **1-Bit Symphony** de Tristan Perich, principalmente por la manera en la que fueron enmarcados los componentes de la obra, la cual está muy alineada a un principio propio como grupo: la transparencia expositiva, para que cualquier persona que tenga la oportunidad de ver este proyecto vea que detrás de lo que se da por hecho existe todo un trabajo pensado por un ser humano, y que incluso se puede dejar su huella intencional en lo que se realice.
+
+![1-bit-symphony](./imagenes/1-bit-symphony.jpeg)
+
+La transparencia además nos dio la oportunidad de reforzar nuestro concepto de "escuchar sonar Santiago", revelando en la obra el croquis de la ciudad de Santiago de Chile realizado con cobre, material que hace homenaje al territorio, y en un cuadro a manera de obra museográfica. Es aquí donde comenzamos a integrar diversos materiales, tecnologías e intenciones, para que una artesanía como este proyecto se sienta cercana al usuario y, a la vez, este tenga presente que estas pueden converger para crear un mensaje que se pueda recordar y, sobre todo, que nos lleve a reflexionar, en este caso, sobre el entorno y el sonido.
+
+También, para aterrizar esta idea a un plano material, observamos la obra llamada Tube Map Radio de Yuri Suzuki, la cual es un mapa inspirado en un diagrama satírico creado por Harry Beck, diseñador original del mapa del metro de Londres, que representa las líneas y estaciones como un circuito eléctrico anotado. Los lugares emblemáticos de este mapa están representados mediante componentes relacionados con sus funciones, incluyendo un altavoz donde se encuentra Speaker's Corner y una batería que representa la central eléctrica de Battersea.
+
+Pero eso no es todo: lo más importante de este proyecto es la razón por la que se hizo así, y dice:
+
+Se buscaba hacer visibles los componentes porque "a los consumidores les resulta difícil comprender la complejidad del funcionamiento que se esconde detrás del exterior" de los dispositivos electrónicos actuales. Mediante la creación de una "narrativa que explique cómo funciona la electrónica", se espera incentivar a los usuarios a reparar sus propios dispositivos cuando se averíen.
+
+![Tube Map Radio de Yuri Suzuki](./imagenes/tube-map.jpg)
+
+Los textos anteriormente mencionados se encuentran en [esta página](https://yurisuzuki.com/archive/works/tube-map-radio/).
+
+Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
+
+Materiales utilizados:
+- Cobre
+- Acrílico
+- Madera
+
+## Clasificación de los sonidos
+
+Clasificación hecha por el grupo (ver la sección de justicia acústica). La columna de decibeles (dBA) es opcional.
 
 | Línea | Punto | Sonido | Clasificación |
 | --- | :---: | --- | --- |
@@ -125,46 +176,24 @@ Clasificación hecha por el grupo (ver la sección de justicia acústica).
 | Micro | 1 | pájaros |tranquilo | 
 | Micro | 2 | tintineo micro |tranquilo |
 | Micro | 3 | "permiso"s |tranquilo |
-| Micro | 4 | cantante micro | tranquilo |
+| Micro | 4 | cantante micro | | tranquilo |
 | Micro | 5 | sonido motor micro |ruidoso |
-| Colectivo | 1 | sonidos de las llaves | tranquilo |
-| Colectivo | 2 | hola se paga | tranquilo |
-| Colectivo | 3 | radio sonando | ruidoso | 
-| Colectivo | 4 | direccionales sonando | tranquilo | 
-| Colectivo | 5 | se sube un pasajero | tranquilo | 
-| Bicicleta | 1 | reja de la casa | ruidoso |
+| Colectivo | 1 | sonidos de las llaves |tranquilo| ruidoso] |
+| Colectivo | 2 | hola se paga | 
+| Colectivo | 3 | radio sonando |ruidoso| 
+| Colectivo | 4 | direccionales sonando | | 
+| Colectivo | 5 | se sube un pasajero | | 
+| Bicicleta | 1 | reja de la casa |ruidoso |
 | Bicicleta | 2 | cadena de la bicicleta | | 
 | Bicicleta | 3 | respiración agitada | | 
-| Bicicleta | 4 | tomar agua | tranquilo |
-| Bicicleta | 5 | autos en la avenida | ruidoso |
-| General | República | por ver | - |
+| Bicicleta | 4 | tomar agua |tranquilo |
+| Bicicleta | 5 | autos en la avenida |ruidoso |  |
+| General | República | por ver | - | - |
 
 ---
 
-## Bill of materials
 
-| Componente | Cantidad | Valor unitario | Link |
-| --- | ---: | ---: | --- |
-| Raspberry Pi Pico 2 W con pines soldados | 1 | $14.990 | [Raspberry Pi Chile](https://raspberrypi.cl/products/raspberry-pi-pico-2-w-con-headers) |
-| Sensor capacitivo I2C MPR121 | 2 | $2.680 | [MechatronicStore](https://www.mechatronicstore.cl/modulo-controlador-de-sensor-tactil-capacitivo-teclado-i2c-mpr121/) |
-| DFPlayer Mini | 1 | $2.990 | [Afel](https://afel.cl/products/modulo-reproductor-mp3-tf-16p-v3-0) |
-| Potenciómetro B100k | 1 | $495 | [Altronics](https://altronics.cl/potenciometro-lineal-100k-b100k) |
-| Interruptor de 3 pines | 1 | $400 | [Afel](https://afel.cl/products/interruptor-mts-102-3-pines) |
-| LED de 5 mm: azul, amarillo, naranjo y morado para las líneas, más uno verde de encendido y uno rojo de error | 6 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/led-alto-brillo-5mm-colores/) |
-| Protoboard 830 puntos | 1 | $2.500 | [Afel](https://afel.cl/products/protoboard-mb-102-830-puntos) |
-| Pack de 5 resistencias de 470 Ω para los LED | 2 | $500 | [Triacs](https://triacs.cl/lamborghino/953-resistencia-470-ohm-12w-5-unid-.html) |
-| Pack 10 cables caimán a Dupont | 1 | $2.500 | [Afel](https://afel.cl/products/kit-10-cables-caiman-a-dupont-macho) |
-| 1 pack de 5 cables Dupont | 1 | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) |
-| Cable USB a Micro USB de datos para alimentar y programar la Pico | 1 | $1.000 | [Afel](https://afel.cl/products/cable-micro-usb-30cm) |
-| Parlante de 8 Ω y 1 W | 1 | $3.290 | [MechatronicStore](https://www.mechatronicstore.cl/altavoz-8-ohm-1w/) |
-| Memoria 16 GB MicroSDHC (FAT32) | 1 | $7.990 | [PC Factory](https://www.pcfactory.cl/producto/57016-maxell-memoria-16gb-microsdhc-90-mb-s-uhs-1-cl10) |
-| Cobre (cinta o lámina) para las líneas y el punto República |  |  |  |
-| Acrílico para el cuadro de 300 mm x 300 mm | 1 |   |  |
-| Madera para la base | 1 |  |  |
-
----
-
-## Flowchart del sampler
+# Diagramas de flujo 
 
 ```mermaid
 flowchart TD
@@ -224,7 +253,7 @@ flowchart TD
     class Y,Z fin
 ```
 
-## Flowchart de la experiencia de usuario
+## Diagrama de la experiencia de usuario
 
 ```mermaid
 flowchart TD
@@ -272,6 +301,78 @@ flowchart TD
     class E,O error
     class S fin
 ```
+---
+
+# Factura de materiales
+
+Está dividida en 4 secciones:
+
+- Microcontroladores y circuitos integrados.
+- Componentes del circuito.
+- Carcasa/exhibidor.
+- Espacios y materiales de trabajo adjuntos.
+
+
+### Microcontroladores y circuitos integrados
+
+| Componente | Cantidad | Valor unitario (CLP) | Proveedor / Enlace |
+|---|---:|---:|---:|
+| Raspberry Pi Pico 2 W con pines soldados | 1 | $14.990 | [Raspberry Pi Chile](https://raspberrypi.cl/products/raspberry-pi-pico-2-w-con-headers) |
+| Módulo controlador de sensor táctil capacitivo Teclado I2C MPR121 | 2 | $2.680 | [Afel](https://afel.cl/) |
+| DFPlayer Mini | 1 | $2.990 | [Afel](https://afel.cl/) |
+| Memoria 16 GB MicroSDHC (FAT32) | 1 | $7.990 | [PC Factory](https://www.pcfactory.cl/) |
+
+
+### Componentes del circuito
+
+| Componente | Cantidad | Valor unitario (CLP) | Proveedor / Enlace |
+|---|---:|---:|---:|
+| Protoboard 830 puntos | 1 | $2.500 | [Afel](https://afel.cl/) |
+| Interruptor de 3 pines | 1 | $400 | [Afel](https://afel.cl/) (aún falta ponerlo en el circuito) |
+| Pack 10 cables caimán a Dupont | 2 | $2.500 | [Afel](https://afel.cl/) |
+| Pack 20 cables de conexión macho-macho | 1 | $1.000 | [Afel](https://afel.cl/) |
+| Pack 20 cables de conexión macho-hembra | 1 | $1.000 | [Afel](https://afel.cl/) |
+| Cable USB a Micro USB de datos para alimentar y programar la Pico | 1 | $1.000 | [Afel](https://afel.cl/) |
+| LEDs de 5 mm | 21 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/) |
+| Pack de 5 resistencias de 10 kΩ | 5 | $500 | [Triacs](https://triacs.cl/) |
+| Parlante de 8 Ω y 1 W | 1 | $3.290 | [MechatronicStore](https://www.mechatronicstore.cl/) |
+| Potenciómetro A10k | 1 | $890 | [Kàtode](https://www.katode.cl/) |
+
+
+### Carcasa / Exhibidor
+
+| Componente | Cantidad | Valor (CLP) | Proveedor / Enlace |
+|---|---:|---:|---:|
+| Placa de cobre 600 mm × 300 mm × 0,3 mm (grosor) | 1 | $14.990 | [Aceros Muller](https://www.acerosmuller.cl/) |
+| Corte de placa de cobre con el croquis de Santiago | 1 | $25.000 | [Grabados y Letras](https://grabadosyletras.cl/) |
+| Acrílico para el cuadro de 500 mm × 320 mm | 1 | $5.900 | [Acrimar - Sociedad Comercial Mercosur Limitada](https://acrimar.cl/) |
+| Mica de 500 mm × 320 mm | 1 | Por definir | [RyR](https://share.google/IUUx8belOJ55thXwI) |
+| Madera para la base | Por definir | Por definir | Por definir |
+| Cables de soldadura transparentes | 3 m | $390 | [Sodimac](https://www.sodimac.cl/) |
+
+
+
+### Espacios y materiales de trabajo adjuntos
+
+| Espacios | Recursos utilizados |
+|---|---|
+| Laboratorio de Interacción Digital (LID) - UDP | Wifi, escritorio, sillas, espacios de resguardo del proyecto, cautines de soldadura, estaño sin plomo, absorbedores de humo de estaño, alicates, tijeras, resistencias y luces LED. |
+| Pañol de herramientas UDP | Sierra cortadora de madera, taladro y mesa de trabajo. |
+
+---
+
+# Horas de trabajo
+Pendientes
+
+---
+
+# Declaración de uso de ia
+Para la realización del código, utilizamos la ayuda de Claude y Chatgpt.
+
+Con Claude, introducimos un prompt de la realización de una tarea pequeña la cual era encender una LED utilizando la Raspberry pi pico 2 w, el circuito integrado MPR121 y un cable de cobre. Promtp con el cual hicimos nuestro primer acercamiento al funcionamiento de la raspberry Pi Pico 2 W. 
+
+- Hey claude, I want to turn on and off a LED using a MPR121 and a copper wire as a conductual switch and a Raspberry pi pico 2 w en visual studio. Can u help me doing it in my protoboard please.
+
 
 ## Pseudocódigo
 
@@ -320,53 +421,17 @@ AL MOVER EL INTERRUPTOR A OFF
     La máquina detiene el audio y apaga los LEDs.
 ```
 
+# 3 aprendizajes importantes y cómo se aplican a su vida post taller
 ---
 
-## Esqueleto en Wokwi
-
-Prompt usado en Chat gpt sol 6.2:
-
-Crea en Wokwi un codigo de «Te escucho sonar, Santiago» con una Raspberry Pi Pico 2 W. El circuito debe tener 21 puntos de contacto: cinco para Metro, cinco para Micro, cinco para Colectivo, cinco para Bicicleta y un botón común llamado República.
-
-Al presionar un punto, muestra de inmediato su nombre en la consola serial, por ejemplo Metro | Punto 1. Repite el mensaje cada tres segundos mientras siga presionado y detén la repetición al soltarlo. República debe comportarse igual. Si se presionan dos o más puntos, enciende el LED rojo y muestra un aviso de error. Esta versión de prueba funciona en silencio.
-
-Incluye un interruptor de encendido, un LED de estado, un LED de error y un LED por carril. Conecta todos los retornos al mismo pin GND.2 de la Pico. Representa las escaleras de resistencias con un componente personalizado llamado Escaleras.
-
-Organiza el firmware en C++ con Pico SDK. Usa main.cpp como único punto de entrada y separa la lectura de los contactos y el control del panel en sus propios módulos.
-
-https://wokwi.com/projects/481200503805492225
+# 3 dificultades encontradas, y cómo se resolvieron
 
 ---
-
-## Carcasa
-
-La carcasa de *Te escucho sonar Santiago* fue inspirada por el proyecto **1-Bit Symphony** de Tristan Perich, principalmente por la manera en la que fueron enmarcados los componentes de la obra, la cual está muy alineada a un principio propio como grupo: la transparencia expositiva, para que cualquier persona que tenga la oportunidad de ver este proyecto vea que detrás de lo que se da por hecho existe todo un trabajo pensado por un ser humano, y que incluso se puede dejar su huella intencional en lo que se realice.
-
-![1-bit-symphony](./imagenes/1-bit-symphony.jpeg)
-
-La transparencia además nos dio la oportunidad de reforzar nuestro concepto de "escuchar sonar Santiago", revelando en la obra el croquis de la ciudad de Santiago de Chile realizado con cobre, material que hace homenaje al territorio, y en un cuadro a manera de obra museográfica. Es aquí donde comenzamos a integrar diversos materiales, tecnologías e intenciones, para que una artesanía como este proyecto se sienta cercana al usuario y, a la vez, este tenga presente que estas pueden converger para crear un mensaje que se pueda recordar y, sobre todo, que nos lleve a reflexionar, en este caso, sobre el entorno y el sonido.
-
-También, para aterrizar esta idea a un plano material, observamos la obra llamada Tube Map Radio de Yuri Suzuki, la cual es un mapa inspirado en un diagrama satírico creado por Harry Beck, diseñador original del mapa del metro de Londres, que representa las líneas y estaciones como un circuito eléctrico anotado. Los lugares emblemáticos de este mapa están representados mediante componentes relacionados con sus funciones, incluyendo un altavoz donde se encuentra Speaker's Corner y una batería que representa la central eléctrica de Battersea.
-
-Pero eso no es todo: lo más importante de este proyecto es la razón por la que se hizo así, y dice:
-
-Se buscaba hacer visibles los componentes porque "a los consumidores les resulta difícil comprender la complejidad del funcionamiento que se esconde detrás del exterior" de los dispositivos electrónicos actuales. Mediante la creación de una "narrativa que explique cómo funciona la electrónica", se espera incentivar a los usuarios a reparar sus propios dispositivos cuando se averíen.
-
-![Tube Map Radio de Yuri Suzuki](./imagenes/tube-map.jpg)
-
-Los textos anteriormente mencionados se encuentran en [esta página](https://yurisuzuki.com/archive/works/tube-map-radio/).
-
-Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
-
-Materiales utilizados:
-- Cobre
-- Acrílico
-- Madera
 
 ## Versiones descartadas
 
-1. **Resistor ladder** Esta fue una de las opciones para poder detectar el tacto, pensando en asignar los audios a ciertos umbrales dependiendo de los valores de las resistenca.
-2. **Reproducir varios sonidos a la vez (mezcla simultánea).** La descartamos porque es más compleja de lograr y no es coherente con lo que buscamos mostrar. El instrumento reproduce un solo sonido a la vez.
+1. **Sensor capacitivo MPR121 (I²C).** Era la primera opción para detectar el tacto. Fue reemplazado por las escaleras de resistencias [explicar el motivo]. Las fuentes que usamos para esa versión fueron la [conexión del sensor](https://docs.sunfounder.com/projects/newton-lab-kit/en/latest/cproject/ar_mpr121.html) y el [tutorial de Adafruit](https://learn.adafruit.com/adafruit-mpr121-12-key-capacitive-touch-sensor-breakout-tutorial?view=all).
+2. **Reproducir varios sonidos a la vez (mezcla simultánea).** La descartamos porque es más compleja de lograr. El instrumento reproduce un solo sonido a la vez.
 3. **Amplificador MAX98357A con lector microSD.** Lo reemplazamos por el DFPlayer Mini, que ya trae el lector de microSD y el amplificador, y porque comprar el amplificador por internet tardaba mucho en llegar.
 4. **Mapa de grafito.** Pensamos usar grafito como parte del mapa, pero teníamos dudas de cómo asignar parámetros o umbrales a un material tan artesanal, por lo que optamos por el cobre.
 
@@ -375,7 +440,7 @@ Materiales utilizados:
 1. **Stylophone:**
 Dispositivo en el cual el usuario interactúa con el instrumento mediante una herramienta conductora. El instrumento tiende al silencio, y solo se permite generar sonidos al hacer contacto con la interfaz del instrumento mediante la herramienta conductora, y deja de sonar cuando se separa de este.
 
-2. **Brandon LaBelle**, *Acoustic Justice* (2021). De su libro rescatamos la frase citada en la sección de justicia acústica (cap. 1, p. 5; traducción propia), que nos llevó a preguntarnos quién puede modular el volumen de lo que escucha y qué sonidos se reconocen o se tratan como ruido. De ahí nace la regla de la perilla del instrumento: puede bajar los sonidos tranquilos, pero no los ruidosos.
+2. **Brandon LaBelle**, *Acoustic Justice* (2021). De su libro rescatamos la frase citada en la sección de justicia acústica (cap. 1, p. [__]; traducción propia), que nos llevó a preguntarnos quién puede modular el volumen de lo que escucha y qué sonidos se reconocen o se tratan como ruido. De ahí nace la regla de la perilla del instrumento: puede bajar los sonidos tranquilos, pero no los ruidosos.
 
 3. **Goldfinger** es un mezclador matricial que tiene un panel dividido en zonas del tamaño de un dedo. ¿Qué quiere decir esto? Que funciona gracias al tacto de la piel, ya que la señal de audio pasa por el cuerpo de quien lo toca. De este instrumento rescatamos la idea de que **"es más fácil orientarse con el oído que con la vista"** (traducción propia), tal cual como lo tenemos pensado para el mapa abstracto de la ciudad de nuestro sampler, que se recorre explorando con el dedo y escuchando. También nos llama la atención su forma de ajuste: moverse lento o rápido, presionar suave o fuerte, ya que le da total libertad al usuario sobre la mezcla de sonidos que puede crear. En cambio, en nuestro sampler lo que buscamos es limitar o controlar el volumen con el uso de la perilla. La perilla solo baja los sonidos tranquilos, y los ruidosos mantienen un volumen fijo, haciendo sentir al usuario que quien viaja no puede bajar el sonido de la ciudad.
 
