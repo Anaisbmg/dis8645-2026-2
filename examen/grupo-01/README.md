@@ -67,6 +67,13 @@ El dispositivo presenta una interfaz organizada en tres zonas principales: repro
 | | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
 | | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
 
+#### Carcasa
+
+![](./imagenes/carcasa-bocetos1.png)
+
+![](./imagenes/carcasa-bocetos2.png)
+
+
 #### Coreografía [revisar]
 
 ##### 01. Encendido del dispositivo
