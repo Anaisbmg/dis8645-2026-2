@@ -2,8 +2,6 @@
 
 Toca cualquiera de varios cables de cobre pelados para encender y apagar un LED. Un sensor táctil capacitivo (MPR121) detecta el toque y una Raspberry Pi Pico 2 W cambia el estado del LED. Escrito en C++ con el Pico SDK.
 
-[English version](README.md)
-
 ## Componentes
 
 | Cant. | Componente |
