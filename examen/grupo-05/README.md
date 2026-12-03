@@ -10,7 +10,7 @@
 
 | Criterios | Descargables  | 
 |---|---|
-| Alimentación por USB (5 V) y lógica de 3.3 V. | croquis-mapa-de-santiago.dxf
+| Alimentación por USB (5 V) y lógica de 3.3 V. | [croquis-mapa-de-santiago.dxf](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/descargables/croquis-mapa-de-santiago.dxf)
 Fuente abierta
 Bajo licencia del MIT
 Lenguaje C++
