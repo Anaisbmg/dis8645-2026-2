@@ -121,14 +121,13 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 
 ## Simulación  en Wokwi
 
+La simulación corresponde a una prueba anterior del mapa con 21 puntos y mensajes por consola. En esa etapa se ensayaron las escaleras de resistencias y la señal de error por contacto múltiple. El montaje físico actual emplea dos MPR121, reproduce audio con el DFPlayer Mini y da prioridad al último contacto activo.
+
 Prompt usado en Chat gpt sol 6.2:
 
 Crea en Wokwi un codigo de «Te escucho sonar, Santiago» con una Raspberry Pi Pico 2 W. El circuito debe tener 21 puntos de contacto: cinco para Metro, cinco para Micro, cinco para Colectivo, cinco para Bicicleta y un botón común llamado República.
-
 Al presionar un punto, muestra de inmediato su nombre en la consola serial, por ejemplo Metro | Punto 1. Repite el mensaje cada tres segundos mientras siga presionado y detén la repetición al soltarlo. República debe comportarse igual. Si se presionan dos o más puntos, enciende el LED rojo y muestra un aviso de error. Esta versión de prueba funciona en silencio.
-
 Incluye un interruptor de encendido, un LED de estado, un LED de error y un LED por carril. Conecta todos los retornos al mismo pin GND.2 de la Pico. Representa las escaleras de resistencias con un componente personalizado llamado Escaleras.
-
 Organiza el firmware en C++ con Pico SDK. Usa main.cpp como único punto de entrada y separa la lectura de los contactos y el control del panel en sus propios módulos.
 
 https://wokwi.com/projects/481200503805492225
@@ -371,7 +370,28 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 
 | Versiones de código | Imágenes del proceso tangible |
 |---|---|
-|[V1-ejercicio-de-encender-LED](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| ![v1](./imagenes/v1-1.jpeg)|
+|[V1-ejercicio-de-encender-LED](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| [v1](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)|
+
+**Clases:**
+- MPR121 
+
+**Observaciones que descubrimos en esta primera fase:**
+- Estas dos líneas, al inicio del código, son las que nos permiten variar la sensibilidad al tacto del MPR121.
+
+```
+static constexpr uint8_t TOUCH_THRESHOLD   = 60; //umbral de toque
+static constexpr uint8_t RELEASE_THRESHOLD = 20; //umbral de liberación 
+```
+
+- El RELEASE_THRESHOLD hay que procurar que siga siendo menor que TOUCH_THRESHOLD. (Entre más alto sea el número, mayor sensibilidad).
+- El MPR121 responde a diversas sensibilidades de tacto, ya sea directo o indirecto.
+
+Luego, fue integrado el segundo circuito integrado MPR121, el DFplayer y el parlante
+
+| Versiones de código | Imágenes del proceso tangible |
+|---|---|
+|[V3-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| [v1](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)|
+
 
 ## Pseudocódigo
 
