@@ -76,55 +76,57 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 
 ![](./imagenes/carcasa-bocetos2.png)
 
+<br>
 
 #### Coreografía [revisar]
 
 ##### 01. Encendido del dispositivo
 
-- Activar el interruptor tipo *switch* para iniciar el sistema. La pantalla muestra el nombre del proyecto como presentación inicial.
+- Se enciende el dispositivo al conectarlo a 5V. La pantalla muestra el nombre del proyecto como presentación inicial.
 
-##### 02. Zona de reproducción
-
-- Al encender el dispositivo, la pantalla muestra la información de los registros sonoros almacenados, incluyendo la cantidad de audios y sus representaciones gráficas.
-- Presionar el botón de reproducción para escuchar los audios acumulados.
-- Presionar nuevamente el botón de reproducción para detener
-- Girar la perilla de volumen para ajustar la intensidad sonora de la reproducción.
-
-##### 03. Zona de grabación
+##### 02. Zona de grabación
 
 - Presionar una vez el botón grabar para activar el micrófono e iniciar la captura de un nuevo sonido.
-- La pantalla muestra una cuenta regresiva de 10 segundos, durante los cuales el micrófono captura el sonido del entorno.
-- Al finalizar la cuenta regresiva, el registro queda almacenado temporalmente y disponible para su posterior edición.
+- La pantalla muestra una cuenta regresiva de 6 segundos, durante los cuales el micrófono captura el sonido del entorno.
+- Al finalizar la cuenta regresiva **o** presionar el botón para terminar de grabar, el registro queda almacenado temporalmente y disponible para su posterior edición.
 
-##### 04. zona de edición
+##### 03. zona de edición
 
-- Una vez finalizada la grabación, se habilitan los controles de edición para intervenir el nuevo audio.
-- Seleccionar uno de los nueve efectos disponibles, distribuidos en tres secciones.
-- Girar la perilla asociada a la sección correspondiente para modificar el parámetro del efecto y escuchar la transformación del sonido.
+- Una vez finalizada la grabación, se habilitan los controles de edición para intervenir el nuevo audio, con este último sonando en bucle.
+- Girar la perilla asociada a los efectos para seleccionar una de las nueve posiciones disponibles, siendo la primera el estado neutro, es decir, sin efecto.
+- Girar el par de perillas para modificar los parámetros del efecto seleccionado y escuchar la transformación del sonido.
+- Presionar el botón de la perilla selectora para guardar las modificaciones realizadas.
 - Repetir el procedimiento con otros efectos para acumular progresivamente modificaciones sobre el audio.
 - Ajustar el volumen específico del audio grabado mediante el control correspondiente.
 - Una vez finalizada la edición, presionar el botón GUARDAR para almacenar el audio intervenido.
 - El dispositivo incorpora el audio modificado junto con los audios anteriores, dejándolo disponible para su reproducción.
 
-#### Pantalla 
+##### 04. Zona de reproducción
+
+- Al pasar a la fase de reproducción la pantalla muestra la información de los registros sonoros almacenados, incluyendo la cantidad de audios y sus representaciones gráficas.
+- Presionar el botón de reproducción para escuchar los audios acumulados.
+- Presionar nuevamente el botón para detener.
+- Girar la perilla contigua al parlante para ajustar el volumen general.
+
+#### Pantalla (CONFIRMAR O REDACTAR DE NUEVO ESTA PARTE)
 
 ##### **1. zona de reproducción**
 
-La pantalla presenta una visualización de píxeles luminosos que se van iluminando progresivamente a medida que se guardan nuevos audios, representando visualmente la acumulación de registros.
+La pantalla presenta una visualización de tanto tanto, bla bla bla (BIANKA DALE TU CORTE)
 
-En la parte superior se visualiza un contador numérico con la cantidad de audios guardados y la memoria disponible del dispositivo.
+En la parte superior se visualiza un contador numérico con la cantidad de audios guardados y la memoria disponible del dispositivo (VA??)
 
 ##### **2. zona de grabación**
 
-Al iniciar la grabación, la pantalla muestra una cuenta regresiva de 10 a 0 segundos. En la parte superior, una barra de progreso disminuye progresivamente para indicar el tiempo restante de captura.
+Al iniciar la grabación, la pantalla muestra una cuenta regresiva de 6 a 0 segundos. En la parte superior, una barra de progreso va disminuyendo gráficamente para indicar el tiempo restante de captura.
 
 Al finalizar la grabación, la pantalla vuelve a mostrar la visualización general de los audios acumulados.
 
 ##### **3. zona de edición**
 
-Durante la edición, la pantalla mantiene visible la visualización de los píxeles correspondientes a los audios almacenados.
+Durante la edición, la pantalla muestra la visualización representativa correspondiente al efecto que se va manipulando.
 
-Una vez finalizada la intervención y presionado el botón *guardar*, se incorpora una nueva agrupación de píxeles a la visualización general, actualizando el contador de audios acumulados.
+Una vez finalizada la intervención y presionado el botón *guardar*, se incorpora una (ESPECIFICAR VISUAL) a la visualización general, actualizando el contador de audios acumulados.
 
 ![](./imagenes/pantalla.png)
 
