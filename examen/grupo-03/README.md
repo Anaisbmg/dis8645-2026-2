@@ -1,6 +1,26 @@
-# Antecedentes y fundamentos
+# Integrantes
+- Magdalena Balart [_(magdalenabalart)_](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/02-magdalenabalart)
+- Catalina Oyanedel [_(catalinaoyanedel-01)_](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/17-catalinaoyanedel-01)
+- Yaira Ruiz [_(yairaruiz)_](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/26-yairaruiz)
+- Marcela Zuñiga [_(marcezm)_](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/32-marcezm)
 
-## Estado del arte
+## Roles del equipo
+
+| Integrante | Rol | 
+|---|---|
+| **Magdalena Balart** | Programación y sistema |
+| **Catalina Oyanedel** | Investigación, contenido sonoro y documentación | 
+| **Yaira Ruiz** | Electrónica y hardware | 
+| **Marcela Zuñiga** | Diseño físico y pseudocódigo |
+
+# Planteamiento conceptual
+Nuestro proyecto surge desde el interés de trabajar con la biodiversidad de nuestro país, planteándonos el desafío de cómo abordar esta temática desde una mirada sensible y actual. 
+
+Tenemos como principal influencia teórica el libro "Seguir con el Problema" de Donna Haraway (bióloga, filósofa y académica estadounidense) quien plantea nuestra situación actual, a nivel mundial, definiéndola como tiempos confusos, turbios y problemáticos. A pesar de esto, invita a, de alguna manera, _"seguir con el problema"_, sin posicionarnos ante la posibilidad de futuros apocalípticos ni de salvación, sino entender la gran cantidad de posibilidades que existen a través de distintos lugares, tiempos, materias y significados.
+
+> “De hecho, seguir con el problema requiere aprender a estar verdaderamente presentes, no como un eje que se esfuma entre pasados horribles o edénicos y futuros apocalípticos o de salvación, sino como bichos mortales entrelazados en miríadas de configuraciones inacabadas de lugares, tiempos, materias, significados.”  (Donna Haraway, 2019)
+
+Desde este marco teórico entendemos que no tenemos certeza del futuro de los ecosistemas, especialmente de los más sensibles y de las especies amenazadas que los habitan, por lo que el proyecto se desarrolla desde una postura que busca, a través de distintos medios (sonoros y gráficos), replantear la relación que establecemos con ellas actualmente, a partir de la escucha atenta y de una experiencia que contempla su presencia y su ausencia, y por sobre todo, visibilizando las relaciones que transforman el entorno.
 
 ## Referentes de diseño
 `01. ARTISTAS Y OBRAS`
@@ -99,37 +119,78 @@ Rescatamos el uso de grabaciones de campo como una herramienta para registrar y 
 
 [4300 km: Grabaciones de campo de artistas chilenos](https://tsonamirecords.bandcamp.com/album/4300-km-grabaciones-de-campo-de-artistas-chilenos)
 
-## Influencias teóricas 
-“De hecho, seguir con el problema requiere aprender a estar verdaderamente presentes, no como un eje que se esfuma entre pasados horribles o edénicos y futuros apocalípticos o de salvación, sino como bichos mortales entrelazados en miríadas de configuraciones inacabadas de lugares, tiempos, materias, significados.”  (Donna Haraway, 2019)
+## Estado del arte
+
+----------
 
 # Bio-Synth
-## Propósito
+La máquina permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro.
 
-## Funcionamiento
-PROFUNDIZAR: 
+La máquina se organiza en cuatro categorías: mamíferos, aves, anfibios e insectos. Cada categoría contiene tres especies, una que representa principalmente a cada zona del país (norte, centro y sur). 
 
+## Selección de especies y metodología
+Para la selección de especies, se utilizó la base de datos del [Listado de Especies Clasificadas desde el 1º al 20º Proceso de Clasificación RCE (actualizado a octubre de 2026)](https://clasificacionespecies.mma.gob.cl/procesos-de-clasificacion/) del Ministerio del Medio Ambiente.
+
+A partir de esta base con 1600 especies, se realizó el filtrado de datos con Claude con los siguientes criterios:
+
+**1. Columnas a conservar (en este orden):**   
+
+   - Nombre común
+   - Nombre científico
+   - Endémica
+   - Distribución regiones
+   - Categoría vigente
+   - Categoría anterior
+   - Categoría ante anterior
+
+**2. Filtros de filas (deben cumplirse los tres a la vez):**   
+
+   - Reino: solo "Animalia"
+   - Clase: Amphibia, Mammalia, Insecta y Aves
+   - Categoría vigente: solo CR, EN y VU
+
+Desde este filtrado que llegó a 197 especies se fue analizando la disponibilidad de sonidos principalmente en estas fuentes:
+
+- [Museo Bioacústico](https://museobioacustico.org)
+- [iNaturalist](https://www.inaturalist.org)
+- [ONG Ranita de Darwin – Cantos de Anfibios](https://www.ranitadedarwin.org/cantos)
+- [Xeno-canto](https://xeno-canto.org/explore)
+
+Se realizó un excel con la información necesaria para la máquina como
+
+
+### Mamíferos
+### Aves
+### Anfibios
+### Insectos
+
+## Desarrollo técnico
+### Funcionamiento
 La máquina tendrá cuatro potenciómetros, uno por cada categoría: mamíferos, aves, insectos y anfibios. Cada uno tendrá la posibilidad de seleccionar uno de tres especies mediante rangos predefinidos. Cada uno de estos potenciómetros estará acompañado de otro potenciómetro que controlará la probabilidad de aparición del sonido. Cada vez que una especie suene, su velocidad, duración y volumen variarán aleatoriamente.
 
-DEFINIR NOVENO POTENCIOMETRO Y FUNCIONALIDAD DE LAS TENDENCIAS
+Un noveno potenciómetro controlará el tempo general, definiendo cada cuánto se evalúan estas probabilidades. Además, habrá un botón de encendido y apagado que emitirá un sonido para indicar el estado de la máquina.
 
-### Selección de especies
-Tablas e información 
+### Diseño carcasa
+- Boceto
+- Render
+- Modelados
 
-## Pseudocódigo
+### Experiencia de usuario
 
-## Esquemático
+### BOM: Lista de materiales
 
-## BOM: Bill of Materials
+### Esquemático
 
-## Carcasa
+### Funcionamiento código
 
-## Gráficas e interfaz
+### Resultados
 
-## Conclusiones
+# Conclusiones
+## Aprendizajes
+## Dificultades
+
 
 ## Bibliografía
-
-`REFERENTES`
 
 - Arteaga, M. (28 de noviembre de 2025). Carlos Cabezas: 40 años en una sola voz. Rockaxis. https://www.rockaxis.com/chile/entrevista/48812/carlos-cabezas-40-anos-en-una-sola-voz/  
 - Centro Cultural Gabriela Mistral. (2 de agosto de 2019). Danza: Blanco [Video]. YouTube. http://www.youtube.com/watch?v=KTKLvBF6utY 
@@ -143,8 +204,8 @@ Tablas e información
 - GC Lab Chile. (s. f.). GC Lab Chile: Crea tecnología con tu propia identidad. https://gclabchile.com/index.html
 - Tsonami Records. (2017, 7 de junio). 4300 km: Grabaciones de campo de artistas chilenos [Álbum]. Bandcamp. https://tsonamirecords.bandcamp.com/album/4300-km-grabaciones-de-campo-de-artistas-chilenos
   
-`TEORÍA`
+----
 
 - Haraway, D. J. (2019). Seguir con el problema. Generar parentesco en el Chthuluceno (H. Torres, Trad.). Consonni. (Obra original publicada en 2016). 
 
-`INVESTIGACIÓN ESPECIES`
+---
