@@ -124,45 +124,72 @@ Rescatamos el uso de grabaciones de campo como una herramienta para registrar y 
 ----------
 
 # Bio-Synth
-La máquina permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro.
+El proyecto consta de dos aristas: una máquina sonora y un pieza gráfica informativa.
 
-La máquina se organiza en cuatro categorías: mamíferos, aves, anfibios e insectos. Cada categoría contiene tres especies, una que representa principalmente a cada zona del país (norte, centro y sur). 
+1. La máquina permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro. Esta se organiza en cuatro categorías: mamíferos, aves, anfibios e insectos. Cada categoría contiene tres especies, una que representa principalmente a cada zona del país (norte, centro y sur). 
+
+2. Un folleto impreso en ambas caras, que nos permite profundizar en el conocimiento de las especies que construyen el paisaje sonoro y cómo estas se relacionan las unas con las otras.
 
 ## Selección de especies y metodología
 Para la selección de especies, se utilizó la base de datos del [Listado de Especies Clasificadas desde el 1º al 20º Proceso de Clasificación RCE (actualizado a octubre de 2026)](https://clasificacionespecies.mma.gob.cl/procesos-de-clasificacion/) del Ministerio del Medio Ambiente.
 
 A partir de esta base con 1600 especies, se realizó el filtrado de datos con Claude con los siguientes criterios:
 
-**1. Columnas a conservar (en este orden):**   
+> **1. Columnas a conservar (en este orden):**   
+>
+>   - Nombre común
+>   - Nombre científico
+>   - Endémica
+>   - Distribución regiones
+>   - Categoría vigente
+>   - Categoría anterior
+>   - Categoría ante anterior
+> 
+> **2. Filtros de filas (deben cumplirse los tres a la vez):**   
+>
+>   - Reino: solo "Animalia"
+>   - Clase: Amphibia, Mammalia, Insecta y Aves
+>   - Categoría vigente: solo CR, EN y VU
 
-   - Nombre común
-   - Nombre científico
-   - Endémica
-   - Distribución regiones
-   - Categoría vigente
-   - Categoría anterior
-   - Categoría ante anterior
-
-**2. Filtros de filas (deben cumplirse los tres a la vez):**   
-
-   - Reino: solo "Animalia"
-   - Clase: Amphibia, Mammalia, Insecta y Aves
-   - Categoría vigente: solo CR, EN y VU
-
-Desde este filtrado que llegó a 197 especies se fue analizando la disponibilidad de sonidos principalmente en estas fuentes:
+Desde este filtrado que llegó a 197 especies se fue analizando y seleccionando a partir de la disponibilidad de sonidos que se encontraban principalmente en estas fuentes:
 
 - [Museo Bioacústico](https://museobioacustico.org)
 - [iNaturalist](https://www.inaturalist.org)
-- [ONG Ranita de Darwin – Cantos de Anfibios](https://www.ranitadedarwin.org/cantos)
 - [Xeno-canto](https://xeno-canto.org/explore)
 
-Se realizó un excel con la información necesaria para la máquina como
+Desde la selección se realizó realizó una tabla con la información necesaria para la máquina y el folleto:
 
+## Anfibios
 
-### Mamíferos
-### Aves
-### Anfibios
-### Insectos
+| Imagen | Zona | Regiones | Clase | Nombre común | Nombre científico | Endémica | Categoría vigente | Categoría anterior | Categoría ante anterior | Sonido y créditos | Créditos imagen | Descripción y conexiones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![sapo de Atacama](LINK_IMAGEN) | Norte | II, III, IV | Amphibia | sapo de Atacama | *Rhinella atacamensis* | SI | VU | EN(XV-III), IC(IV) | VU [Bufo atacamensis] | [Ariel Cabrera Foix - iNaturalist](https://www.inaturalist.org/observations/410073416) | [Javier Navarro Mendez - iNaturalist](https://www.inaturalist.org/observations/416766489) | Oasis, esteros y pozas del borde costero desértico (Paposo a ~32°S). Único anfibio del extremo sur del Atacama, muy ligado al agua. Sus huevos son depredados por la rana africana invasora (*Xenopus laevis*). Amenazas: sequía, extracción de agua y minería. |
+| ![ranita de Los Queules](LINK_IMAGEN) | Centro | VII | Amphibia | ranita de Los Queules | *Eupsophus septentrionalis* | SI | EN | | | [Omar Bravo Rodríguez - iNaturalist](https://www.inaturalist.org/observations/317662910) | [Eduardo Muñoz Orellana - iNaturalist](https://www.inaturalist.org/observations/191808611) | Fragmentos de bosque maulino costero del Maule (RN Los Queules y Los Ruiles), en hojarasca y cerca de quebradas. Convive con *Nothofagus*, queule y ruil. Amenazas: pérdida del bosque (67% entre 1975 y 2000), plantaciones de pino e incendios. |
+| ![ranita de Darwin](LINK_IMAGEN) | Centro-Sur | VIII, IX, XIV, X, XI | Amphibia | ranita de Darwin | *Rhinoderma darwinii* | NO | EN | EN(VIII-IX) IC(X-XI) | EN | [Marc Anderson - iNaturalist](https://www.inaturalist.org/observations/402378915) | [Juani Andrea Huerañanco - iNaturalist](https://www.inaturalist.org/observations/267774107) | Bosque templado húmedo del sur (Los Ríos, Los Lagos, Chiloé), entre musgos, helechos y hojarasca. Indicadora de la salud del bosque; el macho incuba los renacuajos en su saco vocal. Principal amenaza: el hongo quitridio, además de la pérdida de hábitat. |
+
+## Aves
+
+| Imagen | Zona | Regiones | Clase | Nombre común | Nombre científico | Endémica | Categoría vigente | Categoría anterior | Categoría ante anterior | Sonido y créditos | Créditos imagen | Descripción y conexiones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![picaflor de Arica](LINK_IMAGEN) | Norte | XV, I | Aves | picaflor de Arica, estrellita chilena | *Eulidia yarrellii* | SI | CR | EN-R | VU; VU | [Ignacio Escobar - Xeno-canto](https://xeno-canto.org/species/Eulidia-yarrellii) | [Esteban Villanueva Ortiz - iNaturalist](https://www.inaturalist.org/observations/328857237) | Valles desérticos de Arica y Parinacota (~200–720 m) y jardines. Polinizador y bioindicador; se alimenta de néctar e insectos y compite con el picaflor de Cora. Amenazas: agricultura intensiva, pérdida de flores y pesticidas. |
+| ![becacina pintada](LINK_IMAGEN) | Norte-Centro | IV, V, RM, VI, VII, XVI | Aves | becacina pintada | *Nycticryphes semicollaris* | NO | EN | EN | | [Marcelo Juani - Xeno-canto](https://xeno-canto.org/species/Nycticryphes-semicollaris) | [Ezequiel Racker - iNaturalist](https://www.inaturalist.org/observations/403265475) | Humedales de agua dulce con juncos y totoras, de Valparaíso a Maule (Mantagua, Batuco, Maipo). Busca invertebrados acuáticos en el barro y depende de la vegetación densa para ocultarse. Amenaza: pérdida y degradación de humedales. |
+| ![perdiz austral](LINK_IMAGEN) | Sur | XII | Aves | perdiz austral | *Tinamotis ingoufi* | NO | VU | R | | [Bernabe Lopez-Lanus - Xeno-canto](https://xeno-canto.org/species/Tinamotis-ingoufi) | [Quentin Vandemoortele - iNaturalist](https://www.inaturalist.org/observations/326251499) | Estepa arbustiva patagónica seca (Aysén a Magallanes). Consume brotes, semillas y frutos de la estepa, como chaura y calafate. Sin amenazas sustanciales documentadas; la población bajaría tras inviernos severos. |
+
+## Insectos
+
+| Imagen | Zona | Regiones | Clase | Nombre común | Nombre científico | Endémica | Categoría vigente | Categoría anterior | Categoría ante anterior | Sonido y créditos | Créditos imagen | Descripción y conexiones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![Moscardón o abejorro nativo](LINK_IMAGEN) | Norte-Centro-Sur | IV, V, RM, VI, VII, XVI, VIII, IX, XIV, X, XI, XII | Insecta | Moscardón o Abejorro nativo | *Bombus dahlbomii* | NO | EN | | | [Fundación Planificable Educación Ambiental - YouTube](https://www.youtube.com/watch?v=9bTr3HQUSP4) | [Francisca Kutral - iNaturalist](https://www.inaturalist.org/observations/412527176) | Bosques templados del centro-sur y Patagonia; nidifica en madrigueras de roedores. Gran polinizador de flora nativa (*Fuchsia*, *Embothrium*, *Alstroemeria aurea*). Es desplazado por el abejorro europeo (*Bombus terrestris*) y su parásito *Apicystis bombi*. |
+| ![Madre de la culebra](LINK_IMAGEN) | Norte-Centro | IV, V, RM, VI, VII, XVI, VIII, IX | Insecta | Madre de la culebra | *Acanthinodera cumingii* | SI | VU | | | [Benjamin Silva Ahumada - iNaturalist](https://www.inaturalist.org/observations/66860221) | [Felipe I. Torres - iNaturalist](https://www.inaturalist.org/observations/415516649) | Bosque esclerófilo andino y costero (Coquimbo a Araucanía) y plantaciones forestales. Descomponedor: las larvas comen madera muerta (boldo, peumo, patagua, roble); es presa de carnívoros de Nahuelbuta. Ciclo de 5 a 6 años; amenaza: pérdida de hábitat. |
+| ![Abeja negra](LINK_IMAGEN) | Norte-Centro-Sur | II, III, IV, V, RM, VI, VII, XVI, VIII, IX | Insecta | Abeja Negra | *Centris nigerrima* | NO | VU | | | [Museo Bioacustico - museobioacustico.org](https://museobioacustico.org/especie/2c219b00-b16d-4a85-bee8-a56df40cd652) | [Matías Frey - iNaturalist](https://www.inaturalist.org/observations/413393996) | Lugares abiertos desde la costa hasta alta montaña (Coquimbo a Los Lagos); nidifica en suelo duro. Polinizadora generalista (*Alstroemeria ligtu*, *Calceolaria*, *Chuquiraga*); los machos duermen en agregaciones. Amenaza: plantaciones, zonas urbanas y plantas exóticas. |
+
+## Mamíferos
+
+| Imagen | Zona | Regiones | Clase | Nombre común | Nombre científico | Endémica | Categoría vigente | Categoría anterior | Categoría ante anterior | Sonido y créditos | Créditos imagen | Descripción y conexiones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![chinchilla cordillerana](LINK_IMAGEN) | Norte | XV, I, II, III | Mammalia | chinchilla cordillerana | *Chinchilla chinchilla* | NO | CR | EN [Chinchilla brevicaudata] | | [Wilds Animals - YouTube](https://www.youtube.com/@WiIldsAnimals) | [Go Chile (sin autor) - gochile.cl](https://www.gochile.cl/es/flora-fauna/chinchilla.htm) | Laderas rocosas frías de la puna, entre 3.500 y 5.000 m (Antofagasta y Atacama). Herbívoro que come sobre todo *Pappostipa frigida*; presa de tucúquere, lechuza, culpeo y gatos silvestres. Amenazas: extracción de agua, perros, minería y caza histórica por su piel. |
+| ![chungungo](LINK_IMAGEN) | Norte-Centro-Sur | XV, I, II, III, IV, V, VI, VII, XVI, VIII, IX, XIV, X, XI, XII | Mammalia | chungungo, nutria marina, gato de mar, chinchimén | *Lontra felina* | NO | EN | VU | IC; EN | [Ladera Sur - Dalila Parraguez - Instagram](https://www.instagram.com/reels/DQDQBYfEf5e/) | [Gonzalo Giribet - iNaturalist](https://www.inaturalist.org/observations/381635718) | Litoral rocoso expuesto al oleaje, con cuevas, a lo largo de toda la costa. Depredador de crustáceos y peces; depende de los bosques de algas (huiros). Amenazas: extracción de algas, perros asilvestrados, contaminación y caza ilegal. |
+| ![zorro de Chiloé](LINK_IMAGEN) | Centro-Sur | VIII, IX, XIV, X | Mammalia | zorro de Chiloé | *Lycalopex fulvipes* | SI | EN | VU | VU (X), R (IX) [Canis fulvipes] | [Marc Anderson - Xeno-canto](https://xeno-canto.org/species/Lycalopex-fulvipes) | [Vicente Valdes Guzman - iNaturalist](https://www.inaturalist.org/observations/42104328) | Bosque valdiviano y templado, en Chiloé y la cordillera de la Costa (Nahuelbuta a Valdivia). Dispersor de semillas y controlador de roedores e insectos. Amenazas: perros asilvestrados y sus enfermedades, caza por confusión y fragmentación del bosque. |
 
 ## Desarrollo técnico
 ### Funcionamiento
