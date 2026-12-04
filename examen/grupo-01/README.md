@@ -154,22 +154,20 @@ Una vez finalizada la intervención y presionado el botón *guardar*, se incorpo
 
 2. **Estado inicial:** al encender el dispositivo ambos leds se encenderán en verde y parpadean lentamente una sola vez, mientras la pantalla va iniciando y mostrando el nombre del proyecto.
 
-3. **Estado de espera:** una vez finalizado el estado de inicio, el dispositivo queda en modo de espera, quedando disponible ambos botones con sus luces parpadeando de manera intermitente.
+3. **Estado de espera:** una vez finalizado el estado de inicio, el dispositivo queda en modo de espera, quedando disponible ambos botones asociados a la reproducción o a la grabación con sus luces parpadeando de manera intermitente.
 
 4. **Activación del modo grabación:** al presionar el botón de grabación, la luz asociada se mantiene encendida hasta que se termina la grabación.
 
-5. **Selección del efecto:** al presionar uno de los 2 botones, se activa la luz correspondiente y comienza a parpadear.
+5. **Selección del efecto:** finalizado el modo de grabación, se entra automáticamente al modo de edición y el led toma el color del efecto que se seleccione con la perilla.
 
-6. **Modificación del efecto:** mientras la luz parpadea, se modifica el sonido mediante la perilla asociada a la sección.
+6. **Confirmación:** una vez hechas las modificaciones deseadas con un efecto, se presiona el botón de la perilla para guardar los cambios y la luz parpadea una vez indicando que estos fueron aplicados.
 
-7. **Confirmación:** al presionar nuevamente el botón del efecto, la luz deja de parpadear y permanece encendida, indicando que la modificación fue aplicada.
+7. **Selección de otro efecto:** ya guardada una modificación, el led vuelve a quedar estático en el color del efecto en el que se esté posicionado.
 
-8. **Selección de otro efecto:** al seleccionar otro botón, su luz comienza a parpadear, mientras las luces de los efectos anteriores permanecen encendidas de forma fija.
-
-9. **Finalización:** al terminar la edición, las luces encendidas permiten identificar los efectos que fueron aplicados al audio.
+8. **Finalización:** al terminar de editar el audio y este se haya guardado a la mezcla, el led volverá al **estado inicial** que muestra la disponibilidad de grabar nuevamente o reproducir la mezcla.
 
 ![](./imagenes/luces.png)
-   
+
 <br>
 
 #### Modificadores de sonido
