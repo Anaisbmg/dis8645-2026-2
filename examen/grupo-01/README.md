@@ -566,6 +566,18 @@ https://www.youtube.com/watch?v=7Xuy0GAsnNQ
 
 ## Comentarios Claude
 
+Acontinuación se presentan un listado de instrucciones a la hora de generar código:
+
+No asumir nada, siempre realizar las preguntas necesarias hasta que exista claridad en la información
+Considera cada explicación, pregunta o respuesta a un contexto de personas que están conociendo y aprendiendo de programación y microcontroladores
+El código debe considerar variables / atributos y funciones / métodos con términos entregados o relacionados, en caso de no entender recurrír al punto 1
+Se está trabajando en C++ con un Daisy Pot Rev 5, por ende el código debe respetar esto
+En el caso de estar generando una clase, esta debe realizar 2 tipos de archivo, un .h y un .cpp
+
+Solo se utilizan atributos públicos por el nivel de conocimiento actual
+El código debe poseer comentarios que expliquen el porque de cada cosa, sumado a que este no puede utilizar tildes ni mayúsculas
+Cualquier archivo que se crea debe ser en minúsculas, sin espacios y con alfabeto inglés y números arabicos. Solo en caso de corresponder a un archivo de una clase este debe iniciar con mayúscula y continuar con notación camello
+
 ### v01
 
 Revisión de inconsistencias entre las secciones del README y el `diagram.json` de `codigos/proyecto-03-v02`, hecha antes de escribir el `main.cpp` para Wokwi (Raspberry Pi Pico SDK). En el código, la grabación y la reproducción de audio se reemplazan por mensajes en el Serial Monitor.
@@ -809,6 +821,79 @@ La Pico 2 W tiene generador de números aleatorios por hardware. `get_rand_32()`
 7. Reverb y Pitching al final.
 
 Si los pasos 1 a 3 funcionan, el proyecto es viable. Lo demás es interfaz y efectos, donde el grupo ya demostró avance.
+
+### v04 — revisión de `codigos/test-05`
+
+Revisión del Modo Editar de `codigos/test-05`, comparado con las iteraciones anteriores (`test-01` a `test-04`) y con las instrucciones para generar código de esta sección.
+
+#### Lo que mejoró
+
+Hasta `test-04` todo estaba en un solo `MiAudio.cpp` de 1.394 líneas. En `test-05` cada efecto es una clase aparte que hereda de `Efecto`, y `ModoEditar` junta el modo completo. Agregar o cambiar un efecto ya no exige tocar todo el programa. También se mantuvo una buena idea de `test-04`: aplicar el efecto a todo el audio de una vez al guardar (`Renderizar`, que viene de `AplicarEfectos`).
+
+#### Errores (corregir primero)
+
+**a) No compila tal como está subido.** [`ModoEditar.cpp`](./codigos/test-05/ModoEditar.cpp) busca `#include "efectos/Filtros.h"` y cada efecto busca `#include "../Efecto.h"`, pero todos los archivos están en la misma carpeta. Además `test-05` no tiene `Makefile` ni `main`, y no hay carpeta `build/`. Todo indica que nunca se compiló ni se probó en el Daisy Pod.
+
+**b) El cambio de tono de DaisySP funciona mal hacia abajo.** En `DaisySP/Source/Effects/pitchshifter.h`, dentro de `SetTransposition`:
+
+- **Solo acepta semitonos enteros.** Si se le piden 3,7 semitonos, aplica 3.
+- **Al bajar el tono se equivoca.** Si se le piden −7 semitonos, baja casi una octava. Si se le piden −12, el audio queda prácticamente congelado.
+
+Esto afecta a dos efectos:
+
+- **Pitch** ([`Pitch.h`](./codigos/test-05/Pitch.h)): la mitad izquierda de la perilla suena mal.
+- **Velocidad** ([`Velocidad.h`](./codigos/test-05/Velocidad.h)): la corrección de tono falla. A 2x queda congelado, a 1,5x el tono baja en vez de mantenerse y a 0,25x la corrección se queda corta. Además el tono avanza a saltos mientras la inercia cambia la velocidad.
+
+Cómo arreglarlo:
+
+- **Velocidad:** la tabla de *Modificadores de sonido* ya dice que *"al cambiar el ritmo también suele alterar qué tan agudo o grave se escucha"*. Basta con quitar la corrección de tono. Se arregla el error, se ahorra memoria y se ahorra procesamiento.
+- **Pitch:** volver al cambio de tono propio de `test-04` (`ProcesarPitch`, en [`test-04/MiAudio.cpp`](./codigos/test-04/MiAudio.cpp)). Ese funciona bien en ambas direcciones, acepta cualquier valor y usa menos memoria (4.096 muestras en vez de 16.384). Se puede convertir en la clase `EfectoPitch`.
+
+**c) Velocidad lenta corta el audio sin avisar.** Con `SEGUNDOS_MAX = 6` ([`ModoEditar.h`](./codigos/test-05/ModoEditar.h)), un audio de 6 s a 0,25x se guarda solo hasta el segundo 1,5 y el resto se pierde. `test-04` resolvía esto con un tope de 60 s y un aviso.
+
+**d) La reverb arrastra sonido viejo.** Al girar el encoder, `Seleccionar()` no reinicia el efecto nuevo. Al volver a Reverb suena un resto de la última vez que estuvo activa.
+
+#### Diferencias con el README
+
+| README | `test-05` |
+|---|---|
+| La grabación dura 10 s (Modo Grabar) o 30 s (pseudocódigo) | `SEGUNDOS_MAX = 6` |
+| Attack y Release: cómo **empieza** y cómo **termina** el sonido | `Envolvente` hace que el volumen suba y baje en bucle, que en la práctica es otro trémolo |
+| Volumen de audio y volumen general | El Pod tiene solo 2 perillas y las dos van al efecto: no queda control de volumen (`test-04` lo tenía en la perilla 2) |
+| El LED del modo debe oscilar | No hay LEDs |
+| Efecto `fxHighPassF` (tabla de *Conexiones*) | `Filtros` hace pasa altos y pasa bajos, así que no coincide del todo |
+| *"los cambios se perderán"* y *"siempre que se cambie de efecto se deberá guardar el valor"* | El código sigue la primera frase. **El README se contradice en este punto** |
+| — | Después de guardar vuelve a la posición "Limpio". Es una decisión que no está en el README |
+
+#### Instrucciones para generar código
+
+| Instrucción | Estado en `test-05` |
+|---|---|
+| Solo atributos públicos | ❌ `ModoEditar` usa `private`, `Efecto` usa `protected` y cada efecto tiene `private` |
+| Cada clase con `.h` y `.cpp` | ❌ Solo `ModoEditar` tiene `.cpp`. `Efecto` y los 8 efectos son solo `.h` |
+| Comentarios sin tildes ni mayúsculas | ❌ Tienen tildes en todos los archivos y títulos como `AL ENCENDER` o `CALLBACK` |
+| Comentarios que expliquen el *porqué* | ⚠️ Muchos explican *qué* hace el código y no por qué |
+| Usar los términos del README | ⚠️ Hay nombres que no salen del README: `Renderizar`, `Procesar`, `MezclaDryWet`, `TieneCola`. `guardarEdicion` aparece solo en un comentario |
+| Archivos de clase con nombre en notación camello | ⚠️ El archivo `BitCrush.h` contiene la clase `EfectoBitCrush`. Conviene que el nombre del archivo y el de la clase coincidan |
+| Daisy Pod Rev 5 | ⚠️ El módulo no usa nada del Pod, así que no se puede probar sin un `main` |
+| No asumir | ⚠️ Hay valores supuestos sin confirmar: 6 s, la envolvente en bucle, los rangos de cada perilla, la "inercia" y volver a Limpio después de guardar |
+
+#### Optimizaciones (menor prioridad)
+
+- **Recalcular solo cuando cambia la perilla.** Hoy `CambiarParametros` se ejecuta en cada bloque de audio y hace cálculos pesados (`powf`) aunque la perilla no se haya movido.
+- **Una sola memoria de cambio de tono.** Si se quita la corrección de Velocidad, sobra `memoriaPitchVelocidad`.
+- **Zona muerta al centro de la perilla.** En Velocidad y Pitch es casi imposible dejar la perilla justo en 0,5, que es "sin cambio".
+- **Pitch en semitonos exactos.** Redondear la perilla a semitonos enteros hace que el control sea predecible.
+- **Memoria al juntar con la mezcla.** Los audios se guardan como `float` mono. En `test-04` se guardaban como `int16_t`, que ocupa la mitad. Hay que decidirlo antes de integrar la mezcla.
+- **Copiar el audio antes de grabar otro.** `Audio()` apunta a un espacio de memoria que se reutiliza en el próximo `Entrar()`. El programa principal tiene que copiarlo primero.
+
+#### Preguntas pendientes (antes de corregir)
+
+1. **Attack y Release:** ¿deben ser una entrada y una salida del audio (al inicio y al final de cada vuelta del bucle) o una oscilación continua?
+2. **Duración máxima de la grabación:** ¿10 s o 30 s?
+3. **Velocidad:** ¿se acepta que al cambiar la velocidad también cambie el tono, como en una cinta?
+4. **Volumen con solo 2 perillas:** ¿dónde va el volumen en el Pod?
+5. **La contradicción del README:** al cambiar de efecto sin presionar el botón del encoder, ¿se pierde el cambio o se guarda?
 
 ## Bibliografía
 
