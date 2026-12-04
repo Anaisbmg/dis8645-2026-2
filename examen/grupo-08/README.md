@@ -4,7 +4,7 @@
 
 ☆ Vanessa García / [*vanessagarciaM*](https://github.com/vanessagarciaM) [carcasa, readme]
 
-☆ Isidora Pérez / [*isipm08*](https://github.com/isipm08) [readme]
+☆ Isidora Pérez / [*isipm08*](https://github.com/isipm08) [readme, diagrama]
 
 ☆ Narely Riquelme / [*Narelyriquelme*](https://github.com/Narelyriquelme) [carcasa, esquemático]
 
@@ -28,7 +28,7 @@ Además utilizamos la abreviatura de db correspondiente a decibeles para utiliza
 
 ### Conceptual
 
-*sonido como registro de nuestra existencia cotidiana*
+*Sonido como registro de nuestra existencia cotidiana*
 
 La experiencia universitaria se conforma por pequeñas acciones, relaciones  y momentos de encuentro que se repiten diariamente y que configuran nuestra manera de habitar el espacio.
 
@@ -36,7 +36,7 @@ Cada una de estas acciones posee una dimensión sonora. El abrir una puerta, sol
 
 9dB busca interrumpir esta automatización de la percepción de estos sonidos, aislando determinados fragmentos sonoros de su contexto habitual y presentándolos como elementos dignos de exploración y contemplación.
 
-*oír y escuchar*
+*Oír y escuchar*
 
 En base a esto nos planteamos una pregunta central:
 
@@ -46,7 +46,7 @@ Oír corresponde a la recepción de estímulos auditivos, mientras que escuchar 
 
 Dentro del contexto universitario estamos constantemente expuestos a múltiples estímulos sonoros. Sin embargo, gran parte de ellos son desplazados a un segundo plano debido a que nuestra atención se encuentra enfocada en otras actividades. Nuestra cápsula sonora propone invertir esta relación. Aquello que normalmente permanece en el fondo pasa a convertirse en lo central de la experiencia. Al presionar un botón, el usuario realiza una acción intencional de escucha. El sonido deja de ser una consecuencia involuntaria del entorno y este se convierte en un acontecimiento que es seleccionado, observado y experimentado.
 
-*paisaje sonoro como identidad universitaria*
+*Paisaje sonoro como identidad universitaria*
 
 Cada espacio posee una identidad acústica particular, determinada por las actividades que ocurren en él, las personas que lo habitan, los objetos que lo componen y las relaciones que se establecen entre estos elementos.
 
@@ -54,7 +54,7 @@ En el contexto de nuestra escuela de diseño, los sonidos de la producción mate
 
 Estos sonidos permiten comprender la universidad no solamente como una infraestructura física, sino como un ecosistema vivo de relaciones humanas, materiales y temporales.
 
-*memoria sonora y la nostalgia*
+*Memoria sonora y la nostalgia*
 
 Habitualmente, la memoria universitaria se conserva mediante fotografías, videos, objetos y proyectos. Sin embargo, los sonidos de estos recuerdos pocas veces son registrados. El sonido posee la capacidad de evocar espacios, situaciones, emociones y vínculos sin necesidad de una representación visual. Un sonido cotidiano puede adquirir un valor completamente diferente cuando dejamos de estar expuestos a él. Aquello que durante nuestra etapa universitaria parecía repetitivo o incluso molesto puede transformarse, con el paso del tiempo, en algo significativo de una experiencia que ya no existe de la misma manera.
 
@@ -71,7 +71,7 @@ La interfaz está conformada por tres botones pulsadores y un potenciómetro, pe
 | Control | ¿Qué realiza? |
 | --------- | ------------------ |
 | **Botones** | Activar registros correspondientes a cada instancia de la vida universitaria, cada pulsación consecutiva de un mismo botón permite avanzar en los 3 registros, generando ciclo de reproducción |
-| **Potenciómetro** | Herramienta de exploración auditiva, regula frecuencias graves y agudas, transforma usuario de un receptor pasivo a un participante activo dentro de la experiencia sonora |
+| **Potenciómetro** | PONER LO DEL VOLUMEN |
 
 ### Funcionamiento
 
@@ -80,18 +80,38 @@ La interfaz está conformada por tres botones pulsadores y un potenciómetro, pe
 | **Botón 1** | Reproduce las tres grabaciones en orden: 1, 2, 3 y 1. |
 | **Botón 2** | Reproduce las tres grabaciones en orden: 1, 2, 3 y 1. |
 | **Botón 3** | Reproduce las tres grabaciones en orden: 1, 2, 3 y 1.. |
-| **Perilla de tono** | A la izquierda, más grave. Al centro, tono original. A la derecha, más agudo. Se puede ajustar antes de pulsar cualquier botón y el ajuste se aplica a la pista que empieza. |
+| **Perilla de volumen** | A la izquierda, más alto. Al centro, tono original. A la derecha, más bajo. Se puede ajustar antes de pulsar cualquier botón y el ajuste se aplica a la pista que empieza. |
 | **Tres botones juntos** | Reproducen la grabación sorpresa una vez, sin avanzar las secuencias. Para volver a activarla, se deben soltar los tres botones. |
+
+### Conexiones
+
+| Clase | Conexión | Nombre |   
+| ----- | ----- | ------ | 
+| DFPlayer | VBUS (pin 40) | `dfplayerVCC` | 
+| DFPlayer | GND (pin 38) | `dfplayerGND` | 
+| DFPlayer | GP0 (pin 1) → Resistencia 1 kΩ → RX | `dfplayerRX` | 
+| DFPlayer | GP1 (pin 2) | `dfplayerTX` | 
+| DFPlayer | GP2 (pin 4) | `dfplayerBUSY` |
+| Boton | GP15 (pin 20) | `boton1` | 
+| Boton | GP3 (pin 5) | `boton2` | 
+| Boton | GP4 (pin 6) | `boton3` | 
+| Perilla | GP26 / ADC0 (pin 31) | `perillaVolumen` | 
+| Perilla | GND / AGND (pin 33) | `perillaGND` | 
+| Perilla | 3V3 OUT (pin 36) | `perillaVCC` |
+| Parlante | DFPlayer SPK_1 (pin 6) | `parlantePositivo` |
+| Parlante | DFPlayer SPK_2 (pin 8) | `parlanteNegativo` | 
+| Condensador | DFPlayer VCC | `condensadorPositivo` | 
+| Condensador | DFPlayer GND | `condensadorNegativo` | 
 
 ### Lógica funcionamiento
 
 La cápsula permanece inicialmente en un estado de silencio, a la espera de que el usuario decida activar uno de sus registros. Luego una vez presionado un botón, el sistema inicia la reproducción del sonido correspondiente. Durante esta reproducción, el usuario puede modificar su balance de frecuencias mediante el potenciómetro. Si se presiona nuevamente el mismo botón o se activa otro, la reproducción en curso se interrumpe y el sistema comienza a reproducir el registro siguiente desde el inicio, después de una breve transición. Al finalizar la reproducción, la consola retorna automáticamente a su estado de espera silenciosa.
 
-*décimo registro: una memoria oculta* [PENDIENTE]
-
 Además de los nueve registros principales, el proyecto contempla una décima grabación oculta, activada mediante la pulsación simultánea de los tres botones.
 
 ## diagrama flujo
+
+![imagen](imagenes/diagrama-flujo.png)
 
 ## pseudo código
 
@@ -100,13 +120,13 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 - Durante el proyecto, dividimos nuestras horas de trabajo en instancias y etapas de proceso.
 
 1. Reconocer y observar nuestro entorno
-- la primera etapa durante el desarrollo de nuestro proyecto consiste en observar nuestra rutina universitaria desde una perspectiva auditiva. Buscamos identificar los sonidos presentes en las actividades que realizamos diariamente. Según nuestro trabajo realizado en proyecto-03 decidimos modificar ciertos aspectos según correcciones, los cuales harían que nuestro proyecto tuviese un trasfondo del por qué realizábamos esta temática. Quisimos darle una mayor profundidad a los sonidos escogidos, los cuales antes solo eran temáticas que clasificábamos, ahora serían sonidos los cuales nos recuerdan a ciertas experiencias de nuestro entorno universitario que solemos normalizar en nuestra rutina diaria.
+- La primera etapa durante el desarrollo de nuestro proyecto consiste en observar nuestra rutina universitaria desde una perspectiva auditiva. Buscamos identificar los sonidos presentes en las actividades que realizamos diariamente. Según nuestro trabajo realizado en proyecto-03 decidimos modificar ciertos aspectos según correcciones, los cuales harían que nuestro proyecto tuviese un trasfondo del por qué realizábamos esta temática. Quisimos darle una mayor profundidad a los sonidos escogidos, los cuales antes solo eran temáticas que clasificábamos, ahora serían sonidos los cuales nos recuerdan a ciertas experiencias de nuestro entorno universitario que solemos normalizar en nuestra rutina diaria.
 
 2. Investigación de la memoria sonora
-- consideramos pertinente la realización de una investigación profunda en base a referentes sobre la memoria sonora. [PONER REFERENTES DE APOYO]
+- Consideramos pertinente la realización de una investigación profunda en base a referentes sobre la memoria sonora. [PONER REFERENTES DE APOYO]
 
 3. Registro
-- realizar grabaciones de los sonidos los cuales permitan capturar características acústicas particulares y que estas sean parte de nuestra vida rutinaria como estudiantes de diseño, permitiendo entender el contexto general. De esta forma podemos realizar el proceso de escucha y clasificación de estos, los cuales sean capaces de representar experiencias profundas, evocar espacios, relación con el contexto estudiantil. Finalmente cada sonido adquiere una función narrativa dentro del archivo.
+- Realizar grabaciones de los sonidos los cuales permitan capturar características acústicas particulares y que estas sean parte de nuestra vida rutinaria como estudiantes de diseño, permitiendo entender el contexto general. De esta forma podemos realizar el proceso de escucha y clasificación de estos, los cuales sean capaces de representar experiencias profundas, evocar espacios, relación con el contexto estudiantil. Finalmente cada sonido adquiere una función narrativa dentro del archivo.
 
 4. Experimentación
 - Los sonidos seleccionados los sometemos a su posibilidad de adaptación mediante su duración y el funcionamiento que tienen dentro de nuestra cápsula. Considerando ajustes de niveles, eliminación de ciertos fragmentos, pero conservando siempre la autenticidad del entorno y que el usuario también pueda explorar sus características mediante el control de las frecuencias.
@@ -145,7 +165,7 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 | funcionamiento proyecto | 
 | fotos proceso |
 
-| Jueves 3 | 
+| Viernes 4 | 
 | --------- | 
 | profundizar referente | 
 | últimas conexiones | 
@@ -155,10 +175,9 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 
 | Días | Horas de trabajo | Total horas diarias
 | --------- | --------- | --------- | 
-| Martes 02 | 10:30 -  | 17:00 |
-| Miércoles 03 | 11:00 | x |
-| Jueves 04 | x | x |
-| Viernes 05 | x | x |
+| Martes 01 | 10:30 -  | 17:00 |
+| Miércoles 02 | 11:00 | 18:00 |
+| Viernes 04 | 10:00 | x |
 
 ## BOM
 
@@ -167,17 +186,21 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Raspberry Pi Pico 2w|1|$14.990|<https://raspberrypi.cl/products/raspberry-pi-pico-2-w-con-headers>|
 |Reproductor de Audio (DFPlayer Mini)|1|$2.990|<https://afel.cl/products/modulo-reproductor-mp3-tf-16p-v3-0>|
 |Salida de Audio (Altavoz 3W, 8 Ohm)|1|$3.000|<https://afel.cl/products/mini-parlante-altavoz-de-3w>|
-|Protoboard|1|$1.500|<https://afel.cl/products/mini-protoboard-400-puntos>|
+|Protoboard|2|$3.000|<https://afel.cl/products/mini-protoboard-400-puntos>|
 |Cables dupont pack 20|20|$1.000|<https://afel.cl/products/pack-20-cables-de-conexion-macho-macho>|
 |Kit 10 Cables Caiman a Dupont Hembra|10|$2.500|<https://afel.cl/products/kit-10-cables-caiman-a-dupont-hembra?_pos=2&_sid=aec538813&_ss=r>|
 |Pack 20 Cables de Conexión Macho Hembra|20|$1.000|<https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra?_pos=1&_sid=bff72fae6&_ss=r>
 |Potenciómetro B100k|1|$500|<https://afel.cl/products/potenciometro-100k-ohm?_pos=1&_sid=bf28d7357&_ss=r>|
-|Cable micro usb|1|$x|<https://www.masterg.cl/mgcamic/p?idsku=6>|
+|Cable micro usb|1|$2.990|<https://www.masterg.cl/mgcamic/p?idsku=6>|
 |Almacenamiento (Tarjeta MicroSD)|1|$5.900|<https://triacs.cl/almacenamiento/1339-memoria-micro-sd-kingston-16gb-.html>
 |Botones|3|$300|<https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=2ce280b32&_ss=r>|
 |Filamento PLA |1|$15.000|<https://afel.cl/products/filamento-pla-seda-tricolor-rojo-verde-y-azul-artillery-1-75mm-1kg?variant=45366222848152>|
+|Resistencia |1|$150|<https://www.mechatronicstore.cl/resistencias-1w-1-unidad-variedad-de-valores/?attribute_valor=1K+%CE%A9>|
+|Condensador (470 16v) |1|$500|<https://www.mechatronicstore.cl/condensador-capacitorio-de-electrolitico-por-unidad-varios-valores/?attribute_opciones=470uf+16V>|
 
 ## Carcasa
+
+[PENDIENTE]
 
 ## Proceso físico
 
@@ -187,8 +210,9 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 **Miércoles 02**
 - Hoy afinamos detalles del proyecto, realizar código y conexiones en físico, seguir llenando readme, imprimir carcasa en 3D, esquemático y diagrama de flujo, los cuales tuvimos que ir modifcando e ir registrando el proceso mediante fotos.
   
-**Jueves 03**
-
+**Viernes 04**
+- El día de hoy estuvimos terminando de documentar en nuestro readme los avances importantes de nuestro proyecto, además de modificar sonidos, ver la perilla, la cual en un principio queríamos que regulara el tono, debido a que este era imperceptible, decidimos cambiarlo a volumen. Finalmente terminamos de sacar fotos para documentar y categorizar ciertos sonidos los cuales no eran tan notorios para mejorarlos.
+  
 ## Fotos proceso
 
 ## Wokwi
