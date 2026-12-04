@@ -14,23 +14,25 @@
 | **Marcela Zuñiga** | Diseño físico y pseudocódigo |
 
 # Planteamiento conceptual
-Nuestro proyecto surge desde el interés de trabajar con la biodiversidad de nuestro país, planteándonos el desafío de cómo abordar esta temática desde una mirada sensible y actual. 
+El proyecto surge desde el interés de trabajar con la biodiversidad de nuestro país, planteándonos el desafío de cómo abordar esta temática desde una mirada sensible y actual. 
 
-Tenemos como principal influencia teórica el libro "Seguir con el Problema" de Donna Haraway (bióloga, filósofa y académica estadounidense) quien plantea nuestra situación actual, a nivel mundial, definiéndola como tiempos confusos, turbios y problemáticos. A pesar de esto, invita a, de alguna manera, _"seguir con el problema"_, sin posicionarnos ante la posibilidad de futuros apocalípticos ni de salvación, sino entender la gran cantidad de posibilidades que existen a través de distintos lugares, tiempos, materias y significados.
+Tenemos como principal influencia teórica el libro _Seguir con el Problema_ de Donna Haraway (bióloga, filósofa y académica estadounidense) quien plantea nuestra situación actual, a nivel mundial, definiéndola como tiempos confusos, turbios y problemáticos. A pesar de esto, invita a, de alguna manera, _"seguir con el problema"_, sin posicionarnos ante la posibilidad de futuros apocalípticos ni de salvación, sino entender la gran cantidad de posibilidades que existen a través de distintos lugares, tiempos, materias y significados. O en sus palabras,
 
-> “De hecho, seguir con el problema requiere aprender a estar verdaderamente presentes, no como un eje que se esfuma entre pasados horribles o edénicos y futuros apocalípticos o de salvación, sino como bichos mortales entrelazados en miríadas de configuraciones inacabadas de lugares, tiempos, materias, significados.”  (Donna Haraway, 2019)
+> de hecho, seguir con el problema requiere aprender a estar verdaderamente presentes, no como un eje que se esfuma entre pasados horribles o edénicos y futuros apocalípticos o de salvación, sino como bichos mortales entrelazados en miríadas de configuraciones inacabadas de lugares, tiempos, materias, significados (Donna Haraway, 2019).
 
-Desde este marco teórico entendemos que no tenemos certeza del futuro de los ecosistemas, especialmente de los más sensibles y de las especies amenazadas que los habitan, por lo que el proyecto se desarrolla desde una postura que busca, a través de distintos medios (sonoros y gráficos), replantear la relación que establecemos con ellas actualmente, a partir de la escucha atenta y de una experiencia que contempla su presencia y su ausencia, y por sobre todo, visibilizando las relaciones que transforman el entorno.
+Desde este marco teórico entendemos que no tenemos certeza del futuro de los ecosistemas, especialmente de los más sensibles y de las especies amenazadas que los habitan, por lo que nosotras abordamos este problema desde las posibilidades disponibles en nuestro contexto, a través de distintos medios (máquinas programadas, electrónicas y sonoras, y piezas gráficas), para replantear la relación que establecemos con las especies a través de la escucha atenta y una experiencia que nos permitirá contemplar su presencia y ausencia, y por sobre todo, visibilizar las relaciones que inevitablemente transforman el entorno.
 
 ## Referentes de diseño
+
 `01. ARTISTAS Y OBRAS`
+
 ### Carlos Cabezas
 
 Carlos Cabezas es un músico, productor y artista sonoro chileno con más de 40 años de trayectoria. Su trabajo destaca por la experimentación electrónica, el autodidactismo y el cruce entre la música, las artes visuales, el cine y el teatro. Sobre su recorrido artístico, Arteaga (2025) señala: “Desde los días fundacionales de Electrodomésticos, pasando por su carrera solista, proyectos como La Banda del Dolor, Cordillera y sus incursiones en el bolero y la experimentación sonora, su obra se ha transformado en un mapa sonoro que refleja tanto la historia personal del artista como la evolución cultural del país.” (párr. 1)
 
 Como referentes para este proyecto, consideramos una obra de su autoría y otra en la que participó como compositor:
 
-#### Cordillera: álbum realizado en conjunto a Ángelo Pierattini**
+#### Cordillera: álbum realizado en conjunto a Ángelo Pierattini
 
 Respecto al enfoque conceptual de este disco, Carlos Cabezas explica:
 
@@ -126,7 +128,7 @@ Rescatamos el uso de grabaciones de campo como una herramienta para registrar y 
 # Bio-Synth
 El proyecto consta de dos aristas: una máquina sonora y un pieza gráfica informativa.
 
-1. La máquina permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro. Esta se organiza en cuatro categorías: mamíferos, aves, anfibios e insectos. Cada categoría contiene tres especies, una que representa principalmente a cada zona del país (norte, centro y sur). 
+1. La máquina sonora que permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro. 
 
 2. Un folleto impreso en ambas caras, que nos permite profundizar en el conocimiento de las especies que construyen el paisaje sonoro y cómo estas se relacionan las unas con las otras.
 
@@ -157,7 +159,7 @@ Desde este filtrado que llegó a 197 especies se fue analizando y seleccionando 
 - [iNaturalist](https://www.inaturalist.org)
 - [Xeno-canto](https://xeno-canto.org/explore)
 
-Desde la selección se realizó realizó una tabla con la información necesaria para la máquina y el folleto:
+La información se organizó en cuatro categorías: mamíferos, aves, anfibios e insectos. Cada categoría contiene tres especies, una que representa principalmente a cada zona del país (norte, centro y sur). Desde la selección se realizó realizó una tabla con la información necesaria para la máquina y el folleto. 
 
 ## Anfibios
 
@@ -231,18 +233,49 @@ Un noveno potenciómetro controlará el tempo general, definiendo cada cuánto s
 
 ### Diseño carcasa
 Proceso de diseño de carcasa:
+
+1. Partimos diseñando a mano lo que queríamos lograr con la carcasa:
+
 ![Boceto](./imagenes/boceto.png)
+
+2. Luego, renderizamos este boceto con Chat GPT con este prompt:
+
+> "Genera un render realista del diseño que adjunto, respetando su distribución y proporciones. Los materiales y elementos deben interpretarse de la siguiente manera: las superficies de color café claro corresponden a madera clara; las piezas burdeos, a filamento de impresión 3D; y las perillas verdes, también a filamento 3D. Los pequeños puntos burdeos corresponden a potenciómetros de menor tamaño, destinados a controlar el volumen de cada especie. Las líneas grabadas en la superficie representan las siluetas de distintas especies. En la parte superior se encuentran los orificios de salida del sonido. El botón ubicado en la esquina superior izquierda corresponde al encendido y apagado del dispositivo, mientras que en la zona inferior izquierda se incorpora una pequeña leyenda explicativa. Es importante mantener la estética, la distribución de los controles y la estructura del diseño original, sin agregar elementos que no estén contemplados."
+
 ![Render con IA](./imagenes/render-ia.png)
+
+3. Al ya tener los materiales, diseñamos lo que queríamos grabar y cortar en corte láser:
+
 ![vistas ortogonales](./imagenes/vistas-ortogonales.png)
+
+4. Corte láser:
+
+5. Impresión 3D:
 
 ### Experiencia de usuario
 
 ### BOM: Lista de materiales
 
+| Componente | Especificación | Cantidad | Precio (CLP) | Dónde comprar | 
+|---|---|---:|---:|---|
+| Multiplexor I2C | Módulo Multiplexor CD74HC4067 (16 canales) | 1 | $2.000 | [Afel](https://afel.cl/products/modulo-multiplexor-cd74hc4067?_pos=1&_sid=10698f577&_ss=r) |
+| Parlante | 8 Ω – 1 W | 1 | $3.290 | [Mechatronic Store](https://www.mechatronicstore.cl/altavoz-8-ohm-1w/) |
+| Amplificador | MAX98357A – I2S Class-D Mono Amplifier | 1 | $1.114 | [AliExpress](https://es.aliexpress.com/item/1005007629020891.html?invitationCode=NmNJM3JLWWZZS1FMUFFMQmtCMGZzc1ViQXIxOG1yRmxHY3ZrcTc2TzFsU2VQemFTZUJrNWVWT0s1MU1hdTAyWg&srcSns=sns_Copy&spreadType=socialShare&social_params=22243417448&bizType=ProductDetail&spreadCode=NmNJM3JLWWZZS1FMUFFMQmtCMGZzc1ViQXIxOG1yRmxHY3ZrcTc2TzFsU2VQemFTZUJrNWVWT0s1MU1hdTAyWg&aff_fcid=b2fb14cd2e1c4e359da75f150cac31ce-1795048981407-09999-_mOqQo0f&tt=MG&aff_fsk=_mOqQo0f&aff_platform=default&sk=_mOqQo0f&aff_trace_key=b2fb14cd2e1c4e359da75f150cac31ce-1795048981407-09999-_mOqQo0f&shareId=22243417448&businessType=ProductDetail&platform=AE&terminal_id=a4e6610a1d834a91a02e63493c836ef4&afSmartRedirect=y) |
+| Potenciómetro | B100K – 100 kΩ | 10 | $500 | [Afel](https://afel.cl/products/potenciometro-100k-ohm?_pos=7&_sid=9e0d7b4a3&_ss=r) |
+| Cable Dupont | Emisor-receptor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra?_pos=10&_sid=aaf1449e0&_ss=r) |
+| Cable Dupont | Receptor-receptor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra?_pos=9&_sid=aaf1449e0&_ss=r) |
+| Cable Dupont | Emisor-emisor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho?_pos=8&_sid=3f3b26861&_ss=r) |
+| Botón | Táctil 12 × 12 × 7,3 mm | 1 | $100 | [Afel](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=699a10ff2&_ss=r) |
+| Módulo micro SD | Lector de tarjeta micro SD | 1 | $2.500 | [Afel](https://afel.cl/products/lector-micro-sd?variant=45125228363928&country=CL&currency=CLP&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&utm_term=&utm_campaign=@+Smart+Shopping&utm_source=adwords&utm_medium=ppc&hsa_acc=1808722794&hsa_cam=18405560573&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=17613659948&gbraid=0AAAAADBMsFTN_gh9R6uq0a2pF9xf_kgnV&gclid=Cj0KCQiAtvXXBhC2ARIsAJc8SUSguyj6IVfNbUJedOtDKN_4iNUrlwUZ9uejr6jYonCG1e7MDeGT9PIaAifsEALw_wcB) |
+| Raspberry Pi Pico 2 W | Microcontrolador RP2350 – Wi-Fi / Bluetooth | 1 | $16.990 | [Mechatronic Store](https://www.mechatronicstore.cl/raspberry-pi-pico-2-w-raspberry-pi-rp2350-chip/?srsltid=AYCX9vLHVZO-tqr38lJI7R4GWZtZJnGg0Fjlj3rPMl8QFogm7r1N2Y4Z) |
+
 ### Esquemático
 ![esquemático](./imagenes/esquematico.png)
 
 ### Funcionamiento código
+#### Audios
+
+#### Código
 
 ### Resultados
 
