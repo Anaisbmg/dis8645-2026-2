@@ -111,7 +111,7 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 
 ## diagrama flujo
 
-![imagen](imagenes/diagrama-flujo.png)
+![imagen](imagenes/diagrama.png)
 
 ## pseudo código
 
