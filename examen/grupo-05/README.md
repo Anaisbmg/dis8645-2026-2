@@ -8,21 +8,19 @@
 
 ### Decisiones  de diseño
 
-| Criterios | Descargables  | 
+| Criterios | Descargables |
 |---|---|
-| Alimentación por USB (5 V) y lógica de 3.3 V. |  [croquis-mapa-de-santiago.dxf](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/descargables/croquis-mapa-de-santiago.dxf)
-Fuente abierta
-Bajo licencia del MIT
-Lenguaje C++
-Artesanal.
+| Alimentación por USB (5 V) y lógica de 3.3 V | [croquis-mapa-de-santiago.dxf](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/descargables/croquis-mapa-de-santiago.dxf) |
+| Fuente abierta | |
+| Bajo licencia del MIT | |
+| Lenguaje C++ | |
+| Artesanal | |
 
 ---
 
 # Descripción técnica del proyecto
 
 Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
-
-Este proyecto nace desde la rutina que se crea en torno a los medios de transporte y el trazo que se vuelve hábito en nuestro día a día cuando vamos de un lugar a otro. Tanto así que solemos anticipar sonidos en nuestras cabezas para adelantarnos, como el "se inicia el cierre de puertas" o el chillido del frenazo del metro cuando comienza a detenerse y, en vez de ser incómodo, es la antítesis de la felicidad de saber que es tu turno de ir a casa. Pero esa misma costumbre tiene otra cara: lo que se repite todos los días se vuelve invisible, y terminamos aprendiendo a vivir con ruidos que nunca elegimos. Se vuelve un hábito adquirido, no elegido.
 
 ## ¿Cómo funciona este sampler?
 
@@ -32,14 +30,30 @@ El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 
 
 ## Paso a paso
 
-1. **Encender.** Al mover el switch a ON, la máquina se prepara y enciende un LED verde si todo funciona bien. El instrumento queda en silencio.
-2. **Tocar.** La persona toca con el dedo un punto de una línea de cobre, o el punto República. El dedo actúa como conductor.
-3. **Detectar el punto.** Cada línea tiene detrás una *escalera de resistencias* (resistor ladder): varias resistencias iguales conectadas una tras otra. Funciona como una escalera cuyas escalas tienen números distintos. Cada punto de cobre está conectado a un peldaño diferente, y cuando alguien lo toca, la Raspberry Pi Pico 2 W lee ese número con una entrada analógica y sabe qué punto fue. Por ejemplo, el punto 1 entrega un valor bajo y el punto 5 uno alto. El punto República funciona igual, pero con su propia entrada.
+1. **Encender.** Al mover el switch a ON, la Raspberry Pi Pico 2 W prepara los dos sensores MPR121 y el DFPlayer Mini. El audio queda detenido y los LEDs apagados.
+2. **Tocar.** La persona toca con el dedo un punto de cobre, ya sea de una línea o el punto República.
+3. **Detectar el punto.** Cada punto de cobre está conectado a un electrodo de un sensor táctil capacitivo MPR121. Funciona como la pantalla táctil de un celular: el cuerpo de la persona cambia la carga eléctrica del cobre, y el sensor detecta ese cambio. Cada MPR121 tiene 12 electrodos, y usamos dos módulos (24 electrodos, de los cuales ocupamos 21). Los módulos se conectan a la Pico por I²C, cada uno en su propio bus, y le informan qué electrodos están siendo tocados. Cada electrodo corresponde a una pista. La sensibilidad se ajusta con dos umbrales en el código: 60 para detectar el toque y 20 para detectar que se soltó.
+4. **Reproducir.** La Pico identifica la pista (1 a 21) y le ordena al módulo DFPlayer Mini reproducirla. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED del recorrido tocado y, al tocar República, se encienden los cuatro.
+5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar todos los puntos, el audio se detiene y vuelve el silencio.
+6. **Varios puntos a la vez.** Si se tocan dos o más puntos, suena el último que se tocó. Si se suelta, vuelve el más reciente de los que siguen tocados.
+7. **Volumen.** La perilla regula el volumen de los sonidos tranquilos. Los sonidos clasificados como ruidosos y República tienen un volumen fijo que la perilla no modifica.
 
-4. **Reproducir.** La Pico le ordena al módulo DFPlayer Mini qué pista tocar. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED de la línea tocada.
-5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar, el sonido se corta y vuelve el silencio.
-6. **Volumen.** La Pico lee la posición de la perilla y ajusta el volumen, pero solo de los sonidos tranquilos. Los sonidos ruidosos tienen un volumen fijo.
-7. **Error.** Si se tocan dos puntos a la vez, el sonido se detiene y se enciende el LED rojo. Al soltar y volver a tocar un solo punto, el instrumento sigue funcionando normal.
+## Reglas del instrumento
+
+- **Un solo sonido a la vez.** El instrumento no mezcla audios. Si se tocan varios puntos, suena el último tocado.
+- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
+- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
+
+**A manera de resumen:**
+
+1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
+2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
+3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
+4. El cobre transmite el tacto del dedo a dos sensores capacitivos MPR121, que le informan a la Raspberry Pi Pico 2 W qué punto se está tocando.
+5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
+6. **Perilla = volumen** de los sonidos tranquilos.
+7. **Switch = on/off**.
+8. **LEDs de retroalimentación.** Se enciende el LED del recorrido tocado, o los cuatro si se toca República.
 
 ## Reglas del instrumento
 
@@ -61,9 +75,12 @@ El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 
 ---
 
 # Descripción conceptual del proyecto
+
+Te escucho sonar Santiago, nace desde la rutina que se crea en torno a los medios de transporte y el trazo que se vuelve hábito en nuestro día a día cuando vamos de un lugar a otro. Tanto así que solemos anticipar sonidos en nuestras cabezas para adelantarnos, como el "se inicia el cierre de puertas" o el chillido del frenazo del metro cuando comienza a detenerse y, en vez de ser incómodo, es la antítesis de la felicidad de saber que es tu turno de ir a casa. Pero esa misma costumbre tiene otra cara: lo que se repite todos los días se vuelve invisible, y terminamos aprendiendo a vivir con ruidos que nunca elegimos. Se vuelve un hábito adquirido, no elegido.
+
 ## Justicia acústica
 
-Este proyecto parte del concepto de *justicia acústica* de Brandon LaBelle. Según el autor, "las modulaciones de volúmenes o la intensificación de ciertas reverberaciones o transmisiones contribuyen a quién o qué se escucha y cómo, y de qué manera un oír diferente se convierte en un lugar de expresividad y lucha cultural" (LaBelle, 2021, cap. 1, p. 5, traducción propia). El volumen, entonces, no es neutro: quien puede modularlo decide qué se escucha y cómo. En la ciudad, ese volumen lo deciden otros: el tráfico, la infraestructura, la cantidad de gente y el vehículo en el que viajamos.
+Partiendo del concepto de *justicia acústica* de Brandon LaBelle. Según el autor, "las modulaciones de volúmenes o la intensificación de ciertas reverberaciones o transmisiones contribuyen a quién o qué se escucha y cómo, y de qué manera un oír diferente se convierte en un lugar de expresividad y lucha cultural" (LaBelle, 2021, cap. 1, p. 5, traducción propia). El volumen, entonces, no es neutro: quien puede modularlo decide qué se escucha y cómo. En la ciudad, ese volumen lo deciden otros: el tráfico, la infraestructura, la cantidad de gente y el vehículo en el que viajamos.
 
 Nuestra experiencia de escuchar está mediada por muchos factores que a veces no podemos controlar, por ejemplo:
 
@@ -86,6 +103,8 @@ Aquí definimos qué es un sonido tranquilo y qué es ruido en _Te escucho sonar
 - **Sonido tranquilo (definición propia):** experiencia sonora percibida como agradable, confortable o no intrusiva por quien escucha, que permite mantener una relación de bienestar con el entorno acústico. No necesariamente es un sonido suave o de bajo volumen, sino uno cuya presencia no se experimenta como una imposición.
 
 Como el instrumento necesita una clasificación fija, la hicimos entre las cuatro personas que grabamos, a partir de cómo vivimos cada sonido. Es una decisión subjetiva y la dejamos a la vista.
+
+Esta clasificación no depende de quién produce el sonido, sino de cómo lo vivimos durante el trayecto. Por eso, sonidos de personas que trabajan, como los vendedores ambulantes o el cantante de la micro, quedaron como ruidosos cuando los experimentamos como una imposición. Eso no significa que sean ruido en sí mismos: muestra lo subjetivo, y también lo político, de decidir qué es ruido.
 
 Grabar nuestros propios trayectos es una forma de ser escuchades y de dar presencia a sonidos que rara vez se registran o que quizá ya estamos tan acostumbrades a ellos que no los reconocemos más.
 
@@ -119,18 +138,28 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 
 **Punto general, República** 
 
-## Simulación  en Wokwi
+## Simulación en Wokwi
 
 La simulación corresponde a una prueba anterior del mapa con 21 puntos y mensajes por consola. En esa etapa se ensayaron las escaleras de resistencias y la señal de error por contacto múltiple. El montaje físico actual emplea dos MPR121, reproduce audio con el DFPlayer Mini y da prioridad al último contacto activo.
 
 Prompt usado en Chat gpt sol 6.2:
 
+```
 Crea en Wokwi un codigo de «Te escucho sonar, Santiago» con una Raspberry Pi Pico 2 W. El circuito debe tener 21 puntos de contacto: cinco para Metro, cinco para Micro, cinco para Colectivo, cinco para Bicicleta y un botón común llamado República.
+
 Al presionar un punto, muestra de inmediato su nombre en la consola serial, por ejemplo Metro | Punto 1. Repite el mensaje cada tres segundos mientras siga presionado y detén la repetición al soltarlo. República debe comportarse igual. Si se presionan dos o más puntos, enciende el LED rojo y muestra un aviso de error. Esta versión de prueba funciona en silencio.
+
 Incluye un interruptor de encendido, un LED de estado, un LED de error y un LED por carril. Conecta todos los retornos al mismo pin GND.2 de la Pico. Representa las escaleras de resistencias con un componente personalizado llamado Escaleras.
+
 Organiza el firmware en C++ con Pico SDK. Usa main.cpp como único punto de entrada y separa la lectura de los contactos y el control del panel en sus propios módulos.
 
+```
+
 https://wokwi.com/projects/481200503805492225
+
+Este esquema, elaborado en KiCad, muestra cómo se conectan la Raspberry Pi Pico 2 W, los sensores táctiles, el módulo de audio, los LEDs y los controles de volumen y encendido del sampler.
+
+![KiCad proyecto](./imagenes/te-escucho-sonar-santiago-kicad.png)
 
 ## Carcasa
 
@@ -159,124 +188,112 @@ Materiales utilizados:
 
 ## Clasificación de los sonidos
 
-Clasificación hecha por el grupo (ver la sección de justicia acústica). La columna de decibeles (dBA) es opcional.
+## Clasificación de los sonidos
 
-| Línea | Punto | Sonido | Clasificación |
-| --- | :---: | --- | --- |
-| Metro | 1 | perro |tranquilo |
-| Metro | 2 | torniquete |tranquilo 
-| Metro | 3 | inicio metro |ruidoso |
-| Metro | 4 | vendedores ambulantes |tranquilo
-| Metro | 5 | Estación Central |ruidoso |
-| Micro | 1 | pájaros |tranquilo | 
-| Micro | 2 | tintineo micro |tranquilo |
-| Micro | 3 | "permiso"s |tranquilo |
-| Micro | 4 | cantante micro | | tranquilo |
-| Micro | 5 | sonido motor micro |ruidoso |
-| Colectivo | 1 | sonidos de las llaves |tranquilo| ruidoso] |
-| Colectivo | 2 | hola se paga | 
-| Colectivo | 3 | radio sonando |ruidoso| 
-| Colectivo | 4 | direccionales sonando | | 
-| Colectivo | 5 | se sube un pasajero | | 
-| Bicicleta | 1 | reja de la casa |ruidoso |
-| Bicicleta | 2 | cadena de la bicicleta | | 
-| Bicicleta | 3 | respiración agitada | | 
-| Bicicleta | 4 | tomar agua |tranquilo |
-| Bicicleta | 5 | autos en la avenida |ruidoso |  |
-| General | República | por ver | - | - |
+Clasificación hecha por el grupo (ver la sección de justicia acústica). La pista es el número del archivo en la microSD. Los sonidos ruidosos y República tienen un volumen fijo (17 de 30). En los demás, la perilla regula el volumen.
+
+| Pista | Recorrido | Punto | Sonido | Clasificación | Volumen |
+| :---: | --- | :---: | --- | --- | --- |
+| 1 | Micro | 1 | pájaros | Tranquilo | Perilla |
+| 2 | Micro | 2 | tintineo micro | Tranquilo | Perilla |
+| 3 | Micro | 3 | "permiso"s | Tranquilo | Perilla |
+| 4 | Micro | 4 | cantante micro (en su defecto, alguien predicando) | Ruidoso | Fijo (17/30) |
+| 5 | Micro | 5 | sonido motor micro | Ruidoso | Fijo (17/30) |
+| 6 | Bicicleta | 1 | reja de la casa al cerrarse para salir | Tranquilo | Perilla |
+| 7 | Bicicleta | 2 | cadena de la bicicleta al pedalear | Tranquilo | Perilla |
+| 8 | Bicicleta | 3 | respiración agitada | Tranquilo | Perilla |
+| 9 | Bicicleta | 4 | tomar agua | Tranquilo | Perilla |
+| 10 | Bicicleta | 5 | autos en la avenida | Ruidoso | Fijo (17/30) |
+| 11 | Metro | 1 | perro | Ruidoso | Fijo (17/30) |
+| 12 | Metro | 2 | torniquete | Tranquilo | Perilla |
+| 13 | Metro | 3 | inicio metro | Tranquilo | Perilla |
+| 14 | Metro | 4 | vendedores ambulantes | Ruidoso | Fijo (17/30) |
+| 15 | Metro | 5 | Estación Central | Ruidoso | Fijo (17/30) |
+| 16 | Colectivo | 1 | sonidos de las llaves | Tranquilo | Perilla |
+| 17 | Colectivo | 2 | hola se paga | Tranquilo | Perilla |
+| 18 | Colectivo | 3 | radio sonando | Tranquilo | Perilla |
+| 19 | Colectivo | 4 | direccionales sonando | Ruidoso | Fijo (17/30) |
+| 20 | Colectivo | 5 | se sube un pasajero | Tranquilo | Perilla |
+| 21 | General | República | por definir | Por definir | Fijo (17/30) |
 
 ---
+
+## Creación del mapa y los recorridos
 
 
 # Diagramas de flujo 
 
+## Diagrama de flujo máquina 
+
 ```mermaid
 flowchart TD
-    A(["Switch en ON"]) --> B["Alimentación USB a la Pico 2 W<br/>y al DFPlayer Mini"]
-    B --> C["Inicializar entradas analógicas,<br/>UART y LEDs"]
-    C --> D{"¿El DFPlayer responde<br/>y detecta la microSD?"}
-    D -- No --> E["Encender LED rojo<br/>y mantener silencio"]
-    E --> F{"¿Switch sigue en ON?"}
-    F -- Sí --> D
-    F -- No --> Y
-    D -- Sí --> G["Encender LED verde y dejar apagados<br/>los LEDs de línea. Silencio"]
-    G --> H["Leer el voltaje de las 4 líneas de cobre<br/>y del punto República"]
-    H --> PER["Leer la posición de la perilla<br/>de volumen"]
-    PER --> I{"¿Hay algún punto tocado?"}
-    I -- No --> J["Detener el audio y apagar<br/>los LEDs. Silencio"]
+    A(["Alimentación USB<br/>(switch en ON)"]) --> B["Inicializar los dos MPR121,<br/>el DFPlayer Mini y los LEDs"]
+    B --> C["Audio detenido y LEDs apagados.<br/>Silencio"]
+    C --> D["Leer los dos MPR121 por I2C:<br/>¿qué electrodos están tocados?"]
+    D --> E["Leer la posición de la perilla<br/>de volumen"]
+    E --> F{"¿Hay algún punto tocado?"}
+    F -- No --> G["Detener el audio y apagar<br/>los LEDs. Silencio"]
+    G --> Z
+    F -- Sí --> H{"¿Hay más de un punto tocado?"}
+    H -- No --> I["Seleccionar ese punto"]
+    H -- Sí --> J["Seleccionar el último punto tocado<br/>(si se suelta, el más reciente<br/>que siga tocado)"]
+    I --> K["Obtener la pista del punto (1 a 21)"]
     J --> K
-    I -- Sí --> L{"¿Hay un solo punto tocado?"}
-    L -- No --> ERR["Error: contacto múltiple o lectura inválida<br/>Detener audio y encender LED rojo"]
-    ERR --> K
-    L -- Sí --> M{"¿El punto es República?"}
-    M -- Sí --> O1["Obtener la pista de República"]
-    M -- No --> N1["Comparar el voltaje con los<br/>umbrales de esa línea"]
-    N1 --> N{"¿El voltaje corresponde a<br/>un punto válido (1 a 5)?"}
-    N -- No --> ERR
-    N -- Sí --> O["Identificar línea y punto<br/>y obtener el número de pista"]
-    O --> P["Encender el LED correspondiente"]
-    O1 --> P
-    P --> Q{"¿El sonido es tranquilo<br/>o ruidoso?"}
-    Q -- Tranquilo --> T["Ajustar el volumen del DFPlayer<br/>según la perilla"]
-    Q -- Ruidoso --> U["Fijar el volumen del DFPlayer<br/>en un nivel constante<br/>(ignora la perilla)"]
-    T --> V{"¿Es un punto nuevo?"}
-    U --> V
-    V -- Sí --> W["Enviar al DFPlayer la orden de<br/>reproducir la pista en bucle"]
-    W --> W2["El DFPlayer lee la microSD<br/>y suena por el parlante"]
-    W2 --> K
-    V -- No --> X["Mantener la pista sonando"]
-    X --> K
-    K{"¿Switch sigue en ON?"}
-    K -- Sí --> H
-    K -- No --> Y["Apagar audio y LEDs"]
-    Y --> Z(["Fin"])
+    K --> L{"¿El sonido es tranquilo<br/>o ruidoso?"}
+    L -- Tranquilo --> M["Ajustar el volumen del DFPlayer<br/>según la perilla"]
+    L -- "Ruidoso o República" --> N["Fijar el volumen del DFPlayer<br/>en un nivel constante (17/30)"]
+    M --> O{"¿Cambió el punto seleccionado?"}
+    N --> O
+    O -- Sí --> P["Reproducir la pista desde el inicio,<br/>en bucle"]
+    O -- No --> Q["Mantener la pista sonando en bucle"]
+    P --> R["Encender el LED del recorrido<br/>(los 4 si es República)"]
+    Q --> R
+    R --> Z
+    Z{"¿Sigue encendido?<br/>(switch: pendiente de implementar)"}
+    Z -- Sí --> D
+    Z -- No --> Y["Detener el audio y apagar los LEDs"]
+    Y --> FIN(["Fin"])
 
     classDef inicio fill:#a7f3d0,stroke:#047857,color:#000
     classDef proceso fill:#bfdbfe,stroke:#1d4ed8,color:#000
     classDef decision fill:#fde68a,stroke:#b45309,color:#000
     classDef audio fill:#e9d5ff,stroke:#7e22ce,color:#000
     classDef perilla fill:#fed7aa,stroke:#c2410c,color:#000
-    classDef error fill:#fecaca,stroke:#b91c1c,color:#000
     classDef fin fill:#e5e7eb,stroke:#374151,color:#000
 
     class A inicio
-    class B,C,G,H,J,N1,O,O1,P proceso
-    class D,F,I,L,M,N,Q,V,K decision
-    class W,W2,X audio
-    class PER,T,U perilla
-    class E,ERR error
-    class Y,Z fin
+    class B,C,D,G,I,J,K,R,Y proceso
+    class F,H,L,O,Z decision
+    class P,Q audio
+    class E,M,N perilla
+    class FIN fin
 ```
 
 ## Diagrama de la experiencia de usuario
 
 ```mermaid
 flowchart TD
-    A(["La persona se acerca al sampler"]) --> B["Ve el mapa de Santiago con 4 líneas de cobre,<br/>el punto República y una perilla"]
-    B --> C["Mueve el switch a ON"]
-    C --> D{"¿Se enciende el LED verde?"}
-    D -- No --> E["Se enciende el LED rojo:<br/>hay un error en el sampler"]
-    E --> C
-    D -- Sí --> F["No suena nada:<br/>el instrumento está en silencio"]
-    F --> G["Elige una línea: Metro, Micro,<br/>Colectivo o Bicicleta, o el punto República"]
-    G --> H["Toca un punto de cobre con el dedo"]
-    H --> I["Se enciende el LED y suena<br/>el sonido del tramo en bucle"]
-    I --> J{"¿El sonido es tranquilo<br/>o ruidoso?"}
-    J -- Tranquilo --> K["Gira la perilla y<br/>el volumen cambia"]
-    J -- Ruidoso --> L["Gira la perilla pero el<br/>volumen no cambia"]
-    L --> L2["Entiende la regla: quien viaja no puede<br/>bajar el ruido de la ciudad"]
-    K --> M{"¿Sigue en contacto?"}
-    L2 --> M
-    M -- Sí --> N{"¿Toca otro punto a la vez?"}
-    N -- "No: el sonido continúa" --> M
-    N -- Sí --> O["Error: silencio y LED rojo<br/>Solo suena un sonido a la vez"]
-    O --> P
-    M -- No --> P["Suelta el cobre: vuelve el silencio<br/>y se apagan los LEDs"]
-    P --> Q{"¿Qué hace después?"}
-    Q -- "Avanza por el trayecto" --> H
-    Q -- "Cambia de línea o va a República" --> G
-    Q -- "Termina" --> R["Mueve el switch a OFF"]
-    R --> S(["Fin"])
+    A(["La persona se acerca al sampler"]) --> B["Ve el mapa de Santiago hecho de cobre:<br/>4 líneas, el punto República y una perilla"]
+    B --> C["El instrumento está en silencio"]
+    C --> D["Elige una línea: Metro, Micro, Colectivo<br/>o Bicicleta, o el punto República"]
+    D --> E["Toca un punto de cobre con el dedo"]
+    E --> F["El sensor detecta el toque: suena el sonido<br/>del tramo en bucle y se enciende el LED"]
+    F --> G{"¿El sonido es tranquilo<br/>o ruidoso?"}
+    G -- Tranquilo --> H["Gira la perilla y<br/>el volumen cambia"]
+    G -- Ruidoso --> I["Gira la perilla pero el<br/>volumen no cambia"]
+    I --> I2["Entiende la regla: quien viaja no puede<br/>bajar el ruido de la ciudad"]
+    H --> J{"¿Sigue en contacto?"}
+    I2 --> J
+    J -- Sí --> K{"¿Toca otro punto a la vez?"}
+    K -- "No: el sonido continúa" --> J
+    K -- Sí --> L["Suena el último punto que tocó.<br/>Al soltarlo, vuelve el anterior que siga tocado"]
+    L --> J
+    J -- No --> M["Suelta el cobre: vuelve el silencio<br/>y se apagan los LEDs"]
+    M --> N{"¿Qué hace después?"}
+    N -- "Avanza por el trayecto" --> E
+    N -- "Cambia de línea o va a República" --> D
+    N -- "Termina" --> O["Deja de tocar el mapa"]
+    O --> P(["Fin"])
 
     classDef inicio fill:#a7f3d0,stroke:#047857,color:#000
     classDef accion fill:#bfdbfe,stroke:#1d4ed8,color:#000
@@ -284,17 +301,15 @@ flowchart TD
     classDef sonido fill:#e9d5ff,stroke:#7e22ce,color:#000
     classDef perilla fill:#fed7aa,stroke:#c2410c,color:#000
     classDef idea fill:#fbcfe8,stroke:#be185d,color:#000
-    classDef error fill:#fecaca,stroke:#b91c1c,color:#000
     classDef fin fill:#e5e7eb,stroke:#374151,color:#000
 
     class A inicio
-    class B,C,G,H,P,R accion
-    class D,J,M,N,Q decision
-    class F,I sonido
-    class K,L perilla
-    class L2 idea
-    class E,O error
-    class S fin
+    class B,D,E,M,O accion
+    class G,J,K,N decision
+    class C,F,L sonido
+    class H,I perilla
+    class I2 idea
+    class P fin
 ```
 ---
 
@@ -329,7 +344,7 @@ Está dividida en 4 secciones:
 | Pack 20 cables de conexión macho-hembra | 1 | $1.000 | [Afel](https://afel.cl/) |
 | Cable USB a Micro USB de datos para alimentar y programar la Pico | 1 | $1.000 | [Afel](https://afel.cl/) |
 | LEDs de 5 mm | 21 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/) |
-| Pack de 5 resistencias de 10 kΩ | 5 | $500 | [Triacs](https://triacs.cl/) |
+| Pack de 5 resistencias de 220 a 470 | 5 | $500 | Laboratorio de Interacción Digital (Lid) - udp |
 | Parlante de 8 Ω y 1 W | 1 | $3.290 | [MechatronicStore](https://www.mechatronicstore.cl/) |
 | Potenciómetro A10k | 1 | $890 | [Kàtode](https://www.katode.cl/) |
 
@@ -351,7 +366,7 @@ Está dividida en 4 secciones:
 
 | Espacios | Recursos utilizados |
 |---|---|
-| Laboratorio de Interacción Digital (LID) - UDP | Wifi, escritorio, sillas, espacios de resguardo del proyecto, cautines de soldadura, estaño sin plomo, absorbedores de humo de estaño, alicates, tijeras, resistencias y luces LED. |
+| Laboratorio de Interacción Digital (Lid) - udp | Wifi, escritorio, sillas, espacios de resguardo del proyecto, cautines de soldadura, estaño sin plomo, absorbedores de humo de estaño, alicates, tijeras, resistencias y luces LED. |
 | Pañol de herramientas UDP | Sierra cortadora de madera, taladro y mesa de trabajo. |
 
 ---
@@ -383,15 +398,81 @@ static constexpr uint8_t TOUCH_THRESHOLD   = 60; //umbral de toque
 static constexpr uint8_t RELEASE_THRESHOLD = 20; //umbral de liberación 
 ```
 
-- El RELEASE_THRESHOLD hay que procurar que siga siendo menor que TOUCH_THRESHOLD. (Entre más alto sea el número, mayor sensibilidad).
+- El RELEASE_THRESHOLD hay que procurar que siga siendo menor que TOUCH_THRESHOLD. (Entre más alto sea el número, menor sensibilidad).
 - El MPR121 responde a diversas sensibilidades de tacto, ya sea directo o indirecto.
 
-Luego, fue integrado el segundo circuito integrado MPR121, el DFplayer y el parlante
+Luego, fue integrado el segundo circuito integrando MPR121, el DFplayer y el parlante.
+
+Para la V4, usamos ChatGPT para integrar esa lectura táctil con la reproducción de audio del DFPlayer Mini. Partimos del código del sensor y de las órdenes de reproducción que ya habíamos probado. El código pasó a coordinar 21 puntos táctiles, las grabaciones de los cuatro recorridos, el punto común de República, los LED y el potenciómetro de volumen.
+
+```text 
+Escribe el firmware completo en C++ para mi sampler «Te escucho sonar, Santiago». Uso una Raspberry Pi Pico 2 W, dos módulos táctiles MPR121 y un DFPlayer Mini con 21 pistas en la microSD, impleméntalo en visual studio code para poder desde el mismo, subir el código e ir cambiando el código a medida que vamos avanzando.
+
+## Código de referencia
+
+Usa el main.cpp original del sensor touch que adjunto como punto de partida. Revisa cómo inicializa el MPR121, configura sus filtros y lee los electrodos por I²C. Reutiliza esa lógica y extiéndela a dos módulos. Si adjunto un código del DFPlayer, integra la comunicación y las órdenes de reproducción que ya funcionan allí.
+
+## Conexiones
+
+### Sensores MPR121
+
+| Módulo | Bus | SDA | SCL | LED externo |
+|---|---|---|---|---|
+| MPR121 1 | I2C0 | GP4, pin físico 6 | GP5, pin físico 7 | GP15, pin físico 20 |
+| MPR121 2 | I2C1 | GP2, pin físico 4 | GP3, pin físico 5 | GP14, pin físico 19 |
+
+Ambos MPR121 usan la dirección 0x5A en buses separados. Conecta su alimentación a 3V3(OUT), pin físico 36 de la Pico 2 W, y su GND a la masa común.
+
+### DFPlayer Mini
+
+| Pin del DFPlayer | Conexión |
+|---|---|
+| VCC | VBUS de la Pico, pin físico 40, con la Pico alimentada por USB |
+| GND | GND común de la Pico, por ejemplo el pin físico 38 |
+| RX | GP0 de la Pico (UART0 TX, pin físico 1), con una resistencia de 1 kΩ en serie |
+| TX | GP1 de la Pico (UART0 RX, pin físico 2) |
+| SPK1 | Un terminal del parlante de 8 Ω y 1 W |
+| SPK2 | El otro terminal del parlante |
+
+Configura UART0 a 9600 baudios. El parlante va directamente entre SPK1 y SPK2. Deja sus dos terminales aislados de GND.
+
+## Organización por clases
+
+Divide el código en tres clases, cada una con su archivo `.h` y `.cpp`:
+
+- `MPR121` se encarga de inicializar el sensor, configurar los filtros y umbrales, leer los contactos y consultar su estado. Usa la misma clase para los dos módulos. Configura cada instancia con su bus I²C, dirección, pines y cantidad de electrodos.
+- `DFPlayer` se encarga de la comunicación por UART y de reproducir, repetir y detener las pistas.
+- `Sampler` coordina los sensores y el audio, asigna los electrodos a las pistas, resuelve la prioridad entre toques y controla los LED.
+
+Deja `main.cpp` para crear las instancias, inicializar el hardware y llamar al método de actualización del sampler en el bucle principal.
+
+## Comportamiento
+
+- Define los umbrales una sola vez y compártelos entre ambos MPR121. Usa `60` para detectar el toque y `20` para detectar la liberación.
+- Asigna `ELE0` a `ELE11` del módulo 1 a las pistas `01` a `12`. Asigna `ELE0` a `ELE8` del módulo 2 a las pistas `13` a `21`. Los 21 MP3 ya están en la microSD.
+- Al tocar un electrodo, reproduce su pista y enciende el LED de su módulo. Mientras se mantenga el toque, repite la pista. Cada LED se apaga cuando se sueltan todos los electrodos de su módulo.
+- Si hay varios contactos, reproduce la pista del último electrodo que se tocó. Cuando se suelte, vuelve a la pista del contacto más reciente que siga presionado. Cuando se suelten todos, detén el audio.
+- Por USB serie, muestra el módulo, el electrodo y la pista cada vez que se detecte un toque nuevo.
+- Incluye un comando de diagnóstico que indique si cada sensor responde, cuántos canales tiene activos y el estado de `OVCF`. Si falla un sensor, el otro debe seguir funcionando.
+
+## Entrega
+
+Entrégame el código completo de cada archivo, incluido `CMakeLists.txt` con todos los `.cpp`, para compilar en VS Code con Pico SDK y CMake para la placa `pico2_w`. Incluye instrucciones breves de compilación y una prueba para comprobar que `ELE0` del primer módulo dispara la pista `01` y `ELE0` del segundo dispara la pista `13`. 
+```
 
 | Versiones de código | Imágenes del proceso tangible |
 |---|---|
-|[V3-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| [v1](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)|
+|[V4-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-1/v4)| [v4](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-1/v4)|
 
+**Clases**
+- MPR121 configura los dos módulos táctiles y lee qué electrodos están presionados.
+- DFPlayer envía las órdenes para reproducir, repetir o detener las pistas de la microSD.
+- Sampler asigna una pista a cada electrodo, decide cuál debe sonar, controla los LED y aplica las reglas de volumen.
+
+**Observaciones de esta fase**
+- Usamos los mismos umbrales de sensibilidad en los dos MPR121: 60 para detectar el toque y 20 para detectar la liberación.
+- Cuando se mantienen varios puntos presionados, suena el último que se tocó. Al soltarlo, vuelve a sonar el contacto más reciente que siga presionado. Al soltar todos los puntos, el audio se detiene.
+- El potenciómetro regula el volumen de la mayoría de las pistas. Definimos un volumen fijo de 17/30 para los puntos 4, 5, 10, 11, 14, 15, 19 y 21. El punto 21, República, corresponde al punto común y enciende los cuatro LED de recorrido.
 
 ## Pseudocódigo
 
@@ -446,11 +527,13 @@ AL MOVER EL INTERRUPTOR A OFF [PENDIENTE DE IMPLEMENTAR]
 
 # 3 dificultades encontradas, y cómo se resolvieron
 
+- Uno de los sensores capacitivos MPR121 no estaba funcionando; se puso un LED para diagnosticar. No se encontró otra solución más que cambiarla por otro sensor; nuestra hipótesis es que cuando se soldó, parte del calor del estaño y cautín hayan causado un desperfecto.
+
 ---
 
 ## Versiones descartadas
 
-1. **Sensor capacitivo MPR121 (I²C).** Era la primera opción para detectar el tacto. Fue reemplazado por las escaleras de resistencias [explicar el motivo]. Las fuentes que usamos para esa versión fueron la [conexión del sensor](https://docs.sunfounder.com/projects/newton-lab-kit/en/latest/cproject/ar_mpr121.html) y el [tutorial de Adafruit](https://learn.adafruit.com/adafruit-mpr121-12-key-capacitive-touch-sensor-breakout-tutorial?view=all).
+1. **Escalera de resistencias (resistor ladder).** Fue nuestra primera idea para detectar qué punto se tocaba: varias resistencias en serie que entregaban un voltaje distinto a cada punto, leído por la Pico. La ensayamos en la simulación de Wokwi y la reemplazamos por los sensores MPR121.
 2. **Reproducir varios sonidos a la vez (mezcla simultánea).** La descartamos porque es más compleja de lograr. El instrumento reproduce un solo sonido a la vez.
 3. **Amplificador MAX98357A con lector microSD.** Lo reemplazamos por el DFPlayer Mini, que ya trae el lector de microSD y el amplificador, y porque comprar el amplificador por internet tardaba mucho en llegar.
 4. **Mapa de grafito.** Pensamos usar grafito como parte del mapa, pero teníamos dudas de cómo asignar parámetros o umbrales a un material tan artesanal, por lo que optamos por el cobre.
