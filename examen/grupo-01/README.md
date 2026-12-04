@@ -48,7 +48,7 @@ Desde esta perspectiva, entendemos el dispositivo como un medio de exploración 
 
 **Mezcla:** todo el conjunto de audios guardados sonando
 
-### Interfaz [revisar]
+### Interfaz
 
 El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se deglosan en dos flujos de operación: 
 
@@ -78,7 +78,7 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 
 <br>
 
-#### Coreografía [revisar]
+#### Coreografía
 
 ##### 01. Encendido del dispositivo
 
@@ -132,39 +132,41 @@ Una vez finalizada la intervención y presionado el botón *guardar*, se incorpo
 
 #### Audio 
 
-1. **Duración total**: el dispositivo cuenta con un ciclo de reproducción de 10 minutos, dividido en 60 segmentos de 10 segundos cada uno.
+1. **Duración total**: el dispositivo cuenta con un ciclo de reproducción de 60 segundos.
 
-2. **Ingreso del audio**: cada nuevo audio grabado tiene una duración de 10 segundos.
+2. **Ingreso del audio**: cada nuevo audio grabado tiene una duración de 6 segundos.
 
-3. **Distribución aleatoria**: al guardar un audio, el sistema le asigna aleatoriamente uno de los 60 segmentos disponibles. Esta distribución permite generar espacios vacíos entre los registros.
+3. **Distribución aleatoria**: al guardar un audio, el sistema le asigna aleatoriamente uno de los 60 segmentos disponibles, los cuáles inician cada 1 segundo. Esta distribución permite generar espacios vacíos entre los registros, hasta que sean llenados completamente.
 
-4. **Superposición**: si un segmento ya contiene uno o más audios, el nuevo registro puede incorporarse al mismo espacio, reproduciéndose simultáneamente con los anteriores.
+4. **Superposición**: al entrar los audios cada 1 segundo, muchos de estos audios van a generar una superposición entre sí.
 
 5. **Espacios vacíos**: los segmentos que no contienen audios permanecen en silencio, generando pausas dentro de la composición sonora.
 
-6. **Reproducción**: el dispositivo recorre los 60 segmentos durante los 10 minutos, reproduciendo los audios según su distribución y respetando los espacios de silencio.
+6. **Reproducción**: el dispositivo recorre los 60 segmentos durante el minuto completo, reproduciendo los audios según su distribución y respetando los espacios que se vayan encontrando en silencio.
 
-7. **Loop**: al finalizar los 10 minutos, el ciclo vuelve a comenzar, conservando la distribución aleatoria de los audios almacenados.
+7. **Loop**: al finalizar el minuto de reproducción, el ciclo vuelve a comenzar, conservando la distribución aleatoria de los audios almacenados.
 
 ![](./imagenes/audio.png)
    
 #### Luces 
 
-1. **Distribución:** el dispositivo cuenta con nueve luces LED, distribuidas en tres secciones de tres luces cada una. Cada luz corresponde a uno de los nueve efectos disponibles y está asociada a un botón.
+1. **Distribución:** el dispositivo cuenta con 2 luces dispuestas sobre dos botones. Cada luz corresponde a uno de los nueve efectos disponibles y está asociada a un botón.
 
-2. **Estado inicial:** al encender el dispositivo, las nueve luces permanecen apagadas.
+2. **Estado inicial:** al encender el dispositivo ambos leds se encenderán en verde y parpadean lentamente una sola vez, mientras la pantalla va iniciando y mostrando el nombre del proyecto.
 
-3. **Activación de la zona:** al finalizar la grabación, las nueve luces se encienden progresivamente, aumentan su brillo y luego se apagan, indicando que la zona de edición está disponible.
+3. **Estado de espera:** una vez finalizado el estado de inicio, el dispositivo queda en modo de espera, quedando disponible ambos botones con sus luces parpadeando de manera intermitente.
 
-4. **Selección del efecto:** al presionar uno de los nueve botones, se activa la luz correspondiente y comienza a parpadear.
+4. **Activación del modo grabación:** al presionar el botón de grabación, la luz asociada se mantiene encendida hasta que se termina la grabación.
 
-5. **Modificación del efecto:** mientras la luz parpadea, se modifica el sonido mediante la perilla asociada a la sección.
+5. **Selección del efecto:** al presionar uno de los 2 botones, se activa la luz correspondiente y comienza a parpadear.
 
-6. **Confirmación:** al presionar nuevamente el botón del efecto, la luz deja de parpadear y permanece encendida, indicando que la modificación fue aplicada.
+6. **Modificación del efecto:** mientras la luz parpadea, se modifica el sonido mediante la perilla asociada a la sección.
 
-7. **Selección de otro efecto:** al seleccionar otro botón, su luz comienza a parpadear, mientras las luces de los efectos anteriores permanecen encendidas de forma fija.
+7. **Confirmación:** al presionar nuevamente el botón del efecto, la luz deja de parpadear y permanece encendida, indicando que la modificación fue aplicada.
 
-8. **Finalización:** al terminar la edición, las luces encendidas permiten identificar los efectos que fueron aplicados al audio.
+8. **Selección de otro efecto:** al seleccionar otro botón, su luz comienza a parpadear, mientras las luces de los efectos anteriores permanecen encendidas de forma fija.
+
+9. **Finalización:** al terminar la edición, las luces encendidas permiten identificar los efectos que fueron aplicados al audio.
 
 ![](./imagenes/luces.png)
    
