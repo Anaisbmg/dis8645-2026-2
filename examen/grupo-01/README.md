@@ -108,25 +108,135 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 - Presionar nuevamente el botón para detener.
 - Girar la perilla contigua al parlante para ajustar el volumen general.
 
-#### Pantalla (CONFIRMAR O REDACTAR DE NUEVO ESTA PARTE)
+#### Pantalla 
 
-##### **1. zona de reproducción**
+##### Encendido del dispositivo 
 
-La pantalla presenta una visualización de tanto tanto, bla bla bla (BIANKA DALE TU CORTE)
+1. El dispositivo se enciende al conectarlo a una fuente de alimentación.
+2. La pantalla muestra el nombre del proyecto.
+3. Se reproduce una breve animación gráfica de presentación.
+4. Al finalizar la animación, la pantalla pasa al estado inicial: **Neutro**
 
-En la parte superior se visualiza un contador numérico con la cantidad de audios guardados y la memoria disponible del dispositivo (VA??)
+##### Neutro: resentar visualmente los audios acumulados.
 
-##### **2. zona de grabación**
+1. Aparecen tres líneas horizontales de círculos en la zona central de la pantalla.
+2. Cada línea representa un canal de reproducción.
+3. Cada círculo representa un audio almacenado.
+4. El tamaño de los círculos depende de la duración del audio:
 
-Al iniciar la grabación, la pantalla muestra una cuenta regresiva de 6 a 0 segundos. En la parte superior, una barra de progreso va disminuyendo gráficamente para indicar el tiempo restante de captura.
+   | Duración | Tamaño del círculo |
+   |---|---|
+   | 1 segundo | Pequeño |
+   | 2 segundos | Un poco más grande |
+   | 3 segundos | Mediano |
+   | 4 segundos | Mediano-grande |
+   | 5 segundos | Grande |
+   | 6 segundos | Máximo |
 
-Al finalizar la grabación, la pantalla vuelve a mostrar la visualización general de los audios acumulados.
+5. Los círculos se desplazan constantemente de derecha a izquierda.
+6. Cuando salen por el extremo izquierdo, reaparecen por el extremo derecho, generando un movimiento continuo en bucle.
+7. Los audios se distribuyen entre las tres líneas siguiendo la logica de como se almacenan los audios. 
+8. En la parte superior derecha aparece el contador de audios acumulados: `X/60`.
+9. En la parte inferior derecha aparece el texto **NEUTRO**.
 
-##### **3. zona de edición**
+##### Grabación: representar visualmente la captura de un nuevo sonido.
 
-Durante la edición, la pantalla muestra la visualización representativa correspondiente al efecto que se va manipulando.
+1. La pantalla cambia al estado de grabación.
+2. En el centro aparece una esfera formada por un máximo de 60 círculos.
+3. En la parte superior derecha aparece una cuenta regresiva:
+   `00:06 → 00:00`.
+4. Durante la grabación, la esfera aumenta y disminuye su tamaño mediante movimientos de expansión y contracción.
+5. En la parte inferior derecha aparece el texto **GRABANDO**.
+6. Al finalizar la cuenta regresiva, la pantalla pasa al estado de edición.
 
-Una vez finalizada la intervención y presionado el botón *guardar*, se incorpora una (ESPECIFICAR VISUAL) a la visualización general, actualizando el contador de audios acumulados.
+##### Edición: representar visualmente la intervención del audio mediante efectos.
+
+1. La pantalla cambia a un fondo negro.
+2. En la parte inferior derecha aparece el texto **EDITAR...**.
+3. En la zona central aparece una representación gráfica de los circulos en las tres lineas.
+4. Todos los círculos adoptan un mismo color, dependiendo del efecto seleccionado.
+5. Los círculos se desplazan continuamente de izquierda a derecha.
+6. En la parte superior derecha aparece el nombre del efecto seleccionado.
+
+###### Identificación de efectos
+
+| Color | Nombre en pantalla |
+|---|---|
+| Rojo | Neutro |
+| Verde | Ascenso |
+| Morado | Rebote |
+| Azul | Tono |
+| Amarillo | Pulsación |
+| Celeste | Triturador |
+| Naranjo | Roboto |
+| Blanco | Velocidad |
+
+7. Al confirmar una modificación, el texto inferior derecho aparece **GUARDADO**
+8. El procedimiento puede repetirse con otros efectos.
+9. Cada nuevo efecto actualiza el color de los círculos y el nombre mostrado en pantalla.
+
+##### Guardado del audio: representar visualmente el almacenamiento del nuevo audio.
+
+1. Al finalizar la edición, comienza el proceso de guardado.
+2. La pantalla recupera la composición inicial de tres líneas horizontales.
+3. Durante este proceso, la gráfica permanece congelada.
+4. Los círculos alternan entre los colores de los efectos utilizados durante la edición.
+5. Al finalizar el guardado, la pantalla vuelve al estado **NEUTRO**.
+6. Se incorpora un nuevo círculo a la representación de los audios acumulados.
+7. El contador aumenta en una unidad.
+
+   Ejemplo: `10/60 → 11/60`.
+
+8. Las tres líneas retoman su desplazamiento continuo de derecha a izquierda.
+
+##### Secuencia general de funcionamiento
+
+```text
+ENCENDIDO
+    |
+    v
+PRESENTACIÓN DEL PROYECTO
+    |
+    v
+ANIMACIÓN INICIAL
+    |
+    v
+NEUTRO / PREPRODUCCIÓN
+    |
+    v
+GRABACIÓN
+    |
+    v
+EDICIÓN
+    |
+    v
+GUARDADO
+    |
+    v
+NEUTRO / PREPRODUCCIÓN
+    |
+    v
+NUEVO AUDIO INCORPORADO
+```
+
+La secuencia se repite cada vez que se graba y guarda un nuevo audio.
+Se genera una transición de desvanecer entre cada uno de los momentos.
+
+##### Elementos visuales de la interfaz
+
+| Elemento | Función |
+|---|---|
+| Fondo negro | Fondo general de la interfaz |
+| Círculos | Representación visual de los audios |
+| Tamaño de círculos | Representación de la duración |
+| Color de círculos | Identificación de los efectos |
+| Tres líneas | Representación de los canales |
+| Movimiento horizontal | Animación continua de reproducción |
+| Esfera de puntos | Representación de la grabación |
+| Contador X/60 | Cantidad de audios acumulados |
+| Texto superior derecho | Tiempo o nombre del efecto |
+| Texto inferior derecho | Estado actual del instrumento |
+
 
 ![](./imagenes/pantalla.png)
 
