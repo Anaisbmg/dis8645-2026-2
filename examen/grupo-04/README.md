@@ -44,8 +44,7 @@ Es por esto que como grupo nos limitamos al uso de una sola pantalla la cual ent
 
 Esto nos llevó a reflexionar sobre las obras de Christine Sun Kim y como ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces ¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas? Es por eso que nació este juego, con el fin de llevar al humano a entender cuando se limita un sentido. 
 
-Con respecto al audio, 
-
+Con respecto al audio, Con respecto al audio, será paneo estéreo que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción estéreo.
 
 ---
 
