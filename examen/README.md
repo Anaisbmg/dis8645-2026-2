@@ -70,9 +70,9 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ? | ? |
 | usa luces o pantallas | ? | ✅ | ❌ | ✅ | ✅ | ? | ? | ? |
 | usa motores u otros actuadores | ❌ | ❌ | ❌ | ❌ | ❌ | ? | ? | ? |
-| cantidad de parlantes | ? | ? | 1 | 1 | 1 | ? | ? | ? |
+| cantidad de parlantes | ? | 1 | 1 | 1 | 1 | ? | ? | ? |
 | placa usada | ? | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | ? | ? |
 | usa conexión inalámbrica (wifi, bluetooth) | ? | ❌ | ❌ | ❌ | ❌ | ? | ? | ? |
-| alimentación (batería, usb, red eléctrica) | ? | ✅ | ? | usb | usb | ? | ? | ? |
+| alimentación (batería, usb, red eléctrica) | ? | bateria externa | ? | usb | usb | ? | ? | ? |
 | formato (objeto, instrumento, instalación, wearable) | ? | Instalación | objeto/experiencia | objeto/juego | instalación | ? | ? | ? |
 | pensado para una o varias personas | ? | Dos | 1 | 1 | 1 | ? | ? | ? |
