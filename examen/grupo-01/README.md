@@ -276,7 +276,7 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 8. **Finalización:** al terminar de editar el audio y este se haya guardado a la mezcla, el led volverá al **estado inicial** que muestra la disponibilidad de grabar nuevamente o reproducir la mezcla.
 
-9. **Modo reproducción:** presionado el botón para reproducir la mezcla de audios, el led asociado se mantendrá prendido y estático en azul hasta que la reproducción sea detenida.
+9. **Modo reproducción:** presionado el botón para reproducir la mezcla de audios, el led asociado se mantendrá prendido y estático en azul mientras que el otro led se queda apagado, hasta que la reproducción sea detenida.
 
 <br>
 
