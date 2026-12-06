@@ -260,7 +260,7 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
    
 #### Luces 
 
-1. **Distribución:** el dispositivo cuenta con 2 luces dispuestas sobre dos botones. Cada luz corresponde a uno de los nueve efectos disponibles y está asociada a un botón.
+1. **Distribución:** el dispositivo cuenta con 2 LEDS dispuestos sobre los dos botones principales. Uno de estos indica el estado de reproducción y el otro indica primero la fase de grabación y luego la representación en color de los efectos.
 
 2. **Estado inicial:** al encender el dispositivo ambos leds se encenderán en verde y parpadean lentamente una sola vez, mientras la pantalla va iniciando y mostrando el nombre del proyecto.
 
@@ -276,7 +276,7 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 8. **Finalización:** al terminar de editar el audio y este se haya guardado a la mezcla, el led volverá al **estado inicial** que muestra la disponibilidad de grabar nuevamente o reproducir la mezcla.
 
-![](./imagenes/luces.png)
+9. **Modo reproducción:** presionado el botón para reproducir la mezcla de audios, el led asociado se mantendrá prendido y estático en verde hasta que la reproducción sea detenida.
 
 <br>
 
