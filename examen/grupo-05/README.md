@@ -28,6 +28,8 @@ El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 
 
 **Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
 
+| LED de 5 mm: LEDs blancas para los recorridos, más dos LEDs verdes para sensores | 6 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/led-alto-brillo-5mm-colores/) |
+
 ## Paso a paso
 
 1. **Encender.** Al mover el switch a ON, la Raspberry Pi Pico 2 W prepara los dos sensores MPR121 y el DFPlayer Mini. El audio queda detenido y los LEDs apagados.
@@ -114,15 +116,17 @@ Con esto, el proyecto busca responder: ¿cómo se habita y se experimenta el son
 
 ---
 
-# Proceso de desarrollo
+
 ## Registro sonoro
 
 Cada integrante grabó su recorrido casa-universidad en un medio de transporte distinto:
 
 1. Metro (Fran): Línea 1 y 5, Maipú - República
-2. Micro (Nico): 210 y E07, La Florida - República
+2. Micro (Nico): E03 y 210, La Florida - República
 3. Colectivo (Tomás): Cerro Navia - República
-4. Bicicleta (Santi): San Miguel - República
+4. Bicicleta (Santi): San Miguel - República.............
+
+**República** es el punto de llegada común de los cuatro recorridos y tiene una grabación propia.
 
 ## Criterios de grabación
 
@@ -137,6 +141,8 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 | Sonido 5 | Estación Central | sonido motor micro (ayuda) | se sube un pasajero | Los autos en la avenida |
 
 **Punto general, República** 
+
+## Retroalimentación para el usuario
 
 ## Simulación en Wokwi
 
@@ -158,6 +164,12 @@ Organiza el firmware en C++ con Pico SDK. Usa main.cpp como único punto de entr
 https://wokwi.com/projects/481200503805492225
 
 Este esquema, elaborado en KiCad, muestra cómo se conectan la Raspberry Pi Pico 2 W, los sensores táctiles, el módulo de audio, los LEDs y los controles de volumen y encendido del sampler.
+
+## Esquemático y prototipos 
+
+| Versiones | Prototipos |
+|-----------|------------|
+| [Esquemático v1](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/prototipov1/esquematicov1.jpeg) |             |
 
 ![KiCad proyecto](./imagenes/te-escucho-sonar-santiago-kicad.png)
 
@@ -185,8 +197,6 @@ Materiales utilizados:
 - Cobre
 - Acrílico
 - Madera
-
-## Clasificación de los sonidos
 
 ## Clasificación de los sonidos
 
@@ -220,96 +230,94 @@ Clasificación hecha por el grupo (ver la sección de justicia acústica). La pi
 
 ## Creación del mapa y los recorridos
 
-
 # Diagramas de flujo 
-
 ## Diagrama de flujo máquina 
 
 ```mermaid
 flowchart TD
-    A(["Alimentación USB<br/>(switch en ON)"]) --> B["Inicializar los dos MPR121,<br/>el DFPlayer Mini y los LEDs"]
-    B --> C["Audio detenido y LEDs apagados.<br/>Silencio"]
-    C --> D["Leer los dos MPR121 por I2C:<br/>¿qué electrodos están tocados?"]
-    D --> E["Leer la posición de la perilla<br/>de volumen"]
-    E --> F{"¿Hay algún punto tocado?"}
-    F -- No --> G["Detener el audio y apagar<br/>los LEDs. Silencio"]
-    G --> Z
-    F -- Sí --> H{"¿Hay más de un punto tocado?"}
-    H -- No --> I["Seleccionar ese punto"]
-    H -- Sí --> J["Seleccionar el último punto tocado<br/>(si se suelta, el más reciente<br/>que siga tocado)"]
-    I --> K["Obtener la pista del punto (1 a 21)"]
-    J --> K
-    K --> L{"¿El sonido es tranquilo<br/>o ruidoso?"}
-    L -- Tranquilo --> M["Ajustar el volumen del DFPlayer<br/>según la perilla"]
-    L -- "Ruidoso o República" --> N["Fijar el volumen del DFPlayer<br/>en un nivel constante (17/30)"]
-    M --> O{"¿Cambió el punto seleccionado?"}
-    N --> O
-    O -- Sí --> P["Reproducir la pista desde el inicio,<br/>en bucle"]
-    O -- No --> Q["Mantener la pista sonando en bucle"]
-    P --> R["Encender el LED del recorrido<br/>(los 4 si es República)"]
-    Q --> R
-    R --> Z
-    Z{"¿Sigue encendido?<br/>(switch: pendiente de implementar)"}
-    Z -- Sí --> D
-    Z -- No --> Y["Detener el audio y apagar los LEDs"]
-    Y --> FIN(["Fin"])
+    USB(["Conectar la alimentación USB"]) --> INIT["Inicializar la Pico 2 W, los dos MPR121, el DFPlayer Mini, la perilla y los LEDs"]
+    INIT --> ESPERA["Esperar a que el switch pase a ON"]
+    ESPERA --> BARRIDO["Iniciar barrido: Santiago → Tomás → Nicolás → Francisca"]
+    BARRIDO --> SWITCH{"¿El switch sigue en ON?"}
+
+    SWITCH -->|Sí| LEER["Leer los 21 puntos capacitivos y la perilla"]
+    LEER --> MODULOS["Actualizar el LED de confirmación de cada MPR121"]
+    MODULOS --> AVISO{"¿Hay multitoque o una falla activa?"}
+
+    AVISO -->|Sí| PARPADEO["Hacer parpadear rápido los cuatro LEDs de recorrido"]
+    AVISO -->|No| NORMAL["Completar el barrido o mostrar el estado del contacto"]
+    PARPADEO --> CONTACTO{"¿Hay exactamente un punto tocado?"}
+    NORMAL --> CONTACTO
+
+    CONTACTO -->|No| SILENCIO["Detener el audio si estaba sonando y borrar la pista activa"]
+    SILENCIO --> SWITCH
+    CONTACTO -->|Sí| PISTA["Identificar la pista del punto tocado"]
+    PISTA --> VOLUMEN{"¿La pista tiene volumen fijo?"}
+    VOLUMEN -->|Sí| FIJO["Usar volumen 30/30"]
+    VOLUMEN -->|No| PERILLA["Usar el nivel de la perilla"]
+    FIJO --> CAMBIO{"¿Cambió el punto o se vuelve del silencio?"}
+    PERILLA --> CAMBIO
+    CAMBIO -->|Sí| REPRODUCIR["Reproducir la pista desde el inicio en bucle"]
+    CAMBIO -->|No| MANTENER["Mantener la pista en bucle"]
+    REPRODUCIR --> SWITCH
+    MANTENER --> SWITCH
+
+    SWITCH -->|No| APAGAR["Detener el audio, apagar todos los LEDs y borrar la pista activa"]
+    APAGAR --> ESPERA
 
     classDef inicio fill:#a7f3d0,stroke:#047857,color:#000
-    classDef proceso fill:#bfdbfe,stroke:#1d4ed8,color:#000
     classDef decision fill:#fde68a,stroke:#b45309,color:#000
     classDef audio fill:#e9d5ff,stroke:#7e22ce,color:#000
-    classDef perilla fill:#fed7aa,stroke:#c2410c,color:#000
-    classDef fin fill:#e5e7eb,stroke:#374151,color:#000
+    classDef aviso fill:#fecaca,stroke:#b91c1c,color:#000
 
-    class A inicio
-    class B,C,D,G,I,J,K,R,Y proceso
-    class F,H,L,O,Z decision
-    class P,Q audio
-    class E,M,N perilla
-    class FIN fin
+    class USB inicio
+    class SWITCH,AVISO,CONTACTO,VOLUMEN,CAMBIO decision
+    class SILENCIO,REPRODUCIR,MANTENER audio
+    class PARPADEO aviso
 ```
 
 ## Diagrama de la experiencia de usuario
 
 ```mermaid
 flowchart TD
-    A(["La persona se acerca al sampler"]) --> B["Ve el mapa de Santiago hecho de cobre:<br/>4 líneas, el punto República y una perilla"]
-    B --> C["El instrumento está en silencio"]
-    C --> D["Elige una línea: Metro, Micro, Colectivo<br/>o Bicicleta, o el punto República"]
-    D --> E["Toca un punto de cobre con el dedo"]
-    E --> F["El sensor detecta el toque: suena el sonido<br/>del tramo en bucle y se enciende el LED"]
-    F --> G{"¿El sonido es tranquilo<br/>o ruidoso?"}
-    G -- Tranquilo --> H["Gira la perilla y<br/>el volumen cambia"]
-    G -- Ruidoso --> I["Gira la perilla pero el<br/>volumen no cambia"]
-    I --> I2["Entiende la regla: quien viaja no puede<br/>bajar el ruido de la ciudad"]
-    H --> J{"¿Sigue en contacto?"}
-    I2 --> J
-    J -- Sí --> K{"¿Toca otro punto a la vez?"}
-    K -- "No: el sonido continúa" --> J
-    K -- Sí --> L["Suena el último punto que tocó.<br/>Al soltarlo, vuelve el anterior que siga tocado"]
-    L --> J
-    J -- No --> M["Suelta el cobre: vuelve el silencio<br/>y se apagan los LEDs"]
-    M --> N{"¿Qué hace después?"}
-    N -- "Avanza por el trayecto" --> E
-    N -- "Cambia de línea o va a República" --> D
-    N -- "Termina" --> O["Deja de tocar el mapa"]
-    O --> P(["Fin"])
+    INICIO(["La persona se acerca al sampler"]) --> ON["Mueve el switch a ON"]
+    ON --> BARRIDO["Ve el barrido: Santiago → Tomás → Nicolás → Francisca"]
+    BARRIDO --> EXPLORAR["Explora los cuatro recorridos de cobre y el punto República"]
+    EXPLORAR --> CONTACTO{"¿Cuántos puntos toca?"}
+
+    CONTACTO -->|Ninguno| REPOSO["El sampler queda en silencio y los LEDs de recorrido se apagan"]
+    CONTACTO -->|Uno| SONIDO["Escucha la pista en bucle mientras mantiene el contacto"]
+    CONTACTO -->|Dos o más| MULTIPLE["El audio se corta y los cuatro LEDs parpadean rápido"]
+
+    SONIDO --> REPUBLICA{"¿Tocó República?"}
+    REPUBLICA -->|Sí| CUATRO["Ve encenderse los cuatro LEDs de recorrido"]
+    REPUBLICA -->|No| UNO["Ve encenderse el LED del recorrido elegido"]
+
+    CUATRO --> SIGUIENTE{"¿Qué hace después?"}
+    UNO --> SIGUIENTE
+    REPOSO --> SIGUIENTE
+    MULTIPLE --> SIGUIENTE
+    EXPLORAR -.->|Si ocurre una falla| FALLA["Ve parpadear rápido los cuatro LEDs de recorrido"]
+    FALLA --> SIGUIENTE
+
+    SIGUIENTE -->|Cambia o suelta el contacto| CONTACTO
+    SIGUIENTE -->|Gira la perilla mientras suena una pista| VOLUMEN{"¿La pista tiene volumen fijo?"}
+    VOLUMEN -->|Sí| FIJO["El volumen se mantiene"]
+    VOLUMEN -->|No| AJUSTE["El volumen cambia con la perilla"]
+    FIJO --> SIGUIENTE
+    AJUSTE --> SIGUIENTE
+    SIGUIENTE -->|Termina| OFF["Mueve el switch a OFF"]
+    OFF --> FIN(["Se detiene el audio y se apagan las luces"])
 
     classDef inicio fill:#a7f3d0,stroke:#047857,color:#000
-    classDef accion fill:#bfdbfe,stroke:#1d4ed8,color:#000
     classDef decision fill:#fde68a,stroke:#b45309,color:#000
-    classDef sonido fill:#e9d5ff,stroke:#7e22ce,color:#000
-    classDef perilla fill:#fed7aa,stroke:#c2410c,color:#000
-    classDef idea fill:#fbcfe8,stroke:#be185d,color:#000
-    classDef fin fill:#e5e7eb,stroke:#374151,color:#000
+    classDef audio fill:#e9d5ff,stroke:#7e22ce,color:#000
+    classDef aviso fill:#fecaca,stroke:#b91c1c,color:#000
 
-    class A inicio
-    class B,D,E,M,O accion
-    class G,J,K,N decision
-    class C,F,L sonido
-    class H,I perilla
-    class I2 idea
-    class P fin
+    class INICIO,FIN inicio
+    class CONTACTO,REPUBLICA,SIGUIENTE,VOLUMEN decision
+    class SONIDO,REPOSO audio
+    class MULTIPLE,FALLA aviso
 ```
 ---
 
@@ -474,54 +482,76 @@ Entrégame el código completo de cada archivo, incluido `CMakeLists.txt` con to
 - Cuando se mantienen varios puntos presionados, suena el último que se tocó. Al soltarlo, vuelve a sonar el contacto más reciente que siga presionado. Al soltar todos los puntos, el audio se detiene.
 - El potenciómetro regula el volumen de la mayoría de las pistas. Definimos un volumen fijo de 17/30 para los puntos 4, 5, 10, 11, 14, 15, 19 y 21. El punto 21, República, corresponde al punto común y enciende los cuatro LED de recorrido.
 
+
 ## Pseudocódigo
 
 ```text
-AL MOVER EL INTERRUPTOR A ON [PENDIENTE DE IMPLEMENTAR]
-    Inicia el sampler. Por ahora, el equipo arranca al recibir alimentación.
+CONFIGURACIÓN DEL SAMPLER
+    La Raspberry Pi Pico 2 W lee el interruptor, los dos sensores
+    capacitivos MPR121 y la perilla de volumen.
+    El DFPlayer Mini reproduce por el parlante las 21 grabaciones
+    guardadas en la tarjeta microSD.
 
-AL ARRANCAR
-    La Raspberry Pi Pico 2 W prepara los dos sensores táctiles MPR121
-    y el reproductor DFPlayer Mini.
-    La tarjeta microSD contiene 21 grabaciones, una por punto:
-         1–5  Nicolás · Micro
-        6–10  Santiago Cifuentes Vélez · Bicicleta
-       11–15  Francisca Palma · Metro
-       16–20  Tomaz · Colectivo
-          21  República · Punto común
+    Cada punto de cobre tiene una pista asignada:
+        Puntos 1 a 5: Nicolás, Micro
+        Puntos 6 a 10: Santiago, Bicicleta
+        Puntos 11 a 15: Francisca, Metro
+        Puntos 16 a 20: Tomás, Colectivo
+        Punto 21: República, punto común a los cuatro recorridos
 
-    El audio queda detenido y los seis LEDs quedan apagados.
+AL MOVER EL INTERRUPTOR A ON
+    El sampler comienza en silencio.
+    Hace un barrido encendiendo los LED uno por uno:
+        Santiago → Tomás → Nicolás → Francisca
 
-MIENTRAS EL SAMPLER ESTÉ ENCENDIDO
-    Lee los dos MPR121 para identificar los puntos tocados.
-    Enciende el LED de cada módulo mientras detecte contacto en él.
+    Prepara los dos MPR121 y el DFPlayer Mini.
+    Comprueba que el DFPlayer detecte la tarjeta microSD.
+
+    SI EL SISTEMA ESTÁ LISTO
+        Apaga los LED y espera el primer contacto.
+
+    SI HAY UN ERROR DE FUNCIONAMIENTO
+        Mantiene el silencio y hace parpadear rápido los cuatro LED.
+        Mantiene el aviso mientras persista el error y el switch esté en ON.
+
+MIENTRAS EL INTERRUPTOR ESTÉ EN ON Y EL SISTEMA ESTÉ LISTO
+    Lee todas las entradas capacitivas de ambos MPR121.
+    Identifica cuántos puntos están tocados en todo el mapa.
+    Lee la posición de la perilla.
 
     SI NO HAY NINGÚN PUNTO TOCADO
-        Detiene el audio y apaga los cuatro LEDs de recorrido.
-
-    SI HAY UN SOLO PUNTO TOCADO
-        Selecciona ese punto.
+        Detiene el audio si estaba sonando.
+        Apaga los cuatro LED y borra el punto activo.
 
     SI HAY DOS O MÁS PUNTOS TOCADOS
-        Selecciona el último punto que se tocó y sigue presionado.
-        Si se suelta, selecciona el más reciente de los que siguen tocados.
+        Detiene el audio y borra el punto activo.
+        Hace parpadear rápido los cuatro LED
+        mientras se mantenga el contacto múltiple.
 
-    SI HAY UN PUNTO SELECCIONADO
-        Si acaba de cambiar el punto seleccionado, ajusta su volumen
-        y reproduce su grabación desde el inicio.
-        Mientras el punto siga seleccionado, repite su grabación en bucle.
+    SI HAY UN SOLO PUNTO TOCADO
+        Identifica el punto y selecciona su pista.
+        Enciende únicamente el LED del recorrido correspondiente.
+        Si el punto es República, enciende los cuatro LED.
 
-        Si el punto pertenece a un recorrido, enciende solo el LED de ese recorrido.
-        Si el punto es República, enciende los cuatro LEDs de recorrido.
+        Determina el volumen de la pista:
+            República se reproduce a 30 de 30.
+            Los puntos 4, 5, 10, 11, 14, 15 y 19 se reproducen a 30 de 30.
+            En los demás puntos, la perilla regula el volumen.
 
-        Los puntos 4, 5, 10, 11, 14, 15 y 19 tienen volumen fijo.
-        República tiene volumen fijo en 17/30.
-        En los demás puntos, la perilla ajusta el volumen durante la reproducción.
+        SI EL PUNTO CAMBIÓ O EL AUDIO ESTABA DETENIDO
+            Aplica el volumen y reproduce la pista desde el inicio en bucle.
+            Guarda el punto como activo.
 
-AL MOVER EL INTERRUPTOR A OFF [PENDIENTE DE IMPLEMENTAR]
-    Se detiene la reproducción y se apagan los seis LEDs.
+        SI SIGUE TOCADO EL MISMO PUNTO
+            Mantiene la pista en bucle.
+            Si la pista tiene volumen ajustable, actualiza el volumen
+            cuando se gira la perilla.
+
+AL MOVER EL INTERRUPTOR A OFF
+    Detiene el audio y el parpadeo, si estaban activos.
+    Apaga los cuatro LED y borra el punto activo.
+    Queda a la espera de que el interruptor vuelva a ON.
 ```
-
 # 3 aprendizajes importantes y cómo se aplican a su vida post taller
 ---
 
@@ -530,6 +560,7 @@ AL MOVER EL INTERRUPTOR A OFF [PENDIENTE DE IMPLEMENTAR]
 - Uno de los sensores capacitivos MPR121 no estaba funcionando; se puso un LED para diagnosticar. No se encontró otra solución más que cambiarla por otro sensor; nuestra hipótesis es que cuando se soldó, parte del calor del estaño y cautín hayan causado un desperfecto.
 
 ---
+
 
 ## Versiones descartadas
 
