@@ -62,6 +62,16 @@ Desde este punto, 9dB funciona como una cápsula temporal que es capaz de conser
 
 La nostalgia del significado que este adquiere cuando es escuchado nuevamente desde otro momento o contexto.
 
+### Referencias conceptuales y formales
+
+Para el desarrollo de 9dB, rescatamos dos referentes principales que se relacionan con nuestra propuesta desde distintas perspectivas y que nos permiten fundamentar tanto las decisiones conceptuales como formales del proyecto. Ambos abordan el sonido cotidiano como un elemento capaz de representar la identidad y la memoria de una comunidad, aportando distintas aproximaciones a la recopilación, conservación y reproducción de registros sonoros.
+
+En primer lugar, encontramos en Looper Trouper (2020) y Conducting Memories (2013), de anGie seah, una relación directa con nuestra propuesta, tanto en su dimensión conceptual como en su materialización. Nos interesa cómo la artista recupera sonidos cotidianos de una comunidad y los traslada a un dispositivo físico que permite reproducirlos y experimentarlos fuera de su contexto original. De este referente rescatamos principalmente la utilización de botones como medio de interacción y la posibilidad de convertir un archivo de sonidos cotidianos en una experiencia tangible. Esto se aplica en 9dB a través de una interfaz que permite activar distintos registros de la vida universitaria, incorporando además la posibilidad de transformar sus características sonoras mediante un potenciómetro.
+![imagen](imagenes/looper-trouper.png)
+
+Por otra parte, encontramos en University of Washington Soundscape (2025), de Leo Freedman, una aproximación al paisaje sonoro como una forma de construir y representar la identidad universitaria. Nos interesa cómo el proyecto reúne sonidos asociados a distintos lugares, actividades e interacciones que forman parte de la experiencia cotidiana de sus estudiantes. De este referente rescatamos la importancia de reconocer el entorno sonoro como una dimensión representativa de la vida universitaria, entendiendo que los espacios también se construyen a partir de aquello que se escucha en ellos. En 9dB aplicamos esta perspectiva mediante la recopilación de sonidos propios de nuestra experiencia en la Escuela de Diseño de la UDP. A diferencia de este referente, que reúne sus registros en una composición sonora continua, nuestra propuesta los organiza en fragmentos independientes que pueden ser seleccionados y explorados por cada usuario.
+![imagen](imagenes/soundscape.png)
+
 ### Interfaz
 
 El dispositivo presenta una interfaz física que permite acceder a diferentes registros sonoros mediante acciones manuales.
@@ -199,9 +209,10 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 |Condensador (470 16v) |1|$500|<https://www.mechatronicstore.cl/condensador-capacitorio-de-electrolitico-por-unidad-varios-valores/?attribute_opciones=470uf+16V>|
 
 ## Carcasa
+La carcasa de 9dB fue modelada mediante Rhino, con la ayuda de Tencent, y posteriormente fabricada mediante impresión 3D. Para su diseño, tomamos como referente el parlante radio vintage NEX (modelo RPVINT), principalmente por su forma compacta, sus bordes redondeados y la manera en que integra sus componentes en un solo cuerpo. A partir de este referente, buscamos crear un dispositivo fácil de transportar, comprender y utilizar, manteniendo una apariencia reconocible de radio y una interacción sencilla mediante tres botones superiores para seleccionar los registros  sonoros y una perilla frontal para regular el volumen.
 
-[PENDIENTE]
-
+Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales, alejándonos un poco de los diseños tecnológicos actuales. Esto también se relaciona con los sonidos que recopilamos para 9dB, ya que no son registros completamente limpios o intervenidos, sino que conservan sus ruidos, texturas e imperfecciones propias. De esta manera, buscamos que la forma del dispositivo acompañara la idea de conservar los sonidos tal como son, manteniendo sus características y aquello que los hace parte de la vida cotidiana universitaria.
+![imagen](imagenes/carcasa.png)
 ## Proceso físico
 
 **Martes 01**
