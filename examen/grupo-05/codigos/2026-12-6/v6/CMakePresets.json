@@ -1,0 +1,21 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "pico2-w-windows",
+            "displayName": "Raspberry Pi Pico 2 W",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_MAKE_PROGRAM": "$penv{USERPROFILE}/.pico-sdk/ninja/v1.13.2/ninja.exe"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "pico2-w-windows",
+            "configurePreset": "pico2-w-windows"
+        }
+    ]
+}
