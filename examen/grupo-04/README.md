@@ -172,9 +172,7 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 
 Nos referenciamos en consolas antiguas porque están más simplificados para el usuario. No son tan complejas de entender como las actuales, ya que sus botones eran específicos y no requerían combinaciones complejas.
 
-![visualización de la carcasa en rhino](./imagenes/visualizacion1-carcasa.jpeg)
 
-![visualización renderizada con ia de la carcasa](./imagenes/visualizacion2-carcasa.jpeg)
 
 ---
 
