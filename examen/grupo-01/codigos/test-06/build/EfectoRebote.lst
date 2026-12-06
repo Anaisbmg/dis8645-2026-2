@@ -1,0 +1,497 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoRebote.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN12EfectoRebote12SigueSonandoEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN12EfectoRebote12SigueSonandoEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN12EfectoRebote12SigueSonandoEv:
+  26              	.LVL0:
+  27              	.LFB3743:
+  28              		.file 1 "efectos/EfectoRebote.cpp"
+   1:efectos/EfectoRebote.cpp **** #include "EfectoRebote.h"
+   2:efectos/EfectoRebote.cpp **** 
+   3:efectos/EfectoRebote.cpp **** EfectoRebote::EfectoRebote(daisysp::ReverbSc* memoriaReverb)
+   4:efectos/EfectoRebote.cpp **** : Efecto("Rebote"), reverb(memoriaReverb)
+   5:efectos/EfectoRebote.cpp **** {
+   6:efectos/EfectoRebote.cpp **** }
+   7:efectos/EfectoRebote.cpp **** 
+   8:efectos/EfectoRebote.cpp **** void EfectoRebote::Preparar()
+   9:efectos/EfectoRebote.cpp **** {
+  10:efectos/EfectoRebote.cpp ****     reverb->Init(sampleRate);
+  11:efectos/EfectoRebote.cpp ****     // se cortan los agudos de los rebotes porque en un lugar real las
+  12:efectos/EfectoRebote.cpp ****     // paredes absorben mas los agudos que los graves
+  13:efectos/EfectoRebote.cpp ****     reverb->SetLpFreq(10000.0f);
+  14:efectos/EfectoRebote.cpp **** }
+  15:efectos/EfectoRebote.cpp **** 
+  16:efectos/EfectoRebote.cpp **** void EfectoRebote::Actualizar()
+  17:efectos/EfectoRebote.cpp **** {
+  18:efectos/EfectoRebote.cpp ****     // bajo 0,30 casi no se escucha y sobre 0,97 la cola no termina nunca
+  19:efectos/EfectoRebote.cpp ****     reverb->SetFeedback(MapaLineal(parametro1, 0.30f, 0.97f));
+  20:efectos/EfectoRebote.cpp **** }
+  21:efectos/EfectoRebote.cpp **** 
+  22:efectos/EfectoRebote.cpp **** float EfectoRebote::Modificar(float muestra)
+  23:efectos/EfectoRebote.cpp **** {
+  24:efectos/EfectoRebote.cpp ****     // la reverb es estereo, pero el dispositivo trabaja en mono: se usa
+  25:efectos/EfectoRebote.cpp ****     // solo el lado izquierdo
+  26:efectos/EfectoRebote.cpp ****     float izquierda, derecha;
+  27:efectos/EfectoRebote.cpp ****     reverb->Process(muestra, muestra, &izquierda, &derecha);
+  28:efectos/EfectoRebote.cpp ****     return MezclaSecoMojado(muestra, izquierda, parametro2);
+  29:efectos/EfectoRebote.cpp **** }
+  30:efectos/EfectoRebote.cpp **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 2
+
+
+  31:efectos/EfectoRebote.cpp **** bool EfectoRebote::SigueSonando()
+  32:efectos/EfectoRebote.cpp **** {
+  29              		.loc 1 32 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  33:efectos/EfectoRebote.cpp ****     // los rebotes siguen sonando despues de que el audio termina
+  34:efectos/EfectoRebote.cpp ****     return true;
+  34              		.loc 1 34 5 view .LVU1
+  35:efectos/EfectoRebote.cpp **** }
+  35              		.loc 1 35 1 is_stmt 0 view .LVU2
+  36 0000 0120     		movs	r0, #1
+  37              	.LVL1:
+  38              		.loc 1 35 1 view .LVU3
+  39 0002 7047     		bx	lr
+  40              		.cfi_endproc
+  41              	.LFE3743:
+  43              		.section	.text._ZN12EfectoRebote8PrepararEv,"ax",%progbits
+  44              		.align	1
+  45              		.global	_ZN12EfectoRebote8PrepararEv
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  49              		.fpu fpv5-d16
+  51              	_ZN12EfectoRebote8PrepararEv:
+  52              	.LVL2:
+  53              	.LFB3740:
+   9:efectos/EfectoRebote.cpp ****     reverb->Init(sampleRate);
+  54              		.loc 1 9 1 is_stmt 1 view -0
+  55              		.cfi_startproc
+  56              		@ args = 0, pretend = 0, frame = 0
+  57              		@ frame_needed = 0, uses_anonymous_args = 0
+  10:efectos/EfectoRebote.cpp ****     // se cortan los agudos de los rebotes porque en un lugar real las
+  58              		.loc 1 10 5 view .LVU5
+   9:efectos/EfectoRebote.cpp ****     reverb->Init(sampleRate);
+  59              		.loc 1 9 1 is_stmt 0 view .LVU6
+  60 0000 10B5     		push	{r4, lr}
+  61              		.cfi_def_cfa_offset 8
+  62              		.cfi_offset 4, -8
+  63              		.cfi_offset 14, -4
+   9:efectos/EfectoRebote.cpp ****     reverb->Init(sampleRate);
+  64              		.loc 1 9 1 view .LVU7
+  65 0002 0446     		mov	r4, r0
+  10:efectos/EfectoRebote.cpp ****     // se cortan los agudos de los rebotes porque en un lugar real las
+  66              		.loc 1 10 17 view .LVU8
+  67 0004 90ED040A 		vldr.32	s0, [r0, #16]
+  68 0008 806A     		ldr	r0, [r0, #40]
+  69              	.LVL3:
+  10:efectos/EfectoRebote.cpp ****     // se cortan los agudos de los rebotes porque en un lugar real las
+  70              		.loc 1 10 17 view .LVU9
+  71 000a FFF7FEFF 		bl	_ZN7daisysp8ReverbSc4InitEf
+  72              	.LVL4:
+  13:efectos/EfectoRebote.cpp **** }
+  73              		.loc 1 13 5 is_stmt 1 view .LVU10
+  74              	.LBB6:
+  75              	.LBI6:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 3
+
+
+  76              		.file 2 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects/reverbsc.h
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** Copyright (c) 2023 Electrosmith, Corp, Sean Costello, Istvan Varga, Paul Batchelor
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** Use of this source code is governed by the LGPL V2.1
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** https://opensource.org/license/lgpl-2-1/
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #ifndef DSYSP_REVERBSC_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #define DSYSP_REVERBSC_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #define DSY_REVERBSC_MAX_SIZE 98936
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** namespace daisysp
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /**Delay line for internal reverb use
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** */
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** typedef struct
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    write_pos;         /**< write position */
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    buffer_size;       /**< buffer size */
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos;          /**< read position */
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos_frac;     /**< fractional component of read pos */
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos_frac_inc; /**< increment for fractional */
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    dummy;             /**<  dummy var */
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    seed_val;          /**< randseed */
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    rand_line_cnt;     /**< number of random lines */
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     float  filter_state;      /**< state of filter */
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     float *buf;               /**< buffer ptr */
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** } ReverbScDl;
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /** Stereo Reverb */
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** class ReverbSc
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****   public:
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ReverbSc() {}
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ~ReverbSc() {}
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** Initializes the reverb module, and sets the sample_rate at which the Process function will 
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****         Returns 0 if all good, or 1 if it runs out of delay times exceed maximum allowed.
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     */
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int Init(float sample_rate);
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** Process the input through the reverb, and updates values of out1, and out2 with the new pro
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     */
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int Process(const float &in1, const float &in2, float *out1, float *out2);
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the reverb time. reverb tail becomes infinite when set to 1.0
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****         \param fb - sets reverb time. range: 0.0 to 1.0
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     */
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     inline void SetFeedback(const float &fb) { feedback_ = fb; }
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the internal dampening filter's cutoff frequency.
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****         \param freq - low pass frequency. range: 0.0 to sample_rate / 2
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     */
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     inline void SetLpFreq(const float &freq) { lpfreq_ = freq; }
+  77              		.loc 2 55 17 view .LVU11
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 4
+
+
+  78              	.LBB7:
+  79              		.loc 2 55 48 view .LVU12
+  80              		.loc 2 55 56 is_stmt 0 view .LVU13
+  81 000e A36A     		ldr	r3, [r4, #40]
+  82 0010 014A     		ldr	r2, .L3
+  83 0012 5A60     		str	r2, [r3, #4]	@ float
+  84              	.LVL5:
+  85              		.loc 2 55 56 view .LVU14
+  86              	.LBE7:
+  87              	.LBE6:
+  14:efectos/EfectoRebote.cpp **** 
+  88              		.loc 1 14 1 view .LVU15
+  89 0014 10BD     		pop	{r4, pc}
+  90              	.LVL6:
+  91              	.L4:
+  14:efectos/EfectoRebote.cpp **** 
+  92              		.loc 1 14 1 view .LVU16
+  93 0016 00BF     		.align	2
+  94              	.L3:
+  95 0018 00401C46 		.word	1176256512
+  96              		.cfi_endproc
+  97              	.LFE3740:
+  99              		.section	.text._ZN12EfectoRebote10ActualizarEv,"ax",%progbits
+ 100              		.align	1
+ 101              		.global	_ZN12EfectoRebote10ActualizarEv
+ 102              		.syntax unified
+ 103              		.thumb
+ 104              		.thumb_func
+ 105              		.fpu fpv5-d16
+ 107              	_ZN12EfectoRebote10ActualizarEv:
+ 108              	.LVL7:
+ 109              	.LFB3741:
+  17:efectos/EfectoRebote.cpp ****     // bajo 0,30 casi no se escucha y sobre 0,97 la cola no termina nunca
+ 110              		.loc 1 17 1 is_stmt 1 view -0
+ 111              		.cfi_startproc
+ 112              		@ args = 0, pretend = 0, frame = 0
+ 113              		@ frame_needed = 0, uses_anonymous_args = 0
+  19:efectos/EfectoRebote.cpp **** }
+ 114              		.loc 1 19 5 view .LVU18
+  17:efectos/EfectoRebote.cpp ****     // bajo 0,30 casi no se escucha y sobre 0,97 la cola no termina nunca
+ 115              		.loc 1 17 1 is_stmt 0 view .LVU19
+ 116 0000 10B5     		push	{r4, lr}
+ 117              		.cfi_def_cfa_offset 8
+ 118              		.cfi_offset 4, -8
+ 119              		.cfi_offset 14, -4
+  19:efectos/EfectoRebote.cpp **** }
+ 120              		.loc 1 19 5 view .LVU20
+ 121 0002 846A     		ldr	r4, [r0, #40]
+  19:efectos/EfectoRebote.cpp **** }
+ 122              		.loc 1 19 35 view .LVU21
+ 123 0004 9FED051A 		vldr.32	s2, .L6
+ 124 0008 DFED050A 		vldr.32	s1, .L6+4
+ 125 000c 90ED020A 		vldr.32	s0, [r0, #8]
+ 126 0010 FFF7FEFF 		bl	_Z10MapaLinealfff
+ 127              	.LVL8:
+ 128              	.LBB8:
+ 129              	.LBI8:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 5
+
+
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the internal dampening filter's cutoff frequency.
+ 130              		.loc 2 51 17 is_stmt 1 view .LVU22
+ 131              	.LBB9:
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the internal dampening filter's cutoff frequency.
+ 132              		.loc 2 51 48 view .LVU23
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the internal dampening filter's cutoff frequency.
+ 133              		.loc 2 51 58 is_stmt 0 view .LVU24
+ 134 0014 84ED000A 		vstr.32	s0, [r4]
+ 135              	.LVL9:
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     /** controls the internal dampening filter's cutoff frequency.
+ 136              		.loc 2 51 58 view .LVU25
+ 137              	.LBE9:
+ 138              	.LBE8:
+  20:efectos/EfectoRebote.cpp **** 
+ 139              		.loc 1 20 1 view .LVU26
+ 140 0018 10BD     		pop	{r4, pc}
+ 141              	.L7:
+ 142 001a 00BF     		.align	2
+ 143              	.L6:
+ 144 001c EC51783F 		.word	1064849900
+ 145 0020 9A99993E 		.word	1050253722
+ 146              		.cfi_endproc
+ 147              	.LFE3741:
+ 149              		.section	.text._ZN12EfectoRebote9ModificarEf,"ax",%progbits
+ 150              		.align	1
+ 151              		.global	_ZN12EfectoRebote9ModificarEf
+ 152              		.syntax unified
+ 153              		.thumb
+ 154              		.thumb_func
+ 155              		.fpu fpv5-d16
+ 157              	_ZN12EfectoRebote9ModificarEf:
+ 158              	.LVL10:
+ 159              	.LFB3742:
+  23:efectos/EfectoRebote.cpp ****     // la reverb es estereo, pero el dispositivo trabaja en mono: se usa
+ 160              		.loc 1 23 1 is_stmt 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ args = 0, pretend = 0, frame = 16
+ 163              		@ frame_needed = 0, uses_anonymous_args = 0
+  26:efectos/EfectoRebote.cpp ****     reverb->Process(muestra, muestra, &izquierda, &derecha);
+ 164              		.loc 1 26 5 view .LVU28
+  27:efectos/EfectoRebote.cpp ****     return MezclaSecoMojado(muestra, izquierda, parametro2);
+ 165              		.loc 1 27 5 view .LVU29
+  23:efectos/EfectoRebote.cpp ****     // la reverb es estereo, pero el dispositivo trabaja en mono: se usa
+ 166              		.loc 1 23 1 is_stmt 0 view .LVU30
+ 167 0000 10B5     		push	{r4, lr}
+ 168              		.cfi_def_cfa_offset 8
+ 169              		.cfi_offset 4, -8
+ 170              		.cfi_offset 14, -4
+ 171 0002 86B0     		sub	sp, sp, #24
+ 172              		.cfi_def_cfa_offset 32
+  23:efectos/EfectoRebote.cpp ****     // la reverb es estereo, pero el dispositivo trabaja en mono: se usa
+ 173              		.loc 1 23 1 view .LVU31
+ 174 0004 0446     		mov	r4, r0
+  27:efectos/EfectoRebote.cpp ****     return MezclaSecoMojado(muestra, izquierda, parametro2);
+ 175              		.loc 1 27 20 view .LVU32
+ 176 0006 03AA     		add	r2, sp, #12
+ 177 0008 05AB     		add	r3, sp, #20
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 6
+
+
+  23:efectos/EfectoRebote.cpp ****     // la reverb es estereo, pero el dispositivo trabaja en mono: se usa
+ 178              		.loc 1 23 1 view .LVU33
+ 179 000a 8DED030A 		vstr.32	s0, [sp, #12]
+  27:efectos/EfectoRebote.cpp ****     return MezclaSecoMojado(muestra, izquierda, parametro2);
+ 180              		.loc 1 27 20 view .LVU34
+ 181 000e 0093     		str	r3, [sp]
+ 182 0010 1146     		mov	r1, r2
+ 183 0012 04AB     		add	r3, sp, #16
+ 184 0014 806A     		ldr	r0, [r0, #40]
+ 185              	.LVL11:
+  27:efectos/EfectoRebote.cpp ****     return MezclaSecoMojado(muestra, izquierda, parametro2);
+ 186              		.loc 1 27 20 view .LVU35
+ 187 0016 FFF7FEFF 		bl	_ZN7daisysp8ReverbSc7ProcessERKfS2_PfS3_
+ 188              	.LVL12:
+  28:efectos/EfectoRebote.cpp **** }
+ 189              		.loc 1 28 5 is_stmt 1 view .LVU36
+  28:efectos/EfectoRebote.cpp **** }
+ 190              		.loc 1 28 28 is_stmt 0 view .LVU37
+ 191 001a 94ED031A 		vldr.32	s2, [r4, #12]
+ 192 001e DDED040A 		vldr.32	s1, [sp, #16]
+ 193 0022 9DED030A 		vldr.32	s0, [sp, #12]
+ 194 0026 FFF7FEFF 		bl	_Z16MezclaSecoMojadofff
+ 195              	.LVL13:
+  29:efectos/EfectoRebote.cpp **** 
+ 196              		.loc 1 29 1 view .LVU38
+ 197 002a 06B0     		add	sp, sp, #24
+ 198              		.cfi_def_cfa_offset 8
+ 199              		@ sp needed
+ 200 002c 10BD     		pop	{r4, pc}
+  29:efectos/EfectoRebote.cpp **** 
+ 201              		.loc 1 29 1 view .LVU39
+ 202              		.cfi_endproc
+ 203              	.LFE3742:
+ 205              		.section	.rodata._ZN12EfectoReboteC2EPN7daisysp8ReverbScE.str1.1,"aMS",%progbits,1
+ 206              	.LC0:
+ 207 0000 5265626F 		.ascii	"Rebote\000"
+ 207      746500
+ 208              		.section	.text._ZN12EfectoReboteC2EPN7daisysp8ReverbScE,"ax",%progbits
+ 209              		.align	1
+ 210              		.global	_ZN12EfectoReboteC2EPN7daisysp8ReverbScE
+ 211              		.syntax unified
+ 212              		.thumb
+ 213              		.thumb_func
+ 214              		.fpu fpv5-d16
+ 216              	_ZN12EfectoReboteC2EPN7daisysp8ReverbScE:
+ 217              	.LVL14:
+ 218              	.LFB3738:
+   3:efectos/EfectoRebote.cpp **** : Efecto("Rebote"), reverb(memoriaReverb)
+ 219              		.loc 1 3 1 is_stmt 1 view -0
+ 220              		.cfi_startproc
+ 221              		@ args = 0, pretend = 0, frame = 0
+ 222              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoRebote.cpp **** : Efecto("Rebote"), reverb(memoriaReverb)
+ 223              		.loc 1 3 1 is_stmt 0 view .LVU41
+ 224 0000 38B5     		push	{r3, r4, r5, lr}
+ 225              		.cfi_def_cfa_offset 16
+ 226              		.cfi_offset 3, -16
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 7
+
+
+ 227              		.cfi_offset 4, -12
+ 228              		.cfi_offset 5, -8
+ 229              		.cfi_offset 14, -4
+   3:efectos/EfectoRebote.cpp **** : Efecto("Rebote"), reverb(memoriaReverb)
+ 230              		.loc 1 3 1 view .LVU42
+ 231 0002 0D46     		mov	r5, r1
+ 232              	.LBB10:
+   4:efectos/EfectoRebote.cpp **** {
+ 233              		.loc 1 4 41 view .LVU43
+ 234 0004 0449     		ldr	r1, .L10
+ 235              	.LVL15:
+   4:efectos/EfectoRebote.cpp **** {
+ 236              		.loc 1 4 41 view .LVU44
+ 237              	.LBE10:
+   3:efectos/EfectoRebote.cpp **** : Efecto("Rebote"), reverb(memoriaReverb)
+ 238              		.loc 1 3 1 view .LVU45
+ 239 0006 0446     		mov	r4, r0
+ 240              	.LBB11:
+   4:efectos/EfectoRebote.cpp **** {
+ 241              		.loc 1 4 41 view .LVU46
+ 242 0008 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 243              	.LVL16:
+   4:efectos/EfectoRebote.cpp **** {
+ 244              		.loc 1 4 41 view .LVU47
+ 245 000c 034B     		ldr	r3, .L10+4
+ 246              	.LBE11:
+   6:efectos/EfectoRebote.cpp **** 
+ 247              		.loc 1 6 1 view .LVU48
+ 248 000e 2046     		mov	r0, r4
+ 249              	.LBB12:
+   4:efectos/EfectoRebote.cpp **** {
+ 250              		.loc 1 4 41 view .LVU49
+ 251 0010 A562     		str	r5, [r4, #40]
+ 252 0012 2360     		str	r3, [r4]
+ 253              	.LBE12:
+   6:efectos/EfectoRebote.cpp **** 
+ 254              		.loc 1 6 1 view .LVU50
+ 255 0014 38BD     		pop	{r3, r4, r5, pc}
+ 256              	.LVL17:
+ 257              	.L11:
+   6:efectos/EfectoRebote.cpp **** 
+ 258              		.loc 1 6 1 view .LVU51
+ 259 0016 00BF     		.align	2
+ 260              	.L10:
+ 261 0018 00000000 		.word	.LC0
+ 262 001c 08000000 		.word	.LANCHOR0+8
+ 263              		.cfi_endproc
+ 264              	.LFE3738:
+ 266              		.global	_ZN12EfectoReboteC1EPN7daisysp8ReverbScE
+ 267              		.thumb_set _ZN12EfectoReboteC1EPN7daisysp8ReverbScE,_ZN12EfectoReboteC2EPN7daisysp8ReverbScE
+ 268              		.global	_ZTV12EfectoRebote
+ 269              		.section	.rodata._ZTV12EfectoRebote,"a"
+ 270              		.align	2
+ 271              		.set	.LANCHOR0,. + 0
+ 274              	_ZTV12EfectoRebote:
+ 275 0000 00000000 		.word	0
+ 276 0004 00000000 		.word	0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 8
+
+
+ 277 0008 00000000 		.word	_ZN12EfectoRebote9ModificarEf
+ 278 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 279 0010 00000000 		.word	_ZN12EfectoRebote12SigueSonandoEv
+ 280 0014 00000000 		.word	_ZN12EfectoRebote8PrepararEv
+ 281 0018 00000000 		.word	_ZN12EfectoRebote10ActualizarEv
+ 282              		.text
+ 283              	.Letext0:
+ 284              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 285              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 286              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 287              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 288              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 289              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 290              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 291              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 292              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 293              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 294              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 295              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 296              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 297              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 298              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 299              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 300              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 301              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 302              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 303              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 304              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 305              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 306              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 307              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 308              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 309              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 310              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 311              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 312              		.file 31 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 313              		.file 32 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 314              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 315              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 316              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 317              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 318              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 319              		.file 38 "efectos/Efecto.h"
+ 320              		.file 39 "<built-in>"
+ 321              		.file 40 "efectos/EfectoRebote.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoRebote.cpp
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:17     .text._ZN12EfectoRebote12SigueSonandoEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:25     .text._ZN12EfectoRebote12SigueSonandoEv:00000000 _ZN12EfectoRebote12SigueSonandoEv
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:44     .text._ZN12EfectoRebote8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:51     .text._ZN12EfectoRebote8PrepararEv:00000000 _ZN12EfectoRebote8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:95     .text._ZN12EfectoRebote8PrepararEv:00000018 $d
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:100    .text._ZN12EfectoRebote10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:107    .text._ZN12EfectoRebote10ActualizarEv:00000000 _ZN12EfectoRebote10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:144    .text._ZN12EfectoRebote10ActualizarEv:0000001c $d
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:150    .text._ZN12EfectoRebote9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:157    .text._ZN12EfectoRebote9ModificarEf:00000000 _ZN12EfectoRebote9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:209    .text._ZN12EfectoReboteC2EPN7daisysp8ReverbScE:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:216    .text._ZN12EfectoReboteC2EPN7daisysp8ReverbScE:00000000 _ZN12EfectoReboteC2EPN7daisysp8ReverbScE
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:261    .text._ZN12EfectoReboteC2EPN7daisysp8ReverbScE:00000018 $d
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:216    .text._ZN12EfectoReboteC2EPN7daisysp8ReverbScE:00000000 _ZN12EfectoReboteC1EPN7daisysp8ReverbScE
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:274    .rodata._ZTV12EfectoRebote:00000000 _ZTV12EfectoRebote
+C:\Users\Hp\AppData\Local\Temp\ccJcitpn.s:270    .rodata._ZTV12EfectoRebote:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN7daisysp8ReverbSc4InitEf
+_Z10MapaLinealfff
+_ZN7daisysp8ReverbSc7ProcessERKfS2_PfS3_
+_Z16MezclaSecoMojadofff
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv

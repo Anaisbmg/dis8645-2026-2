@@ -1,0 +1,588 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoRoboto.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN12EfectoRoboto8PrepararEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN12EfectoRoboto8PrepararEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN12EfectoRoboto8PrepararEv:
+  26              	.LVL0:
+  27              	.LFB3740:
+  28              		.file 1 "efectos/EfectoRoboto.cpp"
+   1:efectos/EfectoRoboto.cpp **** #include "EfectoRoboto.h"
+   2:efectos/EfectoRoboto.cpp **** 
+   3:efectos/EfectoRoboto.cpp **** EfectoRoboto::EfectoRoboto() : Efecto("Roboto") {}
+   4:efectos/EfectoRoboto.cpp **** 
+   5:efectos/EfectoRoboto.cpp **** void EfectoRoboto::Preparar()
+   6:efectos/EfectoRoboto.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:efectos/EfectoRoboto.cpp ****     onda.Init(sampleRate);
+  33              		.loc 1 7 5 view .LVU1
+   6:efectos/EfectoRoboto.cpp ****     onda.Init(sampleRate);
+  34              		.loc 1 6 1 is_stmt 0 view .LVU2
+  35 0000 10B5     		push	{r4, lr}
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 4, -8
+  38              		.cfi_offset 14, -4
+  39 0002 2DED028B 		vpush.64	{d8}
+  40              		.cfi_def_cfa_offset 16
+  41              		.cfi_offset 80, -16
+  42              		.cfi_offset 81, -12
+  43              	.LBB15:
+  44              	.LBB16:
+  45              		.file 2 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis/oscillator.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** license that can be found in the LICENSE file or at
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 2
+
+
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifndef DSY_OSCILLATOR_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #define DSY_OSCILLATOR_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include <stdint.h>
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include "Utility/dsp.h"
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifdef __cplusplus
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** namespace daisysp
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /** Synthesis of several waveforms, including polyBLEP bandlimited waveforms.
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** class Oscillator
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****   public:
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     Oscillator() {}
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     ~Oscillator() {}
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Choices for output waveforms, POLYBLEP are appropriately labeled. Others are naive forms.
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     */
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     enum
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_SIN,
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_TRI,
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_SAW,
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_RAMP,
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_SQUARE,
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_POLYBLEP_TRI,
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_POLYBLEP_SAW,
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_POLYBLEP_SQUARE,
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         WAVE_LAST,
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     };
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Initializes the Oscillator
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         \param sample_rate - sample rate of the audio engine being run, and the frequency that the 
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         Defaults:
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         - freq_ = 100 Hz
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         - amp_ = 0.5
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         - waveform_ = sine wave.
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     */
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     void Init(float sample_rate)
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         sr_        = sample_rate;
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         sr_recip_  = 1.0f / sample_rate;
+  46              		.loc 2 53 27 view .LVU3
+  47 0006 B7EE008A 		vmov.f32	s16, #1.0e+0
+  48              	.LBE16:
+  49              	.LBE15:
+  50              		.loc 1 7 14 view .LVU4
+  51 000a D0ED047A 		vldr.32	s15, [r0, #16]
+  52              	.LVL1:
+  53              	.LBB20:
+  54              	.LBI15:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 3
+
+
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+  55              		.loc 2 50 10 is_stmt 1 view .LVU5
+  56              	.LBB17:
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         sr_recip_  = 1.0f / sample_rate;
+  57              		.loc 2 52 9 view .LVU6
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = 100.0f;
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         amp_       = 0.5f;
+  58              		.loc 2 55 20 is_stmt 0 view .LVU7
+  59 000e 4FF07C53 		mov	r3, #1056964608
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = 100.0f;
+  60              		.loc 2 54 20 view .LVU8
+  61 0012 9FED100A 		vldr.32	s0, .L2
+  62              	.LBE17:
+  63              	.LBE20:
+   6:efectos/EfectoRoboto.cpp ****     onda.Init(sampleRate);
+  64              		.loc 1 6 1 view .LVU9
+  65 0016 0446     		mov	r4, r0
+  66              	.LBB21:
+  67              	.LBB18:
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         sr_recip_  = 1.0f / sample_rate;
+  68              		.loc 2 52 20 view .LVU10
+  69 0018 C0ED0E7A 		vstr.32	s15, [r0, #56]
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = 100.0f;
+  70              		.loc 2 53 9 is_stmt 1 view .LVU11
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = 100.0f;
+  71              		.loc 2 53 27 is_stmt 0 view .LVU12
+  72 001c 88EE277A 		vdiv.f32	s14, s16, s15
+  73              		.loc 2 55 20 view .LVU13
+  74 0020 C362     		str	r3, [r0, #44]	@ float
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         pw_        = 0.5f;
+  75              		.loc 2 56 20 view .LVU14
+  76 0022 4363     		str	r3, [r0, #52]	@ float
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_     = 0.0f;
+  77              		.loc 2 57 20 view .LVU15
+  78 0024 0023     		movs	r3, #0
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         amp_       = 0.5f;
+  79              		.loc 2 54 20 view .LVU16
+  80 0026 80ED0C0A 		vstr.32	s0, [r0, #48]
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_inc_ = CalcPhaseInc(freq_);
+  81              		.loc 2 58 34 view .LVU17
+  82 002a 2830     		adds	r0, r0, #40
+  83              	.LVL2:
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_     = 0.0f;
+  84              		.loc 2 57 20 view .LVU18
+  85 002c 8361     		str	r3, [r0, #24]	@ float
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = 100.0f;
+  86              		.loc 2 53 20 view .LVU19
+  87 002e 80ED057A 		vstr.32	s14, [r0, #20]
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         amp_       = 0.5f;
+  88              		.loc 2 54 9 is_stmt 1 view .LVU20
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         pw_        = 0.5f;
+  89              		.loc 2 55 9 view .LVU21
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_     = 0.0f;
+  90              		.loc 2 56 9 view .LVU22
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_inc_ = CalcPhaseInc(freq_);
+  91              		.loc 2 57 9 view .LVU23
+  92              		.loc 2 58 9 view .LVU24
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 4
+
+
+  93              		.loc 2 58 34 is_stmt 0 view .LVU25
+  94 0032 FFF7FEFF 		bl	_ZN7daisysp10Oscillator12CalcPhaseIncEf
+  95              	.LVL3:
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         waveform_  = WAVE_SIN;
+  96              		.loc 2 59 20 view .LVU26
+  97 0036 0023     		movs	r3, #0
+  98              	.LBE18:
+  99              	.LBE21:
+ 100              	.LBB22:
+ 101              	.LBB23:
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         eoc_       = true;
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         eor_       = true;
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  65:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Changes the frequency of the Oscillator, and recalculates phase increment.
+  66:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     */
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     inline void SetFreq(const float f)
+  68:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         freq_      = f;
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_inc_ = CalcPhaseInc(f);
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  74:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Sets the amplitude of the waveform.
+  75:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     */
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     inline void SetAmp(const float a) { amp_ = a; }
+ 102              		.loc 2 76 46 view .LVU27
+ 103 0038 84ED0B8A 		vstr.32	s16, [r4, #44]
+ 104              	.LBE23:
+ 105              	.LBE22:
+ 106              	.LBB25:
+ 107              	.LBB19:
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         waveform_  = WAVE_SIN;
+ 108              		.loc 2 59 20 view .LVU28
+ 109 003c 84F82830 		strb	r3, [r4, #40]
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 110              		.loc 2 61 20 view .LVU29
+ 111 0040 40F20113 		movw	r3, #257
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         waveform_  = WAVE_SIN;
+ 112              		.loc 2 58 20 view .LVU30
+ 113 0044 84ED110A 		vstr.32	s0, [r4, #68]
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         eoc_       = true;
+ 114              		.loc 2 59 9 is_stmt 1 view .LVU31
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         eor_       = true;
+ 115              		.loc 2 60 9 view .LVU32
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 116              		.loc 2 61 9 view .LVU33
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 117              		.loc 2 61 20 is_stmt 0 view .LVU34
+ 118 0048 A4F85030 		strh	r3, [r4, #80]	@ movhi
+ 119              	.LVL4:
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 120              		.loc 2 61 20 view .LVU35
+ 121              	.LBE19:
+ 122              	.LBE25:
+   8:efectos/EfectoRoboto.cpp ****     onda.SetWaveform(daisysp::Oscillator::WAVE_SIN);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 5
+
+
+ 123              		.loc 1 8 5 is_stmt 1 view .LVU36
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Sets the waveform to be synthesized by the Process() function.
+  78:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     */
+  79:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     inline void SetWaveform(const uint8_t wf)
+  80:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+  81:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         waveform_ = wf < WAVE_LAST ? wf : WAVE_SIN;
+ 124              		.loc 2 81 9 view .LVU37
+   9:efectos/EfectoRoboto.cpp ****     onda.SetAmp(1.0f);
+ 125              		.loc 1 9 5 view .LVU38
+ 126              	.LBB26:
+ 127              	.LBI22:
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Sets the waveform to be synthesized by the Process() function.
+ 128              		.loc 2 76 17 view .LVU39
+ 129              	.LBB24:
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Sets the waveform to be synthesized by the Process() function.
+ 130              		.loc 2 76 41 view .LVU40
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     /** Sets the waveform to be synthesized by the Process() function.
+ 131              		.loc 2 76 41 is_stmt 0 view .LVU41
+ 132              	.LBE24:
+ 133              	.LBE26:
+  10:efectos/EfectoRoboto.cpp **** }
+ 134              		.loc 1 10 1 view .LVU42
+ 135 004c BDEC028B 		vldm	sp!, {d8}
+ 136              		.cfi_restore 80
+ 137              		.cfi_restore 81
+ 138              		.cfi_def_cfa_offset 8
+ 139 0050 10BD     		pop	{r4, pc}
+ 140              	.LVL5:
+ 141              	.L3:
+ 142              		.loc 1 10 1 view .LVU43
+ 143 0052 00BF     		.align	2
+ 144              	.L2:
+ 145 0054 0000C842 		.word	1120403456
+ 146              		.cfi_endproc
+ 147              	.LFE3740:
+ 149              		.section	.text._ZN12EfectoRoboto10ActualizarEv,"ax",%progbits
+ 150              		.align	1
+ 151              		.global	_ZN12EfectoRoboto10ActualizarEv
+ 152              		.syntax unified
+ 153              		.thumb
+ 154              		.thumb_func
+ 155              		.fpu fpv5-d16
+ 157              	_ZN12EfectoRoboto10ActualizarEv:
+ 158              	.LVL6:
+ 159              	.LFB3741:
+  11:efectos/EfectoRoboto.cpp **** 
+  12:efectos/EfectoRoboto.cpp **** void EfectoRoboto::Actualizar()
+  13:efectos/EfectoRoboto.cpp **** {
+ 160              		.loc 1 13 1 is_stmt 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ args = 0, pretend = 0, frame = 0
+ 163              		@ frame_needed = 0, uses_anonymous_args = 0
+  14:efectos/EfectoRoboto.cpp ****     // bajo 20 hz se escucha como un tremolo y no como un sonido metalico
+  15:efectos/EfectoRoboto.cpp ****     onda.SetFreq(MapaLog(parametro1, 20.0f, 2000.0f));
+ 164              		.loc 1 15 5 view .LVU45
+  13:efectos/EfectoRoboto.cpp ****     // bajo 20 hz se escucha como un tremolo y no como un sonido metalico
+ 165              		.loc 1 13 1 is_stmt 0 view .LVU46
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 6
+
+
+ 166 0000 10B5     		push	{r4, lr}
+ 167              		.cfi_def_cfa_offset 8
+ 168              		.cfi_offset 4, -8
+ 169              		.cfi_offset 14, -4
+  13:efectos/EfectoRoboto.cpp ****     // bajo 20 hz se escucha como un tremolo y no como un sonido metalico
+ 170              		.loc 1 13 1 view .LVU47
+ 171 0002 0446     		mov	r4, r0
+ 172              		.loc 1 15 17 view .LVU48
+ 173 0004 F3EE040A 		vmov.f32	s1, #2.0e+1
+ 174 0008 9FED071A 		vldr.32	s2, .L5
+ 175 000c 90ED020A 		vldr.32	s0, [r0, #8]
+ 176 0010 FFF7FEFF 		bl	_Z7MapaLogfff
+ 177              	.LVL7:
+ 178              	.LBB29:
+ 179              	.LBI29:
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     {
+ 180              		.loc 2 67 17 is_stmt 1 view .LVU49
+ 181              	.LBB30:
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_inc_ = CalcPhaseInc(f);
+ 182              		.loc 2 69 9 view .LVU50
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 183              		.loc 2 70 34 is_stmt 0 view .LVU51
+ 184 0014 04F12800 		add	r0, r4, #40
+ 185              	.LVL8:
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****         phase_inc_ = CalcPhaseInc(f);
+ 186              		.loc 2 69 20 view .LVU52
+ 187 0018 84ED0C0A 		vstr.32	s0, [r4, #48]
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 188              		.loc 2 70 9 is_stmt 1 view .LVU53
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 189              		.loc 2 70 34 is_stmt 0 view .LVU54
+ 190 001c FFF7FEFF 		bl	_ZN7daisysp10Oscillator12CalcPhaseIncEf
+ 191              	.LVL9:
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 192              		.loc 2 70 20 view .LVU55
+ 193 0020 84ED110A 		vstr.32	s0, [r4, #68]
+ 194              	.LVL10:
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     }
+ 195              		.loc 2 70 20 view .LVU56
+ 196              	.LBE30:
+ 197              	.LBE29:
+  16:efectos/EfectoRoboto.cpp **** }
+ 198              		.loc 1 16 1 view .LVU57
+ 199 0024 10BD     		pop	{r4, pc}
+ 200              	.LVL11:
+ 201              	.L6:
+ 202              		.loc 1 16 1 view .LVU58
+ 203 0026 00BF     		.align	2
+ 204              	.L5:
+ 205 0028 0000FA44 		.word	1157234688
+ 206              		.cfi_endproc
+ 207              	.LFE3741:
+ 209              		.section	.text._ZN12EfectoRoboto9ModificarEf,"ax",%progbits
+ 210              		.align	1
+ 211              		.global	_ZN12EfectoRoboto9ModificarEf
+ 212              		.syntax unified
+ 213              		.thumb
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 7
+
+
+ 214              		.thumb_func
+ 215              		.fpu fpv5-d16
+ 217              	_ZN12EfectoRoboto9ModificarEf:
+ 218              	.LVL12:
+ 219              	.LFB3742:
+  17:efectos/EfectoRoboto.cpp **** 
+  18:efectos/EfectoRoboto.cpp **** float EfectoRoboto::Modificar(float muestra)
+  19:efectos/EfectoRoboto.cpp **** {
+ 220              		.loc 1 19 1 is_stmt 1 view -0
+ 221              		.cfi_startproc
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+  20:efectos/EfectoRoboto.cpp ****     float mojado = muestra * onda.Process();
+ 224              		.loc 1 20 5 view .LVU60
+  19:efectos/EfectoRoboto.cpp ****     float mojado = muestra * onda.Process();
+ 225              		.loc 1 19 1 is_stmt 0 view .LVU61
+ 226 0000 10B5     		push	{r4, lr}
+ 227              		.cfi_def_cfa_offset 8
+ 228              		.cfi_offset 4, -8
+ 229              		.cfi_offset 14, -4
+ 230 0002 2DED028B 		vpush.64	{d8}
+ 231              		.cfi_def_cfa_offset 16
+ 232              		.cfi_offset 80, -16
+ 233              		.cfi_offset 81, -12
+  19:efectos/EfectoRoboto.cpp ****     float mojado = muestra * onda.Process();
+ 234              		.loc 1 19 1 view .LVU62
+ 235 0006 B0EE408A 		vmov.f32	s16, s0
+ 236 000a 0446     		mov	r4, r0
+ 237              		.loc 1 20 42 view .LVU63
+ 238 000c 2830     		adds	r0, r0, #40
+ 239              	.LVL13:
+ 240              		.loc 1 20 42 view .LVU64
+ 241 000e FFF7FEFF 		bl	_ZN7daisysp10Oscillator7ProcessEv
+ 242              	.LVL14:
+  21:efectos/EfectoRoboto.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+ 243              		.loc 1 21 5 is_stmt 1 view .LVU65
+ 244              		.loc 1 21 28 is_stmt 0 view .LVU66
+ 245 0012 94ED031A 		vldr.32	s2, [r4, #12]
+ 246 0016 60EE080A 		vmul.f32	s1, s0, s16
+ 247              	.LVL15:
+ 248              		.loc 1 21 28 view .LVU67
+ 249 001a B0EE480A 		vmov.f32	s0, s16
+  22:efectos/EfectoRoboto.cpp **** }
+ 250              		.loc 1 22 1 view .LVU68
+ 251 001e BDEC028B 		vldm	sp!, {d8}
+ 252              		.cfi_restore 80
+ 253              		.cfi_restore 81
+ 254              		.cfi_def_cfa_offset 8
+ 255              	.LVL16:
+ 256              		.loc 1 22 1 view .LVU69
+ 257 0022 BDE81040 		pop	{r4, lr}
+ 258              		.cfi_restore 14
+ 259              		.cfi_restore 4
+ 260              		.cfi_def_cfa_offset 0
+ 261              	.LVL17:
+  21:efectos/EfectoRoboto.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+ 262              		.loc 1 21 28 view .LVU70
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 8
+
+
+ 263 0026 FFF7FEBF 		b	_Z16MezclaSecoMojadofff
+ 264              	.LVL18:
+  21:efectos/EfectoRoboto.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+ 265              		.loc 1 21 28 view .LVU71
+ 266              		.cfi_endproc
+ 267              	.LFE3742:
+ 269              		.section	.rodata._ZN12EfectoRobotoC2Ev.str1.1,"aMS",%progbits,1
+ 270              	.LC0:
+ 271 0000 526F626F 		.ascii	"Roboto\000"
+ 271      746F00
+ 272              		.section	.text._ZN12EfectoRobotoC2Ev,"ax",%progbits
+ 273              		.align	1
+ 274              		.global	_ZN12EfectoRobotoC2Ev
+ 275              		.syntax unified
+ 276              		.thumb
+ 277              		.thumb_func
+ 278              		.fpu fpv5-d16
+ 280              	_ZN12EfectoRobotoC2Ev:
+ 281              	.LVL19:
+ 282              	.LFB3738:
+   3:efectos/EfectoRoboto.cpp **** 
+ 283              		.loc 1 3 1 is_stmt 1 view -0
+ 284              		.cfi_startproc
+ 285              		@ args = 0, pretend = 0, frame = 0
+ 286              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoRoboto.cpp **** 
+ 287              		.loc 1 3 1 is_stmt 0 view .LVU73
+ 288 0000 10B5     		push	{r4, lr}
+ 289              		.cfi_def_cfa_offset 8
+ 290              		.cfi_offset 4, -8
+ 291              		.cfi_offset 14, -4
+ 292              	.LBB31:
+   3:efectos/EfectoRoboto.cpp **** 
+ 293              		.loc 1 3 47 view .LVU74
+ 294 0002 0449     		ldr	r1, .L9
+ 295              	.LBE31:
+   3:efectos/EfectoRoboto.cpp **** 
+ 296              		.loc 1 3 1 view .LVU75
+ 297 0004 0446     		mov	r4, r0
+ 298              	.LBB33:
+   3:efectos/EfectoRoboto.cpp **** 
+ 299              		.loc 1 3 47 view .LVU76
+ 300 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 301              	.LVL20:
+   3:efectos/EfectoRoboto.cpp **** 
+ 302              		.loc 1 3 47 view .LVU77
+ 303 000a 034B     		ldr	r3, .L9+4
+ 304              	.LBE33:
+   3:efectos/EfectoRoboto.cpp **** 
+ 305              		.loc 1 3 50 view .LVU78
+ 306 000c 2046     		mov	r0, r4
+ 307              	.LBB34:
+   3:efectos/EfectoRoboto.cpp **** 
+ 308              		.loc 1 3 47 view .LVU79
+ 309 000e 2360     		str	r3, [r4]
+ 310              	.LVL21:
+ 311              	.LBB32:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 9
+
+
+ 312              	.LBI32:
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     ~Oscillator() {}
+ 313              		.loc 2 23 5 is_stmt 1 view .LVU80
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     ~Oscillator() {}
+ 314              		.loc 2 23 5 is_stmt 0 view .LVU81
+ 315              	.LBE32:
+ 316              	.LBE34:
+   3:efectos/EfectoRoboto.cpp **** 
+ 317              		.loc 1 3 50 view .LVU82
+ 318 0010 10BD     		pop	{r4, pc}
+ 319              	.LVL22:
+ 320              	.L10:
+   3:efectos/EfectoRoboto.cpp **** 
+ 321              		.loc 1 3 50 view .LVU83
+ 322 0012 00BF     		.align	2
+ 323              	.L9:
+ 324 0014 00000000 		.word	.LC0
+ 325 0018 08000000 		.word	.LANCHOR0+8
+ 326              		.cfi_endproc
+ 327              	.LFE3738:
+ 329              		.global	_ZN12EfectoRobotoC1Ev
+ 330              		.thumb_set _ZN12EfectoRobotoC1Ev,_ZN12EfectoRobotoC2Ev
+ 331              		.global	_ZTV12EfectoRoboto
+ 332              		.section	.rodata._ZTV12EfectoRoboto,"a"
+ 333              		.align	2
+ 334              		.set	.LANCHOR0,. + 0
+ 337              	_ZTV12EfectoRoboto:
+ 338 0000 00000000 		.word	0
+ 339 0004 00000000 		.word	0
+ 340 0008 00000000 		.word	_ZN12EfectoRoboto9ModificarEf
+ 341 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 342 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 343 0014 00000000 		.word	_ZN12EfectoRoboto8PrepararEv
+ 344 0018 00000000 		.word	_ZN12EfectoRoboto10ActualizarEv
+ 345              		.text
+ 346              	.Letext0:
+ 347              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 348              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 349              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 350              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 351              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 352              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 353              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 354              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 355              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 356              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 357              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 358              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 359              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 360              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 361              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 362              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 363              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 364              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 365              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 366              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 367              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 10
+
+
+ 368              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 369              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 370              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 371              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 372              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 373              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 374              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 375              		.file 31 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 376              		.file 32 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 377              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 378              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 379              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 380              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 381              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 382              		.file 38 "efectos/Efecto.h"
+ 383              		.file 39 "<built-in>"
+ 384              		.file 40 "efectos/EfectoRoboto.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoRoboto.cpp
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:17     .text._ZN12EfectoRoboto8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:25     .text._ZN12EfectoRoboto8PrepararEv:00000000 _ZN12EfectoRoboto8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:145    .text._ZN12EfectoRoboto8PrepararEv:00000054 $d
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:150    .text._ZN12EfectoRoboto10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:157    .text._ZN12EfectoRoboto10ActualizarEv:00000000 _ZN12EfectoRoboto10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:205    .text._ZN12EfectoRoboto10ActualizarEv:00000028 $d
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:210    .text._ZN12EfectoRoboto9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:217    .text._ZN12EfectoRoboto9ModificarEf:00000000 _ZN12EfectoRoboto9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:273    .text._ZN12EfectoRobotoC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:280    .text._ZN12EfectoRobotoC2Ev:00000000 _ZN12EfectoRobotoC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:324    .text._ZN12EfectoRobotoC2Ev:00000014 $d
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:280    .text._ZN12EfectoRobotoC2Ev:00000000 _ZN12EfectoRobotoC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:337    .rodata._ZTV12EfectoRoboto:00000000 _ZTV12EfectoRoboto
+C:\Users\Hp\AppData\Local\Temp\ccM2eq55.s:333    .rodata._ZTV12EfectoRoboto:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN7daisysp10Oscillator12CalcPhaseIncEf
+_Z7MapaLogfff
+_ZN7daisysp10Oscillator7ProcessEv
+_Z16MezclaSecoMojadofff
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv
+_ZN6Efecto12SigueSonandoEv

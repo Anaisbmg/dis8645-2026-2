@@ -1,0 +1,2944 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"SDCard.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN5daisy12SdmmcHandlerD2Ev,"axG",%progbits,_ZN5daisy12SdmmcHandlerD5Ev,comdat
+  17              		.align	1
+  18              		.weak	_ZN5daisy12SdmmcHandlerD2Ev
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN5daisy12SdmmcHandlerD2Ev:
+  26              	.LVL0:
+  27              	.LFB2263:
+  28              		.file 1 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/sdmmc.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** TODO: 
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** - Implement configuration (currently all settings are fixed).
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** */
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** #pragma once
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** #ifndef DSY_SDMMC_H
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** #define DSY_SDMMC_H /**< macro */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** #include <stdint.h>
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** #include "stm32h7xx_hal.h"
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** namespace daisy
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** {
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** /** @ingroup peripheral
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     @{
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     */
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** /** Configuration for interfacing with SD cards.
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  Currently only supports operation using FatFS filesystem
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  * 
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  Only SDMMC1 is supported at this time.
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  Pins are fixed to the following:
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PC12 - SDMMC1 CK
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PD2  - SDMMC1 CMD
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PC8  - SDMMC1 D0
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PC9  - SDMMC1 D1 (optional)
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PC10 - SDMMC1 D2 (optional)
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****  *  PC11 - SDMMC1 D3 (optional)
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** */
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 2
+
+
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** class SdmmcHandler
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** {
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****   public:
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     /** Return values for the SdmmcHandler class */
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     enum class Result
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     {
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         OK,
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         ERROR,
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     };
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     /** Sets whether 4-bit mode or 1-bit mode is used for the SDMMC */
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     enum class BusWidth
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     {
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         BITS_1, /**< Only 1 bit of data per clock is transferred */
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         BITS_4, /**< 4-bits of parallel data for each clock pulse */
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     };
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     /** 
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     Sets the desired clock speed of the SD card bus. \n 
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     Initialization is always done at or below 400kHz, and then the user speed is set.
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     */
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     enum class Speed
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     {
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         SLOW, /**< 400kHz, initialization  performed at this rate, before moving to user value */
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         MEDIUM_SLOW, /**< 12.5MHz - half of standard rate */
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         STANDARD,    /**< 25MHz - DS (Default Speed for SDMMC) */
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         FAST,        /**< 50MHz - HS (High Speed signaling) */
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         VERY_FAST, /**< 100MHz - SDR50 Overclocked rate for maximum transfer rates */
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     };
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     struct Config
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     {
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         Speed    speed;
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         BusWidth width;
+  65:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         bool
+  66:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             clock_powersave; /**< When true, the clock will stop between transfers to save power. *
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  68:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         /** Configures settings to their default settings */
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         void Defaults()
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         {
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             speed           = Speed::FAST;
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             width           = BusWidth::BITS_4;
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             clock_powersave = false;
+  74:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         }
+  75:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     };
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h **** 
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     SdmmcHandler() {}
+  78:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     ~SdmmcHandler() {}
+  29              		.loc 1 78 5 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              		.loc 1 78 22 is_stmt 0 view .LVU1
+  35 0000 7047     		bx	lr
+  36              		.cfi_endproc
+  37              	.LFE2263:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 3
+
+
+  39              		.weak	_ZN5daisy12SdmmcHandlerD1Ev
+  40              		.thumb_set _ZN5daisy12SdmmcHandlerD1Ev,_ZN5daisy12SdmmcHandlerD2Ev
+  41              		.section	.text._ZN6SDCard6AvanceEf,"ax",%progbits
+  42              		.align	1
+  43              		.global	_ZN6SDCard6AvanceEf
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.fpu fpv5-d16
+  49              	_ZN6SDCard6AvanceEf:
+  50              	.LVL1:
+  51              	.LFB3257:
+  52              		.file 2 "SDCard.cpp"
+   1:SDCard.cpp    **** #include "daisy_seed.h"
+   2:SDCard.cpp    **** #include "fatfs.h"
+   3:SDCard.cpp    **** #include "SDCard.h"
+   4:SDCard.cpp    **** #include <cstring>
+   5:SDCard.cpp    **** #include "texto.h"
+   6:SDCard.cpp    **** 
+   7:SDCard.cpp    **** using namespace daisy;
+   8:SDCard.cpp    **** 
+   9:SDCard.cpp    **** // nombres en minusculas, cortos (8 letras + extension) para que cualquier
+  10:SDCard.cpp    **** // computador los lea sin problemas
+  11:SDCard.cpp    **** static const char* NOMBRE_MEZCLA = "mezcla.wav";
+  12:SDCard.cpp    **** static const char* NOMBRE_LISTA  = "audios.txt";
+  13:SDCard.cpp    **** 
+  14:SDCard.cpp    **** // la cabecera del wav ocupa 512 bytes para que los datos partan justo al
+  15:SDCard.cpp    **** // inicio de un sector de la tarjeta, lo que hace mas rapida la escritura
+  16:SDCard.cpp    **** constexpr size_t CABECERA_WAV  = 512;
+  17:SDCard.cpp    **** constexpr size_t BYTES_MEZCLA  = MUESTRAS_MEZCLA * sizeof(int16_t);
+  18:SDCard.cpp    **** constexpr size_t TROZO_SD      = 16384; // de a 16 kb por cada escritura
+  19:SDCard.cpp    **** constexpr size_t LARGO_LISTA   = 4096;  // 60 lineas cortas caben de sobra
+  20:SDCard.cpp    **** 
+  21:SDCard.cpp    **** // la tarjeta lee y escribe directo en esta memoria (dma). por eso va
+  22:SDCard.cpp    **** // alineada a 32 bytes y sin compartir espacio con otras variables.
+  23:SDCard.cpp    **** // es la misma forma que funciono en test-04
+  24:SDCard.cpp    **** struct alignas(32) MemoriaSD
+  25:SDCard.cpp    **** {
+  26:SDCard.cpp    ****     uint8_t        trozo[TROZO_SD];
+  27:SDCard.cpp    ****     FatFSInterface fatfs;
+  28:SDCard.cpp    ****     alignas(32) FIL archivo;
+  29:SDCard.cpp    **** };
+  30:SDCard.cpp    **** static MemoriaSD    memoriaSD;
+  31:SDCard.cpp    **** static SdmmcHandler sdmmc;
+  32:SDCard.cpp    **** 
+  33:SDCard.cpp    **** // ---------------------------------------------------------------------------
+  34:SDCard.cpp    **** // ayudantes para escribir numeros dentro de la cabecera del wav
+  35:SDCard.cpp    **** // ---------------------------------------------------------------------------
+  36:SDCard.cpp    **** static void Poner32(uint8_t* destino, uint32_t valor)
+  37:SDCard.cpp    **** {
+  38:SDCard.cpp    ****     memcpy(destino, &valor, 4);
+  39:SDCard.cpp    **** }
+  40:SDCard.cpp    **** 
+  41:SDCard.cpp    **** static void Poner16(uint8_t* destino, uint16_t valor)
+  42:SDCard.cpp    **** {
+  43:SDCard.cpp    ****     memcpy(destino, &valor, 2);
+  44:SDCard.cpp    **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 4
+
+
+  45:SDCard.cpp    **** 
+  46:SDCard.cpp    **** static void CabeceraWav(uint8_t* c)
+  47:SDCard.cpp    **** {
+  48:SDCard.cpp    ****     memset(c, 0, CABECERA_WAV);
+  49:SDCard.cpp    ****     memcpy(c, "RIFF", 4);
+  50:SDCard.cpp    ****     Poner32(c + 4, CABECERA_WAV - 8 + BYTES_MEZCLA);
+  51:SDCard.cpp    ****     memcpy(c + 8, "WAVEfmt ", 8);
+  52:SDCard.cpp    ****     Poner32(c + 16, 16);
+  53:SDCard.cpp    ****     Poner16(c + 20, 1); // 1 = numeros enteros (pcm), igual que la mezcla
+  54:SDCard.cpp    ****     Poner16(c + 22, 1); // mono
+  55:SDCard.cpp    ****     Poner32(c + 24, (uint32_t)SAMPLE_RATE);
+  56:SDCard.cpp    ****     Poner32(c + 28, (uint32_t)SAMPLE_RATE * sizeof(int16_t));
+  57:SDCard.cpp    ****     Poner16(c + 32, sizeof(int16_t));
+  58:SDCard.cpp    ****     Poner16(c + 34, 16);
+  59:SDCard.cpp    ****     // relleno ("junk") para que los datos partan en el byte 512
+  60:SDCard.cpp    ****     memcpy(c + 36, "JUNK", 4);
+  61:SDCard.cpp    ****     Poner32(c + 40, CABECERA_WAV - 44 - 8);
+  62:SDCard.cpp    ****     memcpy(c + CABECERA_WAV - 8, "data", 4);
+  63:SDCard.cpp    ****     Poner32(c + CABECERA_WAV - 4, BYTES_MEZCLA);
+  64:SDCard.cpp    **** }
+  65:SDCard.cpp    **** 
+  66:SDCard.cpp    **** // ---------------------------------------------------------------------------
+  67:SDCard.cpp    **** 
+  68:SDCard.cpp    **** void SDCard::Avance(float avance)
+  69:SDCard.cpp    **** {
+  53              		.loc 2 69 1 is_stmt 1 view -0
+  54              		.cfi_startproc
+  55              		@ args = 0, pretend = 0, frame = 0
+  56              		@ frame_needed = 0, uses_anonymous_args = 0
+  57              		@ link register save eliminated.
+  70:SDCard.cpp    ****     if(mostrarAvance)
+  58              		.loc 2 70 5 view .LVU3
+  59              		.loc 2 70 8 is_stmt 0 view .LVU4
+  60 0000 4368     		ldr	r3, [r0, #4]
+  61              		.loc 2 70 5 view .LVU5
+  62 0002 03B1     		cbz	r3, .L2
+  71:SDCard.cpp    ****         mostrarAvance(avance);
+  63              		.loc 2 71 9 is_stmt 1 view .LVU6
+  64              		.loc 2 71 22 is_stmt 0 view .LVU7
+  65 0004 1847     		bx	r3	@ indirect register sibling call
+  66              	.LVL2:
+  67              	.L2:
+  72:SDCard.cpp    **** }
+  68              		.loc 2 72 1 view .LVU8
+  69 0006 7047     		bx	lr
+  70              		.cfi_endproc
+  71              	.LFE3257:
+  73              		.section	.text._ZN6SDCard6MontarEv,"ax",%progbits
+  74              		.align	1
+  75              		.global	_ZN6SDCard6MontarEv
+  76              		.syntax unified
+  77              		.thumb
+  78              		.thumb_func
+  79              		.fpu fpv5-d16
+  81              	_ZN6SDCard6MontarEv:
+  82              	.LVL3:
+  83              	.LFB3258:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 5
+
+
+  73:SDCard.cpp    **** 
+  74:SDCard.cpp    **** int SDCard::Montar()
+  75:SDCard.cpp    **** {
+  84              		.loc 2 75 1 is_stmt 1 view -0
+  85              		.cfi_startproc
+  86              		@ args = 0, pretend = 0, frame = 16
+  87              		@ frame_needed = 0, uses_anonymous_args = 0
+  76:SDCard.cpp    ****     SdmmcHandler::Config configuracion;
+  88              		.loc 2 76 5 view .LVU10
+  77:SDCard.cpp    ****     configuracion.Defaults();
+  89              		.loc 2 77 5 view .LVU11
+  75:SDCard.cpp    ****     SdmmcHandler::Config configuracion;
+  90              		.loc 2 75 1 is_stmt 0 view .LVU12
+  91 0000 1FB5     		push	{r0, r1, r2, r3, r4, lr}
+  92              		.cfi_def_cfa_offset 24
+  93              		.cfi_offset 4, -8
+  94              		.cfi_offset 14, -4
+  95              	.LVL4:
+  96              	.LBB68:
+  97              	.LBI68:
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         {
+  98              		.loc 1 69 14 is_stmt 1 view .LVU13
+  99              	.LBB69:
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             width           = BusWidth::BITS_4;
+ 100              		.loc 1 71 13 view .LVU14
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             clock_powersave = false;
+ 101              		.loc 1 72 13 view .LVU15
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         }
+ 102              		.loc 1 73 29 is_stmt 0 view .LVU16
+ 103 0002 0023     		movs	r3, #0
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             clock_powersave = false;
+ 104              		.loc 1 72 29 view .LVU17
+ 105 0004 0124     		movs	r4, #1
+ 106              	.LBE69:
+ 107              	.LBE68:
+  78:SDCard.cpp    ****     // velocidad estandar: es la que funciono con test-04
+  79:SDCard.cpp    ****     configuracion.speed = SdmmcHandler::Speed::STANDARD;
+  80:SDCard.cpp    ****     sdmmc.Init(configuracion);
+ 108              		.loc 2 80 15 view .LVU18
+ 109 0006 01A9     		add	r1, sp, #4
+ 110              	.LVL5:
+ 111              		.loc 2 80 15 view .LVU19
+ 112 0008 0C48     		ldr	r0, .L8
+ 113              	.LVL6:
+ 114              	.LBB72:
+ 115              	.LBB70:
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         }
+ 116              		.loc 1 73 29 view .LVU20
+ 117 000a 8DF80C30 		strb	r3, [sp, #12]
+ 118              	.LBE70:
+ 119              	.LBE72:
+  79:SDCard.cpp    ****     sdmmc.Init(configuracion);
+ 120              		.loc 2 79 25 view .LVU21
+ 121 000e 0223     		movs	r3, #2
+ 122              	.LBB73:
+ 123              	.LBB71:
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****             clock_powersave = false;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 6
+
+
+ 124              		.loc 1 72 29 view .LVU22
+ 125 0010 0294     		str	r4, [sp, #8]
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         }
+ 126              		.loc 1 73 13 is_stmt 1 view .LVU23
+ 127              	.LVL7:
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****         }
+ 128              		.loc 1 73 13 is_stmt 0 view .LVU24
+ 129              	.LBE71:
+ 130              	.LBE73:
+  79:SDCard.cpp    ****     sdmmc.Init(configuracion);
+ 131              		.loc 2 79 5 is_stmt 1 view .LVU25
+  79:SDCard.cpp    ****     sdmmc.Init(configuracion);
+ 132              		.loc 2 79 25 is_stmt 0 view .LVU26
+ 133 0012 0193     		str	r3, [sp, #4]
+ 134              		.loc 2 80 5 is_stmt 1 view .LVU27
+ 135              		.loc 2 80 15 is_stmt 0 view .LVU28
+ 136 0014 FFF7FEFF 		bl	_ZN5daisy12SdmmcHandler4InitERKNS0_6ConfigE
+ 137              	.LVL8:
+  81:SDCard.cpp    ****     memoriaSD.fatfs.Init(FatFSInterface::Config::MEDIA_SD);
+ 138              		.loc 2 81 5 is_stmt 1 view .LVU29
+ 139              		.loc 2 81 25 is_stmt 0 view .LVU30
+ 140 0018 2146     		mov	r1, r4
+ 141 001a 0948     		ldr	r0, .L8+4
+ 142 001c FFF7FEFF 		bl	_ZN5daisy14FatFSInterface4InitEh
+ 143              	.LVL9:
+  82:SDCard.cpp    **** 
+  83:SDCard.cpp    ****     FRESULT r = f_mount(
+ 144              		.loc 2 83 5 is_stmt 1 view .LVU31
+ 145              	.LBB74:
+ 146              	.LBI74:
+ 147              		.file 3 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys/fatfs.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** #ifndef __fatfs_H
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** #define __fatfs_H /**< & */
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** #include "ff.h"
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** namespace daisy
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** {
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** /** @brief Daisy FatFS Driver Interface
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *  @details Specifies the desired media (SD Card, USB, etc.) to be mountable with FatFS
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           within a given application. Once initialization is called, the standard
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           FatFS API will be usable with the media mounted in the order 
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           they are listed in the Media config struct. 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           For example, when only using an SD Card, it will mount at "0:/",
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           when only using USB, it will mount at "0:/". However, when mounting 
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           with SD card and USB, the SD card will mount at "0:/", and the USB 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           will mount at "1:/".
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           The relevant hardware peripheral (SDMMC, or MSD) needs to be initialized
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           separately by the application before using FatFS.
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *          
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           This object has some memory limitations due to the media connected to it.
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           The SDMMC1 peripheral can only communicate with the AXI SRAM, and the DTCMRAM 
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           cannot communicate with the DMA. So the FatFSInterface object should always be
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           located in the AXI SRAM. This is the default location for all data/bss memory
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           using the standard build. However, applciations using the electrosmith bootloader
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  *           will need special consideration when using this object AND an SD Card. 
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****  */
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 7
+
+
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** class FatFSInterface
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** {
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****   public:
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Return values specifying specific errors for linking Daisy to FatFS */
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     enum Result
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     {
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         OK,
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         ERR_TOO_MANY_VOLUMES,
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         ERR_NO_MEDIA_SELECTED,
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         ERR_GENERIC,
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     };
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Config structure for configuring Daisy to FatFS */
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     struct Config
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     {
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         /** Selected Media that will be linked to FatFS 
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  These values can be OR'd together when multiple
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  volumes are desired 
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  i.e. config.media = Media::SD | Media::USBH;
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          * 
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  When mounting multiple volumes, ffconf.h must have 
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  _VOLUMES set to an appropriate value.
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          * 
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *  FatFS will register multiple volumes in the order of the enum,
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *   the first registered class will mount at "0:/",
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          *   the second registered class will mount at "1:/", and so on
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****          */
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         enum Media : uint8_t
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         {
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****             MEDIA_SD  = 0x01,
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****             MEDIA_USB = 0x02,
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****             // MEDIA_QSPI = 0x04,
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         };
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****         uint8_t media;
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     };
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     FatFSInterface() {}
+  65:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  66:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Link the desired hardware specified via Config::Media */
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     Result Init(const Config& cfg);
+  68:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Link the desired hardware specified via Config::Media 
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****      * 
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****      *  Alternate, explicit initialization provided for simplified syntax.
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****      */
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     Result Init(const uint8_t media);
+  74:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  75:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Unlinks FatFS from the configured media */
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     Result DeInit();
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  78:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     bool Initialized() const { return initialized_; }
+  79:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  80:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Return the current configuration */
+  81:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     const Config& GetConfig() const { return cfg_; }
+  82:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  83:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Return a mutable reference to the Configuration */
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 8
+
+
+  84:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     Config& GetMutableConfig() { return cfg_; }
+  85:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  86:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Returns the path to an SD Card volume to use with f_mount */
+  87:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     const char* GetSDPath() const { return path_[0]; }
+  88:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  89:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Returns the path to a USB Device volume to use with f_mount */
+  90:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     const char* GetUSBPath() const { return path_[1]; }
+  91:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+  92:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     /** Returns reference to filesystem object for the SD volume. */
+  93:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h ****     FATFS& GetSDFileSystem() { return fs_[0]; }
+ 148              		.loc 3 93 12 view .LVU32
+ 149              	.LBE74:
+ 150              		.loc 3 93 32 view .LVU33
+ 151              	.LBB75:
+ 152              	.LBI75:
+  87:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+ 153              		.loc 3 87 17 view .LVU34
+ 154              	.LBE75:
+  87:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+ 155              		.loc 3 87 37 view .LVU35
+ 156              		.loc 2 83 24 is_stmt 0 view .LVU36
+ 157 0020 0849     		ldr	r1, .L8+8
+ 158 0022 2246     		mov	r2, r4
+ 159 0024 A1F58E60 		sub	r0, r1, #1136
+ 160 0028 FFF7FEFF 		bl	f_mount
+ 161              	.LVL10:
+  84:SDCard.cpp    ****         &memoriaSD.fatfs.GetSDFileSystem(), memoriaSD.fatfs.GetSDPath(), 1);
+  85:SDCard.cpp    ****     if(r == FR_OK)
+ 162              		.loc 2 85 5 is_stmt 1 view .LVU37
+ 163 002c 18B1     		cbz	r0, .L4
+  86:SDCard.cpp    ****         return SD_BIEN;
+  87:SDCard.cpp    ****     // FR_NO_FILESYSTEM: hay tarjeta, pero no esta en fat32
+  88:SDCard.cpp    ****     return r == FR_NO_FILESYSTEM ? SD_ERROR : SD_SIN_TARJETA;
+ 164              		.loc 2 88 5 view .LVU38
+ 165              		.loc 2 88 34 is_stmt 0 view .LVU39
+ 166 002e 0D28     		cmp	r0, #13
+ 167 0030 0CBF     		ite	eq
+ 168 0032 0220     		moveq	r0, #2
+ 169              	.LVL11:
+ 170              		.loc 2 88 34 view .LVU40
+ 171 0034 2046     		movne	r0, r4
+ 172              	.L4:
+  89:SDCard.cpp    **** }
+ 173              		.loc 2 89 1 view .LVU41
+ 174 0036 04B0     		add	sp, sp, #16
+ 175              		.cfi_def_cfa_offset 8
+ 176              		@ sp needed
+ 177 0038 10BD     		pop	{r4, pc}
+ 178              	.L9:
+ 179 003a 00BF     		.align	2
+ 180              	.L8:
+ 181 003c 00000000 		.word	.LANCHOR0
+ 182 0040 00400000 		.word	_ZL9memoriaSD+16384
+ 183 0044 74440000 		.word	_ZL9memoriaSD+17524
+ 184              		.cfi_endproc
+ 185              	.LFE3258:
+ 187              		.section	.rodata._ZN6SDCard10LeerMezclaER6Mezcla.str1.1,"aMS",%progbits,1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 9
+
+
+ 188              	.LC0:
+ 189 0000 6D657A63 		.ascii	"mezcla.wav\000"
+ 189      6C612E77 
+ 189      617600
+ 190              		.section	.text._ZN6SDCard10LeerMezclaER6Mezcla,"ax",%progbits
+ 191              		.align	1
+ 192              		.global	_ZN6SDCard10LeerMezclaER6Mezcla
+ 193              		.syntax unified
+ 194              		.thumb
+ 195              		.thumb_func
+ 196              		.fpu fpv5-d16
+ 198              	_ZN6SDCard10LeerMezclaER6Mezcla:
+ 199              	.LVL12:
+ 200              	.LFB3260:
+  90:SDCard.cpp    **** 
+  91:SDCard.cpp    **** int SDCard::Cargar(Mezcla& mezcla)
+  92:SDCard.cpp    **** {
+  93:SDCard.cpp    ****     haySD = false;
+  94:SDCard.cpp    ****     int resultado = Montar();
+  95:SDCard.cpp    ****     if(resultado != SD_BIEN)
+  96:SDCard.cpp    ****         return resultado;
+  97:SDCard.cpp    **** 
+  98:SDCard.cpp    ****     resultado = LeerMezcla(mezcla);
+  99:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 100:SDCard.cpp    ****     {
+ 101:SDCard.cpp    ****         // no hay mezcla (tarjeta nueva) o esta danada: se parte de cero
+ 102:SDCard.cpp    ****         memset(mezcla.datos, 0, BYTES_MEZCLA);
+ 103:SDCard.cpp    ****         mezcla.cantidadAudios = 0;
+ 104:SDCard.cpp    ****         resultado             = CrearMezcla();
+ 105:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 106:SDCard.cpp    ****             resultado = EscribirLista(mezcla);
+ 107:SDCard.cpp    ****     }
+ 108:SDCard.cpp    ****     else
+ 109:SDCard.cpp    ****     {
+ 110:SDCard.cpp    ****         // si falta la lista, la mezcla igual suena, pero sin circulos
+ 111:SDCard.cpp    ****         LeerLista(mezcla);
+ 112:SDCard.cpp    ****     }
+ 113:SDCard.cpp    **** 
+ 114:SDCard.cpp    ****     haySD = resultado == SD_BIEN;
+ 115:SDCard.cpp    ****     return resultado;
+ 116:SDCard.cpp    **** }
+ 117:SDCard.cpp    **** 
+ 118:SDCard.cpp    **** int SDCard::LeerMezcla(Mezcla& mezcla)
+ 119:SDCard.cpp    **** {
+ 201              		.loc 2 119 1 is_stmt 1 view -0
+ 202              		.cfi_startproc
+ 203              		@ args = 0, pretend = 0, frame = 8
+ 204              		@ frame_needed = 0, uses_anonymous_args = 0
+ 120:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 205              		.loc 2 120 5 view .LVU43
+ 121:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_MEZCLA, FA_READ) != FR_OK)
+ 206              		.loc 2 121 5 view .LVU44
+ 119:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 207              		.loc 2 119 1 is_stmt 0 view .LVU45
+ 208 0000 2DE9F341 		push	{r0, r1, r4, r5, r6, r7, r8, lr}
+ 209              		.cfi_def_cfa_offset 32
+ 210              		.cfi_offset 4, -24
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 10
+
+
+ 211              		.cfi_offset 5, -20
+ 212              		.cfi_offset 6, -16
+ 213              		.cfi_offset 7, -12
+ 214              		.cfi_offset 8, -8
+ 215              		.cfi_offset 14, -4
+ 216              		.loc 2 121 14 view .LVU46
+ 217 0004 0122     		movs	r2, #1
+ 119:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 218              		.loc 2 119 1 view .LVU47
+ 219 0006 0746     		mov	r7, r0
+ 220 0008 0C46     		mov	r4, r1
+ 221              		.loc 2 121 14 view .LVU48
+ 222 000a 2A48     		ldr	r0, .L21
+ 223              	.LVL13:
+ 224              		.loc 2 121 14 view .LVU49
+ 225 000c 2A49     		ldr	r1, .L21+4
+ 226              	.LVL14:
+ 227              		.loc 2 121 14 view .LVU50
+ 228 000e FFF7FEFF 		bl	f_open
+ 229              	.LVL15:
+ 230              		.loc 2 121 5 view .LVU51
+ 231 0012 40B9     		cbnz	r0, .L18
+ 122:SDCard.cpp    ****         return SD_ERROR;
+ 123:SDCard.cpp    **** 
+ 124:SDCard.cpp    ****     // si el tamano no calza, el archivo es de otra version (por ejemplo la
+ 125:SDCard.cpp    ****     // de 48 khz en float) o esta a medias: se crea uno nuevo
+ 126:SDCard.cpp    ****     if(f_size(&archivo) != CABECERA_WAV + BYTES_MEZCLA
+ 232              		.loc 2 126 5 is_stmt 1 view .LVU52
+ 233              		.loc 2 126 8 is_stmt 0 view .LVU53
+ 234 0014 2948     		ldr	r0, .L21+8
+ 127:SDCard.cpp    ****        || f_lseek(&archivo, CABECERA_WAV) != FR_OK)
+ 235              		.loc 2 127 8 view .LVU54
+ 236 0016 2A4B     		ldr	r3, .L21+12
+ 237 0018 D0F88C24 		ldr	r2, [r0, #1164]
+ 238 001c 9A42     		cmp	r2, r3
+ 239 001e 04D0     		beq	.L12
+ 240              	.L13:
+ 128:SDCard.cpp    ****     {
+ 129:SDCard.cpp    ****         f_close(&archivo);
+ 241              		.loc 2 129 9 is_stmt 1 view .LVU55
+ 242              		.loc 2 129 16 is_stmt 0 view .LVU56
+ 243 0020 2448     		ldr	r0, .L21
+ 244              	.LVL16:
+ 245              		.loc 2 129 16 view .LVU57
+ 246 0022 FFF7FEFF 		bl	f_close
+ 247              	.LVL17:
+ 130:SDCard.cpp    ****         return SD_ERROR;
+ 248              		.loc 2 130 9 is_stmt 1 view .LVU58
+ 249              	.L18:
+ 122:SDCard.cpp    **** 
+ 250              		.loc 2 122 16 is_stmt 0 view .LVU59
+ 251 0026 0225     		movs	r5, #2
+ 252 0028 3DE0     		b	.L10
+ 253              	.L12:
+ 127:SDCard.cpp    ****     {
+ 254              		.loc 2 127 18 discriminator 2 view .LVU60
+ 255 002a 4FF40071 		mov	r1, #512
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 11
+
+
+ 256 002e 00F59060 		add	r0, r0, #1152
+ 257 0032 FFF7FEFF 		bl	f_lseek
+ 258              	.LVL18:
+ 127:SDCard.cpp    ****     {
+ 259              		.loc 2 127 8 discriminator 2 view .LVU61
+ 260 0036 0028     		cmp	r0, #0
+ 261 0038 F2D1     		bne	.L13
+ 262              	.LVL19:
+ 263              	.LBB80:
+ 264              	.LBI80:
+ 118:SDCard.cpp    **** {
+ 265              		.loc 2 118 5 is_stmt 1 view .LVU62
+ 266              	.LBB81:
+ 131:SDCard.cpp    ****     }
+ 132:SDCard.cpp    **** 
+ 133:SDCard.cpp    ****     uint8_t* destino = (uint8_t*)mezcla.datos;
+ 267              		.loc 2 133 5 view .LVU63
+ 268              		.loc 2 133 14 is_stmt 0 view .LVU64
+ 269 003a D4F80080 		ldr	r8, [r4]
+ 270              	.LVL20:
+ 134:SDCard.cpp    ****     int      resultado = SD_BIEN;
+ 271              		.loc 2 134 5 is_stmt 1 view .LVU65
+ 135:SDCard.cpp    ****     for(size_t i = 0; i < BYTES_MEZCLA && resultado == SD_BIEN; i += TROZO_SD)
+ 272              		.loc 2 135 5 view .LVU66
+ 273              	.LBB82:
+ 274              		.loc 2 135 40 view .LVU67
+ 275              		.loc 2 135 16 is_stmt 0 view .LVU68
+ 276 003e 0646     		mov	r6, r0
+ 277              	.LVL21:
+ 278              	.L14:
+ 279              	.LBB83:
+ 136:SDCard.cpp    ****     {
+ 137:SDCard.cpp    ****         UINT pedidos = (BYTES_MEZCLA - i < TROZO_SD) ? BYTES_MEZCLA - i
+ 280              		.loc 2 137 9 is_stmt 1 view .LVU69
+ 281              		.loc 2 137 38 is_stmt 0 view .LVU70
+ 282 0040 C6F56A14 		rsb	r4, r6, #3833856
+ 138:SDCard.cpp    ****                                                      : TROZO_SD;
+ 139:SDCard.cpp    ****         UINT leidos  = 0;
+ 283              		.loc 2 139 14 view .LVU71
+ 284 0044 0023     		movs	r3, #0
+ 140:SDCard.cpp    ****         if(f_read(&archivo, memoriaSD.trozo, pedidos, &leidos) != FR_OK
+ 285              		.loc 2 140 18 view .LVU72
+ 286 0046 1F49     		ldr	r1, .L21+16
+ 137:SDCard.cpp    ****                                                      : TROZO_SD;
+ 287              		.loc 2 137 38 view .LVU73
+ 288 0048 04F5C054 		add	r4, r4, #6144
+ 139:SDCard.cpp    ****         if(f_read(&archivo, memoriaSD.trozo, pedidos, &leidos) != FR_OK
+ 289              		.loc 2 139 14 view .LVU74
+ 290 004c 0193     		str	r3, [sp, #4]
+ 291              		.loc 2 140 18 view .LVU75
+ 292 004e 01F58940 		add	r0, r1, #17536
+ 293 0052 01AB     		add	r3, sp, #4
+ 137:SDCard.cpp    ****                                                      : TROZO_SD;
+ 294              		.loc 2 137 14 view .LVU76
+ 295 0054 B4F5804F 		cmp	r4, #16384
+ 296 0058 28BF     		it	cs
+ 297 005a 4FF48044 		movcs	r4, #16384
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 12
+
+
+ 298              	.LVL22:
+ 139:SDCard.cpp    ****         if(f_read(&archivo, memoriaSD.trozo, pedidos, &leidos) != FR_OK
+ 299              		.loc 2 139 9 is_stmt 1 view .LVU77
+ 300              		.loc 2 140 9 view .LVU78
+ 301              		.loc 2 140 18 is_stmt 0 view .LVU79
+ 302 005e 2246     		mov	r2, r4
+ 303 0060 FFF7FEFF 		bl	f_read
+ 304              	.LVL23:
+ 141:SDCard.cpp    ****            || leidos != pedidos)
+ 305              		.loc 2 141 12 view .LVU80
+ 306 0064 0546     		mov	r5, r0
+ 307 0066 10BB     		cbnz	r0, .L20
+ 308              		.loc 2 141 22 view .LVU81
+ 309 0068 019B     		ldr	r3, [sp, #4]
+ 310              		.loc 2 141 12 view .LVU82
+ 311 006a 9C42     		cmp	r4, r3
+ 312 006c 1FD1     		bne	.L20
+ 142:SDCard.cpp    ****             resultado = SD_ERROR;
+ 143:SDCard.cpp    ****         else
+ 144:SDCard.cpp    ****             memcpy(destino + i, memoriaSD.trozo, leidos);
+ 313              		.loc 2 144 13 is_stmt 1 view .LVU83
+ 314              		.loc 2 144 19 is_stmt 0 view .LVU84
+ 315 006e 2246     		mov	r2, r4
+ 316 0070 1449     		ldr	r1, .L21+16
+ 317 0072 08EB0600 		add	r0, r8, r6
+ 318 0076 FFF7FEFF 		bl	memcpy
+ 319              	.LVL24:
+ 320              	.L16:
+ 145:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)BYTES_MEZCLA);
+ 321              		.loc 2 145 9 is_stmt 1 view .LVU85
+ 322              		.loc 2 145 26 is_stmt 0 view .LVU86
+ 323 007a 3444     		add	r4, r4, r6
+ 324              	.LVL25:
+ 325              		.loc 2 145 15 view .LVU87
+ 326 007c 9FED120A 		vldr.32	s0, .L21+20
+ 327              	.LBE83:
+ 135:SDCard.cpp    ****     {
+ 328              		.loc 2 135 67 view .LVU88
+ 329 0080 06F58046 		add	r6, r6, #16384
+ 330              	.LVL26:
+ 331              	.LBB84:
+ 332              		.loc 2 145 15 view .LVU89
+ 333 0084 3846     		mov	r0, r7
+ 334              		.loc 2 145 16 view .LVU90
+ 335 0086 07EE904A 		vmov	s15, r4	@ int
+ 336 008a F8EEE77A 		vcvt.f32.s32	s15, s15
+ 337              		.loc 2 145 15 view .LVU91
+ 338 008e 87EE800A 		vdiv.f32	s0, s15, s0
+ 339 0092 FFF7FEFF 		bl	_ZN6SDCard6AvanceEf
+ 340              	.LVL27:
+ 341              	.LBE84:
+ 135:SDCard.cpp    ****     {
+ 342              		.loc 2 135 5 is_stmt 1 view .LVU92
+ 135:SDCard.cpp    ****     {
+ 343              		.loc 2 135 40 view .LVU93
+ 344 0096 B6F56B1F 		cmp	r6, #3850240
+ 345 009a 01D0     		beq	.L15
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 13
+
+
+ 135:SDCard.cpp    ****     {
+ 346              		.loc 2 135 40 is_stmt 0 view .LVU94
+ 347 009c 002D     		cmp	r5, #0
+ 348 009e CFD0     		beq	.L14
+ 349              	.L15:
+ 350              	.LVL28:
+ 135:SDCard.cpp    ****     {
+ 351              		.loc 2 135 40 view .LVU95
+ 352              	.LBE82:
+ 146:SDCard.cpp    ****     }
+ 147:SDCard.cpp    ****     f_close(&archivo);
+ 353              		.loc 2 147 5 is_stmt 1 view .LVU96
+ 354              		.loc 2 147 12 is_stmt 0 view .LVU97
+ 355 00a0 0448     		ldr	r0, .L21
+ 356              	.LVL29:
+ 357              		.loc 2 147 12 view .LVU98
+ 358 00a2 FFF7FEFF 		bl	f_close
+ 359              	.LVL30:
+ 148:SDCard.cpp    ****     return resultado;
+ 360              		.loc 2 148 5 is_stmt 1 view .LVU99
+ 361              	.L10:
+ 362              		.loc 2 148 5 is_stmt 0 view .LVU100
+ 363              	.LBE81:
+ 364              	.LBE80:
+ 149:SDCard.cpp    **** }
+ 365              		.loc 2 149 1 view .LVU101
+ 366 00a6 2846     		mov	r0, r5
+ 367 00a8 02B0     		add	sp, sp, #8
+ 368              		.cfi_remember_state
+ 369              		.cfi_def_cfa_offset 24
+ 370              		@ sp needed
+ 371 00aa BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 372              	.LVL31:
+ 373              	.L20:
+ 374              		.cfi_restore_state
+ 375              	.LBB88:
+ 376              	.LBB87:
+ 377              	.LBB86:
+ 378              	.LBB85:
+ 142:SDCard.cpp    ****         else
+ 379              		.loc 2 142 23 view .LVU102
+ 380 00ae 0225     		movs	r5, #2
+ 381 00b0 E3E7     		b	.L16
+ 382              	.L22:
+ 383 00b2 00BF     		.align	2
+ 384              	.L21:
+ 385 00b4 80440000 		.word	_ZL9memoriaSD+17536
+ 386 00b8 00000000 		.word	.LC0
+ 387 00bc 00400000 		.word	_ZL9memoriaSD+16384
+ 388 00c0 009A3A00 		.word	3840512
+ 389 00c4 00000000 		.word	_ZL9memoriaSD
+ 390 00c8 00606A4A 		.word	1248485376
+ 391              	.LBE85:
+ 392              	.LBE86:
+ 393              	.LBE87:
+ 394              	.LBE88:
+ 395              		.cfi_endproc
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 14
+
+
+ 396              	.LFE3260:
+ 398              		.section	.rodata._ZN6SDCard11CrearMezclaEv.str1.1,"aMS",%progbits,1
+ 399              	.LC1:
+ 400 0000 57415645 		.ascii	"WAVEfmt \000"
+ 400      666D7420 
+ 400      00
+ 401              		.section	.text._ZN6SDCard11CrearMezclaEv,"ax",%progbits
+ 402              		.align	1
+ 403              		.global	_ZN6SDCard11CrearMezclaEv
+ 404              		.syntax unified
+ 405              		.thumb
+ 406              		.thumb_func
+ 407              		.fpu fpv5-d16
+ 409              	_ZN6SDCard11CrearMezclaEv:
+ 410              	.LVL32:
+ 411              	.LFB3261:
+ 150:SDCard.cpp    **** 
+ 151:SDCard.cpp    **** int SDCard::CrearMezcla()
+ 152:SDCard.cpp    **** {
+ 412              		.loc 2 152 1 is_stmt 1 view -0
+ 413              		.cfi_startproc
+ 414              		@ args = 0, pretend = 0, frame = 8
+ 415              		@ frame_needed = 0, uses_anonymous_args = 0
+ 153:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 416              		.loc 2 153 5 view .LVU104
+ 154:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_MEZCLA, FA_WRITE | FA_CREATE_ALWAYS) != FR_OK)
+ 417              		.loc 2 154 5 view .LVU105
+ 152:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 418              		.loc 2 152 1 is_stmt 0 view .LVU106
+ 419 0000 F7B5     		push	{r0, r1, r2, r4, r5, r6, r7, lr}
+ 420              		.cfi_def_cfa_offset 32
+ 421              		.cfi_offset 4, -20
+ 422              		.cfi_offset 5, -16
+ 423              		.cfi_offset 6, -12
+ 424              		.cfi_offset 7, -8
+ 425              		.cfi_offset 14, -4
+ 426              		.loc 2 154 14 view .LVU107
+ 427 0002 3F49     		ldr	r1, .L37
+ 152:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 428              		.loc 2 152 1 view .LVU108
+ 429 0004 0746     		mov	r7, r0
+ 430              		.loc 2 154 14 view .LVU109
+ 431 0006 0A22     		movs	r2, #10
+ 432 0008 3E48     		ldr	r0, .L37+4
+ 433              	.LVL33:
+ 434              		.loc 2 154 14 view .LVU110
+ 435 000a FFF7FEFF 		bl	f_open
+ 436              	.LVL34:
+ 437              		.loc 2 154 5 view .LVU111
+ 438 000e 0146     		mov	r1, r0
+ 439 0010 0028     		cmp	r0, #0
+ 440 0012 72D1     		bne	.L30
+ 441              	.LVL35:
+ 442              	.LBB115:
+ 443              	.LBI115:
+ 151:SDCard.cpp    **** {
+ 444              		.loc 2 151 5 is_stmt 1 view .LVU112
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 15
+
+
+ 445              	.LBB116:
+ 155:SDCard.cpp    ****         return SD_ERROR;
+ 156:SDCard.cpp    **** 
+ 157:SDCard.cpp    ****     UINT escritos  = 0;
+ 446              		.loc 2 157 5 view .LVU113
+ 447              	.LBB117:
+ 448              	.LBB118:
+  48:SDCard.cpp    ****     memcpy(c, "RIFF", 4);
+ 449              		.loc 2 48 11 is_stmt 0 view .LVU114
+ 450 0014 3C4C     		ldr	r4, .L37+8
+ 451 0016 4FF40072 		mov	r2, #512
+ 452              	.LBE118:
+ 453              	.LBE117:
+ 454              		.loc 2 157 10 view .LVU115
+ 455 001a 0190     		str	r0, [sp, #4]
+ 158:SDCard.cpp    ****     int  resultado = SD_BIEN;
+ 456              		.loc 2 158 5 is_stmt 1 view .LVU116
+ 457              	.LVL36:
+ 159:SDCard.cpp    ****     CabeceraWav(memoriaSD.trozo);
+ 458              		.loc 2 159 5 view .LVU117
+ 459              	.LBB155:
+ 460              	.LBI117:
+  46:SDCard.cpp    **** {
+ 461              		.loc 2 46 13 view .LVU118
+ 462              	.LBB149:
+  48:SDCard.cpp    ****     memcpy(c, "RIFF", 4);
+ 463              		.loc 2 48 5 view .LVU119
+  48:SDCard.cpp    ****     memcpy(c, "RIFF", 4);
+ 464              		.loc 2 48 11 is_stmt 0 view .LVU120
+ 465 001c 2046     		mov	r0, r4
+  60:SDCard.cpp    ****     Poner32(c + 40, CABECERA_WAV - 44 - 8);
+ 466              		.loc 2 60 11 view .LVU121
+ 467 001e 3B4E     		ldr	r6, .L37+12
+  48:SDCard.cpp    ****     memcpy(c, "RIFF", 4);
+ 468              		.loc 2 48 11 view .LVU122
+ 469 0020 FFF7FEFF 		bl	memset
+ 470              	.LVL37:
+  49:SDCard.cpp    ****     Poner32(c + 4, CABECERA_WAV - 8 + BYTES_MEZCLA);
+ 471              		.loc 2 49 5 is_stmt 1 view .LVU123
+ 472              	.LBB119:
+ 473              	.LBB120:
+  38:SDCard.cpp    **** }
+ 474              		.loc 2 38 11 is_stmt 0 view .LVU124
+ 475 0024 3A4A     		ldr	r2, .L37+16
+ 476 0026 3B4B     		ldr	r3, .L37+20
+ 477              	.LBE120:
+ 478              	.LBE119:
+ 479              	.LBB122:
+ 480              	.LBB123:
+ 481 0028 DFF8FCE0 		ldr	lr, .L37+40
+ 482              	.LBE123:
+ 483              	.LBE122:
+ 484              	.LBB125:
+ 485              	.LBB121:
+ 486 002c C4E90023 		strd	r2, r3, [r4]
+ 487              	.LBE121:
+ 488              	.LBE125:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 16
+
+
+  51:SDCard.cpp    ****     Poner32(c + 16, 16);
+ 489              		.loc 2 51 5 is_stmt 1 view .LVU125
+  51:SDCard.cpp    ****     Poner32(c + 16, 16);
+ 490              		.loc 2 51 11 is_stmt 0 view .LVU126
+ 491 0030 394A     		ldr	r2, .L37+24
+ 492 0032 04F10803 		add	r3, r4, #8
+ 493 0036 1068     		ldr	r0, [r2]	@ unaligned
+ 494 0038 5168     		ldr	r1, [r2, #4]	@ unaligned
+ 495              	.LBE149:
+ 496              	.LBE155:
+ 160:SDCard.cpp    ****     if(f_write(&archivo, memoriaSD.trozo, CABECERA_WAV, &escritos) != FR_OK
+ 497              		.loc 2 160 15 view .LVU127
+ 498 003a 4FF40072 		mov	r2, #512
+ 499              	.LBB156:
+ 500              	.LBB150:
+  51:SDCard.cpp    ****     Poner32(c + 16, 16);
+ 501              		.loc 2 51 11 view .LVU128
+ 502 003e 03C3     		stmia	r3!, {r0, r1}
+  52:SDCard.cpp    ****     Poner16(c + 20, 1); // 1 = numeros enteros (pcm), igual que la mezcla
+ 503              		.loc 2 52 5 is_stmt 1 view .LVU129
+ 504              	.LVL38:
+ 505              	.LBB126:
+ 506              	.LBI126:
+  36:SDCard.cpp    **** {
+ 507              		.loc 2 36 13 view .LVU130
+ 508              	.LBB127:
+  38:SDCard.cpp    **** }
+ 509              		.loc 2 38 5 view .LVU131
+  38:SDCard.cpp    **** }
+ 510              		.loc 2 38 5 is_stmt 0 view .LVU132
+ 511              	.LBE127:
+ 512              	.LBE126:
+  53:SDCard.cpp    ****     Poner16(c + 22, 1); // mono
+ 513              		.loc 2 53 5 is_stmt 1 view .LVU133
+ 514              	.LBB128:
+ 515              	.LBI128:
+  41:SDCard.cpp    **** {
+ 516              		.loc 2 41 13 view .LVU134
+ 517              	.LBB129:
+  43:SDCard.cpp    **** }
+ 518              		.loc 2 43 5 view .LVU135
+  43:SDCard.cpp    **** }
+ 519              		.loc 2 43 5 is_stmt 0 view .LVU136
+ 520              	.LBE129:
+ 521              	.LBE128:
+  54:SDCard.cpp    ****     Poner32(c + 24, (uint32_t)SAMPLE_RATE);
+ 522              		.loc 2 54 5 is_stmt 1 view .LVU137
+  54:SDCard.cpp    ****     Poner32(c + 24, (uint32_t)SAMPLE_RATE);
+ 523              		.loc 2 54 5 is_stmt 0 view .LVU138
+ 524              	.LBE150:
+ 525              	.LBE156:
+ 526              	.LBE116:
+ 527              	.LBE115:
+  43:SDCard.cpp    **** }
+ 528              		.loc 2 43 5 is_stmt 1 view .LVU139
+ 529              	.LBB170:
+ 530              	.LBB167:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 17
+
+
+ 531              	.LBB157:
+ 532              	.LBB151:
+  55:SDCard.cpp    ****     Poner32(c + 28, (uint32_t)SAMPLE_RATE * sizeof(int16_t));
+ 533              		.loc 2 55 5 view .LVU140
+ 534              	.LBB132:
+ 535              	.LBI132:
+  36:SDCard.cpp    **** {
+ 536              		.loc 2 36 13 view .LVU141
+ 537              	.LBB133:
+  38:SDCard.cpp    **** }
+ 538              		.loc 2 38 5 view .LVU142
+  38:SDCard.cpp    **** }
+ 539              		.loc 2 38 5 is_stmt 0 view .LVU143
+ 540              	.LBE133:
+ 541              	.LBE132:
+  56:SDCard.cpp    ****     Poner16(c + 32, sizeof(int16_t));
+ 542              		.loc 2 56 5 is_stmt 1 view .LVU144
+ 543              	.LBB134:
+ 544              	.LBI134:
+  36:SDCard.cpp    **** {
+ 545              		.loc 2 36 13 view .LVU145
+ 546              	.LBB135:
+  38:SDCard.cpp    **** }
+ 547              		.loc 2 38 5 view .LVU146
+  38:SDCard.cpp    **** }
+ 548              		.loc 2 38 5 is_stmt 0 view .LVU147
+ 549              	.LBE135:
+ 550              	.LBE134:
+  57:SDCard.cpp    ****     Poner16(c + 34, 16);
+ 551              		.loc 2 57 5 is_stmt 1 view .LVU148
+ 552              	.LBB139:
+ 553              	.LBI139:
+  41:SDCard.cpp    **** {
+ 554              		.loc 2 41 13 view .LVU149
+ 555              	.LBB140:
+  43:SDCard.cpp    **** }
+ 556              		.loc 2 43 5 view .LVU150
+  43:SDCard.cpp    **** }
+ 557              		.loc 2 43 5 is_stmt 0 view .LVU151
+ 558              	.LBE140:
+ 559              	.LBE139:
+  58:SDCard.cpp    ****     // relleno ("junk") para que los datos partan en el byte 512
+ 560              		.loc 2 58 5 is_stmt 1 view .LVU152
+  58:SDCard.cpp    ****     // relleno ("junk") para que los datos partan en el byte 512
+ 561              		.loc 2 58 5 is_stmt 0 view .LVU153
+ 562              	.LBE151:
+ 563              	.LBE157:
+ 564              	.LBE167:
+ 565              	.LBE170:
+  43:SDCard.cpp    **** }
+ 566              		.loc 2 43 5 is_stmt 1 view .LVU154
+ 567              	.LBB171:
+ 568              	.LBB168:
+ 569              	.LBB158:
+ 570              	.LBB152:
+ 571              	.LBB141:
+ 572              	.LBB130:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 18
+
+
+  43:SDCard.cpp    **** }
+ 573              		.loc 2 43 11 is_stmt 0 view .LVU155
+ 574 0040 1021     		movs	r1, #16
+ 575 0042 4FF00113 		mov	r3, #65537
+ 576              	.LBE130:
+ 577              	.LBE141:
+ 578              	.LBB142:
+ 579              	.LBB136:
+  38:SDCard.cpp    **** }
+ 580              		.loc 2 38 11 view .LVU156
+ 581 0046 4FF4FA40 		mov	r0, #32000
+ 582              	.LBE136:
+ 583              	.LBE142:
+ 584              	.LBB143:
+ 585              	.LBB131:
+  43:SDCard.cpp    **** }
+ 586              		.loc 2 43 11 view .LVU157
+ 587 004a C4E90413 		strd	r1, r3, [r4, #16]
+ 588              	.LBE131:
+ 589              	.LBE143:
+ 590              	.LBB144:
+ 591              	.LBB137:
+  38:SDCard.cpp    **** }
+ 592              		.loc 2 38 11 view .LVU158
+ 593 004e 4FF47A43 		mov	r3, #64000
+ 594              	.LBE137:
+ 595              	.LBE144:
+ 596              	.LBE152:
+ 597              	.LBE158:
+ 598              		.loc 2 160 15 view .LVU159
+ 599 0052 2146     		mov	r1, r4
+ 600              	.LBB159:
+ 601              	.LBB153:
+ 602              	.LBB145:
+ 603              	.LBB138:
+  38:SDCard.cpp    **** }
+ 604              		.loc 2 38 11 view .LVU160
+ 605 0054 C4E90603 		strd	r0, r3, [r4, #24]
+ 606              	.LBE138:
+ 607              	.LBE145:
+  60:SDCard.cpp    ****     Poner32(c + 40, CABECERA_WAV - 44 - 8);
+ 608              		.loc 2 60 11 view .LVU161
+ 609 0058 304B     		ldr	r3, .L37+28
+ 610              	.LBE153:
+ 611              	.LBE159:
+ 612              		.loc 2 160 15 view .LVU162
+ 613 005a 04F58940 		add	r0, r4, #17536
+ 614              	.LBB160:
+ 615              	.LBB154:
+  60:SDCard.cpp    ****     Poner32(c + 40, CABECERA_WAV - 44 - 8);
+ 616              		.loc 2 60 11 view .LVU163
+ 617 005e C4E90863 		strd	r6, r3, [r4, #32]
+  61:SDCard.cpp    ****     memcpy(c + CABECERA_WAV - 8, "data", 4);
+ 618              		.loc 2 61 5 is_stmt 1 view .LVU164
+ 619              	.LVL39:
+ 620              	.LBB146:
+ 621              	.LBI146:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 19
+
+
+  36:SDCard.cpp    **** {
+ 622              		.loc 2 36 13 view .LVU165
+ 623              	.LBB147:
+  38:SDCard.cpp    **** }
+ 624              		.loc 2 38 5 view .LVU166
+  38:SDCard.cpp    **** }
+ 625              		.loc 2 38 11 is_stmt 0 view .LVU167
+ 626 0062 4FF4E673 		mov	r3, #460
+ 627 0066 A362     		str	r3, [r4, #40]
+ 628              	.LVL40:
+  38:SDCard.cpp    **** }
+ 629              		.loc 2 38 11 view .LVU168
+ 630              	.LBE147:
+ 631              	.LBE146:
+  62:SDCard.cpp    ****     Poner32(c + CABECERA_WAV - 4, BYTES_MEZCLA);
+ 632              		.loc 2 62 5 is_stmt 1 view .LVU169
+ 633              	.LBB148:
+ 634              	.LBB124:
+  38:SDCard.cpp    **** }
+ 635              		.loc 2 38 11 is_stmt 0 view .LVU170
+ 636 0068 2D4B     		ldr	r3, .L37+32
+ 637 006a C4E97EE3 		strd	lr, r3, [r4, #504]
+ 638              	.LVL41:
+  38:SDCard.cpp    **** }
+ 639              		.loc 2 38 11 view .LVU171
+ 640              	.LBE124:
+ 641              	.LBE148:
+ 642              	.LBE154:
+ 643              	.LBE160:
+ 644              		.loc 2 160 5 is_stmt 1 view .LVU172
+ 645              		.loc 2 160 15 is_stmt 0 view .LVU173
+ 646 006e 01AB     		add	r3, sp, #4
+ 647 0070 FFF7FEFF 		bl	f_write
+ 648              	.LVL42:
+ 161:SDCard.cpp    ****        || escritos != CABECERA_WAV)
+ 649              		.loc 2 161 8 view .LVU174
+ 650 0074 0028     		cmp	r0, #0
+ 651 0076 3CD1     		bne	.L31
+ 652 0078 019B     		ldr	r3, [sp, #4]
+ 158:SDCard.cpp    ****     CabeceraWav(memoriaSD.trozo);
+ 653              		.loc 2 158 10 view .LVU175
+ 654 007a B3F5007F 		cmp	r3, #512
+ 655 007e 14BF     		ite	ne
+ 656 0080 0225     		movne	r5, #2
+ 657 0082 0025     		moveq	r5, #0
+ 658              	.L25:
+ 659              	.LVL43:
+ 162:SDCard.cpp    ****         resultado = SD_ERROR;
+ 163:SDCard.cpp    **** 
+ 164:SDCard.cpp    ****     // se escribe silencio en todo el archivo. no basta con agrandarlo,
+ 165:SDCard.cpp    ****     // porque la tarjeta podria tener restos de otros archivos ahi
+ 166:SDCard.cpp    ****     memset(memoriaSD.trozo, 0, TROZO_SD);
+ 660              		.loc 2 166 5 is_stmt 1 view .LVU176
+ 661              	.LBB161:
+ 167:SDCard.cpp    ****     for(size_t i = 0; i < BYTES_MEZCLA && resultado == SD_BIEN; i += TROZO_SD)
+ 662              		.loc 2 167 16 is_stmt 0 view .LVU177
+ 663 0084 0026     		movs	r6, #0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 20
+
+
+ 664              	.LBE161:
+ 166:SDCard.cpp    ****     for(size_t i = 0; i < BYTES_MEZCLA && resultado == SD_BIEN; i += TROZO_SD)
+ 665              		.loc 2 166 11 view .LVU178
+ 666 0086 4FF48042 		mov	r2, #16384
+ 667 008a 0021     		movs	r1, #0
+ 668 008c 1E48     		ldr	r0, .L37+8
+ 669 008e FFF7FEFF 		bl	memset
+ 670              	.LVL44:
+ 671              		.loc 2 167 5 is_stmt 1 view .LVU179
+ 672              	.LBB165:
+ 673              		.loc 2 167 40 view .LVU180
+ 674              	.L28:
+ 675              		.loc 2 167 40 is_stmt 0 view .LVU181
+ 676 0092 2DBB     		cbnz	r5, .L26
+ 677              	.LBB162:
+ 168:SDCard.cpp    ****     {
+ 169:SDCard.cpp    ****         UINT pedidos = (BYTES_MEZCLA - i < TROZO_SD) ? BYTES_MEZCLA - i
+ 678              		.loc 2 169 9 is_stmt 1 view .LVU182
+ 679              		.loc 2 169 38 is_stmt 0 view .LVU183
+ 680 0094 C6F56A14 		rsb	r4, r6, #3833856
+ 170:SDCard.cpp    ****                                                      : TROZO_SD;
+ 171:SDCard.cpp    ****         if(f_write(&archivo, memoriaSD.trozo, pedidos, &escritos) != FR_OK
+ 681              		.loc 2 171 19 view .LVU184
+ 682 0098 1B49     		ldr	r1, .L37+8
+ 683 009a 01AB     		add	r3, sp, #4
+ 169:SDCard.cpp    ****                                                      : TROZO_SD;
+ 684              		.loc 2 169 38 view .LVU185
+ 685 009c 04F5C054 		add	r4, r4, #6144
+ 686              		.loc 2 171 19 view .LVU186
+ 687 00a0 01F58940 		add	r0, r1, #17536
+ 169:SDCard.cpp    ****                                                      : TROZO_SD;
+ 688              		.loc 2 169 14 view .LVU187
+ 689 00a4 B4F5804F 		cmp	r4, #16384
+ 690 00a8 28BF     		it	cs
+ 691 00aa 4FF48044 		movcs	r4, #16384
+ 692              	.LVL45:
+ 693              		.loc 2 171 9 is_stmt 1 view .LVU188
+ 694              		.loc 2 171 19 is_stmt 0 view .LVU189
+ 695 00ae 2246     		mov	r2, r4
+ 696 00b0 FFF7FEFF 		bl	f_write
+ 697              	.LVL46:
+ 172:SDCard.cpp    ****            || escritos != pedidos)
+ 698              		.loc 2 172 12 view .LVU190
+ 699 00b4 F8B9     		cbnz	r0, .L33
+ 173:SDCard.cpp    ****             resultado = SD_ERROR;
+ 700              		.loc 2 173 23 view .LVU191
+ 701 00b6 019B     		ldr	r3, [sp, #4]
+ 702 00b8 9C42     		cmp	r4, r3
+ 703 00ba 18BF     		it	ne
+ 704 00bc 0225     		movne	r5, #2
+ 705              	.LVL47:
+ 706              	.L27:
+ 174:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)BYTES_MEZCLA);
+ 707              		.loc 2 174 9 is_stmt 1 view .LVU192
+ 708              		.loc 2 174 26 is_stmt 0 view .LVU193
+ 709 00be 3444     		add	r4, r4, r6
+ 710              	.LVL48:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 21
+
+
+ 711              		.loc 2 174 15 view .LVU194
+ 712 00c0 9FED180A 		vldr.32	s0, .L37+36
+ 713              	.LBE162:
+ 167:SDCard.cpp    ****     {
+ 714              		.loc 2 167 67 view .LVU195
+ 715 00c4 06F58046 		add	r6, r6, #16384
+ 716              	.LVL49:
+ 717              	.LBB163:
+ 718              		.loc 2 174 15 view .LVU196
+ 719 00c8 3846     		mov	r0, r7
+ 720              		.loc 2 174 16 view .LVU197
+ 721 00ca 07EE904A 		vmov	s15, r4	@ int
+ 722 00ce F8EEE77A 		vcvt.f32.s32	s15, s15
+ 723              		.loc 2 174 15 view .LVU198
+ 724 00d2 87EE800A 		vdiv.f32	s0, s15, s0
+ 725 00d6 FFF7FEFF 		bl	_ZN6SDCard6AvanceEf
+ 726              	.LVL50:
+ 727              	.LBE163:
+ 167:SDCard.cpp    ****     {
+ 728              		.loc 2 167 5 is_stmt 1 view .LVU199
+ 167:SDCard.cpp    ****     {
+ 729              		.loc 2 167 40 view .LVU200
+ 730 00da B6F56B1F 		cmp	r6, #3850240
+ 731 00de D8D1     		bne	.L28
+ 732              	.LVL51:
+ 733              	.L26:
+ 167:SDCard.cpp    ****     {
+ 734              		.loc 2 167 40 is_stmt 0 view .LVU201
+ 735              	.LBE165:
+ 175:SDCard.cpp    ****     }
+ 176:SDCard.cpp    **** 
+ 177:SDCard.cpp    ****     // cerrar el archivo apenas se termina evita danar la tarjeta si se
+ 178:SDCard.cpp    ****     // desconecta el pod despues
+ 179:SDCard.cpp    ****     if(f_close(&archivo) != FR_OK)
+ 736              		.loc 2 179 5 is_stmt 1 view .LVU202
+ 737              		.loc 2 179 15 is_stmt 0 view .LVU203
+ 738 00e0 0848     		ldr	r0, .L37+4
+ 739              	.LVL52:
+ 740              		.loc 2 179 15 view .LVU204
+ 741 00e2 FFF7FEFF 		bl	f_close
+ 742              	.LVL53:
+ 180:SDCard.cpp    ****         resultado = SD_ERROR;
+ 743              		.loc 2 180 19 view .LVU205
+ 744 00e6 0028     		cmp	r0, #0
+ 745 00e8 18BF     		it	ne
+ 746 00ea 0225     		movne	r5, #2
+ 747              	.LVL54:
+ 748              	.L23:
+ 749              		.loc 2 180 19 view .LVU206
+ 750              	.LBE168:
+ 751              	.LBE171:
+ 181:SDCard.cpp    ****     return resultado;
+ 182:SDCard.cpp    **** }
+ 752              		.loc 2 182 1 view .LVU207
+ 753 00ec 2846     		mov	r0, r5
+ 754 00ee 03B0     		add	sp, sp, #12
+ 755              		.cfi_remember_state
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 22
+
+
+ 756              		.cfi_def_cfa_offset 20
+ 757              		@ sp needed
+ 758 00f0 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 759              	.LVL55:
+ 760              	.L31:
+ 761              		.cfi_restore_state
+ 762              	.LBB172:
+ 763              	.LBB169:
+ 162:SDCard.cpp    **** 
+ 764              		.loc 2 162 19 view .LVU208
+ 765 00f2 0225     		movs	r5, #2
+ 766 00f4 C6E7     		b	.L25
+ 767              	.LVL56:
+ 768              	.L33:
+ 769              	.LBB166:
+ 770              	.LBB164:
+ 173:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)BYTES_MEZCLA);
+ 771              		.loc 2 173 23 view .LVU209
+ 772 00f6 0225     		movs	r5, #2
+ 773              	.LVL57:
+ 173:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)BYTES_MEZCLA);
+ 774              		.loc 2 173 23 view .LVU210
+ 775 00f8 E1E7     		b	.L27
+ 776              	.LVL58:
+ 777              	.L30:
+ 173:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)BYTES_MEZCLA);
+ 778              		.loc 2 173 23 view .LVU211
+ 779              	.LBE164:
+ 780              	.LBE166:
+ 781              	.LBE169:
+ 782              	.LBE172:
+ 155:SDCard.cpp    **** 
+ 783              		.loc 2 155 16 view .LVU212
+ 784 00fa 0225     		movs	r5, #2
+ 785 00fc F6E7     		b	.L23
+ 786              	.L38:
+ 787 00fe 00BF     		.align	2
+ 788              	.L37:
+ 789 0100 00000000 		.word	.LC0
+ 790 0104 80440000 		.word	_ZL9memoriaSD+17536
+ 791 0108 00000000 		.word	_ZL9memoriaSD
+ 792 010c 02001000 		.word	1048578
+ 793 0110 52494646 		.word	1179011410
+ 794 0114 F8993A00 		.word	3840504
+ 795 0118 00000000 		.word	.LC1
+ 796 011c 4A554E4B 		.word	1263424842
+ 797 0120 00983A00 		.word	3840000
+ 798 0124 00606A4A 		.word	1248485376
+ 799 0128 64617461 		.word	1635017060
+ 800              		.cfi_endproc
+ 801              	.LFE3261:
+ 803              		.section	.text._ZN6SDCard13EscribirTramoER6Mezclajj,"ax",%progbits
+ 804              		.align	1
+ 805              		.global	_ZN6SDCard13EscribirTramoER6Mezclajj
+ 806              		.syntax unified
+ 807              		.thumb
+ 808              		.thumb_func
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 23
+
+
+ 809              		.fpu fpv5-d16
+ 811              	_ZN6SDCard13EscribirTramoER6Mezclajj:
+ 812              	.LVL59:
+ 813              	.LFB3262:
+ 183:SDCard.cpp    **** 
+ 184:SDCard.cpp    **** int SDCard::EscribirTramo(Mezcla& mezcla, size_t inicio, size_t largo)
+ 185:SDCard.cpp    **** {
+ 814              		.loc 2 185 1 is_stmt 1 view -0
+ 815              		.cfi_startproc
+ 816              		@ args = 0, pretend = 0, frame = 8
+ 817              		@ frame_needed = 0, uses_anonymous_args = 0
+ 186:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 818              		.loc 2 186 5 view .LVU214
+ 187:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_MEZCLA, FA_WRITE | FA_OPEN_EXISTING) != FR_OK)
+ 819              		.loc 2 187 5 view .LVU215
+ 185:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 820              		.loc 2 185 1 is_stmt 0 view .LVU216
+ 821 0000 2DE9F347 		push	{r0, r1, r4, r5, r6, r7, r8, r9, r10, lr}
+ 822              		.cfi_def_cfa_offset 40
+ 823              		.cfi_offset 4, -32
+ 824              		.cfi_offset 5, -28
+ 825              		.cfi_offset 6, -24
+ 826              		.cfi_offset 7, -20
+ 827              		.cfi_offset 8, -16
+ 828              		.cfi_offset 9, -12
+ 829              		.cfi_offset 10, -8
+ 830              		.cfi_offset 14, -4
+ 185:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 831              		.loc 2 185 1 view .LVU217
+ 832 0004 0746     		mov	r7, r0
+ 833 0006 0E46     		mov	r6, r1
+ 834 0008 1546     		mov	r5, r2
+ 835              		.loc 2 187 14 view .LVU218
+ 836 000a 2E49     		ldr	r1, .L51
+ 837              	.LVL60:
+ 838              		.loc 2 187 14 view .LVU219
+ 839 000c 0222     		movs	r2, #2
+ 840              	.LVL61:
+ 841              		.loc 2 187 14 view .LVU220
+ 842 000e 2E48     		ldr	r0, .L51+4
+ 843              	.LVL62:
+ 185:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 844              		.loc 2 185 1 view .LVU221
+ 845 0010 9A46     		mov	r10, r3
+ 846              		.loc 2 187 14 view .LVU222
+ 847 0012 FFF7FEFF 		bl	f_open
+ 848              	.LVL63:
+ 849              		.loc 2 187 5 view .LVU223
+ 850 0016 0446     		mov	r4, r0
+ 851 0018 0028     		cmp	r0, #0
+ 852 001a 4CD1     		bne	.L40
+ 853              	.LVL64:
+ 854              	.LBB177:
+ 855              	.LBI177:
+ 184:SDCard.cpp    **** {
+ 856              		.loc 2 184 5 is_stmt 1 view .LVU224
+ 857              	.LBB178:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 24
+
+
+ 188:SDCard.cpp    ****         return SD_ERROR;
+ 189:SDCard.cpp    **** 
+ 190:SDCard.cpp    ****     int resultado = SD_BIEN;
+ 858              		.loc 2 190 5 view .LVU225
+ 191:SDCard.cpp    ****     if(f_lseek(&archivo, CABECERA_WAV + inicio * sizeof(int16_t)) != FR_OK)
+ 859              		.loc 2 191 5 view .LVU226
+ 860              		.loc 2 191 39 is_stmt 0 view .LVU227
+ 861 001c 05F58075 		add	r5, r5, #256
+ 862              	.LVL65:
+ 863              		.loc 2 191 15 view .LVU228
+ 864 0020 2948     		ldr	r0, .L51+4
+ 865              	.LVL66:
+ 192:SDCard.cpp    ****         resultado = SD_ERROR;
+ 193:SDCard.cpp    **** 
+ 194:SDCard.cpp    ****     const uint8_t* origen = (const uint8_t*)&mezcla.datos[inicio];
+ 195:SDCard.cpp    ****     const size_t   bytes  = largo * sizeof(int16_t);
+ 866              		.loc 2 195 20 view .LVU229
+ 867 0022 4FEA4A0A 		lsl	r10, r10, #1
+ 868              	.LVL67:
+ 191:SDCard.cpp    ****     if(f_lseek(&archivo, CABECERA_WAV + inicio * sizeof(int16_t)) != FR_OK)
+ 869              		.loc 2 191 39 view .LVU230
+ 870 0026 6D00     		lsls	r5, r5, #1
+ 871              	.LVL68:
+ 191:SDCard.cpp    ****     if(f_lseek(&archivo, CABECERA_WAV + inicio * sizeof(int16_t)) != FR_OK)
+ 872              		.loc 2 191 15 view .LVU231
+ 873 0028 2946     		mov	r1, r5
+ 874 002a FFF7FEFF 		bl	f_lseek
+ 875              	.LVL69:
+ 192:SDCard.cpp    ****         resultado = SD_ERROR;
+ 876              		.loc 2 192 19 view .LVU232
+ 877 002e 0028     		cmp	r0, #0
+ 194:SDCard.cpp    ****     const size_t   bytes  = largo * sizeof(int16_t);
+ 878              		.loc 2 194 53 view .LVU233
+ 879 0030 D6F80090 		ldr	r9, [r6]
+ 194:SDCard.cpp    ****     const size_t   bytes  = largo * sizeof(int16_t);
+ 880              		.loc 2 194 65 view .LVU234
+ 881 0034 A5F50076 		sub	r6, r5, #512
+ 882              	.LVL70:
+ 192:SDCard.cpp    ****         resultado = SD_ERROR;
+ 883              		.loc 2 192 19 view .LVU235
+ 884 0038 0CBF     		ite	eq
+ 885 003a 4FF00008 		moveq	r8, #0
+ 886 003e 4FF00208 		movne	r8, #2
+ 887              	.LVL71:
+ 194:SDCard.cpp    ****     const size_t   bytes  = largo * sizeof(int16_t);
+ 888              		.loc 2 194 5 is_stmt 1 view .LVU236
+ 889              		.loc 2 195 5 view .LVU237
+ 196:SDCard.cpp    ****     for(size_t i = 0; i < bytes && resultado == SD_BIEN; i += TROZO_SD)
+ 890              		.loc 2 196 5 view .LVU238
+ 891              	.L44:
+ 892              	.LBB179:
+ 893              		.loc 2 196 33 view .LVU239
+ 894 0042 A245     		cmp	r10, r4
+ 895 0044 33D9     		bls	.L42
+ 896              		.loc 2 196 33 is_stmt 0 view .LVU240
+ 897 0046 B8F1000F 		cmp	r8, #0
+ 898 004a 30D1     		bne	.L42
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 25
+
+
+ 899              	.LBB180:
+ 197:SDCard.cpp    ****     {
+ 198:SDCard.cpp    ****         UINT pedidos  = (bytes - i < TROZO_SD) ? bytes - i : TROZO_SD;
+ 900              		.loc 2 198 9 is_stmt 1 view .LVU241
+ 901              		.loc 2 198 14 is_stmt 0 view .LVU242
+ 902 004c AAEB0405 		sub	r5, r10, r4
+ 199:SDCard.cpp    ****         UINT escritos = 0;
+ 200:SDCard.cpp    ****         // se copia primero a la memoria preparada para la tarjeta
+ 201:SDCard.cpp    ****         // (alineada), igual que en test-04, que ya funciono en el pod
+ 202:SDCard.cpp    ****         memcpy(memoriaSD.trozo, origen + i, pedidos);
+ 903              		.loc 2 202 15 view .LVU243
+ 904 0050 09EB0601 		add	r1, r9, r6
+ 905 0054 1D48     		ldr	r0, .L51+8
+ 198:SDCard.cpp    ****         UINT escritos = 0;
+ 906              		.loc 2 198 14 view .LVU244
+ 907 0056 B5F5804F 		cmp	r5, #16384
+ 908              		.loc 2 202 15 view .LVU245
+ 909 005a 2144     		add	r1, r1, r4
+ 199:SDCard.cpp    ****         UINT escritos = 0;
+ 910              		.loc 2 199 14 view .LVU246
+ 911 005c CDF80480 		str	r8, [sp, #4]
+ 198:SDCard.cpp    ****         UINT escritos = 0;
+ 912              		.loc 2 198 14 view .LVU247
+ 913 0060 28BF     		it	cs
+ 914 0062 4FF48045 		movcs	r5, #16384
+ 915              	.LVL72:
+ 199:SDCard.cpp    ****         UINT escritos = 0;
+ 916              		.loc 2 199 9 is_stmt 1 view .LVU248
+ 917              		.loc 2 202 9 view .LVU249
+ 918              		.loc 2 202 15 is_stmt 0 view .LVU250
+ 919 0066 2A46     		mov	r2, r5
+ 920 0068 FFF7FEFF 		bl	memcpy
+ 921              	.LVL73:
+ 203:SDCard.cpp    ****         if(f_write(&archivo, memoriaSD.trozo, pedidos, &escritos) != FR_OK
+ 922              		.loc 2 203 9 is_stmt 1 view .LVU251
+ 923              		.loc 2 203 19 is_stmt 0 view .LVU252
+ 924 006c 1749     		ldr	r1, .L51+8
+ 925 006e 01AB     		add	r3, sp, #4
+ 926 0070 2A46     		mov	r2, r5
+ 927 0072 01F58940 		add	r0, r1, #17536
+ 928 0076 FFF7FEFF 		bl	f_write
+ 929              	.LVL74:
+ 204:SDCard.cpp    ****            || escritos != pedidos)
+ 930              		.loc 2 204 12 view .LVU253
+ 931 007a A8B9     		cbnz	r0, .L47
+ 205:SDCard.cpp    ****             resultado = SD_ERROR;
+ 932              		.loc 2 205 23 view .LVU254
+ 933 007c 019B     		ldr	r3, [sp, #4]
+ 934 007e 9D42     		cmp	r5, r3
+ 935 0080 18BF     		it	ne
+ 936 0082 4FF00208 		movne	r8, #2
+ 937              	.LVL75:
+ 938              	.L43:
+ 206:SDCard.cpp    ****         Avance((float)(i + pedidos) / (float)bytes);
+ 939              		.loc 2 206 9 is_stmt 1 view .LVU255
+ 940              		.loc 2 206 26 is_stmt 0 view .LVU256
+ 941 0086 2544     		add	r5, r5, r4
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 26
+
+
+ 942              	.LVL76:
+ 943              		.loc 2 206 39 view .LVU257
+ 944 0088 07EE10AA 		vmov	s14, r10	@ int
+ 945              		.loc 2 206 15 view .LVU258
+ 946 008c 3846     		mov	r0, r7
+ 947              	.LBE180:
+ 196:SDCard.cpp    ****     {
+ 948              		.loc 2 196 60 view .LVU259
+ 949 008e 04F58044 		add	r4, r4, #16384
+ 950              	.LVL77:
+ 951              	.LBB181:
+ 952              		.loc 2 206 16 view .LVU260
+ 953 0092 07EE905A 		vmov	s15, r5	@ int
+ 954              		.loc 2 206 39 view .LVU261
+ 955 0096 B8EE470A 		vcvt.f32.u32	s0, s14
+ 956              		.loc 2 206 16 view .LVU262
+ 957 009a F8EE677A 		vcvt.f32.u32	s15, s15
+ 958              		.loc 2 206 15 view .LVU263
+ 959 009e 87EE800A 		vdiv.f32	s0, s15, s0
+ 960 00a2 FFF7FEFF 		bl	_ZN6SDCard6AvanceEf
+ 961              	.LVL78:
+ 962              	.LBE181:
+ 196:SDCard.cpp    ****     {
+ 963              		.loc 2 196 5 is_stmt 1 view .LVU264
+ 196:SDCard.cpp    ****     {
+ 964              		.loc 2 196 5 is_stmt 0 view .LVU265
+ 965 00a6 CCE7     		b	.L44
+ 966              	.LVL79:
+ 967              	.L47:
+ 968              	.LBB182:
+ 205:SDCard.cpp    ****             resultado = SD_ERROR;
+ 969              		.loc 2 205 23 view .LVU266
+ 970 00a8 4FF00208 		mov	r8, #2
+ 971              	.LVL80:
+ 205:SDCard.cpp    ****             resultado = SD_ERROR;
+ 972              		.loc 2 205 23 view .LVU267
+ 973 00ac EBE7     		b	.L43
+ 974              	.LVL81:
+ 975              	.L42:
+ 205:SDCard.cpp    ****             resultado = SD_ERROR;
+ 976              		.loc 2 205 23 view .LVU268
+ 977              	.LBE182:
+ 978              	.LBE179:
+ 207:SDCard.cpp    ****     }
+ 208:SDCard.cpp    ****     if(f_close(&archivo) != FR_OK)
+ 979              		.loc 2 208 5 is_stmt 1 view .LVU269
+ 980              		.loc 2 208 15 is_stmt 0 view .LVU270
+ 981 00ae 0648     		ldr	r0, .L51+4
+ 982              	.LVL82:
+ 983              		.loc 2 208 15 view .LVU271
+ 984 00b0 FFF7FEFF 		bl	f_close
+ 985              	.LVL83:
+ 986              		.loc 2 208 5 view .LVU272
+ 987 00b4 08B1     		cbz	r0, .L39
+ 988              	.LVL84:
+ 989              	.L40:
+ 209:SDCard.cpp    ****         resultado = SD_ERROR;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 27
+
+
+ 990              		.loc 2 209 9 is_stmt 1 view .LVU273
+ 991              		.loc 2 209 19 is_stmt 0 view .LVU274
+ 992 00b6 4FF00208 		mov	r8, #2
+ 993              	.LVL85:
+ 994              	.L39:
+ 995              		.loc 2 209 19 view .LVU275
+ 996              	.LBE178:
+ 997              	.LBE177:
+ 210:SDCard.cpp    ****     return resultado;
+ 211:SDCard.cpp    **** }
+ 998              		.loc 2 211 1 view .LVU276
+ 999 00ba 4046     		mov	r0, r8
+ 1000 00bc 02B0     		add	sp, sp, #8
+ 1001              		.cfi_def_cfa_offset 32
+ 1002              		@ sp needed
+ 1003 00be BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 1004              	.LVL86:
+ 1005              	.L52:
+ 1006              		.loc 2 211 1 view .LVU277
+ 1007 00c2 00BF     		.align	2
+ 1008              	.L51:
+ 1009 00c4 00000000 		.word	.LC0
+ 1010 00c8 80440000 		.word	_ZL9memoriaSD+17536
+ 1011 00cc 00000000 		.word	_ZL9memoriaSD
+ 1012              		.cfi_endproc
+ 1013              	.LFE3262:
+ 1015              		.section	.rodata._ZN6SDCard13EscribirListaER6Mezcla.str1.1,"aMS",%progbits,1
+ 1016              	.LC2:
+ 1017 0000 61756469 		.ascii	"audios.txt\000"
+ 1017      6F732E74 
+ 1017      787400
+ 1018              		.section	.text._ZN6SDCard13EscribirListaER6Mezcla,"ax",%progbits
+ 1019              		.align	1
+ 1020              		.global	_ZN6SDCard13EscribirListaER6Mezcla
+ 1021              		.syntax unified
+ 1022              		.thumb
+ 1023              		.thumb_func
+ 1024              		.fpu fpv5-d16
+ 1026              	_ZN6SDCard13EscribirListaER6Mezcla:
+ 1027              	.LVL87:
+ 1028              	.LFB3264:
+ 212:SDCard.cpp    **** 
+ 213:SDCard.cpp    **** int SDCard::GuardarAudio(Mezcla& mezcla, int indice)
+ 214:SDCard.cpp    **** {
+ 215:SDCard.cpp    ****     if(!haySD)
+ 216:SDCard.cpp    ****         return SD_SIN_TARJETA;
+ 217:SDCard.cpp    **** 
+ 218:SDCard.cpp    ****     const AudioGuardado& audio = mezcla.audios[indice];
+ 219:SDCard.cpp    ****     size_t inicio = (size_t)audio.segmento * MUESTRAS_POR_SEGMENTO;
+ 220:SDCard.cpp    ****     size_t largo  = audio.largo;
+ 221:SDCard.cpp    **** 
+ 222:SDCard.cpp    ****     // si el audio pasa del segundo 60, su final quedo sumado al inicio de
+ 223:SDCard.cpp    ****     // la mezcla: se escriben dos tramos
+ 224:SDCard.cpp    ****     int resultado;
+ 225:SDCard.cpp    ****     if(inicio + largo <= MUESTRAS_MEZCLA)
+ 226:SDCard.cpp    ****     {
+ 227:SDCard.cpp    ****         resultado = EscribirTramo(mezcla, inicio, largo);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 28
+
+
+ 228:SDCard.cpp    ****     }
+ 229:SDCard.cpp    ****     else
+ 230:SDCard.cpp    ****     {
+ 231:SDCard.cpp    ****         size_t primero = MUESTRAS_MEZCLA - inicio;
+ 232:SDCard.cpp    ****         resultado      = EscribirTramo(mezcla, inicio, primero);
+ 233:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 234:SDCard.cpp    ****             resultado = EscribirTramo(mezcla, 0, largo - primero);
+ 235:SDCard.cpp    ****     }
+ 236:SDCard.cpp    **** 
+ 237:SDCard.cpp    ****     // la lista se escribe despues de la mezcla: si se corta la luz justo
+ 238:SDCard.cpp    ****     // entre las dos, se pierde un circulo de la pantalla pero no el sonido
+ 239:SDCard.cpp    ****     if(resultado == SD_BIEN)
+ 240:SDCard.cpp    ****         resultado = EscribirLista(mezcla);
+ 241:SDCard.cpp    **** 
+ 242:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 243:SDCard.cpp    ****         haySD = false; // se avisa en pantalla y se sigue solo en memoria
+ 244:SDCard.cpp    ****     return resultado;
+ 245:SDCard.cpp    **** }
+ 246:SDCard.cpp    **** 
+ 247:SDCard.cpp    **** int SDCard::EscribirLista(Mezcla& mezcla)
+ 248:SDCard.cpp    **** {
+ 1029              		.loc 2 248 1 is_stmt 1 view -0
+ 1030              		.cfi_startproc
+ 1031              		@ args = 0, pretend = 0, frame = 32
+ 1032              		@ frame_needed = 0, uses_anonymous_args = 0
+ 249:SDCard.cpp    ****     // se arma todo el texto primero y se escribe de una vez
+ 250:SDCard.cpp    ****     char*  texto = (char*)memoriaSD.trozo;
+ 1033              		.loc 2 250 5 view .LVU279
+ 251:SDCard.cpp    ****     size_t largo = 0;
+ 1034              		.loc 2 251 5 view .LVU280
+ 252:SDCard.cpp    ****     for(int i = 0; i < mezcla.cantidadAudios; i++)
+ 1035              		.loc 2 252 5 view .LVU281
+ 248:SDCard.cpp    ****     // se arma todo el texto primero y se escribe de una vez
+ 1036              		.loc 2 248 1 is_stmt 0 view .LVU282
+ 1037 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 1038              		.cfi_def_cfa_offset 36
+ 1039              		.cfi_offset 4, -36
+ 1040              		.cfi_offset 5, -32
+ 1041              		.cfi_offset 6, -28
+ 1042              		.cfi_offset 7, -24
+ 1043              		.cfi_offset 8, -20
+ 1044              		.cfi_offset 9, -16
+ 1045              		.cfi_offset 10, -12
+ 1046              		.cfi_offset 11, -8
+ 1047              		.cfi_offset 14, -4
+ 1048              	.LBB189:
+ 1049              		.loc 2 252 13 view .LVU283
+ 1050 0004 0025     		movs	r5, #0
+ 1051              	.LBE189:
+ 248:SDCard.cpp    ****     // se arma todo el texto primero y se escribe de una vez
+ 1052              		.loc 2 248 1 view .LVU284
+ 1053 0006 89B0     		sub	sp, sp, #36
+ 1054              		.cfi_def_cfa_offset 72
+ 1055 0008 0A46     		mov	r2, r1
+ 251:SDCard.cpp    ****     size_t largo = 0;
+ 1056              		.loc 2 251 12 view .LVU285
+ 1057 000a 2C46     		mov	r4, r5
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 29
+
+
+ 1058              	.LVL88:
+ 1059              	.L59:
+ 1060              	.LBB200:
+ 1061              		.loc 2 252 22 is_stmt 1 discriminator 1 view .LVU286
+ 1062 000c D1F8B434 		ldr	r3, [r1, #1204]
+ 1063 0010 AB42     		cmp	r3, r5
+ 1064 0012 40DD     		ble	.L54
+ 1065              	.LBB190:
+ 253:SDCard.cpp    ****     {
+ 254:SDCard.cpp    ****         // una linea: segmento largo linea efectosUsados ultimoEfecto
+ 255:SDCard.cpp    ****         const AudioGuardado& a = mezcla.audios[i];
+ 1066              		.loc 2 255 9 view .LVU287
+ 1067              	.LVL89:
+ 256:SDCard.cpp    ****         const unsigned long  valores[5] = {(unsigned long)a.segmento,
+ 1068              		.loc 2 256 9 view .LVU288
+ 257:SDCard.cpp    ****                                           (unsigned long)a.largo,
+ 258:SDCard.cpp    ****                                           (unsigned long)a.linea,
+ 259:SDCard.cpp    ****                                           (unsigned long)a.efectosUsados,
+ 260:SDCard.cpp    ****                                           (unsigned long)a.ultimoEfecto};
+ 1069              		.loc 2 260 72 is_stmt 0 view .LVU289
+ 1070 0014 5368     		ldr	r3, [r2, #4]
+ 1071 0016 0DF10C09 		add	r9, sp, #12
+ 1072              	.LBB191:
+ 261:SDCard.cpp    ****         for(int v = 0; v < 5; v++)
+ 1073              		.loc 2 261 17 view .LVU290
+ 1074 001a 0026     		movs	r6, #0
+ 1075              	.LBE191:
+ 260:SDCard.cpp    ****         for(int v = 0; v < 5; v++)
+ 1076              		.loc 2 260 72 view .LVU291
+ 1077 001c 0393     		str	r3, [sp, #12]
+ 1078 001e 9368     		ldr	r3, [r2, #8]
+ 1079 0020 0493     		str	r3, [sp, #16]
+ 1080 0022 D368     		ldr	r3, [r2, #12]
+ 1081 0024 0593     		str	r3, [sp, #20]
+ 259:SDCard.cpp    ****                                           (unsigned long)a.ultimoEfecto};
+ 1082              		.loc 2 259 43 view .LVU292
+ 1083 0026 138A     		ldrh	r3, [r2, #16]
+ 1084 0028 0693     		str	r3, [sp, #24]
+ 260:SDCard.cpp    ****         for(int v = 0; v < 5; v++)
+ 1085              		.loc 2 260 72 view .LVU293
+ 1086 002a 5369     		ldr	r3, [r2, #20]
+ 1087 002c 0793     		str	r3, [sp, #28]
+ 1088              		.loc 2 261 9 is_stmt 1 view .LVU294
+ 1089              	.LVL90:
+ 1090              	.LBB199:
+ 1091              		.loc 2 261 26 view .LVU295
+ 1092              	.L58:
+ 262:SDCard.cpp    ****         {
+ 263:SDCard.cpp    ****             largo += EscribirNumero(texto + largo, valores[v]);
+ 1093              		.loc 2 263 13 view .LVU296
+ 1094              		.loc 2 263 36 is_stmt 0 view .LVU297
+ 1095 002e DFF8AC80 		ldr	r8, .L73+8
+ 1096 0032 EB46     		mov	fp, sp
+ 1097              		.loc 2 263 61 view .LVU298
+ 1098 0034 59F804CB 		ldr	ip, [r9], #4
+ 1099              	.LBB192:
+ 1100              	.LBB193:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 30
+
+
+ 1101              		.file 4 "texto.h"
+   1:texto.h       **** // =============================================================
+   2:texto.h       **** //  texto.h  -  escribir numeros como texto
+   3:texto.h       **** // =============================================================
+   4:texto.h       **** //  reemplaza a snprintf, que ocupa varios kb y no cabia en la memoria
+   5:texto.h       **** //  flash del daisy (128 kb)
+   6:texto.h       **** // =============================================================
+   7:texto.h       **** #pragma once
+   8:texto.h       **** 
+   9:texto.h       **** // escribe "numero" (0 o positivo) en "destino" y devuelve cuantas letras
+  10:texto.h       **** // escribio. "cifras" rellena con ceros a la izquierda (cifras = 2 -> "06")
+  11:texto.h       **** inline int EscribirNumero(char* destino, unsigned long numero, int cifras = 1)
+  12:texto.h       **** {
+  13:texto.h       ****     // se arman las cifras al reves (de la ultima a la primera) y despues
+  14:texto.h       ****     // se dan vuelta
+  15:texto.h       ****     char reves[12];
+  16:texto.h       ****     int  cantidad = 0;
+ 1102              		.loc 4 16 10 view .LVU299
+ 1103 0038 0023     		movs	r3, #0
+ 1104              	.LBE193:
+ 1105              	.LBE192:
+ 1106              		.loc 2 263 36 view .LVU300
+ 1107 003a 04EB080E 		add	lr, r4, r8
+ 1108              	.LVL91:
+ 1109              	.LBB197:
+ 1110              	.LBI192:
+  11:texto.h       **** {
+ 1111              		.loc 4 11 12 is_stmt 1 view .LVU301
+ 1112              	.LBB195:
+  15:texto.h       ****     int  cantidad = 0;
+ 1113              		.loc 4 15 5 view .LVU302
+ 1114              		.loc 4 16 5 view .LVU303
+ 1115              	.L55:
+  17:texto.h       ****     do
+ 1116              		.loc 4 17 5 view .LVU304
+  18:texto.h       ****     {
+  19:texto.h       ****         reves[cantidad++] = (char)('0' + numero % 10);
+ 1117              		.loc 4 19 9 view .LVU305
+ 1118              		.loc 4 19 49 is_stmt 0 view .LVU306
+ 1119 003e 0A20     		movs	r0, #10
+ 1120 0040 1F46     		mov	r7, r3
+ 1121              		.loc 4 19 23 view .LVU307
+ 1122 0042 0133     		adds	r3, r3, #1
+ 1123              	.LVL92:
+ 1124              		.loc 4 19 49 view .LVU308
+ 1125 0044 BCFBF0FA 		udiv	r10, ip, r0
+ 1126 0048 00FB1AC0 		mls	r0, r0, r10, ip
+ 1127              		.loc 4 19 40 view .LVU309
+ 1128 004c 3030     		adds	r0, r0, #48
+ 1129              		.loc 4 19 27 view .LVU310
+ 1130 004e 0BF8010B 		strb	r0, [fp], #1
+  20:texto.h       ****         numero /= 10;
+ 1131              		.loc 4 20 9 is_stmt 1 view .LVU311
+ 1132 0052 6046     		mov	r0, ip
+ 1133              		.loc 4 20 16 is_stmt 0 view .LVU312
+ 1134 0054 D446     		mov	ip, r10
+ 1135              	.LVL93:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 31
+
+
+  21:texto.h       ****     } while(numero > 0 || cantidad < cifras);
+ 1136              		.loc 4 21 24 is_stmt 1 view .LVU313
+ 1137 0056 0928     		cmp	r0, #9
+ 1138 0058 F1D8     		bhi	.L55
+ 1139 005a 0DEB0700 		add	r0, sp, r7
+ 1140 005e 0EF1FF3C 		add	ip, lr, #-1
+ 1141 0062 7744     		add	r7, r7, lr
+ 1142              	.LVL94:
+ 1143              	.L56:
+ 1144              	.LBB194:
+  22:texto.h       **** 
+  23:texto.h       ****     for(int i = 0; i < cantidad; i++)
+  24:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+ 1145              		.loc 4 24 9 view .LVU314
+ 1146              		.loc 4 24 44 is_stmt 0 view .LVU315
+ 1147 0064 10F801A9 		ldrb	r10, [r0], #-1	@ zero_extendqisi2
+ 1148              		.loc 4 24 20 view .LVU316
+ 1149 0068 0CF801AF 		strb	r10, [ip, #1]!
+  23:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+ 1150              		.loc 4 23 5 is_stmt 1 view .LVU317
+ 1151              	.LVL95:
+  23:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+ 1152              		.loc 4 23 22 view .LVU318
+ 1153 006c BC45     		cmp	ip, r7
+ 1154 006e F9D1     		bne	.L56
+  23:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+ 1155              		.loc 4 23 22 is_stmt 0 view .LVU319
+ 1156              	.LBE194:
+  25:texto.h       ****     destino[cantidad] = 0; // fin del texto
+ 1157              		.loc 4 25 5 is_stmt 1 view .LVU320
+ 1158              		.loc 4 25 23 is_stmt 0 view .LVU321
+ 1159 0070 0020     		movs	r0, #0
+ 1160              	.LBE195:
+ 1161              	.LBE197:
+ 264:SDCard.cpp    ****             texto[largo++] = (v < 4) ? ' ' : '\n';
+ 1162              		.loc 2 264 38 view .LVU322
+ 1163 0072 042E     		cmp	r6, #4
+ 261:SDCard.cpp    ****         {
+ 1164              		.loc 2 261 9 view .LVU323
+ 1165 0074 06F10106 		add	r6, r6, #1
+ 1166              	.LVL96:
+ 1167              	.LBB198:
+ 1168              	.LBB196:
+ 1169              		.loc 4 25 23 view .LVU324
+ 1170 0078 0EF80300 		strb	r0, [lr, r3]
+  26:texto.h       ****     return cantidad;
+ 1171              		.loc 4 26 5 is_stmt 1 view .LVU325
+ 1172              	.LVL97:
+ 1173              		.loc 4 26 5 is_stmt 0 view .LVU326
+ 1174              	.LBE196:
+ 1175              	.LBE198:
+ 263:SDCard.cpp    ****             texto[largo++] = (v < 4) ? ' ' : '\n';
+ 1176              		.loc 2 263 19 view .LVU327
+ 1177 007c 2344     		add	r3, r3, r4
+ 1178              	.LVL98:
+ 1179              		.loc 2 264 13 is_stmt 1 view .LVU328
+ 1180              		.loc 2 264 38 is_stmt 0 view .LVU329
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 32
+
+
+ 1181 007e 14BF     		ite	ne
+ 1182 0080 2020     		movne	r0, #32
+ 1183 0082 0A20     		moveq	r0, #10
+ 261:SDCard.cpp    ****         {
+ 1184              		.loc 2 261 26 view .LVU330
+ 1185 0084 052E     		cmp	r6, #5
+ 1186              		.loc 2 264 24 view .LVU331
+ 1187 0086 03F10104 		add	r4, r3, #1
+ 1188              	.LVL99:
+ 1189              		.loc 2 264 28 view .LVU332
+ 1190 008a 08F80300 		strb	r0, [r8, r3]
+ 261:SDCard.cpp    ****         {
+ 1191              		.loc 2 261 9 is_stmt 1 view .LVU333
+ 1192              	.LVL100:
+ 261:SDCard.cpp    ****         {
+ 1193              		.loc 2 261 26 view .LVU334
+ 1194 008e CED1     		bne	.L58
+ 1195              	.LVL101:
+ 261:SDCard.cpp    ****         {
+ 1196              		.loc 2 261 26 is_stmt 0 view .LVU335
+ 1197              	.LBE199:
+ 1198              	.LBE190:
+ 252:SDCard.cpp    ****     {
+ 1199              		.loc 2 252 5 is_stmt 1 discriminator 2 view .LVU336
+ 1200 0090 0135     		adds	r5, r5, #1
+ 1201              	.LVL102:
+ 252:SDCard.cpp    ****     {
+ 1202              		.loc 2 252 5 is_stmt 0 discriminator 2 view .LVU337
+ 1203 0092 1432     		adds	r2, r2, #20
+ 1204 0094 BAE7     		b	.L59
+ 1205              	.LVL103:
+ 1206              	.L54:
+ 252:SDCard.cpp    ****     {
+ 1207              		.loc 2 252 5 discriminator 2 view .LVU338
+ 1208              	.LBE200:
+ 265:SDCard.cpp    ****         }
+ 266:SDCard.cpp    ****     }
+ 267:SDCard.cpp    **** 
+ 268:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 1209              		.loc 2 268 5 is_stmt 1 view .LVU339
+ 269:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_LISTA, FA_WRITE | FA_CREATE_ALWAYS) != FR_OK)
+ 1210              		.loc 2 269 5 view .LVU340
+ 1211              		.loc 2 269 14 is_stmt 0 view .LVU341
+ 1212 0096 0A22     		movs	r2, #10
+ 1213 0098 0E49     		ldr	r1, .L73
+ 1214              	.LVL104:
+ 1215              		.loc 2 269 14 view .LVU342
+ 1216 009a 0F48     		ldr	r0, .L73+4
+ 1217              	.LVL105:
+ 1218              		.loc 2 269 14 view .LVU343
+ 1219 009c FFF7FEFF 		bl	f_open
+ 1220              	.LVL106:
+ 1221              		.loc 2 269 5 view .LVU344
+ 1222 00a0 30B9     		cbnz	r0, .L60
+ 270:SDCard.cpp    ****         return SD_ERROR;
+ 271:SDCard.cpp    ****     UINT escritos  = 0;
+ 1223              		.loc 2 271 5 is_stmt 1 view .LVU345
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 33
+
+
+ 1224              		.loc 2 271 10 is_stmt 0 view .LVU346
+ 1225 00a2 0390     		str	r0, [sp, #12]
+ 272:SDCard.cpp    ****     int  resultado = SD_BIEN;
+ 1226              		.loc 2 272 5 is_stmt 1 view .LVU347
+ 1227              	.LVL107:
+ 273:SDCard.cpp    ****     if(largo > 0
+ 1228              		.loc 2 273 5 view .LVU348
+ 274:SDCard.cpp    ****        && (f_write(&archivo, texto, largo, &escritos) != FR_OK
+ 1229              		.loc 2 274 8 is_stmt 0 view .LVU349
+ 1230 00a4 4CB9     		cbnz	r4, .L61
+ 1231              	.L63:
+ 272:SDCard.cpp    ****     int  resultado = SD_BIEN;
+ 1232              		.loc 2 272 10 view .LVU350
+ 1233 00a6 0024     		movs	r4, #0
+ 1234              	.LVL108:
+ 1235              	.L62:
+ 275:SDCard.cpp    ****            || escritos != largo))
+ 276:SDCard.cpp    ****         resultado = SD_ERROR;
+ 277:SDCard.cpp    ****     if(f_close(&archivo) != FR_OK)
+ 1236              		.loc 2 277 5 is_stmt 1 view .LVU351
+ 1237              		.loc 2 277 15 is_stmt 0 view .LVU352
+ 1238 00a8 0B48     		ldr	r0, .L73+4
+ 1239              	.LVL109:
+ 1240              		.loc 2 277 15 view .LVU353
+ 1241 00aa FFF7FEFF 		bl	f_close
+ 1242              	.LVL110:
+ 1243              		.loc 2 277 5 view .LVU354
+ 1244 00ae 00B1     		cbz	r0, .L53
+ 1245              	.LVL111:
+ 1246              	.L60:
+ 278:SDCard.cpp    ****         resultado = SD_ERROR;
+ 1247              		.loc 2 278 9 is_stmt 1 view .LVU355
+ 1248              		.loc 2 278 19 is_stmt 0 view .LVU356
+ 1249 00b0 0224     		movs	r4, #2
+ 1250              	.LVL112:
+ 1251              	.L53:
+ 279:SDCard.cpp    ****     return resultado;
+ 280:SDCard.cpp    **** }
+ 1252              		.loc 2 280 1 view .LVU357
+ 1253 00b2 2046     		mov	r0, r4
+ 1254 00b4 09B0     		add	sp, sp, #36
+ 1255              		.cfi_remember_state
+ 1256              		.cfi_def_cfa_offset 36
+ 1257              		@ sp needed
+ 1258 00b6 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 1259              	.LVL113:
+ 1260              	.L61:
+ 1261              		.cfi_restore_state
+ 274:SDCard.cpp    ****            || escritos != largo))
+ 1262              		.loc 2 274 19 discriminator 1 view .LVU358
+ 1263 00ba 0849     		ldr	r1, .L73+8
+ 1264 00bc 03AB     		add	r3, sp, #12
+ 1265 00be 2246     		mov	r2, r4
+ 1266 00c0 01F58940 		add	r0, r1, #17536
+ 1267 00c4 FFF7FEFF 		bl	f_write
+ 1268              	.LVL114:
+ 274:SDCard.cpp    ****            || escritos != largo))
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 34
+
+
+ 1269              		.loc 2 274 8 discriminator 1 view .LVU359
+ 1270 00c8 10B9     		cbnz	r0, .L66
+ 275:SDCard.cpp    ****         resultado = SD_ERROR;
+ 1271              		.loc 2 275 12 view .LVU360
+ 1272 00ca 039B     		ldr	r3, [sp, #12]
+ 1273 00cc A342     		cmp	r3, r4
+ 1274 00ce EAD0     		beq	.L63
+ 1275              	.L66:
+ 276:SDCard.cpp    ****     if(f_close(&archivo) != FR_OK)
+ 1276              		.loc 2 276 19 view .LVU361
+ 1277 00d0 0224     		movs	r4, #2
+ 1278              	.LVL115:
+ 276:SDCard.cpp    ****     if(f_close(&archivo) != FR_OK)
+ 1279              		.loc 2 276 19 view .LVU362
+ 1280 00d2 E9E7     		b	.L62
+ 1281              	.L74:
+ 1282              		.align	2
+ 1283              	.L73:
+ 1284 00d4 00000000 		.word	.LC2
+ 1285 00d8 80440000 		.word	_ZL9memoriaSD+17536
+ 1286 00dc 00000000 		.word	_ZL9memoriaSD
+ 1287              		.cfi_endproc
+ 1288              	.LFE3264:
+ 1290              		.section	.text._ZN6SDCard12GuardarAudioER6Mezclai,"ax",%progbits
+ 1291              		.align	1
+ 1292              		.global	_ZN6SDCard12GuardarAudioER6Mezclai
+ 1293              		.syntax unified
+ 1294              		.thumb
+ 1295              		.thumb_func
+ 1296              		.fpu fpv5-d16
+ 1298              	_ZN6SDCard12GuardarAudioER6Mezclai:
+ 1299              	.LVL116:
+ 1300              	.LFB3263:
+ 214:SDCard.cpp    ****     if(!haySD)
+ 1301              		.loc 2 214 1 is_stmt 1 view -0
+ 1302              		.cfi_startproc
+ 1303              		@ args = 0, pretend = 0, frame = 0
+ 1304              		@ frame_needed = 0, uses_anonymous_args = 0
+ 215:SDCard.cpp    ****         return SD_SIN_TARJETA;
+ 1305              		.loc 2 215 5 view .LVU364
+ 214:SDCard.cpp    ****     if(!haySD)
+ 1306              		.loc 2 214 1 is_stmt 0 view .LVU365
+ 1307 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1308              		.cfi_def_cfa_offset 24
+ 1309              		.cfi_offset 3, -24
+ 1310              		.cfi_offset 4, -20
+ 1311              		.cfi_offset 5, -16
+ 1312              		.cfi_offset 6, -12
+ 1313              		.cfi_offset 7, -8
+ 1314              		.cfi_offset 14, -4
+ 215:SDCard.cpp    ****         return SD_SIN_TARJETA;
+ 1315              		.loc 2 215 5 view .LVU366
+ 1316 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 214:SDCard.cpp    ****     if(!haySD)
+ 1317              		.loc 2 214 1 view .LVU367
+ 1318 0004 0646     		mov	r6, r0
+ 1319 0006 0F46     		mov	r7, r1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 35
+
+
+ 215:SDCard.cpp    ****         return SD_SIN_TARJETA;
+ 1320              		.loc 2 215 5 view .LVU368
+ 1321 0008 3BB3     		cbz	r3, .L80
+ 218:SDCard.cpp    ****     size_t inicio = (size_t)audio.segmento * MUESTRAS_POR_SEGMENTO;
+ 1322              		.loc 2 218 5 is_stmt 1 view .LVU369
+ 1323              	.LVL117:
+ 219:SDCard.cpp    ****     size_t largo  = audio.largo;
+ 1324              		.loc 2 219 5 view .LVU370
+ 1325 000a 1423     		movs	r3, #20
+ 1326 000c 03FB0212 		mla	r2, r3, r2, r1
+ 1327              	.LVL118:
+ 219:SDCard.cpp    ****     size_t largo  = audio.largo;
+ 1328              		.loc 2 219 12 is_stmt 0 view .LVU371
+ 1329 0010 4FF4FA43 		mov	r3, #32000
+ 1330 0014 5468     		ldr	r4, [r2, #4]
+ 220:SDCard.cpp    **** 
+ 1331              		.loc 2 220 12 view .LVU372
+ 1332 0016 9568     		ldr	r5, [r2, #8]
+ 219:SDCard.cpp    ****     size_t largo  = audio.largo;
+ 1333              		.loc 2 219 12 view .LVU373
+ 1334 0018 5C43     		muls	r4, r3, r4
+ 1335              	.LVL119:
+ 220:SDCard.cpp    **** 
+ 1336              		.loc 2 220 5 is_stmt 1 view .LVU374
+ 224:SDCard.cpp    ****     if(inicio + largo <= MUESTRAS_MEZCLA)
+ 1337              		.loc 2 224 5 view .LVU375
+ 225:SDCard.cpp    ****     {
+ 1338              		.loc 2 225 5 view .LVU376
+ 1339              	.LBB201:
+ 1340 001a 114B     		ldr	r3, .L85
+ 225:SDCard.cpp    ****     {
+ 1341              		.loc 2 225 15 is_stmt 0 view .LVU377
+ 1342 001c 6219     		adds	r2, r4, r5
+ 225:SDCard.cpp    ****     {
+ 1343              		.loc 2 225 5 view .LVU378
+ 1344 001e 9A42     		cmp	r2, r3
+ 1345 0020 0CD8     		bhi	.L77
+ 227:SDCard.cpp    ****     }
+ 1346              		.loc 2 227 9 is_stmt 1 view .LVU379
+ 227:SDCard.cpp    ****     }
+ 1347              		.loc 2 227 34 is_stmt 0 view .LVU380
+ 1348 0022 2B46     		mov	r3, r5
+ 1349 0024 2246     		mov	r2, r4
+ 1350              	.L84:
+ 1351              	.LBB202:
+ 234:SDCard.cpp    ****     }
+ 1352              		.loc 2 234 38 view .LVU381
+ 1353 0026 FFF7FEFF 		bl	_ZN6SDCard13EscribirTramoER6Mezclajj
+ 1354              	.LVL120:
+ 234:SDCard.cpp    ****     }
+ 1355              		.loc 2 234 38 view .LVU382
+ 1356              	.LBE202:
+ 1357              	.LBE201:
+ 239:SDCard.cpp    ****         resultado = EscribirLista(mezcla);
+ 1358              		.loc 2 239 5 is_stmt 1 view .LVU383
+ 1359 002a 20B9     		cbnz	r0, .L79
+ 240:SDCard.cpp    **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 36
+
+
+ 1360              		.loc 2 240 9 view .LVU384
+ 240:SDCard.cpp    **** 
+ 1361              		.loc 2 240 34 is_stmt 0 view .LVU385
+ 1362 002c 3946     		mov	r1, r7
+ 1363 002e 3046     		mov	r0, r6
+ 1364              	.LVL121:
+ 240:SDCard.cpp    **** 
+ 1365              		.loc 2 240 34 view .LVU386
+ 1366 0030 FFF7FEFF 		bl	_ZN6SDCard13EscribirListaER6Mezcla
+ 1367              	.LVL122:
+ 242:SDCard.cpp    ****         haySD = false; // se avisa en pantalla y se sigue solo en memoria
+ 1368              		.loc 2 242 5 is_stmt 1 view .LVU387
+ 1369 0034 08B1     		cbz	r0, .L75
+ 1370              	.L79:
+ 243:SDCard.cpp    ****     return resultado;
+ 1371              		.loc 2 243 9 view .LVU388
+ 243:SDCard.cpp    ****     return resultado;
+ 1372              		.loc 2 243 15 is_stmt 0 view .LVU389
+ 1373 0036 0023     		movs	r3, #0
+ 1374 0038 3370     		strb	r3, [r6]
+ 1375              	.LVL123:
+ 1376              	.L75:
+ 245:SDCard.cpp    **** 
+ 1377              		.loc 2 245 1 view .LVU390
+ 1378 003a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1379              	.LVL124:
+ 1380              	.L77:
+ 1381              	.LBB204:
+ 1382              	.LBB203:
+ 231:SDCard.cpp    ****         resultado      = EscribirTramo(mezcla, inicio, primero);
+ 1383              		.loc 2 231 9 is_stmt 1 view .LVU391
+ 232:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 1384              		.loc 2 232 9 view .LVU392
+ 232:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 1385              		.loc 2 232 39 is_stmt 0 view .LVU393
+ 1386 003c 1B1B     		subs	r3, r3, r4
+ 1387 003e 2246     		mov	r2, r4
+ 1388 0040 FFF7FEFF 		bl	_ZN6SDCard13EscribirTramoER6Mezclajj
+ 1389              	.LVL125:
+ 233:SDCard.cpp    ****             resultado = EscribirTramo(mezcla, 0, largo - primero);
+ 1390              		.loc 2 233 9 is_stmt 1 view .LVU394
+ 1391 0044 0028     		cmp	r0, #0
+ 1392 0046 F6D1     		bne	.L79
+ 234:SDCard.cpp    ****     }
+ 1393              		.loc 2 234 13 view .LVU395
+ 234:SDCard.cpp    ****     }
+ 1394              		.loc 2 234 38 is_stmt 0 view .LVU396
+ 1395 0048 A5F5EA13 		sub	r3, r5, #1916928
+ 1396 004c 0246     		mov	r2, r0
+ 1397 004e 3946     		mov	r1, r7
+ 1398 0050 3046     		mov	r0, r6
+ 1399              	.LVL126:
+ 234:SDCard.cpp    ****     }
+ 1400              		.loc 2 234 38 view .LVU397
+ 1401 0052 A3F54063 		sub	r3, r3, #3072
+ 1402 0056 2344     		add	r3, r3, r4
+ 1403 0058 E5E7     		b	.L84
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 37
+
+
+ 1404              	.LVL127:
+ 1405              	.L80:
+ 234:SDCard.cpp    ****     }
+ 1406              		.loc 2 234 38 view .LVU398
+ 1407              	.LBE203:
+ 1408              	.LBE204:
+ 216:SDCard.cpp    **** 
+ 1409              		.loc 2 216 16 view .LVU399
+ 1410 005a 0120     		movs	r0, #1
+ 1411              	.LVL128:
+ 216:SDCard.cpp    **** 
+ 1412              		.loc 2 216 16 view .LVU400
+ 1413 005c EDE7     		b	.L75
+ 1414              	.L86:
+ 1415 005e 00BF     		.align	2
+ 1416              	.L85:
+ 1417 0060 004C1D00 		.word	1920000
+ 1418              		.cfi_endproc
+ 1419              	.LFE3263:
+ 1421              		.section	.text._ZN6SDCard9LeerListaER6Mezcla,"ax",%progbits
+ 1422              		.align	1
+ 1423              		.global	_ZN6SDCard9LeerListaER6Mezcla
+ 1424              		.syntax unified
+ 1425              		.thumb
+ 1426              		.thumb_func
+ 1427              		.fpu fpv5-d16
+ 1429              	_ZN6SDCard9LeerListaER6Mezcla:
+ 1430              	.LVL129:
+ 1431              	.LFB3266:
+ 281:SDCard.cpp    **** 
+ 282:SDCard.cpp    **** // lee el siguiente numero del texto y avanza. devuelve false si no hay
+ 283:SDCard.cpp    **** static bool LeerNumero(const char*& texto, const char* fin, long& numero)
+ 284:SDCard.cpp    **** {
+ 285:SDCard.cpp    ****     // saltar espacios y saltos de linea
+ 286:SDCard.cpp    ****     while(texto < fin && (*texto < '0' || *texto > '9'))
+ 287:SDCard.cpp    ****         texto++;
+ 288:SDCard.cpp    ****     if(texto >= fin)
+ 289:SDCard.cpp    ****         return false;
+ 290:SDCard.cpp    ****     numero = 0;
+ 291:SDCard.cpp    ****     while(texto < fin && *texto >= '0' && *texto <= '9')
+ 292:SDCard.cpp    ****     {
+ 293:SDCard.cpp    ****         numero = numero * 10 + (*texto - '0');
+ 294:SDCard.cpp    ****         texto++;
+ 295:SDCard.cpp    ****     }
+ 296:SDCard.cpp    ****     return true;
+ 297:SDCard.cpp    **** }
+ 298:SDCard.cpp    **** 
+ 299:SDCard.cpp    **** int SDCard::LeerLista(Mezcla& mezcla)
+ 300:SDCard.cpp    **** {
+ 1432              		.loc 2 300 1 is_stmt 1 view -0
+ 1433              		.cfi_startproc
+ 1434              		@ args = 0, pretend = 0, frame = 24
+ 1435              		@ frame_needed = 0, uses_anonymous_args = 0
+ 301:SDCard.cpp    ****     mezcla.cantidadAudios = 0;
+ 1436              		.loc 2 301 5 view .LVU402
+ 1437              		.loc 2 301 27 is_stmt 0 view .LVU403
+ 1438 0000 0023     		movs	r3, #0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 38
+
+
+ 302:SDCard.cpp    **** 
+ 303:SDCard.cpp    ****     FIL& archivo = memoriaSD.archivo;
+ 304:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_LISTA, FA_READ) != FR_OK)
+ 1439              		.loc 2 304 14 view .LVU404
+ 1440 0002 0122     		movs	r2, #1
+ 1441 0004 3A48     		ldr	r0, .L111
+ 1442              	.LVL130:
+ 300:SDCard.cpp    ****     mezcla.cantidadAudios = 0;
+ 1443              		.loc 2 300 1 view .LVU405
+ 1444 0006 F0B5     		push	{r4, r5, r6, r7, lr}
+ 1445              		.cfi_def_cfa_offset 20
+ 1446              		.cfi_offset 4, -20
+ 1447              		.cfi_offset 5, -16
+ 1448              		.cfi_offset 6, -12
+ 1449              		.cfi_offset 7, -8
+ 1450              		.cfi_offset 14, -4
+ 1451 0008 0C46     		mov	r4, r1
+ 1452 000a 87B0     		sub	sp, sp, #28
+ 1453              		.cfi_def_cfa_offset 48
+ 301:SDCard.cpp    ****     mezcla.cantidadAudios = 0;
+ 1454              		.loc 2 301 27 view .LVU406
+ 1455 000c C1F8B434 		str	r3, [r1, #1204]
+ 303:SDCard.cpp    ****     if(f_open(&archivo, NOMBRE_LISTA, FA_READ) != FR_OK)
+ 1456              		.loc 2 303 5 is_stmt 1 view .LVU407
+ 1457              	.LVL131:
+ 1458              		.loc 2 304 5 view .LVU408
+ 1459              		.loc 2 304 14 is_stmt 0 view .LVU409
+ 1460 0010 3849     		ldr	r1, .L111+4
+ 1461              	.LVL132:
+ 1462              		.loc 2 304 14 view .LVU410
+ 1463 0012 FFF7FEFF 		bl	f_open
+ 1464              	.LVL133:
+ 1465              		.loc 2 304 5 view .LVU411
+ 1466 0016 0028     		cmp	r0, #0
+ 1467 0018 67D1     		bne	.L99
+ 1468              	.LVL134:
+ 1469              	.LBB211:
+ 1470              	.LBI211:
+ 299:SDCard.cpp    **** {
+ 1471              		.loc 2 299 5 is_stmt 1 view .LVU412
+ 1472              	.LBB212:
+ 305:SDCard.cpp    ****         return SD_ERROR;
+ 306:SDCard.cpp    ****     UINT leidos = 0;
+ 1473              		.loc 2 306 5 view .LVU413
+ 307:SDCard.cpp    ****     FRESULT r   = f_read(&archivo, memoriaSD.trozo, LARGO_LISTA, &leidos);
+ 1474              		.loc 2 307 25 is_stmt 0 view .LVU414
+ 1475 001a 374D     		ldr	r5, .L111+8
+ 1476 001c 6B46     		mov	r3, sp
+ 306:SDCard.cpp    ****     FRESULT r   = f_read(&archivo, memoriaSD.trozo, LARGO_LISTA, &leidos);
+ 1477              		.loc 2 306 10 view .LVU415
+ 1478 001e 0090     		str	r0, [sp]
+ 1479              		.loc 2 307 5 is_stmt 1 view .LVU416
+ 1480              		.loc 2 307 25 is_stmt 0 view .LVU417
+ 1481 0020 4FF48052 		mov	r2, #4096
+ 1482 0024 2946     		mov	r1, r5
+ 1483 0026 05F58940 		add	r0, r5, #17536
+ 1484 002a FFF7FEFF 		bl	f_read
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 39
+
+
+ 1485              	.LVL135:
+ 1486 002e 0646     		mov	r6, r0
+ 1487              	.LVL136:
+ 308:SDCard.cpp    ****     f_close(&archivo);
+ 1488              		.loc 2 308 5 is_stmt 1 view .LVU418
+ 1489              		.loc 2 308 12 is_stmt 0 view .LVU419
+ 1490 0030 05F58940 		add	r0, r5, #17536
+ 1491 0034 FFF7FEFF 		bl	f_close
+ 1492              	.LVL137:
+ 309:SDCard.cpp    ****     if(r != FR_OK)
+ 1493              		.loc 2 309 5 is_stmt 1 view .LVU420
+ 1494 0038 002E     		cmp	r6, #0
+ 1495 003a 56D1     		bne	.L99
+ 310:SDCard.cpp    ****         return SD_ERROR;
+ 311:SDCard.cpp    **** 
+ 312:SDCard.cpp    ****     const char* texto = (const char*)memoriaSD.trozo;
+ 1496              		.loc 2 312 5 view .LVU421
+ 1497              	.LVL138:
+ 313:SDCard.cpp    ****     const char* fin   = texto + leidos;
+ 1498              		.loc 2 313 5 view .LVU422
+ 1499              		.loc 2 313 17 is_stmt 0 view .LVU423
+ 1500 003c 009E     		ldr	r6, [sp]
+ 1501              	.LVL139:
+ 312:SDCard.cpp    ****     const char* fin   = texto + leidos;
+ 1502              		.loc 2 312 17 view .LVU424
+ 1503 003e 2B46     		mov	r3, r5
+ 1504              		.loc 2 313 17 view .LVU425
+ 1505 0040 2E44     		add	r6, r6, r5
+ 1506              	.LVL140:
+ 1507              	.L90:
+ 314:SDCard.cpp    ****     long        valores[5];
+ 1508              		.loc 2 314 5 is_stmt 1 view .LVU426
+ 315:SDCard.cpp    ****     while(mezcla.cantidadAudios < MAXIMO_AUDIOS)
+ 1509              		.loc 2 315 5 view .LVU427
+ 1510              		.loc 2 315 33 view .LVU428
+ 1511              		.loc 2 315 18 is_stmt 0 view .LVU429
+ 1512 0042 D4F8B414 		ldr	r1, [r4, #1204]
+ 1513              		.loc 2 315 33 view .LVU430
+ 1514 0046 3B29     		cmp	r1, #59
+ 1515 0048 0CDD     		ble	.L101
+ 1516              	.L92:
+ 316:SDCard.cpp    ****     {
+ 317:SDCard.cpp    ****         bool completo = true;
+ 318:SDCard.cpp    ****         for(int v = 0; v < 5 && completo; v++)
+ 319:SDCard.cpp    ****             completo = LeerNumero(texto, fin, valores[v]);
+ 320:SDCard.cpp    ****         if(!completo)
+ 321:SDCard.cpp    ****             break;
+ 322:SDCard.cpp    **** 
+ 323:SDCard.cpp    ****         // se descartan lineas con valores imposibles (archivo editado a mano)
+ 324:SDCard.cpp    ****         if(valores[0] >= CANTIDAD_SEGMENTOS || valores[2] >= CANTIDAD_LINEAS
+ 325:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 326:SDCard.cpp    ****            || valores[1] > (long)MUESTRAS_MEZCLA)
+ 327:SDCard.cpp    ****             continue;
+ 328:SDCard.cpp    **** 
+ 329:SDCard.cpp    ****         AudioGuardado& a = mezcla.audios[mezcla.cantidadAudios];
+ 330:SDCard.cpp    ****         a.segmento       = (int)valores[0];
+ 331:SDCard.cpp    ****         a.largo          = (uint32_t)valores[1];
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 40
+
+
+ 332:SDCard.cpp    ****         a.linea          = (int)valores[2];
+ 333:SDCard.cpp    ****         a.efectosUsados  = (uint16_t)valores[3];
+ 334:SDCard.cpp    ****         a.ultimoEfecto   = (int)valores[4];
+ 335:SDCard.cpp    ****         mezcla.cantidadAudios++;
+ 336:SDCard.cpp    ****     }
+ 337:SDCard.cpp    ****     return SD_BIEN;
+ 1517              		.loc 2 337 12 view .LVU431
+ 1518 004a 0020     		movs	r0, #0
+ 1519              	.LVL141:
+ 1520              	.L87:
+ 1521              		.loc 2 337 12 view .LVU432
+ 1522              	.LBE212:
+ 1523              	.LBE211:
+ 338:SDCard.cpp    **** }
+ 1524              		.loc 2 338 1 view .LVU433
+ 1525 004c 07B0     		add	sp, sp, #28
+ 1526              		.cfi_remember_state
+ 1527              		.cfi_def_cfa_offset 20
+ 1528              		@ sp needed
+ 1529 004e F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1530              	.LVL142:
+ 1531              	.L97:
+ 1532              		.cfi_restore_state
+ 1533              	.LBB220:
+ 1534              	.LBB219:
+ 1535              	.LBB213:
+ 1536              	.LBB214:
+ 318:SDCard.cpp    ****             completo = LeerNumero(texto, fin, valores[v]);
+ 1537              		.loc 2 318 30 view .LVU434
+ 1538 0050 002A     		cmp	r2, #0
+ 1539 0052 FAD0     		beq	.L92
+ 1540              	.LVL143:
+ 1541              	.L91:
+ 1542              	.LBB215:
+ 1543              	.LBB216:
+ 286:SDCard.cpp    ****         texto++;
+ 1544              		.loc 2 286 5 is_stmt 1 view .LVU435
+ 286:SDCard.cpp    ****         texto++;
+ 1545              		.loc 2 286 23 view .LVU436
+ 1546 0054 9E42     		cmp	r6, r3
+ 1547 0056 26D9     		bls	.L102
+ 286:SDCard.cpp    ****         texto++;
+ 1548              		.loc 2 286 40 is_stmt 0 view .LVU437
+ 1549 0058 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 286:SDCard.cpp    ****         texto++;
+ 1550              		.loc 2 286 23 view .LVU438
+ 1551 005a 303A     		subs	r2, r2, #48
+ 1552 005c 092A     		cmp	r2, #9
+ 1553 005e 03D9     		bls	.L94
+ 287:SDCard.cpp    ****     if(texto >= fin)
+ 1554              		.loc 2 287 9 is_stmt 1 view .LVU439
+ 1555              	.LVL144:
+ 287:SDCard.cpp    ****     if(texto >= fin)
+ 1556              		.loc 2 287 14 is_stmt 0 view .LVU440
+ 1557 0060 0133     		adds	r3, r3, #1
+ 1558              	.LVL145:
+ 286:SDCard.cpp    ****         texto++;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 41
+
+
+ 1559              		.loc 2 286 5 view .LVU441
+ 1560 0062 F7E7     		b	.L91
+ 1561              	.LVL146:
+ 1562              	.L101:
+ 286:SDCard.cpp    ****         texto++;
+ 1563              		.loc 2 286 5 view .LVU442
+ 1564              	.LBE216:
+ 1565              	.LBE215:
+ 318:SDCard.cpp    ****             completo = LeerNumero(texto, fin, valores[v]);
+ 1566              		.loc 2 318 17 view .LVU443
+ 1567 0064 0020     		movs	r0, #0
+ 1568 0066 F5E7     		b	.L91
+ 1569              	.L94:
+ 1570              	.LBB218:
+ 1571              	.LBB217:
+ 288:SDCard.cpp    ****         return false;
+ 1572              		.loc 2 288 5 is_stmt 1 view .LVU444
+ 290:SDCard.cpp    ****     while(texto < fin && *texto >= '0' && *texto <= '9')
+ 1573              		.loc 2 290 5 view .LVU445
+ 290:SDCard.cpp    ****     while(texto < fin && *texto >= '0' && *texto <= '9')
+ 1574              		.loc 2 290 12 is_stmt 0 view .LVU446
+ 1575 0068 06AA     		add	r2, sp, #24
+ 1576 006a 0025     		movs	r5, #0
+ 1577 006c 4FEA800E 		lsl	lr, r0, #2
+ 1578 0070 02EB8002 		add	r2, r2, r0, lsl #2
+ 1579 0074 42F8145C 		str	r5, [r2, #-20]
+ 291:SDCard.cpp    ****     {
+ 1580              		.loc 2 291 5 is_stmt 1 view .LVU447
+ 291:SDCard.cpp    ****     {
+ 1581              		.loc 2 291 40 view .LVU448
+ 1582 0078 1D46     		mov	r5, r3
+ 1583              	.L96:
+ 1584              	.LVL147:
+ 291:SDCard.cpp    ****     {
+ 1585              		.loc 2 291 26 is_stmt 0 view .LVU449
+ 1586 007a 2A78     		ldrb	r2, [r5]	@ zero_extendqisi2
+ 1587 007c 2B46     		mov	r3, r5
+ 291:SDCard.cpp    ****     {
+ 1588              		.loc 2 291 26 view .LVU450
+ 1589 007e 0135     		adds	r5, r5, #1
+ 1590              	.LVL148:
+ 291:SDCard.cpp    ****     {
+ 1591              		.loc 2 291 23 view .LVU451
+ 1592 0080 303A     		subs	r2, r2, #48
+ 1593 0082 D7B2     		uxtb	r7, r2
+ 1594 0084 092F     		cmp	r7, #9
+ 1595 0086 0CD8     		bhi	.L103
+ 293:SDCard.cpp    ****         texto++;
+ 1596              		.loc 2 293 9 is_stmt 1 view .LVU452
+ 293:SDCard.cpp    ****         texto++;
+ 1597              		.loc 2 293 16 is_stmt 0 view .LVU453
+ 1598 0088 06AB     		add	r3, sp, #24
+ 1599              	.LVL149:
+ 293:SDCard.cpp    ****         texto++;
+ 1600              		.loc 2 293 30 view .LVU454
+ 1601 008a 4FF00A0C 		mov	ip, #10
+ 291:SDCard.cpp    ****     {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 42
+
+
+ 1602              		.loc 2 291 40 view .LVU455
+ 1603 008e B542     		cmp	r5, r6
+ 293:SDCard.cpp    ****         texto++;
+ 1604              		.loc 2 293 16 view .LVU456
+ 1605 0090 7344     		add	r3, r3, lr
+ 293:SDCard.cpp    ****         texto++;
+ 1606              		.loc 2 293 25 view .LVU457
+ 1607 0092 53F8147C 		ldr	r7, [r3, #-20]
+ 293:SDCard.cpp    ****         texto++;
+ 1608              		.loc 2 293 30 view .LVU458
+ 1609 0096 0CFB0722 		mla	r2, ip, r7, r2
+ 293:SDCard.cpp    ****         texto++;
+ 1610              		.loc 2 293 16 view .LVU459
+ 1611 009a 43F8142C 		str	r2, [r3, #-20]
+ 294:SDCard.cpp    ****     }
+ 1612              		.loc 2 294 9 is_stmt 1 view .LVU460
+ 1613              	.LVL150:
+ 294:SDCard.cpp    ****     }
+ 1614              		.loc 2 294 14 is_stmt 0 view .LVU461
+ 1615 009e 2B46     		mov	r3, r5
+ 291:SDCard.cpp    ****     {
+ 1616              		.loc 2 291 5 is_stmt 1 view .LVU462
+ 291:SDCard.cpp    ****     {
+ 1617              		.loc 2 291 40 view .LVU463
+ 1618 00a0 EBD1     		bne	.L96
+ 1619              	.LVL151:
+ 1620              	.L103:
+ 296:SDCard.cpp    **** }
+ 1621              		.loc 2 296 12 is_stmt 0 view .LVU464
+ 1622 00a2 0122     		movs	r2, #1
+ 1623 00a4 00E0     		b	.L93
+ 1624              	.LVL152:
+ 1625              	.L102:
+ 289:SDCard.cpp    ****     numero = 0;
+ 1626              		.loc 2 289 16 view .LVU465
+ 1627 00a6 0022     		movs	r2, #0
+ 1628              	.L93:
+ 1629              	.LVL153:
+ 289:SDCard.cpp    ****     numero = 0;
+ 1630              		.loc 2 289 16 view .LVU466
+ 1631              	.LBE217:
+ 1632              	.LBE218:
+ 318:SDCard.cpp    ****             completo = LeerNumero(texto, fin, valores[v]);
+ 1633              		.loc 2 318 9 is_stmt 1 view .LVU467
+ 1634 00a8 0130     		adds	r0, r0, #1
+ 1635              	.LVL154:
+ 318:SDCard.cpp    ****             completo = LeerNumero(texto, fin, valores[v]);
+ 1636              		.loc 2 318 30 view .LVU468
+ 1637 00aa 0528     		cmp	r0, #5
+ 1638 00ac D0D1     		bne	.L97
+ 1639              	.LBE214:
+ 320:SDCard.cpp    ****             break;
+ 1640              		.loc 2 320 9 view .LVU469
+ 1641 00ae 002A     		cmp	r2, #0
+ 1642 00b0 CBD0     		beq	.L92
+ 324:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 1643              		.loc 2 324 9 view .LVU470
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 43
+
+
+ 324:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 1644              		.loc 2 324 21 is_stmt 0 view .LVU471
+ 1645 00b2 DDF804C0 		ldr	ip, [sp, #4]
+ 324:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 1646              		.loc 2 324 9 view .LVU472
+ 1647 00b6 BCF13B0F 		cmp	ip, #59
+ 1648 00ba C2DC     		bgt	.L90
+ 324:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 1649              		.loc 2 324 57 view .LVU473
+ 1650 00bc 039D     		ldr	r5, [sp, #12]
+ 324:SDCard.cpp    ****            || valores[4] >= CANTIDAD_POSICIONES
+ 1651              		.loc 2 324 45 view .LVU474
+ 1652 00be 022D     		cmp	r5, #2
+ 1653 00c0 BFDC     		bgt	.L90
+ 325:SDCard.cpp    ****            || valores[1] > (long)MUESTRAS_MEZCLA)
+ 1654              		.loc 2 325 24 view .LVU475
+ 1655 00c2 0598     		ldr	r0, [sp, #20]
+ 1656              	.LVL155:
+ 325:SDCard.cpp    ****            || valores[1] > (long)MUESTRAS_MEZCLA)
+ 1657              		.loc 2 325 12 view .LVU476
+ 1658 00c4 0828     		cmp	r0, #8
+ 1659 00c6 BCDC     		bgt	.L90
+ 326:SDCard.cpp    ****             continue;
+ 1660              		.loc 2 326 24 view .LVU477
+ 1661 00c8 029F     		ldr	r7, [sp, #8]
+ 326:SDCard.cpp    ****             continue;
+ 1662              		.loc 2 326 12 view .LVU478
+ 1663 00ca 0C4A     		ldr	r2, .L111+12
+ 1664              	.LVL156:
+ 326:SDCard.cpp    ****             continue;
+ 1665              		.loc 2 326 12 view .LVU479
+ 1666 00cc 9742     		cmp	r7, r2
+ 1667 00ce B8DC     		bgt	.L90
+ 329:SDCard.cpp    ****         a.segmento       = (int)valores[0];
+ 1668              		.loc 2 329 9 is_stmt 1 view .LVU480
+ 1669              	.LVL157:
+ 330:SDCard.cpp    ****         a.largo          = (uint32_t)valores[1];
+ 1670              		.loc 2 330 9 view .LVU481
+ 1671 00d0 1422     		movs	r2, #20
+ 1672 00d2 02FB0142 		mla	r2, r2, r1, r4
+ 335:SDCard.cpp    ****     }
+ 1673              		.loc 2 335 30 is_stmt 0 view .LVU482
+ 1674 00d6 0131     		adds	r1, r1, #1
+ 1675              	.LVL158:
+ 332:SDCard.cpp    ****         a.efectosUsados  = (uint16_t)valores[3];
+ 1676              		.loc 2 332 26 view .LVU483
+ 1677 00d8 D560     		str	r5, [r2, #12]
+ 1678              	.LVL159:
+ 333:SDCard.cpp    ****         a.ultimoEfecto   = (int)valores[4];
+ 1679              		.loc 2 333 26 view .LVU484
+ 1680 00da 049D     		ldr	r5, [sp, #16]
+ 334:SDCard.cpp    ****         mezcla.cantidadAudios++;
+ 1681              		.loc 2 334 26 view .LVU485
+ 1682 00dc 5061     		str	r0, [r2, #20]
+ 333:SDCard.cpp    ****         a.ultimoEfecto   = (int)valores[4];
+ 1683              		.loc 2 333 26 view .LVU486
+ 1684 00de 1582     		strh	r5, [r2, #16]	@ movhi
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 44
+
+
+ 331:SDCard.cpp    ****         a.linea          = (int)valores[2];
+ 1685              		.loc 2 331 26 view .LVU487
+ 1686 00e0 C2E901C7 		strd	ip, r7, [r2, #4]
+ 332:SDCard.cpp    ****         a.efectosUsados  = (uint16_t)valores[3];
+ 1687              		.loc 2 332 9 is_stmt 1 view .LVU488
+ 333:SDCard.cpp    ****         a.ultimoEfecto   = (int)valores[4];
+ 1688              		.loc 2 333 9 view .LVU489
+ 334:SDCard.cpp    ****         mezcla.cantidadAudios++;
+ 1689              		.loc 2 334 9 view .LVU490
+ 335:SDCard.cpp    ****     }
+ 1690              		.loc 2 335 9 view .LVU491
+ 335:SDCard.cpp    ****     }
+ 1691              		.loc 2 335 30 is_stmt 0 view .LVU492
+ 1692 00e4 C4F8B414 		str	r1, [r4, #1204]
+ 1693 00e8 ABE7     		b	.L90
+ 1694              	.LVL160:
+ 1695              	.L99:
+ 335:SDCard.cpp    ****     }
+ 1696              		.loc 2 335 30 view .LVU493
+ 1697              	.LBE213:
+ 1698              	.LBE219:
+ 1699              	.LBE220:
+ 305:SDCard.cpp    ****     UINT leidos = 0;
+ 1700              		.loc 2 305 16 view .LVU494
+ 1701 00ea 0220     		movs	r0, #2
+ 1702 00ec AEE7     		b	.L87
+ 1703              	.L112:
+ 1704 00ee 00BF     		.align	2
+ 1705              	.L111:
+ 1706 00f0 80440000 		.word	_ZL9memoriaSD+17536
+ 1707 00f4 00000000 		.word	.LC2
+ 1708 00f8 00000000 		.word	_ZL9memoriaSD
+ 1709 00fc 004C1D00 		.word	1920000
+ 1710              		.cfi_endproc
+ 1711              	.LFE3266:
+ 1713              		.section	.text._ZN6SDCard6CargarER6Mezcla,"ax",%progbits
+ 1714              		.align	1
+ 1715              		.global	_ZN6SDCard6CargarER6Mezcla
+ 1716              		.syntax unified
+ 1717              		.thumb
+ 1718              		.thumb_func
+ 1719              		.fpu fpv5-d16
+ 1721              	_ZN6SDCard6CargarER6Mezcla:
+ 1722              	.LVL161:
+ 1723              	.LFB3259:
+  92:SDCard.cpp    ****     haySD = false;
+ 1724              		.loc 2 92 1 is_stmt 1 view -0
+ 1725              		.cfi_startproc
+ 1726              		@ args = 0, pretend = 0, frame = 0
+ 1727              		@ frame_needed = 0, uses_anonymous_args = 0
+  93:SDCard.cpp    ****     int resultado = Montar();
+ 1728              		.loc 2 93 5 view .LVU496
+  92:SDCard.cpp    ****     haySD = false;
+ 1729              		.loc 2 92 1 is_stmt 0 view .LVU497
+ 1730 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1731              		.cfi_def_cfa_offset 24
+ 1732              		.cfi_offset 3, -24
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 45
+
+
+ 1733              		.cfi_offset 4, -20
+ 1734              		.cfi_offset 5, -16
+ 1735              		.cfi_offset 6, -12
+ 1736              		.cfi_offset 7, -8
+ 1737              		.cfi_offset 14, -4
+  93:SDCard.cpp    ****     int resultado = Montar();
+ 1738              		.loc 2 93 11 view .LVU498
+ 1739 0002 0027     		movs	r7, #0
+  92:SDCard.cpp    ****     haySD = false;
+ 1740              		.loc 2 92 1 view .LVU499
+ 1741 0004 0546     		mov	r5, r0
+ 1742 0006 0E46     		mov	r6, r1
+  93:SDCard.cpp    ****     int resultado = Montar();
+ 1743              		.loc 2 93 11 view .LVU500
+ 1744 0008 0770     		strb	r7, [r0]
+  94:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 1745              		.loc 2 94 5 is_stmt 1 view .LVU501
+  94:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 1746              		.loc 2 94 27 is_stmt 0 view .LVU502
+ 1747 000a FFF7FEFF 		bl	_ZN6SDCard6MontarEv
+ 1748              	.LVL162:
+  95:SDCard.cpp    ****         return resultado;
+ 1749              		.loc 2 95 5 is_stmt 1 view .LVU503
+ 1750 000e 0446     		mov	r4, r0
+ 1751 0010 D0B9     		cbnz	r0, .L113
+  98:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 1752              		.loc 2 98 5 view .LVU504
+  98:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 1753              		.loc 2 98 27 is_stmt 0 view .LVU505
+ 1754 0012 3146     		mov	r1, r6
+ 1755 0014 2846     		mov	r0, r5
+ 1756              	.LVL163:
+  98:SDCard.cpp    ****     if(resultado != SD_BIEN)
+ 1757              		.loc 2 98 27 view .LVU506
+ 1758 0016 FFF7FEFF 		bl	_ZN6SDCard10LeerMezclaER6Mezcla
+ 1759              	.LVL164:
+  99:SDCard.cpp    ****     {
+ 1760              		.loc 2 99 5 is_stmt 1 view .LVU507
+ 1761 001a 0446     		mov	r4, r0
+ 1762 001c B0B1     		cbz	r0, .L115
+ 102:SDCard.cpp    ****         mezcla.cantidadAudios = 0;
+ 1763              		.loc 2 102 9 view .LVU508
+ 102:SDCard.cpp    ****         mezcla.cantidadAudios = 0;
+ 1764              		.loc 2 102 15 is_stmt 0 view .LVU509
+ 1765 001e 0E4A     		ldr	r2, .L117
+ 1766 0020 3946     		mov	r1, r7
+ 1767 0022 3068     		ldr	r0, [r6]
+ 1768              	.LVL165:
+ 102:SDCard.cpp    ****         mezcla.cantidadAudios = 0;
+ 1769              		.loc 2 102 15 view .LVU510
+ 1770 0024 FFF7FEFF 		bl	memset
+ 1771              	.LVL166:
+ 103:SDCard.cpp    ****         resultado             = CrearMezcla();
+ 1772              		.loc 2 103 9 is_stmt 1 view .LVU511
+ 104:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 1773              		.loc 2 104 44 is_stmt 0 view .LVU512
+ 1774 0028 2846     		mov	r0, r5
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 46
+
+
+ 103:SDCard.cpp    ****         resultado             = CrearMezcla();
+ 1775              		.loc 2 103 31 view .LVU513
+ 1776 002a C6F8B474 		str	r7, [r6, #1204]
+ 104:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 1777              		.loc 2 104 9 is_stmt 1 view .LVU514
+ 104:SDCard.cpp    ****         if(resultado == SD_BIEN)
+ 1778              		.loc 2 104 44 is_stmt 0 view .LVU515
+ 1779 002e FFF7FEFF 		bl	_ZN6SDCard11CrearMezclaEv
+ 1780              	.LVL167:
+ 105:SDCard.cpp    ****             resultado = EscribirLista(mezcla);
+ 1781              		.loc 2 105 9 is_stmt 1 view .LVU516
+ 1782 0032 0446     		mov	r4, r0
+ 1783 0034 20B9     		cbnz	r0, .L116
+ 106:SDCard.cpp    ****     }
+ 1784              		.loc 2 106 13 view .LVU517
+ 106:SDCard.cpp    ****     }
+ 1785              		.loc 2 106 38 is_stmt 0 view .LVU518
+ 1786 0036 3146     		mov	r1, r6
+ 1787 0038 2846     		mov	r0, r5
+ 1788              	.LVL168:
+ 106:SDCard.cpp    ****     }
+ 1789              		.loc 2 106 38 view .LVU519
+ 1790 003a FFF7FEFF 		bl	_ZN6SDCard13EscribirListaER6Mezcla
+ 1791              	.LVL169:
+ 1792 003e 0446     		mov	r4, r0
+ 1793              	.LVL170:
+ 1794              	.L116:
+ 114:SDCard.cpp    ****     return resultado;
+ 1795              		.loc 2 114 5 is_stmt 1 view .LVU520
+ 114:SDCard.cpp    ****     return resultado;
+ 1796              		.loc 2 114 23 is_stmt 0 view .LVU521
+ 1797 0040 B4FA84F3 		clz	r3, r4
+ 1798 0044 5B09     		lsrs	r3, r3, #5
+ 1799 0046 2B70     		strb	r3, [r5]
+ 115:SDCard.cpp    **** }
+ 1800              		.loc 2 115 5 is_stmt 1 view .LVU522
+ 1801              	.L113:
+ 116:SDCard.cpp    **** 
+ 1802              		.loc 2 116 1 is_stmt 0 view .LVU523
+ 1803 0048 2046     		mov	r0, r4
+ 1804 004a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1805              	.LVL171:
+ 1806              	.L115:
+ 111:SDCard.cpp    ****     }
+ 1807              		.loc 2 111 9 is_stmt 1 view .LVU524
+ 111:SDCard.cpp    ****     }
+ 1808              		.loc 2 111 18 is_stmt 0 view .LVU525
+ 1809 004c 3146     		mov	r1, r6
+ 1810 004e 2846     		mov	r0, r5
+ 1811              	.LVL172:
+ 111:SDCard.cpp    ****     }
+ 1812              		.loc 2 111 18 view .LVU526
+ 1813 0050 FFF7FEFF 		bl	_ZN6SDCard9LeerListaER6Mezcla
+ 1814              	.LVL173:
+ 1815 0054 F4E7     		b	.L116
+ 1816              	.L118:
+ 1817 0056 00BF     		.align	2
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 47
+
+
+ 1818              	.L117:
+ 1819 0058 00983A00 		.word	3840000
+ 1820              		.cfi_endproc
+ 1821              	.LFE3259:
+ 1823              		.section	.text.startup._GLOBAL__sub_I__ZN6SDCard6AvanceEf,"ax",%progbits
+ 1824              		.align	1
+ 1825              		.syntax unified
+ 1826              		.thumb
+ 1827              		.thumb_func
+ 1828              		.fpu fpv5-d16
+ 1830              	_GLOBAL__sub_I__ZN6SDCard6AvanceEf:
+ 1831              	.LFB3291:
+ 1832              		.loc 2 338 1 is_stmt 1 view -0
+ 1833              		.cfi_startproc
+ 1834              		@ args = 0, pretend = 0, frame = 0
+ 1835              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1836              		@ link register save eliminated.
+ 1837              	.LBB226:
+ 1838              	.LBI226:
+ 1839              		.loc 2 338 1 view .LVU528
+ 1840              	.LVL174:
+ 1841              	.LBB227:
+ 1842              	.LBB228:
+ 1843              	.LBI228:
+  24:SDCard.cpp    **** {
+ 1844              		.loc 2 24 20 view .LVU529
+ 1845              	.LBB229:
+ 1846              	.LBI229:
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+ 1847              		.loc 3 64 5 view .LVU530
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys\fatfs.h **** 
+ 1848              		.loc 3 64 5 is_stmt 0 view .LVU531
+ 1849              	.LBE229:
+ 1850              	.LBE228:
+ 1851              	.LBB230:
+ 1852              	.LBI230:
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     ~SdmmcHandler() {}
+ 1853              		.loc 1 77 5 is_stmt 1 view .LVU532
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\sdmmc.h ****     ~SdmmcHandler() {}
+ 1854              		.loc 1 77 5 is_stmt 0 view .LVU533
+ 1855              	.LBE230:
+  31:SDCard.cpp    **** 
+ 1856              		.loc 2 31 21 view .LVU534
+ 1857 0000 024A     		ldr	r2, .L120
+ 1858 0002 0349     		ldr	r1, .L120+4
+ 1859 0004 0348     		ldr	r0, .L120+8
+ 1860 0006 FFF7FEBF 		b	__aeabi_atexit
+ 1861              	.LVL175:
+ 1862              	.L121:
+ 1863 000a 00BF     		.align	2
+ 1864              	.L120:
+ 1865 000c 00000000 		.word	__dso_handle
+ 1866 0010 00000000 		.word	_ZN5daisy12SdmmcHandlerD1Ev
+ 1867 0014 00000000 		.word	.LANCHOR0
+ 1868              	.LBE227:
+ 1869              	.LBE226:
+ 1870              		.cfi_endproc
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 48
+
+
+ 1871              	.LFE3291:
+ 1873              		.section	.init_array,"aw",%init_array
+ 1874              		.align	2
+ 1875 0000 00000000 		.word	_GLOBAL__sub_I__ZN6SDCard6AvanceEf(target1)
+ 1876              		.section	.bss._ZL5sdmmc,"aw",%nobits
+ 1877              		.set	.LANCHOR0,. + 0
+ 1880              	_ZL5sdmmc:
+ 1881 0000 00       		.space	1
+ 1882              		.section	.bss._ZL9memoriaSD,"aw",%nobits
+ 1883              		.align	5
+ 1886              	_ZL9memoriaSD:
+ 1887 0000 00000000 		.space	18112
+ 1887      00000000 
+ 1887      00000000 
+ 1887      00000000 
+ 1887      00000000 
+ 1888              		.text
+ 1889              	.Letext0:
+ 1890              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1891              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 1892              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 1893              		.file 8 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 1894              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 1895              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 1896              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 1897              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 1898              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 1899              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 1900              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 1901              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 1902              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 1903              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 1904              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\uses_alloc
+ 1905              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\tuple"
+ 1906              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\functional"
+ 1907              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdarg"
+ 1908              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 1909              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 1910              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstddef"
+ 1911              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 1912              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 1913              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 1914              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 1915              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 1916              		.file 31 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 1917              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 1918              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 1919              		.file 34 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_core.h"
+ 1920              		.file 35 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 1921              		.file 36 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 1922              		.file 37 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 1923              		.file 38 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_seed.h"
+ 1924              		.file 39 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 1925              		.file 40 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 1926              		.file 41 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 1927              		.file 42 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/in
+ 1928              		.file 43 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 49
+
+
+ 1929              		.file 44 "ajustes.h"
+ 1930              		.file 45 "Mezcla.h"
+ 1931              		.file 46 "SDCard.h"
+ 1932              		.file 47 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s 			page 50
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 SDCard.cpp
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:17     .text._ZN5daisy12SdmmcHandlerD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:25     .text._ZN5daisy12SdmmcHandlerD2Ev:00000000 _ZN5daisy12SdmmcHandlerD2Ev
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:25     .text._ZN5daisy12SdmmcHandlerD2Ev:00000000 _ZN5daisy12SdmmcHandlerD1Ev
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:42     .text._ZN6SDCard6AvanceEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:49     .text._ZN6SDCard6AvanceEf:00000000 _ZN6SDCard6AvanceEf
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:74     .text._ZN6SDCard6MontarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:81     .text._ZN6SDCard6MontarEv:00000000 _ZN6SDCard6MontarEv
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:181    .text._ZN6SDCard6MontarEv:0000003c $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1886   .bss._ZL9memoriaSD:00000000 _ZL9memoriaSD
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:191    .text._ZN6SDCard10LeerMezclaER6Mezcla:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:198    .text._ZN6SDCard10LeerMezclaER6Mezcla:00000000 _ZN6SDCard10LeerMezclaER6Mezcla
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:385    .text._ZN6SDCard10LeerMezclaER6Mezcla:000000b4 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:402    .text._ZN6SDCard11CrearMezclaEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:409    .text._ZN6SDCard11CrearMezclaEv:00000000 _ZN6SDCard11CrearMezclaEv
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:789    .text._ZN6SDCard11CrearMezclaEv:00000100 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:804    .text._ZN6SDCard13EscribirTramoER6Mezclajj:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:811    .text._ZN6SDCard13EscribirTramoER6Mezclajj:00000000 _ZN6SDCard13EscribirTramoER6Mezclajj
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1009   .text._ZN6SDCard13EscribirTramoER6Mezclajj:000000c4 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1019   .text._ZN6SDCard13EscribirListaER6Mezcla:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1026   .text._ZN6SDCard13EscribirListaER6Mezcla:00000000 _ZN6SDCard13EscribirListaER6Mezcla
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1284   .text._ZN6SDCard13EscribirListaER6Mezcla:000000d4 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1291   .text._ZN6SDCard12GuardarAudioER6Mezclai:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1298   .text._ZN6SDCard12GuardarAudioER6Mezclai:00000000 _ZN6SDCard12GuardarAudioER6Mezclai
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1417   .text._ZN6SDCard12GuardarAudioER6Mezclai:00000060 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1422   .text._ZN6SDCard9LeerListaER6Mezcla:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1429   .text._ZN6SDCard9LeerListaER6Mezcla:00000000 _ZN6SDCard9LeerListaER6Mezcla
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1706   .text._ZN6SDCard9LeerListaER6Mezcla:000000f0 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1714   .text._ZN6SDCard6CargarER6Mezcla:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1721   .text._ZN6SDCard6CargarER6Mezcla:00000000 _ZN6SDCard6CargarER6Mezcla
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1819   .text._ZN6SDCard6CargarER6Mezcla:00000058 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1824   .text.startup._GLOBAL__sub_I__ZN6SDCard6AvanceEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1830   .text.startup._GLOBAL__sub_I__ZN6SDCard6AvanceEf:00000000 _GLOBAL__sub_I__ZN6SDCard6AvanceEf
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1865   .text.startup._GLOBAL__sub_I__ZN6SDCard6AvanceEf:0000000c $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1874   .init_array:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1880   .bss._ZL5sdmmc:00000000 _ZL5sdmmc
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1881   .bss._ZL5sdmmc:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\ccj8zJio.s:1883   .bss._ZL9memoriaSD:00000000 $d
+                           .group:00000000 _ZN5daisy12SdmmcHandlerD5Ev
+
+UNDEFINED SYMBOLS
+_ZN5daisy12SdmmcHandler4InitERKNS0_6ConfigE
+_ZN5daisy14FatFSInterface4InitEh
+f_mount
+f_open
+f_close
+f_lseek
+f_read
+memcpy
+memset
+f_write
+__aeabi_atexit
+__dso_handle

@@ -1,0 +1,498 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoFiltro.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN12EfectoFiltro8PrepararEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN12EfectoFiltro8PrepararEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN12EfectoFiltro8PrepararEv:
+  26              	.LVL0:
+  27              	.LFB3740:
+  28              		.file 1 "efectos/EfectoFiltro.cpp"
+   1:efectos/EfectoFiltro.cpp **** #include "EfectoFiltro.h"
+   2:efectos/EfectoFiltro.cpp **** 
+   3:efectos/EfectoFiltro.cpp **** EfectoFiltro::EfectoFiltro() : Efecto("Filtro") {}
+   4:efectos/EfectoFiltro.cpp **** 
+   5:efectos/EfectoFiltro.cpp **** void EfectoFiltro::Preparar()
+   6:efectos/EfectoFiltro.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 8
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:efectos/EfectoFiltro.cpp ****     pasaAltos.Init(sampleRate);
+  33              		.loc 1 7 5 view .LVU1
+   6:efectos/EfectoFiltro.cpp ****     pasaAltos.Init(sampleRate);
+  34              		.loc 1 6 1 is_stmt 0 view .LVU2
+  35 0000 73B5     		push	{r0, r1, r4, r5, r6, lr}
+  36              		.cfi_def_cfa_offset 24
+  37              		.cfi_offset 4, -16
+  38              		.cfi_offset 5, -12
+  39              		.cfi_offset 6, -8
+  40              		.cfi_offset 14, -4
+   6:efectos/EfectoFiltro.cpp ****     pasaAltos.Init(sampleRate);
+  41              		.loc 1 6 1 view .LVU3
+  42 0002 0446     		mov	r4, r0
+  43              		.loc 1 7 19 view .LVU4
+  44 0004 00F12806 		add	r6, r0, #40
+  45 0008 90ED040A 		vldr.32	s0, [r0, #16]
+   8:efectos/EfectoFiltro.cpp ****     pasaBajos.Init(sampleRate);
+  46              		.loc 1 8 19 view .LVU5
+  47 000c 04F17405 		add	r5, r4, #116
+   7:efectos/EfectoFiltro.cpp ****     pasaAltos.Init(sampleRate);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 2
+
+
+  48              		.loc 1 7 19 view .LVU6
+  49 0010 3046     		mov	r0, r6
+  50              	.LVL1:
+   7:efectos/EfectoFiltro.cpp ****     pasaAltos.Init(sampleRate);
+  51              		.loc 1 7 19 view .LVU7
+  52 0012 FFF7FEFF 		bl	_ZN7daisysp3Svf4InitEf
+  53              	.LVL2:
+  54              		.loc 1 8 5 is_stmt 1 view .LVU8
+  55              		.loc 1 8 19 is_stmt 0 view .LVU9
+  56 0016 94ED040A 		vldr.32	s0, [r4, #16]
+  57 001a 2846     		mov	r0, r5
+  58 001c FFF7FEFF 		bl	_ZN7daisysp3Svf4InitEf
+  59              	.LVL3:
+   9:efectos/EfectoFiltro.cpp ****     // resonancia baja para que el corte no "silbe" en la frecuencia elegida
+  10:efectos/EfectoFiltro.cpp ****     pasaAltos.SetRes(0.7f);
+  60              		.loc 1 10 5 is_stmt 1 view .LVU10
+  61              		.loc 1 10 21 is_stmt 0 view .LVU11
+  62 0020 9FED070A 		vldr.32	s0, .L2
+  63 0024 3046     		mov	r0, r6
+  64 0026 8DED010A 		vstr.32	s0, [sp, #4]	@ int
+  65 002a FFF7FEFF 		bl	_ZN7daisysp3Svf6SetResEf
+  66              	.LVL4:
+  11:efectos/EfectoFiltro.cpp ****     pasaBajos.SetRes(0.7f);
+  67              		.loc 1 11 5 is_stmt 1 view .LVU12
+  68              		.loc 1 11 21 is_stmt 0 view .LVU13
+  69 002e 9DED010A 		vldr.32	s0, [sp, #4]	@ int
+  70 0032 2846     		mov	r0, r5
+  12:efectos/EfectoFiltro.cpp **** }
+  71              		.loc 1 12 1 view .LVU14
+  72 0034 02B0     		add	sp, sp, #8
+  73              		.cfi_def_cfa_offset 16
+  74              		@ sp needed
+  75 0036 BDE87040 		pop	{r4, r5, r6, lr}
+  76              		.cfi_restore 14
+  77              		.cfi_restore 6
+  78              		.cfi_restore 5
+  79              		.cfi_restore 4
+  80              		.cfi_def_cfa_offset 0
+  81              	.LVL5:
+  11:efectos/EfectoFiltro.cpp ****     pasaBajos.SetRes(0.7f);
+  82              		.loc 1 11 21 view .LVU15
+  83 003a FFF7FEBF 		b	_ZN7daisysp3Svf6SetResEf
+  84              	.LVL6:
+  85              	.L3:
+  11:efectos/EfectoFiltro.cpp ****     pasaBajos.SetRes(0.7f);
+  86              		.loc 1 11 21 view .LVU16
+  87 003e 00BF     		.align	2
+  88              	.L2:
+  89 0040 3333333F 		.word	1060320051
+  90              		.cfi_endproc
+  91              	.LFE3740:
+  93              		.section	.text._ZN12EfectoFiltro10ActualizarEv,"ax",%progbits
+  94              		.align	1
+  95              		.global	_ZN12EfectoFiltro10ActualizarEv
+  96              		.syntax unified
+  97              		.thumb
+  98              		.thumb_func
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 3
+
+
+  99              		.fpu fpv5-d16
+ 101              	_ZN12EfectoFiltro10ActualizarEv:
+ 102              	.LVL7:
+ 103              	.LFB3741:
+  13:efectos/EfectoFiltro.cpp **** 
+  14:efectos/EfectoFiltro.cpp **** void EfectoFiltro::Actualizar()
+  15:efectos/EfectoFiltro.cpp **** {
+ 104              		.loc 1 15 1 is_stmt 1 view -0
+ 105              		.cfi_startproc
+ 106              		@ args = 0, pretend = 0, frame = 0
+ 107              		@ frame_needed = 0, uses_anonymous_args = 0
+  16:efectos/EfectoFiltro.cpp ****     // logaritmico porque el oido escucha las frecuencias por octavas
+  17:efectos/EfectoFiltro.cpp ****     pasaAltos.SetFreq(MapaLog(parametro1, 20.0f, 5000.0f));
+ 108              		.loc 1 17 5 view .LVU18
+  15:efectos/EfectoFiltro.cpp ****     // logaritmico porque el oido escucha las frecuencias por octavas
+ 109              		.loc 1 15 1 is_stmt 0 view .LVU19
+ 110 0000 10B5     		push	{r4, lr}
+ 111              		.cfi_def_cfa_offset 8
+ 112              		.cfi_offset 4, -8
+ 113              		.cfi_offset 14, -4
+  15:efectos/EfectoFiltro.cpp ****     // logaritmico porque el oido escucha las frecuencias por octavas
+ 114              		.loc 1 15 1 view .LVU20
+ 115 0002 0446     		mov	r4, r0
+ 116              		.loc 1 17 22 view .LVU21
+ 117 0004 F3EE040A 		vmov.f32	s1, #2.0e+1
+ 118 0008 9FED0B1A 		vldr.32	s2, .L5
+ 119 000c 90ED020A 		vldr.32	s0, [r0, #8]
+ 120 0010 FFF7FEFF 		bl	_Z7MapaLogfff
+ 121              	.LVL8:
+ 122              		.loc 1 17 22 view .LVU22
+ 123 0014 04F12800 		add	r0, r4, #40
+ 124 0018 FFF7FEFF 		bl	_ZN7daisysp3Svf7SetFreqEf
+ 125              	.LVL9:
+  18:efectos/EfectoFiltro.cpp ****     // hasta 14 khz: a 32 khz el limite es 16 khz y el filtro se vuelve
+  19:efectos/EfectoFiltro.cpp ****     // inestable si se acerca demasiado
+  20:efectos/EfectoFiltro.cpp ****     pasaBajos.SetFreq(MapaLog(parametro2, 200.0f, 14000.0f));
+ 126              		.loc 1 20 5 is_stmt 1 view .LVU23
+ 127              		.loc 1 20 22 is_stmt 0 view .LVU24
+ 128 001c 94ED030A 		vldr.32	s0, [r4, #12]
+ 129 0020 9FED061A 		vldr.32	s2, .L5+4
+ 130 0024 DFED060A 		vldr.32	s1, .L5+8
+ 131 0028 FFF7FEFF 		bl	_Z7MapaLogfff
+ 132              	.LVL10:
+ 133 002c 04F17400 		add	r0, r4, #116
+  21:efectos/EfectoFiltro.cpp **** }
+ 134              		.loc 1 21 1 view .LVU25
+ 135 0030 BDE81040 		pop	{r4, lr}
+ 136              		.cfi_restore 14
+ 137              		.cfi_restore 4
+ 138              		.cfi_def_cfa_offset 0
+ 139              	.LVL11:
+  20:efectos/EfectoFiltro.cpp **** }
+ 140              		.loc 1 20 22 view .LVU26
+ 141 0034 FFF7FEBF 		b	_ZN7daisysp3Svf7SetFreqEf
+ 142              	.LVL12:
+ 143              	.L6:
+  20:efectos/EfectoFiltro.cpp **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 4
+
+
+ 144              		.loc 1 20 22 view .LVU27
+ 145              		.align	2
+ 146              	.L5:
+ 147 0038 00409C45 		.word	1167867904
+ 148 003c 00C05A46 		.word	1180352512
+ 149 0040 00004843 		.word	1128792064
+ 150              		.cfi_endproc
+ 151              	.LFE3741:
+ 153              		.section	.text._ZN12EfectoFiltro9ModificarEf,"ax",%progbits
+ 154              		.align	1
+ 155              		.global	_ZN12EfectoFiltro9ModificarEf
+ 156              		.syntax unified
+ 157              		.thumb
+ 158              		.thumb_func
+ 159              		.fpu fpv5-d16
+ 161              	_ZN12EfectoFiltro9ModificarEf:
+ 162              	.LVL13:
+ 163              	.LFB3742:
+  22:efectos/EfectoFiltro.cpp **** 
+  23:efectos/EfectoFiltro.cpp **** float EfectoFiltro::Modificar(float muestra)
+  24:efectos/EfectoFiltro.cpp **** {
+ 164              		.loc 1 24 1 is_stmt 1 view -0
+ 165              		.cfi_startproc
+ 166              		@ args = 0, pretend = 0, frame = 0
+ 167              		@ frame_needed = 0, uses_anonymous_args = 0
+  25:efectos/EfectoFiltro.cpp ****     pasaAltos.Process(muestra);
+ 168              		.loc 1 25 5 view .LVU29
+  24:efectos/EfectoFiltro.cpp ****     pasaAltos.Process(muestra);
+ 169              		.loc 1 24 1 is_stmt 0 view .LVU30
+ 170 0000 10B5     		push	{r4, lr}
+ 171              		.cfi_def_cfa_offset 8
+ 172              		.cfi_offset 4, -8
+ 173              		.cfi_offset 14, -4
+  24:efectos/EfectoFiltro.cpp ****     pasaAltos.Process(muestra);
+ 174              		.loc 1 24 1 view .LVU31
+ 175 0002 0446     		mov	r4, r0
+ 176              		.loc 1 25 22 view .LVU32
+ 177 0004 2830     		adds	r0, r0, #40
+ 178              	.LVL14:
+ 179              		.loc 1 25 22 view .LVU33
+ 180 0006 FFF7FEFF 		bl	_ZN7daisysp3Svf7ProcessEf
+ 181              	.LVL15:
+  26:efectos/EfectoFiltro.cpp ****     pasaBajos.Process(pasaAltos.High());
+ 182              		.loc 1 26 5 is_stmt 1 view .LVU34
+ 183              	.LBB11:
+ 184              	.LBI11:
+ 185              		.file 2 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters/svf.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #ifndef DSY_SVF_H
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 5
+
+
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #define DSY_SVF_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** namespace daisysp
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** {
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** /**      Double Sampled, Stable State Variable Filter
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Credit to Andrew Simper from musicdsp.org
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** This is his "State Variable Filter (Double Sampled, Stable)"
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Additional thanks to Laurent de Soras for stability limit, and 
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Stefan Diedrichsen for the correct notch output
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Ported by: Stephen Hensley
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** */
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** class Svf
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** {
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****   public:
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     Svf() {}
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** Initializes the filter
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         float sample_rate - sample rate of the audio engine being run, and the frequency that the P
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     void Init(float sample_rate);
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** 
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         Process the input signal, updating all of the outputs.
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     void Process(float in);
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** sets the frequency of the cutoff frequency. 
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         f must be between 0.0 and sample_rate / 3
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     void SetFreq(float f);
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** sets the resonance of the filter.
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         Must be between 0.0 and 1.0 to ensure stability.
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     void SetRes(float r);
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** sets the drive of the filter 
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         affects the response of the resonance of the filter
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     void SetDrive(float d);
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** lowpass output
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         \return low pass output of the filter
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     inline float Low() { return out_low_; }
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** highpass output
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****         \return high pass output of the filter
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     */
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     inline float High() { return out_high_; }
+ 186              		.loc 2 64 18 view .LVU35
+ 187              	.LBB12:
+ 188              		.loc 2 64 27 view .LVU36
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 6
+
+
+ 189              		.loc 2 64 27 is_stmt 0 view .LVU37
+ 190              	.LBE12:
+ 191              	.LBE11:
+ 192              		.loc 1 26 22 view .LVU38
+ 193 000a 94ED170A 		vldr.32	s0, [r4, #92]
+ 194 000e 04F17400 		add	r0, r4, #116
+ 195 0012 FFF7FEFF 		bl	_ZN7daisysp3Svf7ProcessEf
+ 196              	.LVL16:
+  27:efectos/EfectoFiltro.cpp ****     return pasaBajos.Low();
+ 197              		.loc 1 27 5 is_stmt 1 view .LVU39
+ 198              	.LBB13:
+ 199              	.LBI13:
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** highpass output
+ 200              		.loc 2 60 18 view .LVU40
+ 201              	.LBB14:
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** highpass output
+ 202              		.loc 2 60 26 view .LVU41
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     /** highpass output
+ 203              		.loc 2 60 26 is_stmt 0 view .LVU42
+ 204              	.LBE14:
+ 205              	.LBE13:
+  28:efectos/EfectoFiltro.cpp **** }
+ 206              		.loc 1 28 1 view .LVU43
+ 207 0016 94ED290A 		vldr.32	s0, [r4, #164]
+ 208 001a 10BD     		pop	{r4, pc}
+ 209              		.loc 1 28 1 view .LVU44
+ 210              		.cfi_endproc
+ 211              	.LFE3742:
+ 213              		.section	.rodata._ZN12EfectoFiltroC2Ev.str1.1,"aMS",%progbits,1
+ 214              	.LC0:
+ 215 0000 46696C74 		.ascii	"Filtro\000"
+ 215      726F00
+ 216              		.section	.text._ZN12EfectoFiltroC2Ev,"ax",%progbits
+ 217              		.align	1
+ 218              		.global	_ZN12EfectoFiltroC2Ev
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 222              		.fpu fpv5-d16
+ 224              	_ZN12EfectoFiltroC2Ev:
+ 225              	.LVL17:
+ 226              	.LFB3738:
+   3:efectos/EfectoFiltro.cpp **** 
+ 227              		.loc 1 3 1 is_stmt 1 view -0
+ 228              		.cfi_startproc
+ 229              		@ args = 0, pretend = 0, frame = 0
+ 230              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoFiltro.cpp **** 
+ 231              		.loc 1 3 1 is_stmt 0 view .LVU46
+ 232 0000 10B5     		push	{r4, lr}
+ 233              		.cfi_def_cfa_offset 8
+ 234              		.cfi_offset 4, -8
+ 235              		.cfi_offset 14, -4
+ 236              	.LBB15:
+   3:efectos/EfectoFiltro.cpp **** 
+ 237              		.loc 1 3 47 view .LVU47
+ 238 0002 0449     		ldr	r1, .L9
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 7
+
+
+ 239              	.LBE15:
+   3:efectos/EfectoFiltro.cpp **** 
+ 240              		.loc 1 3 1 view .LVU48
+ 241 0004 0446     		mov	r4, r0
+ 242              	.LBB18:
+   3:efectos/EfectoFiltro.cpp **** 
+ 243              		.loc 1 3 47 view .LVU49
+ 244 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 245              	.LVL18:
+   3:efectos/EfectoFiltro.cpp **** 
+ 246              		.loc 1 3 47 view .LVU50
+ 247 000a 034B     		ldr	r3, .L9+4
+ 248              	.LBE18:
+   3:efectos/EfectoFiltro.cpp **** 
+ 249              		.loc 1 3 50 view .LVU51
+ 250 000c 2046     		mov	r0, r4
+ 251              	.LBB19:
+   3:efectos/EfectoFiltro.cpp **** 
+ 252              		.loc 1 3 47 view .LVU52
+ 253 000e 2360     		str	r3, [r4]
+ 254              	.LVL19:
+ 255              	.LBB16:
+ 256              	.LBI16:
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+ 257              		.loc 2 29 5 is_stmt 1 view .LVU53
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+ 258              		.loc 2 29 5 is_stmt 0 view .LVU54
+ 259              	.LBE16:
+ 260              	.LBB17:
+ 261              	.LBI17:
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+ 262              		.loc 2 29 5 is_stmt 1 view .LVU55
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+ 263              		.loc 2 29 5 is_stmt 0 view .LVU56
+ 264              	.LBE17:
+ 265              	.LBE19:
+   3:efectos/EfectoFiltro.cpp **** 
+ 266              		.loc 1 3 50 view .LVU57
+ 267 0010 10BD     		pop	{r4, pc}
+ 268              	.LVL20:
+ 269              	.L10:
+   3:efectos/EfectoFiltro.cpp **** 
+ 270              		.loc 1 3 50 view .LVU58
+ 271 0012 00BF     		.align	2
+ 272              	.L9:
+ 273 0014 00000000 		.word	.LC0
+ 274 0018 08000000 		.word	.LANCHOR0+8
+ 275              		.cfi_endproc
+ 276              	.LFE3738:
+ 278              		.global	_ZN12EfectoFiltroC1Ev
+ 279              		.thumb_set _ZN12EfectoFiltroC1Ev,_ZN12EfectoFiltroC2Ev
+ 280              		.global	_ZTV12EfectoFiltro
+ 281              		.section	.rodata._ZTV12EfectoFiltro,"a"
+ 282              		.align	2
+ 283              		.set	.LANCHOR0,. + 0
+ 286              	_ZTV12EfectoFiltro:
+ 287 0000 00000000 		.word	0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 8
+
+
+ 288 0004 00000000 		.word	0
+ 289 0008 00000000 		.word	_ZN12EfectoFiltro9ModificarEf
+ 290 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 291 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 292 0014 00000000 		.word	_ZN12EfectoFiltro8PrepararEv
+ 293 0018 00000000 		.word	_ZN12EfectoFiltro10ActualizarEv
+ 294              		.text
+ 295              	.Letext0:
+ 296              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 297              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 298              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 299              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 300              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 301              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 302              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 303              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 304              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 305              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 306              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 307              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 308              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 309              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 310              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 311              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 312              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 313              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 314              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 315              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 316              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 317              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 318              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 319              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 320              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 321              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 322              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 323              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 324              		.file 31 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 325              		.file 32 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 326              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 327              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 328              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 329              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 330              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 331              		.file 38 "efectos/EfectoFiltro.h"
+ 332              		.file 39 "<built-in>"
+ 333              		.file 40 "efectos/Efecto.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoFiltro.cpp
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:17     .text._ZN12EfectoFiltro8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:25     .text._ZN12EfectoFiltro8PrepararEv:00000000 _ZN12EfectoFiltro8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:89     .text._ZN12EfectoFiltro8PrepararEv:00000040 $d
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:94     .text._ZN12EfectoFiltro10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:101    .text._ZN12EfectoFiltro10ActualizarEv:00000000 _ZN12EfectoFiltro10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:147    .text._ZN12EfectoFiltro10ActualizarEv:00000038 $d
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:154    .text._ZN12EfectoFiltro9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:161    .text._ZN12EfectoFiltro9ModificarEf:00000000 _ZN12EfectoFiltro9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:217    .text._ZN12EfectoFiltroC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:224    .text._ZN12EfectoFiltroC2Ev:00000000 _ZN12EfectoFiltroC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:273    .text._ZN12EfectoFiltroC2Ev:00000014 $d
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:224    .text._ZN12EfectoFiltroC2Ev:00000000 _ZN12EfectoFiltroC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:286    .rodata._ZTV12EfectoFiltro:00000000 _ZTV12EfectoFiltro
+C:\Users\Hp\AppData\Local\Temp\ccMLbhHJ.s:282    .rodata._ZTV12EfectoFiltro:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN7daisysp3Svf4InitEf
+_ZN7daisysp3Svf6SetResEf
+_Z7MapaLogfff
+_ZN7daisysp3Svf7SetFreqEf
+_ZN7daisysp3Svf7ProcessEf
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv
+_ZN6Efecto12SigueSonandoEv

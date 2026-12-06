@@ -1,0 +1,400 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoPulsacion.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN15EfectoPulsacion8PrepararEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN15EfectoPulsacion8PrepararEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN15EfectoPulsacion8PrepararEv:
+  26              	.LVL0:
+  27              	.LFB3740:
+  28              		.file 1 "efectos/EfectoPulsacion.cpp"
+   1:efectos/EfectoPulsacion.cpp **** #include "EfectoPulsacion.h"
+   2:efectos/EfectoPulsacion.cpp **** 
+   3:efectos/EfectoPulsacion.cpp **** EfectoPulsacion::EfectoPulsacion() : Efecto("Pulsacion") {}
+   4:efectos/EfectoPulsacion.cpp **** 
+   5:efectos/EfectoPulsacion.cpp **** void EfectoPulsacion::Preparar()
+   6:efectos/EfectoPulsacion.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 8
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:efectos/EfectoPulsacion.cpp ****     tremolo.Init(sampleRate);
+  33              		.loc 1 7 5 view .LVU1
+   6:efectos/EfectoPulsacion.cpp ****     tremolo.Init(sampleRate);
+  34              		.loc 1 6 1 is_stmt 0 view .LVU2
+  35 0000 0346     		mov	r3, r0
+  36 0002 07B5     		push	{r0, r1, r2, lr}
+  37              		.cfi_def_cfa_offset 16
+  38              		.cfi_offset 14, -4
+  39              		.loc 1 7 17 view .LVU3
+  40 0004 2830     		adds	r0, r0, #40
+  41              	.LVL1:
+  42              		.loc 1 7 17 view .LVU4
+  43 0006 93ED040A 		vldr.32	s0, [r3, #16]
+  44 000a 0190     		str	r0, [sp, #4]
+  45 000c FFF7FEFF 		bl	_ZN7daisysp7Tremolo4InitEf
+  46              	.LVL2:
+   8:efectos/EfectoPulsacion.cpp ****     // onda seno para que el volumen suba y baje suave, sin saltos
+   9:efectos/EfectoPulsacion.cpp ****     tremolo.SetWaveform(daisysp::Oscillator::WAVE_SIN);
+  47              		.loc 1 9 5 is_stmt 1 view .LVU5
+  48              		.loc 1 9 24 is_stmt 0 view .LVU6
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 2
+
+
+  49 0010 0021     		movs	r1, #0
+  50 0012 0198     		ldr	r0, [sp, #4]
+  10:efectos/EfectoPulsacion.cpp **** }
+  51              		.loc 1 10 1 view .LVU7
+  52 0014 03B0     		add	sp, sp, #12
+  53              		.cfi_def_cfa_offset 4
+  54              		@ sp needed
+  55 0016 5DF804EB 		ldr	lr, [sp], #4
+  56              		.cfi_restore 14
+  57              		.cfi_def_cfa_offset 0
+  58              	.LVL3:
+   9:efectos/EfectoPulsacion.cpp **** }
+  59              		.loc 1 9 24 view .LVU8
+  60 001a FFF7FEBF 		b	_ZN7daisysp7Tremolo11SetWaveformEi
+  61              	.LVL4:
+  62              		.cfi_endproc
+  63              	.LFE3740:
+  65              		.section	.text._ZN15EfectoPulsacion10ActualizarEv,"ax",%progbits
+  66              		.align	1
+  67              		.global	_ZN15EfectoPulsacion10ActualizarEv
+  68              		.syntax unified
+  69              		.thumb
+  70              		.thumb_func
+  71              		.fpu fpv5-d16
+  73              	_ZN15EfectoPulsacion10ActualizarEv:
+  74              	.LVL5:
+  75              	.LFB3741:
+  11:efectos/EfectoPulsacion.cpp **** 
+  12:efectos/EfectoPulsacion.cpp **** void EfectoPulsacion::Actualizar()
+  13:efectos/EfectoPulsacion.cpp **** {
+  76              		.loc 1 13 1 is_stmt 1 view -0
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 8
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  14:efectos/EfectoPulsacion.cpp ****     // logaritmico para tener mas control en las oscilaciones lentas
+  15:efectos/EfectoPulsacion.cpp ****     tremolo.SetFreq(MapaLog(parametro1, 0.5f, 15.0f));
+  80              		.loc 1 15 5 view .LVU10
+  13:efectos/EfectoPulsacion.cpp ****     // logaritmico para tener mas control en las oscilaciones lentas
+  81              		.loc 1 13 1 is_stmt 0 view .LVU11
+  82 0000 13B5     		push	{r0, r1, r4, lr}
+  83              		.cfi_def_cfa_offset 16
+  84              		.cfi_offset 4, -8
+  85              		.cfi_offset 14, -4
+  13:efectos/EfectoPulsacion.cpp ****     // logaritmico para tener mas control en las oscilaciones lentas
+  86              		.loc 1 13 1 view .LVU12
+  87 0002 0446     		mov	r4, r0
+  88              		.loc 1 15 20 view .LVU13
+  89 0004 2830     		adds	r0, r0, #40
+  90              	.LVL6:
+  91              		.loc 1 15 20 view .LVU14
+  92 0006 B2EE0E1A 		vmov.f32	s2, #1.5e+1
+  93 000a F6EE000A 		vmov.f32	s1, #5.0e-1
+  94 000e 94ED020A 		vldr.32	s0, [r4, #8]
+  95 0012 0190     		str	r0, [sp, #4]
+  96 0014 FFF7FEFF 		bl	_Z7MapaLogfff
+  97              	.LVL7:
+  98 0018 0198     		ldr	r0, [sp, #4]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 3
+
+
+  99 001a FFF7FEFF 		bl	_ZN7daisysp7Tremolo7SetFreqEf
+ 100              	.LVL8:
+  16:efectos/EfectoPulsacion.cpp ****     tremolo.SetDepth(parametro2);
+ 101              		.loc 1 16 5 is_stmt 1 view .LVU15
+ 102              		.loc 1 16 21 is_stmt 0 view .LVU16
+ 103 001e 94ED030A 		vldr.32	s0, [r4, #12]
+ 104 0022 0198     		ldr	r0, [sp, #4]
+  17:efectos/EfectoPulsacion.cpp **** }
+ 105              		.loc 1 17 1 view .LVU17
+ 106 0024 02B0     		add	sp, sp, #8
+ 107              		.cfi_def_cfa_offset 8
+ 108              		@ sp needed
+ 109 0026 BDE81040 		pop	{r4, lr}
+ 110              		.cfi_restore 14
+ 111              		.cfi_restore 4
+ 112              		.cfi_def_cfa_offset 0
+ 113              	.LVL9:
+  16:efectos/EfectoPulsacion.cpp ****     tremolo.SetDepth(parametro2);
+ 114              		.loc 1 16 21 view .LVU18
+ 115 002a FFF7FEBF 		b	_ZN7daisysp7Tremolo8SetDepthEf
+ 116              	.LVL10:
+ 117              		.cfi_endproc
+ 118              	.LFE3741:
+ 120              		.section	.text._ZN15EfectoPulsacion9ModificarEf,"ax",%progbits
+ 121              		.align	1
+ 122              		.global	_ZN15EfectoPulsacion9ModificarEf
+ 123              		.syntax unified
+ 124              		.thumb
+ 125              		.thumb_func
+ 126              		.fpu fpv5-d16
+ 128              	_ZN15EfectoPulsacion9ModificarEf:
+ 129              	.LVL11:
+ 130              	.LFB3742:
+  18:efectos/EfectoPulsacion.cpp **** 
+  19:efectos/EfectoPulsacion.cpp **** float EfectoPulsacion::Modificar(float muestra)
+  20:efectos/EfectoPulsacion.cpp **** {
+ 131              		.loc 1 20 1 is_stmt 1 view -0
+ 132              		.cfi_startproc
+ 133              		@ args = 0, pretend = 0, frame = 0
+ 134              		@ frame_needed = 0, uses_anonymous_args = 0
+ 135              		@ link register save eliminated.
+  21:efectos/EfectoPulsacion.cpp ****     return tremolo.Process(muestra);
+ 136              		.loc 1 21 5 view .LVU20
+ 137              		.loc 1 21 27 is_stmt 0 view .LVU21
+ 138 0000 2830     		adds	r0, r0, #40
+ 139              	.LVL12:
+ 140              		.loc 1 21 27 view .LVU22
+ 141 0002 FFF7FEBF 		b	_ZN7daisysp7Tremolo7ProcessEf
+ 142              	.LVL13:
+ 143              		.loc 1 21 27 view .LVU23
+ 144              		.cfi_endproc
+ 145              	.LFE3742:
+ 147              		.section	.rodata._ZN15EfectoPulsacionC2Ev.str1.1,"aMS",%progbits,1
+ 148              	.LC0:
+ 149 0000 50756C73 		.ascii	"Pulsacion\000"
+ 149      6163696F 
+ 149      6E00
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 4
+
+
+ 150              		.section	.text._ZN15EfectoPulsacionC2Ev,"ax",%progbits
+ 151              		.align	1
+ 152              		.global	_ZN15EfectoPulsacionC2Ev
+ 153              		.syntax unified
+ 154              		.thumb
+ 155              		.thumb_func
+ 156              		.fpu fpv5-d16
+ 158              	_ZN15EfectoPulsacionC2Ev:
+ 159              	.LVL14:
+ 160              	.LFB3738:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 161              		.loc 1 3 1 is_stmt 1 view -0
+ 162              		.cfi_startproc
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoPulsacion.cpp **** 
+ 165              		.loc 1 3 1 is_stmt 0 view .LVU25
+ 166 0000 10B5     		push	{r4, lr}
+ 167              		.cfi_def_cfa_offset 8
+ 168              		.cfi_offset 4, -8
+ 169              		.cfi_offset 14, -4
+ 170              	.LBB10:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 171              		.loc 1 3 56 view .LVU26
+ 172 0002 0449     		ldr	r1, .L5
+ 173              	.LBE10:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 174              		.loc 1 3 1 view .LVU27
+ 175 0004 0446     		mov	r4, r0
+ 176              	.LBB13:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 177              		.loc 1 3 56 view .LVU28
+ 178 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 179              	.LVL15:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 180              		.loc 1 3 56 view .LVU29
+ 181 000a 034B     		ldr	r3, .L5+4
+ 182              	.LBE13:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 183              		.loc 1 3 59 view .LVU30
+ 184 000c 2046     		mov	r0, r4
+ 185              	.LBB14:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 186              		.loc 1 3 56 view .LVU31
+ 187 000e 2360     		str	r3, [r4]
+ 188              	.LVL16:
+ 189              	.LBB11:
+ 190              	.LBI11:
+ 191              		.file 2 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects/tremolo.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 5
+
+
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #ifndef DSY_TREMOLO_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #define DSY_TREMOLO_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include <stdint.h>
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #ifdef __cplusplus
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include <math.h>
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include "Synthesis/oscillator.h"
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /** @file tremolo.h */
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** namespace daisysp
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** {
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /**  
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @brief Tremolo effect.
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @author Ben Sergentanis
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @date Jan 2021
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     Based on https://christianfloisand.wordpress.com/2012/04/18/coding-some-tremolo/ \n
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** */
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** class Tremolo
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** {
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****   public:
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     Tremolo() {}
+ 192              		.loc 2 32 5 is_stmt 1 view .LVU32
+ 193              	.LBB12:
+ 194              	.LBI12:
+ 195              		.file 3 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis/oscillator.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifndef DSY_OSCILLATOR_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #define DSY_OSCILLATOR_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include <stdint.h>
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include "Utility/dsp.h"
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifdef __cplusplus
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** namespace daisysp
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /** Synthesis of several waveforms, including polyBLEP bandlimited waveforms.
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** class Oscillator
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****   public:
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     Oscillator() {}
+ 196              		.loc 3 23 5 view .LVU33
+ 197              		.loc 3 23 5 is_stmt 0 view .LVU34
+ 198              	.LBE12:
+ 199              	.LBE11:
+ 200              	.LBE14:
+   3:efectos/EfectoPulsacion.cpp **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 6
+
+
+ 201              		.loc 1 3 59 view .LVU35
+ 202 0010 10BD     		pop	{r4, pc}
+ 203              	.LVL17:
+ 204              	.L6:
+   3:efectos/EfectoPulsacion.cpp **** 
+ 205              		.loc 1 3 59 view .LVU36
+ 206 0012 00BF     		.align	2
+ 207              	.L5:
+ 208 0014 00000000 		.word	.LC0
+ 209 0018 08000000 		.word	.LANCHOR0+8
+ 210              		.cfi_endproc
+ 211              	.LFE3738:
+ 213              		.global	_ZN15EfectoPulsacionC1Ev
+ 214              		.thumb_set _ZN15EfectoPulsacionC1Ev,_ZN15EfectoPulsacionC2Ev
+ 215              		.global	_ZTV15EfectoPulsacion
+ 216              		.section	.rodata._ZTV15EfectoPulsacion,"a"
+ 217              		.align	2
+ 218              		.set	.LANCHOR0,. + 0
+ 221              	_ZTV15EfectoPulsacion:
+ 222 0000 00000000 		.word	0
+ 223 0004 00000000 		.word	0
+ 224 0008 00000000 		.word	_ZN15EfectoPulsacion9ModificarEf
+ 225 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 226 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 227 0014 00000000 		.word	_ZN15EfectoPulsacion8PrepararEv
+ 228 0018 00000000 		.word	_ZN15EfectoPulsacion10ActualizarEv
+ 229              		.text
+ 230              	.Letext0:
+ 231              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 232              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 233              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 234              		.file 7 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 235              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 236              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 237              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 238              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 239              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 240              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 241              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 242              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 243              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 244              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 245              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 246              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 247              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 248              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 249              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 250              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 251              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 252              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 253              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 254              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 255              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 256              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 257              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 258              		.file 31 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 259              		.file 32 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 7
+
+
+ 260              		.file 33 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 261              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 262              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 263              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 264              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 265              		.file 38 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 266              		.file 39 "<built-in>"
+ 267              		.file 40 "efectos/EfectoPulsacion.h"
+ 268              		.file 41 "efectos/Efecto.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoPulsacion.cpp
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:17     .text._ZN15EfectoPulsacion8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:25     .text._ZN15EfectoPulsacion8PrepararEv:00000000 _ZN15EfectoPulsacion8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:66     .text._ZN15EfectoPulsacion10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:73     .text._ZN15EfectoPulsacion10ActualizarEv:00000000 _ZN15EfectoPulsacion10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:121    .text._ZN15EfectoPulsacion9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:128    .text._ZN15EfectoPulsacion9ModificarEf:00000000 _ZN15EfectoPulsacion9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:151    .text._ZN15EfectoPulsacionC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:158    .text._ZN15EfectoPulsacionC2Ev:00000000 _ZN15EfectoPulsacionC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:208    .text._ZN15EfectoPulsacionC2Ev:00000014 $d
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:158    .text._ZN15EfectoPulsacionC2Ev:00000000 _ZN15EfectoPulsacionC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:221    .rodata._ZTV15EfectoPulsacion:00000000 _ZTV15EfectoPulsacion
+C:\Users\Hp\AppData\Local\Temp\ccXUnMNe.s:217    .rodata._ZTV15EfectoPulsacion:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN7daisysp7Tremolo4InitEf
+_ZN7daisysp7Tremolo11SetWaveformEi
+_Z7MapaLogfff
+_ZN7daisysp7Tremolo7SetFreqEf
+_ZN7daisysp7Tremolo8SetDepthEf
+_ZN7daisysp7Tremolo7ProcessEf
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv
+_ZN6Efecto12SigueSonandoEv
