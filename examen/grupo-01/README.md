@@ -9,7 +9,6 @@
 ## sobre el proyecto
 
 
-##### Componente semántico
 
 
 #### Terminología
