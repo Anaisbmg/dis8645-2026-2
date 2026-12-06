@@ -8,35 +8,9 @@
 
 ## sobre el proyecto
 
-El proyecto consiste en el diseño de un dispositivo sonoro interactivo que permite capturar sonidos del entorno, buscando que la voz sea uno de sus principales registros, para transformarlos mediante distintos efectos y modulaciones. Cada grabación puede ser intervenida y almacenada de forma aleatoria, generando una superposición de capturas. De esta manera, cada nuevo registro se incorpora a los anteriores, transformando progresivamente el sonido bajo una lógica de acumulación y edición irreversible.
-
-A través de este proceso, el dispositivo explora cómo un sonido puede transformar sus características originales hasta volverse irreconocible, dando origen a nuevas composiciones, texturas sonoras o ruidos. La experiencia depende de la participación del usuario, quien interviene en la transformación de los registros y descubre cómo estos cambios modifican su percepción e interpretación. Así, el proyecto busca indagar en cómo un sonido puede cambiar su significado y qué recuerdos o sensaciones puede evocar, incluso cuando su origen deja de ser identificable.
-
-#### ¿Qué es el sonido, la música y el ruido?
-
-Para desarrollar esta investigación, es necesario considerar qué entendemos por sonido, música y ruido, y cómo estos conceptos se relacionan entre sí. A partir de los textos Nunca vi un sonido, de R. Murray Schafer, y El sonido, la música y el ruido, de Federico Miyara, podemos abordar el sonido desde su relación con el entorno, la comunicación y la percepción.
-
-##### R. Murray Schafer – Nunca vi un sonido
-
-Schafer plantea que el sonido forma parte de toda nuestra experiencia del mundo. Cada sonido es único, ocurre en un momento determinado y desaparece, ya que no puede repetirse de manera exactamente idéntica. También destaca que el sonido nos permite reconocer nuestro entorno, incluso aquello que permanece fuera de nuestro campo visual.
-
-##### Federico Miyara – El sonido, la música y el ruido
-
-Miyara plantea que el sonido hace posible el lenguaje formal o simbólico y, por lo tanto, la comunicación entre los seres humanos. Además, permite adquirir información contextual o ambiental sobre el medio en el que nos encontramos.
-
-El autor también plantea que la música es una forma de hacer arte con el sonido. Para comprender esta relación, propone tres componentes generales del arte: estético, semántico y evocativo.
-
-Federico Miyara plantea que el ruido es un sonido no deseado o que interfiere con alguna actividad. Su percepción depende de quien lo escucha y del contexto en que se presenta. Para explicar esta idea, propone una situación en la que dos personas conversan mientras, al fondo, otras dos mantienen una conversación. Es probable que cada grupo perciba la conversación del otro como ruido, ya que interfiere con su propia comunicación. De esta manera, un mismo sonido puede ser información para quien lo produce o escucha intencionalmente, y ruido para quien lo percibe como una interferencia.
 
 ##### Componente semántico
 
-Se relaciona con el significado del sonido y su capacidad de comunicar. Una obra puede transmitir ideas o representar algo, aunque su interpretación puede ser ambigua y variar entre quienes la escuchan.
-
-Desde esta perspectiva, surge una interrogante: **¿cuándo un sonido deja de representar aquello que lo originó y comienza a significar algo diferente?**
-
-A partir de estas ideas, comprendemos que el significado de un sonido está relacionado con su origen, pero también con la forma en que se transforma y es percibido. Una grabación puede comenzar siendo reconocible y estar asociada a una voz, un movimiento, el silencio o el ambiente; sin embargo, a medida que se modifica y se acumula con otros registros, puede perder las características que permiten identificar su procedencia y adquirir nuevos significados.
-
-Desde esta perspectiva, entendemos el dispositivo como un medio de exploración en el que cada persona construye su propia interpretación a partir de las transformaciones y el nivel de acumulación alcanzado. Así, un sonido puede dejar de representar aquello que lo originó y comenzar a percibirse como música, ruido, una textura o una nueva composición sonora.
 
 #### Terminología
 
@@ -55,7 +29,6 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 1. reproducción
 2. secuencia de grabación, edición y guardado.
 
-![](./imagenes/interfaz-coreografia.png)
 
 | Zona | Elemento | Función |
 |---|---|---|
@@ -238,7 +211,7 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 | Texto inferior derecho | Estado actual del instrumento |
 
 
-![](./imagenes/pantalla.png)
+
 
 #### Audio 
 
@@ -256,7 +229,7 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 7. **Loop**: al finalizar el minuto de reproducción, el ciclo vuelve a comenzar, conservando la distribución aleatoria de los audios almacenados.
 
-![](./imagenes/audio.png)
+
    
 #### Luces 
 
