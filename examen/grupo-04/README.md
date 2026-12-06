@@ -134,13 +134,13 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 
 ## Diagramas de flujo
 
-![diagrama de flujo proyecto 03](./imagenes/diagrama-proyecto03.jpg)
+
 
 ---
 
 ## Esquemáticos
 
-![esquemático en kicad de proyecto 03](./imagenes/esquematico-proyecto03.jpg)
+
 
 ---
 
