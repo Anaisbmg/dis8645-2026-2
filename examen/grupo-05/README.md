@@ -144,6 +144,8 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 
 ## Retroalimentación para el usuario
 
+
+
 ## Simulación en Wokwi
 
 La simulación corresponde a una prueba anterior del mapa con 21 puntos y mensajes por consola. En esa etapa se ensayaron las escaleras de resistencias y la señal de error por contacto múltiple. El montaje físico actual emplea dos MPR121, reproduce audio con el DFPlayer Mini y da prioridad al último contacto activo.
@@ -229,6 +231,15 @@ Clasificación hecha por el grupo (ver la sección de justicia acústica). La pi
 ---
 
 ## Creación del mapa y los recorridos
+
+Comenzamos registrando con la ayuda de google maps, nuestros recorridos de casa a la Universidad Diego Portales, y de allí surgió nuestros primer boceto:
+
+![KiCad proyecto](./imagenes/case-marco.jpeg)
+
+Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en los mapas oficiales de la ciudad. Para la creación de los croquis realizados para el corte en cobre, utilizamos este mapa para extraer el [contorno que limita la ciudad de Santiago de Chile](es.wikipedia.org/wiki/Archivo:Comunas_de_Santiago_(2017).svg) y este para ubicar las calles y avenidas principales de la ciudad [avenidas principales de la ciudad ](https://commons.wikimedia.org/wiki/File:Principales_calles_de_Santiago.svg). 
+
+![recorridos estudiantes](./imagenes/mapas/recorridos-estudiantes.png)
+
 
 # Diagramas de flujo 
 ## Diagrama de flujo máquina 
@@ -394,6 +405,8 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 | Versiones de código | Imágenes del proceso tangible |
 |---|---|
 |[V1-ejercicio-de-encender-LED](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| [v1](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)|
+|V2-ejercicio-de-unión-de-las-dos-MPR121-para-obtener-21-pines|imagen|
+|||
 
 **Clases:**
 - MPR121 
@@ -636,3 +649,12 @@ Suzuki, Y. (s. f.). Tube Map Radio. https://yurisuzuki.com/archive/works/tube-ma
 Vivanco Font, E. (2022). Regulación de ruido ambiental: Casos de Chile, Unión Europea y Francia. Biblioteca del Congreso Nacional de Chile, Asesoría Técnica Parlamentaria. https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio/10221/33047/1/BCN_Regulacion_ruidos_Chile_Union_Europea_Francia_2022_FINAL.pdf
 
 Whitwell, T. (2026). 10 things to know about Goldfinger. Music Thing Modular. https://www.musicthing.co.uk/Goldfinger/
+
+| Versión | Cambio principal |
+|---|---|
+| **V1 · Prueba táctil** | Usamos un sensor MPR121 para encender y apagar un LED al tocar el cobre. |
+| **V2 · Sin código publicado** | La carpeta solo contiene un archivo vacío. |
+| **V3 · Primer prototipo sonoro** | Agregamos el DFPlayer Mini. Cada uno de los cuatro puntos táctiles reproducía un audio de prueba. |
+| **V4 · Mapa completo** | Pasamos a 21 puntos con dos sensores MPR121. Sumamos luces por recorrido y una perilla que ajustaba el volumen de ciertas pistas. |
+| **V5 · Interruptor y multitoque** (4 de diciembre) | Incorporamos el interruptor ON/OFF. Al tocar dos o más puntos, el audio se detenía y se encendía un LED de aviso. |
+| **V6 · Señales con las luces del mapa** | Reutilizamos los cuatro LEDs de recorrido para el barrido de encendido y el parpadeo rápido ante errores o toques simultáneos. |
