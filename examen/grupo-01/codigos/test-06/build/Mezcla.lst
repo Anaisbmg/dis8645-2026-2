@@ -1,0 +1,1401 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"Mezcla.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN6Mezcla7IniciarEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN6Mezcla7IniciarEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN6Mezcla7IniciarEv:
+  26              	.LVL0:
+  27              	.LFB3235:
+  28              		.file 1 "Mezcla.cpp"
+   1:Mezcla.cpp    **** #include "daisy.h" // DSY_SDRAM_BSS y Random (azar por hardware)
+   2:Mezcla.cpp    **** #include "Mezcla.h"
+   3:Mezcla.cpp    **** #include <cstring>
+   4:Mezcla.cpp    **** 
+   5:Mezcla.cpp    **** // 60 s a 32 khz en int16_t = 3,8 mb: va en la sdram
+   6:Mezcla.cpp    **** static int16_t DSY_SDRAM_BSS memoriaMezcla[MUESTRAS_MEZCLA];
+   7:Mezcla.cpp    **** 
+   8:Mezcla.cpp    **** void Mezcla::Iniciar()
+   9:Mezcla.cpp    **** {
+  29              		.loc 1 9 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  10:Mezcla.cpp    ****     datos = memoriaMezcla;
+  33              		.loc 1 10 5 view .LVU1
+   9:Mezcla.cpp    ****     datos = memoriaMezcla;
+  34              		.loc 1 9 1 is_stmt 0 view .LVU2
+  35 0000 10B5     		push	{r4, lr}
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 4, -8
+  38              		.cfi_offset 14, -4
+   9:Mezcla.cpp    ****     datos = memoriaMezcla;
+  39              		.loc 1 9 1 view .LVU3
+  40 0002 0446     		mov	r4, r0
+  41              		.loc 1 10 11 view .LVU4
+  42 0004 0848     		ldr	r0, .L2
+  43              	.LVL1:
+  11:Mezcla.cpp    ****     // la sdram no parte en cero al encender: se limpia para que la mezcla
+  12:Mezcla.cpp    ****     // vacia sea silencio
+  13:Mezcla.cpp    ****     memset(datos, 0, sizeof(memoriaMezcla));
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 2
+
+
+  44              		.loc 1 13 11 view .LVU5
+  45 0006 094A     		ldr	r2, .L2+4
+  46 0008 0021     		movs	r1, #0
+  10:Mezcla.cpp    ****     // la sdram no parte en cero al encender: se limpia para que la mezcla
+  47              		.loc 1 10 11 view .LVU6
+  48 000a 2060     		str	r0, [r4]
+  49              		.loc 1 13 5 is_stmt 1 view .LVU7
+  50              		.loc 1 13 11 is_stmt 0 view .LVU8
+  51 000c FFF7FEFF 		bl	memset
+  52              	.LVL2:
+  14:Mezcla.cpp    ****     cantidadAudios       = 0;
+  53              		.loc 1 14 5 is_stmt 1 view .LVU9
+  54              		.loc 1 14 26 is_stmt 0 view .LVU10
+  55 0010 0023     		movs	r3, #0
+  56 0012 C4F8B434 		str	r3, [r4, #1204]
+  15:Mezcla.cpp    ****     reproduciendo        = false;
+  57              		.loc 1 15 5 is_stmt 1 view .LVU11
+  58              		.loc 1 15 26 is_stmt 0 view .LVU12
+  59 0016 84F8B834 		strb	r3, [r4, #1208]
+  16:Mezcla.cpp    ****     posicionReproduccion = 0;
+  60              		.loc 1 16 5 is_stmt 1 view .LVU13
+  61              		.loc 1 16 26 is_stmt 0 view .LVU14
+  62 001a C4F8BC34 		str	r3, [r4, #1212]
+  17:Mezcla.cpp    **** 
+  18:Mezcla.cpp    ****     // el daisy tiene un generador de numeros al azar por hardware, asi
+  19:Mezcla.cpp    ****     // cada vez que se enciende la distribucion es distinta
+  20:Mezcla.cpp    ****     daisy::Random::Init();
+  63              		.loc 1 20 5 is_stmt 1 view .LVU15
+  21:Mezcla.cpp    **** }
+  64              		.loc 1 21 1 is_stmt 0 view .LVU16
+  65 001e BDE81040 		pop	{r4, lr}
+  66              		.cfi_restore 14
+  67              		.cfi_restore 4
+  68              		.cfi_def_cfa_offset 0
+  69              	.LVL3:
+  20:Mezcla.cpp    **** }
+  70              		.loc 1 20 24 view .LVU17
+  71 0022 FFF7FEBF 		b	_ZN5daisy6Random4InitEv
+  72              	.LVL4:
+  73              	.L3:
+  74 0026 00BF     		.align	2
+  75              	.L2:
+  76 0028 00000000 		.word	_ZL13memoriaMezcla
+  77 002c 00983A00 		.word	3840000
+  78              		.cfi_endproc
+  79              	.LFE3235:
+  81              		.section	.text._ZN6Mezcla9EstaLlenaEv,"ax",%progbits
+  82              		.align	1
+  83              		.global	_ZN6Mezcla9EstaLlenaEv
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.fpu fpv5-d16
+  89              	_ZN6Mezcla9EstaLlenaEv:
+  90              	.LVL5:
+  91              	.LFB3236:
+  22:Mezcla.cpp    **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 3
+
+
+  23:Mezcla.cpp    **** bool Mezcla::EstaLlena()
+  24:Mezcla.cpp    **** {
+  92              		.loc 1 24 1 is_stmt 1 view -0
+  93              		.cfi_startproc
+  94              		@ args = 0, pretend = 0, frame = 0
+  95              		@ frame_needed = 0, uses_anonymous_args = 0
+  96              		@ link register save eliminated.
+  25:Mezcla.cpp    ****     return cantidadAudios >= MAXIMO_AUDIOS;
+  97              		.loc 1 25 5 view .LVU19
+  98              		.loc 1 25 30 is_stmt 0 view .LVU20
+  99 0000 D0F8B404 		ldr	r0, [r0, #1204]
+ 100              	.LVL6:
+  26:Mezcla.cpp    **** }
+ 101              		.loc 1 26 1 view .LVU21
+ 102 0004 3B28     		cmp	r0, #59
+ 103 0006 D4BF     		ite	le
+ 104 0008 0020     		movle	r0, #0
+ 105 000a 0120     		movgt	r0, #1
+ 106 000c 7047     		bx	lr
+ 107              		.cfi_endproc
+ 108              	.LFE3236:
+ 110              		.section	.text._ZN6Mezcla14ElegirSegmentoEv,"ax",%progbits
+ 111              		.align	1
+ 112              		.global	_ZN6Mezcla14ElegirSegmentoEv
+ 113              		.syntax unified
+ 114              		.thumb
+ 115              		.thumb_func
+ 116              		.fpu fpv5-d16
+ 118              	_ZN6Mezcla14ElegirSegmentoEv:
+ 119              	.LVL7:
+ 120              	.LFB3237:
+  27:Mezcla.cpp    **** 
+  28:Mezcla.cpp    **** int Mezcla::ElegirSegmento()
+  29:Mezcla.cpp    **** {
+ 121              		.loc 1 29 1 is_stmt 1 view -0
+ 122              		.cfi_startproc
+ 123              		@ args = 0, pretend = 0, frame = 64
+ 124              		@ frame_needed = 0, uses_anonymous_args = 0
+  30:Mezcla.cpp    ****     // se marcan los segmentos que ya tienen un audio
+  31:Mezcla.cpp    ****     bool ocupado[CANTIDAD_SEGMENTOS] = {};
+ 125              		.loc 1 31 5 view .LVU23
+  29:Mezcla.cpp    ****     // se marcan los segmentos que ya tienen un audio
+ 126              		.loc 1 29 1 is_stmt 0 view .LVU24
+ 127 0000 30B5     		push	{r4, r5, lr}
+ 128              		.cfi_def_cfa_offset 12
+ 129              		.cfi_offset 4, -12
+ 130              		.cfi_offset 5, -8
+ 131              		.cfi_offset 14, -4
+ 132 0002 91B0     		sub	sp, sp, #68
+ 133              		.cfi_def_cfa_offset 80
+  29:Mezcla.cpp    ****     // se marcan los segmentos que ya tienen un audio
+ 134              		.loc 1 29 1 view .LVU25
+ 135 0004 0446     		mov	r4, r0
+ 136              		.loc 1 31 10 view .LVU26
+ 137 0006 3C22     		movs	r2, #60
+ 138 0008 0021     		movs	r1, #0
+ 139 000a 01A8     		add	r0, sp, #4
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 4
+
+
+ 140              	.LVL8:
+ 141              		.loc 1 31 10 view .LVU27
+ 142 000c FFF7FEFF 		bl	memset
+ 143              	.LVL9:
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 144              		.loc 1 32 5 is_stmt 1 view .LVU28
+ 145              	.LBB10:
+ 146              		.loc 1 32 24 is_stmt 0 view .LVU29
+ 147 0010 D4F8B404 		ldr	r0, [r4, #1204]
+ 148              		.loc 1 32 13 view .LVU30
+ 149 0014 0023     		movs	r3, #0
+ 150              	.LVL10:
+ 151              	.L7:
+ 152              		.loc 1 32 22 is_stmt 1 discriminator 3 view .LVU31
+ 153 0016 9842     		cmp	r0, r3
+ 154 0018 0ADD     		ble	.L6
+  33:Mezcla.cpp    ****         ocupado[audios[i].segmento] = true;
+ 155              		.loc 1 33 9 discriminator 2 view .LVU32
+ 156              		.loc 1 33 27 is_stmt 0 discriminator 2 view .LVU33
+ 157 001a 1422     		movs	r2, #20
+ 158 001c 211D     		adds	r1, r4, #4
+ 159 001e 5A43     		muls	r2, r3, r2
+ 160              		.loc 1 33 37 discriminator 2 view .LVU34
+ 161 0020 8A58     		ldr	r2, [r1, r2]
+ 162 0022 10A9     		add	r1, sp, #64
+ 163 0024 0A44     		add	r2, r2, r1
+ 164 0026 0121     		movs	r1, #1
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 165              		.loc 1 32 5 discriminator 2 view .LVU35
+ 166 0028 0B44     		add	r3, r3, r1
+ 167              	.LVL11:
+ 168              		.loc 1 33 37 discriminator 2 view .LVU36
+ 169 002a 02F83C1C 		strb	r1, [r2, #-60]
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 170              		.loc 1 32 5 is_stmt 1 discriminator 2 view .LVU37
+ 171              	.LVL12:
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 172              		.loc 1 32 5 is_stmt 0 discriminator 2 view .LVU38
+ 173 002e F2E7     		b	.L7
+ 174              	.L6:
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 175              		.loc 1 32 5 discriminator 2 view .LVU39
+ 176 0030 01AC     		add	r4, sp, #4
+ 177              	.LVL13:
+  32:Mezcla.cpp    ****     for(int i = 0; i < cantidadAudios; i++)
+ 178              		.loc 1 32 5 discriminator 2 view .LVU40
+ 179              	.LBE10:
+ 180              	.LBB11:
+  34:Mezcla.cpp    **** 
+  35:Mezcla.cpp    ****     int libres = 0;
+  36:Mezcla.cpp    ****     for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 181              		.loc 1 36 13 view .LVU41
+ 182 0032 0023     		movs	r3, #0
+ 183              	.LVL14:
+ 184              		.loc 1 36 13 view .LVU42
+ 185              	.LBE11:
+ 186              	.LBB12:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 5
+
+
+  32:Mezcla.cpp    ****         ocupado[audios[i].segmento] = true;
+ 187              		.loc 1 32 22 view .LVU43
+ 188 0034 2246     		mov	r2, r4
+ 189              	.LBE12:
+  35:Mezcla.cpp    ****     for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 190              		.loc 1 35 9 view .LVU44
+ 191 0036 1D46     		mov	r5, r3
+ 192              	.L9:
+ 193              	.LVL15:
+ 194              	.LBB13:
+  37:Mezcla.cpp    ****         if(!ocupado[s])
+ 195              		.loc 1 37 9 is_stmt 1 view .LVU45
+ 196              		.loc 1 37 22 is_stmt 0 view .LVU46
+ 197 0038 12F8011B 		ldrb	r1, [r2], #1	@ zero_extendqisi2
+ 198              		.loc 1 37 9 view .LVU47
+ 199 003c 01B9     		cbnz	r1, .L8
+  38:Mezcla.cpp    ****             libres++;
+ 200              		.loc 1 38 13 is_stmt 1 view .LVU48
+ 201              		.loc 1 38 19 is_stmt 0 view .LVU49
+ 202 003e 0135     		adds	r5, r5, #1
+ 203              	.LVL16:
+ 204              	.L8:
+  36:Mezcla.cpp    ****         if(!ocupado[s])
+ 205              		.loc 1 36 5 is_stmt 1 discriminator 2 view .LVU50
+ 206 0040 0133     		adds	r3, r3, #1
+ 207              	.LVL17:
+  36:Mezcla.cpp    ****         if(!ocupado[s])
+ 208              		.loc 1 36 22 discriminator 2 view .LVU51
+ 209 0042 3C2B     		cmp	r3, #60
+ 210 0044 F8D1     		bne	.L9
+  36:Mezcla.cpp    ****         if(!ocupado[s])
+ 211              		.loc 1 36 22 is_stmt 0 discriminator 2 view .LVU52
+ 212              	.LBE13:
+  39:Mezcla.cpp    ****     if(libres == 0)
+ 213              		.loc 1 39 5 is_stmt 1 view .LVU53
+ 214 0046 75B1     		cbz	r5, .L10
+  40:Mezcla.cpp    ****         return -1;
+  41:Mezcla.cpp    **** 
+  42:Mezcla.cpp    ****     // se elige el libre numero "elegido", contando solo los libres
+  43:Mezcla.cpp    ****     int elegido = (int)(daisy::Random::GetValue() % (uint32_t)libres);
+ 215              		.loc 1 43 5 view .LVU54
+ 216              		.loc 1 43 48 is_stmt 0 view .LVU55
+ 217 0048 FFF7FEFF 		bl	_ZN5daisy6Random8GetValueEv
+ 218              	.LVL18:
+ 219              		.loc 1 43 51 view .LVU56
+ 220 004c B0FBF5F3 		udiv	r3, r0, r5
+ 221 0050 03FB1503 		mls	r3, r3, r5, r0
+ 222              	.LVL19:
+  44:Mezcla.cpp    ****     for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 223              		.loc 1 44 5 is_stmt 1 view .LVU57
+ 224              	.LBB14:
+ 225              		.loc 1 44 22 view .LVU58
+ 226              		.loc 1 44 13 is_stmt 0 view .LVU59
+ 227 0054 0020     		movs	r0, #0
+ 228              	.LVL20:
+ 229              	.L13:
+  45:Mezcla.cpp    ****     {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 6
+
+
+  46:Mezcla.cpp    ****         if(ocupado[s])
+ 230              		.loc 1 46 9 is_stmt 1 view .LVU60
+ 231              		.loc 1 46 21 is_stmt 0 view .LVU61
+ 232 0056 14F8012B 		ldrb	r2, [r4], #1	@ zero_extendqisi2
+ 233              		.loc 1 46 9 view .LVU62
+ 234 005a 0AB9     		cbnz	r2, .L11
+  47:Mezcla.cpp    ****             continue;
+  48:Mezcla.cpp    ****         if(elegido == 0)
+ 235              		.loc 1 48 9 is_stmt 1 view .LVU63
+ 236 005c 2BB1     		cbz	r3, .L5
+  49:Mezcla.cpp    ****             return s;
+  50:Mezcla.cpp    ****         elegido--;
+ 237              		.loc 1 50 9 view .LVU64
+ 238              		.loc 1 50 16 is_stmt 0 view .LVU65
+ 239 005e 013B     		subs	r3, r3, #1
+ 240              	.LVL21:
+ 241              	.L11:
+  44:Mezcla.cpp    ****     {
+ 242              		.loc 1 44 5 is_stmt 1 discriminator 2 view .LVU66
+ 243 0060 0130     		adds	r0, r0, #1
+ 244              	.LVL22:
+  44:Mezcla.cpp    ****     {
+ 245              		.loc 1 44 22 discriminator 2 view .LVU67
+ 246 0062 3C28     		cmp	r0, #60
+ 247 0064 F7D1     		bne	.L13
+ 248              	.LVL23:
+ 249              	.L10:
+  44:Mezcla.cpp    ****     {
+ 250              		.loc 1 44 22 is_stmt 0 discriminator 2 view .LVU68
+ 251              	.LBE14:
+  40:Mezcla.cpp    **** 
+ 252              		.loc 1 40 17 view .LVU69
+ 253 0066 4FF0FF30 		mov	r0, #-1
+ 254              	.L5:
+  51:Mezcla.cpp    ****     }
+  52:Mezcla.cpp    ****     return -1;
+  53:Mezcla.cpp    **** }
+ 255              		.loc 1 53 1 view .LVU70
+ 256 006a 11B0     		add	sp, sp, #68
+ 257              		.cfi_def_cfa_offset 12
+ 258              		@ sp needed
+ 259 006c 30BD     		pop	{r4, r5, pc}
+ 260              		.loc 1 53 1 view .LVU71
+ 261              		.cfi_endproc
+ 262              	.LFE3237:
+ 264              		.section	.text._ZN6Mezcla7SeTocanEjjjj,"ax",%progbits
+ 265              		.align	1
+ 266              		.global	_ZN6Mezcla7SeTocanEjjjj
+ 267              		.syntax unified
+ 268              		.thumb
+ 269              		.thumb_func
+ 270              		.fpu fpv5-d16
+ 272              	_ZN6Mezcla7SeTocanEjjjj:
+ 273              	.LVL24:
+ 274              	.LFB3238:
+  54:Mezcla.cpp    **** 
+  55:Mezcla.cpp    **** bool Mezcla::SeTocan(size_t inicioA,
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 7
+
+
+  56:Mezcla.cpp    ****                      size_t largoA,
+  57:Mezcla.cpp    ****                      size_t inicioB,
+  58:Mezcla.cpp    ****                      size_t largoB)
+  59:Mezcla.cpp    **** {
+ 275              		.loc 1 59 1 is_stmt 1 view -0
+ 276              		.cfi_startproc
+ 277              		@ args = 4, pretend = 0, frame = 0
+ 278              		@ frame_needed = 0, uses_anonymous_args = 0
+  60:Mezcla.cpp    ****     // la mezcla da la vuelta: un audio que empieza en el segundo 58 y dura
+  61:Mezcla.cpp    ****     // 6 s sigue sonando en los segundos 0 a 4. por eso se compara tambien
+  62:Mezcla.cpp    ****     // corriendo un tramo una vuelta completa
+  63:Mezcla.cpp    ****     for(int vuelta = -1; vuelta <= 1; vuelta++)
+ 279              		.loc 1 63 5 view .LVU73
+ 280              	.LBB15:
+ 281              		.loc 1 63 33 view .LVU74
+ 282 0000 A3F5EA10 		sub	r0, r3, #1916928
+ 283              	.LVL25:
+ 284              		.loc 1 63 33 is_stmt 0 view .LVU75
+ 285 0004 03F56A13 		add	r3, r3, #3833856
+ 286              	.LVL26:
+ 287              		.loc 1 63 33 view .LVU76
+ 288              	.LBE15:
+  59:Mezcla.cpp    ****     // la mezcla da la vuelta: un audio que empieza en el segundo 58 y dura
+ 289              		.loc 1 59 1 view .LVU77
+ 290 0008 30B5     		push	{r4, r5, lr}
+ 291              		.cfi_def_cfa_offset 12
+ 292              		.cfi_offset 4, -12
+ 293              		.cfi_offset 5, -8
+ 294              		.cfi_offset 14, -4
+  59:Mezcla.cpp    ****     // la mezcla da la vuelta: un audio que empieza en el segundo 58 y dura
+ 295              		.loc 1 59 1 view .LVU78
+ 296 000a 039C     		ldr	r4, [sp, #12]
+ 297 000c A0F54060 		sub	r0, r0, #3072
+ 298 0010 03F5C053 		add	r3, r3, #6144
+ 299              	.LVL27:
+ 300              	.L26:
+ 301              	.LBB18:
+ 302              	.LBB16:
+  64:Mezcla.cpp    ****     {
+  65:Mezcla.cpp    ****         long a0 = (long)inicioA;
+ 303              		.loc 1 65 9 is_stmt 1 view .LVU79
+  66:Mezcla.cpp    ****         long a1 = a0 + (long)largoA;
+ 304              		.loc 1 66 9 view .LVU80
+  67:Mezcla.cpp    ****         long b0 = (long)inicioB + vuelta * (long)MUESTRAS_MEZCLA;
+ 305              		.loc 1 67 9 view .LVU81
+  68:Mezcla.cpp    ****         long b1 = b0 + (long)largoB;
+ 306              		.loc 1 68 9 view .LVU82
+  69:Mezcla.cpp    ****         if(a0 < b1 && b0 < a1)
+ 307              		.loc 1 69 9 view .LVU83
+ 308 0014 0519     		adds	r5, r0, r4
+ 309              	.LVL28:
+ 310              		.loc 1 69 9 is_stmt 0 view .LVU84
+ 311 0016 A942     		cmp	r1, r5
+ 312 0018 02DA     		bge	.L24
+  66:Mezcla.cpp    ****         long b0 = (long)inicioB + vuelta * (long)MUESTRAS_MEZCLA;
+ 313              		.loc 1 66 14 discriminator 1 view .LVU85
+ 314 001a 5518     		adds	r5, r2, r1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 8
+
+
+ 315              	.LVL29:
+ 316              		.loc 1 69 20 discriminator 1 view .LVU86
+ 317 001c 8542     		cmp	r5, r0
+ 318 001e 07DC     		bgt	.L27
+ 319              	.L24:
+ 320              		.loc 1 69 20 discriminator 1 view .LVU87
+ 321              	.LBE16:
+  63:Mezcla.cpp    ****     {
+ 322              		.loc 1 63 5 is_stmt 1 discriminator 2 view .LVU88
+  63:Mezcla.cpp    ****     {
+ 323              		.loc 1 63 33 discriminator 2 view .LVU89
+ 324 0020 00F5EA10 		add	r0, r0, #1916928
+ 325              	.LVL30:
+  63:Mezcla.cpp    ****     {
+ 326              		.loc 1 63 33 is_stmt 0 discriminator 2 view .LVU90
+ 327 0024 00F54060 		add	r0, r0, #3072
+ 328              	.LVL31:
+  63:Mezcla.cpp    ****     {
+ 329              		.loc 1 63 33 discriminator 2 view .LVU91
+ 330 0028 9842     		cmp	r0, r3
+ 331 002a F3D1     		bne	.L26
+ 332              	.LBE18:
+  70:Mezcla.cpp    ****             return true;
+  71:Mezcla.cpp    ****     }
+  72:Mezcla.cpp    ****     return false;
+ 333              		.loc 1 72 12 view .LVU92
+ 334 002c 0020     		movs	r0, #0
+ 335              	.LVL32:
+ 336              	.L25:
+  73:Mezcla.cpp    **** }
+ 337              		.loc 1 73 1 view .LVU93
+ 338 002e 30BD     		pop	{r4, r5, pc}
+ 339              	.LVL33:
+ 340              	.L27:
+ 341              	.LBB19:
+ 342              	.LBB17:
+  70:Mezcla.cpp    ****             return true;
+ 343              		.loc 1 70 20 view .LVU94
+ 344 0030 0120     		movs	r0, #1
+ 345              	.LVL34:
+  70:Mezcla.cpp    ****             return true;
+ 346              		.loc 1 70 20 view .LVU95
+ 347 0032 FCE7     		b	.L25
+ 348              	.LBE17:
+ 349              	.LBE19:
+ 350              		.cfi_endproc
+ 351              	.LFE3238:
+ 353              		.section	.text._ZN6Mezcla11ElegirLineaEij,"ax",%progbits
+ 354              		.align	1
+ 355              		.global	_ZN6Mezcla11ElegirLineaEij
+ 356              		.syntax unified
+ 357              		.thumb
+ 358              		.thumb_func
+ 359              		.fpu fpv5-d16
+ 361              	_ZN6Mezcla11ElegirLineaEij:
+ 362              	.LVL35:
+ 363              	.LFB3239:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 9
+
+
+  74:Mezcla.cpp    **** 
+  75:Mezcla.cpp    **** int Mezcla::ElegirLinea(int segmento, size_t largo)
+  76:Mezcla.cpp    **** {
+ 364              		.loc 1 76 1 is_stmt 1 view -0
+ 365              		.cfi_startproc
+ 366              		@ args = 0, pretend = 0, frame = 0
+ 367              		@ frame_needed = 0, uses_anonymous_args = 0
+  77:Mezcla.cpp    ****     size_t inicio = (size_t)segmento * MUESTRAS_POR_SEGMENTO;
+ 368              		.loc 1 77 5 view .LVU97
+ 369              		.loc 1 77 12 is_stmt 0 view .LVU98
+ 370 0000 4FF4FA43 		mov	r3, #32000
+  76:Mezcla.cpp    ****     size_t inicio = (size_t)segmento * MUESTRAS_POR_SEGMENTO;
+ 371              		.loc 1 76 1 view .LVU99
+ 372 0004 2DE9F341 		push	{r0, r1, r4, r5, r6, r7, r8, lr}
+ 373              		.cfi_def_cfa_offset 32
+ 374              		.cfi_offset 4, -24
+ 375              		.cfi_offset 5, -20
+ 376              		.cfi_offset 6, -16
+ 377              		.cfi_offset 7, -12
+ 378              		.cfi_offset 8, -8
+ 379              		.cfi_offset 14, -4
+  76:Mezcla.cpp    ****     size_t inicio = (size_t)segmento * MUESTRAS_POR_SEGMENTO;
+ 380              		.loc 1 76 1 view .LVU100
+ 381 0008 0546     		mov	r5, r0
+ 382              		.loc 1 77 12 view .LVU101
+ 383 000a 5943     		muls	r1, r3, r1
+ 384              	.LVL36:
+  78:Mezcla.cpp    ****     for(int linea = 0; linea < CANTIDAD_LINEAS; linea++)
+ 385              		.loc 1 78 5 is_stmt 1 view .LVU102
+ 386              	.LBB20:
+ 387              		.loc 1 78 30 view .LVU103
+ 388              	.LBB21:
+ 389              	.LBB22:
+  79:Mezcla.cpp    ****     {
+  80:Mezcla.cpp    ****         bool choca = false;
+  81:Mezcla.cpp    ****         for(int i = 0; i < cantidadAudios && !choca; i++)
+ 390              		.loc 1 81 28 is_stmt 0 view .LVU104
+ 391 000c D0F8B484 		ldr	r8, [r0, #1204]
+ 392              	.LBE22:
+ 393              	.LBE21:
+  78:Mezcla.cpp    ****     for(int linea = 0; linea < CANTIDAD_LINEAS; linea++)
+ 394              		.loc 1 78 13 view .LVU105
+ 395 0010 0024     		movs	r4, #0
+ 396              	.LVL37:
+ 397              	.L35:
+ 398              	.LBB26:
+ 399              	.LBB24:
+ 400              		.loc 1 81 17 view .LVU106
+ 401 0012 0027     		movs	r7, #0
+ 402 0014 2E46     		mov	r6, r5
+ 403              	.LBE24:
+  80:Mezcla.cpp    ****         for(int i = 0; i < cantidadAudios && !choca; i++)
+ 404              		.loc 1 80 14 view .LVU107
+ 405 0016 3846     		mov	r0, r7
+ 406              	.L33:
+ 407              	.LVL38:
+ 408              	.LBB25:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 10
+
+
+ 409              		.loc 1 81 43 is_stmt 1 discriminator 1 view .LVU108
+ 410 0018 B845     		cmp	r8, r7
+ 411 001a 0FDD     		ble	.L30
+ 412              		.loc 1 81 43 is_stmt 0 discriminator 2 view .LVU109
+ 413 001c 78B9     		cbnz	r0, .L31
+ 414              	.LBB23:
+  82:Mezcla.cpp    ****         {
+  83:Mezcla.cpp    ****             if(audios[i].linea != linea)
+ 415              		.loc 1 83 13 is_stmt 1 view .LVU110
+ 416 001e F368     		ldr	r3, [r6, #12]
+ 417 0020 A342     		cmp	r3, r4
+ 418 0022 08D1     		bne	.L32
+  84:Mezcla.cpp    ****                 continue;
+  85:Mezcla.cpp    ****             size_t inicioOtro
+ 419              		.loc 1 85 13 view .LVU111
+ 420              	.LVL39:
+  86:Mezcla.cpp    ****                 = (size_t)audios[i].segmento * MUESTRAS_POR_SEGMENTO;
+  87:Mezcla.cpp    ****             choca = SeTocan(inicio, largo, inicioOtro, audios[i].largo);
+ 421              		.loc 1 87 13 view .LVU112
+ 422              		.loc 1 87 28 is_stmt 0 view .LVU113
+ 423 0024 D6E90130 		ldrd	r3, r0, [r6, #4]
+ 424              	.LVL40:
+ 425              		.loc 1 87 28 view .LVU114
+ 426 0028 0090     		str	r0, [sp]
+ 427              	.LVL41:
+ 428              		.loc 1 87 28 view .LVU115
+ 429 002a 4FF4FA40 		mov	r0, #32000
+ 430 002e 4343     		muls	r3, r0, r3
+ 431              	.LVL42:
+ 432              		.loc 1 87 28 view .LVU116
+ 433 0030 2846     		mov	r0, r5
+ 434 0032 FFF7FEFF 		bl	_ZN6Mezcla7SeTocanEjjjj
+ 435              	.LVL43:
+ 436              	.L32:
+ 437              		.loc 1 87 28 view .LVU117
+ 438              	.LBE23:
+  81:Mezcla.cpp    ****         {
+ 439              		.loc 1 81 9 is_stmt 1 discriminator 3 view .LVU118
+ 440 0036 0137     		adds	r7, r7, #1
+ 441              	.LVL44:
+  81:Mezcla.cpp    ****         {
+ 442              		.loc 1 81 9 is_stmt 0 discriminator 3 view .LVU119
+ 443 0038 1436     		adds	r6, r6, #20
+ 444 003a EDE7     		b	.L33
+ 445              	.L30:
+  81:Mezcla.cpp    ****         {
+ 446              		.loc 1 81 9 discriminator 3 view .LVU120
+ 447              	.LBE25:
+  88:Mezcla.cpp    ****         }
+  89:Mezcla.cpp    ****         if(!choca)
+ 448              		.loc 1 89 9 is_stmt 1 view .LVU121
+ 449 003c 18B1     		cbz	r0, .L29
+ 450              	.L31:
+ 451              	.LBE26:
+  78:Mezcla.cpp    ****     {
+ 452              		.loc 1 78 5 discriminator 2 view .LVU122
+ 453 003e 0134     		adds	r4, r4, #1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 11
+
+
+ 454              	.LVL45:
+  78:Mezcla.cpp    ****     {
+ 455              		.loc 1 78 30 discriminator 2 view .LVU123
+ 456 0040 032C     		cmp	r4, #3
+ 457 0042 E6D1     		bne	.L35
+ 458              	.LBE20:
+  90:Mezcla.cpp    ****             return linea;
+  91:Mezcla.cpp    ****     }
+  92:Mezcla.cpp    ****     // si choca en las 3 lineas, se dibuja en la ultima (decision del grupo)
+  93:Mezcla.cpp    ****     return CANTIDAD_LINEAS - 1;
+ 459              		.loc 1 93 30 is_stmt 0 view .LVU124
+ 460 0044 0224     		movs	r4, #2
+ 461              	.LVL46:
+ 462              	.L29:
+  94:Mezcla.cpp    **** }
+ 463              		.loc 1 94 1 view .LVU125
+ 464 0046 2046     		mov	r0, r4
+ 465              	.LVL47:
+ 466              		.loc 1 94 1 view .LVU126
+ 467 0048 02B0     		add	sp, sp, #8
+ 468              		.cfi_def_cfa_offset 24
+ 469              		@ sp needed
+ 470 004a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 471              		.loc 1 94 1 view .LVU127
+ 472              		.cfi_endproc
+ 473              	.LFE3239:
+ 475              		.section	.text._ZN6Mezcla10ReproducirEv,"ax",%progbits
+ 476              		.align	1
+ 477              		.global	_ZN6Mezcla10ReproducirEv
+ 478              		.syntax unified
+ 479              		.thumb
+ 480              		.thumb_func
+ 481              		.fpu fpv5-d16
+ 483              	_ZN6Mezcla10ReproducirEv:
+ 484              	.LVL48:
+ 485              	.LFB3241:
+  95:Mezcla.cpp    **** 
+  96:Mezcla.cpp    **** int Mezcla::Agregar(const int16_t* audio,
+  97:Mezcla.cpp    ****                     size_t       largo,
+  98:Mezcla.cpp    ****                     uint16_t     efectosUsados,
+  99:Mezcla.cpp    ****                     int          ultimoEfecto)
+ 100:Mezcla.cpp    **** {
+ 101:Mezcla.cpp    ****     int segmento = ElegirSegmento();
+ 102:Mezcla.cpp    ****     if(segmento < 0)
+ 103:Mezcla.cpp    ****         return -1;
+ 104:Mezcla.cpp    **** 
+ 105:Mezcla.cpp    ****     if(largo > MUESTRAS_MEZCLA)
+ 106:Mezcla.cpp    ****         largo = MUESTRAS_MEZCLA;
+ 107:Mezcla.cpp    **** 
+ 108:Mezcla.cpp    ****     // se suma muestra a muestra. el % hace que lo que pasa del segundo 60
+ 109:Mezcla.cpp    ****     // siga sonando desde el segundo 0
+ 110:Mezcla.cpp    ****     size_t inicio = (size_t)segmento * MUESTRAS_POR_SEGMENTO;
+ 111:Mezcla.cpp    ****     for(size_t i = 0; i < largo; i++)
+ 112:Mezcla.cpp    ****     {
+ 113:Mezcla.cpp    ****         size_t donde = (inicio + i) % MUESTRAS_MEZCLA;
+ 114:Mezcla.cpp    ****         float  suma  = EnteroAMuestra(datos[donde]) + EnteroAMuestra(audio[i]);
+ 115:Mezcla.cpp    ****         datos[donde] = MuestraAEntero(Saturar(suma));
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 12
+
+
+ 116:Mezcla.cpp    ****     }
+ 117:Mezcla.cpp    **** 
+ 118:Mezcla.cpp    ****     AudioGuardado& nuevo = audios[cantidadAudios];
+ 119:Mezcla.cpp    ****     nuevo.segmento       = segmento;
+ 120:Mezcla.cpp    ****     nuevo.largo          = (uint32_t)largo;
+ 121:Mezcla.cpp    ****     nuevo.linea          = ElegirLinea(segmento, largo);
+ 122:Mezcla.cpp    ****     nuevo.efectosUsados  = efectosUsados;
+ 123:Mezcla.cpp    ****     nuevo.ultimoEfecto   = ultimoEfecto;
+ 124:Mezcla.cpp    ****     cantidadAudios++;
+ 125:Mezcla.cpp    ****     return cantidadAudios - 1;
+ 126:Mezcla.cpp    **** }
+ 127:Mezcla.cpp    **** 
+ 128:Mezcla.cpp    **** void Mezcla::Reproducir()
+ 129:Mezcla.cpp    **** {
+ 486              		.loc 1 129 1 is_stmt 1 view -0
+ 487              		.cfi_startproc
+ 488              		@ args = 0, pretend = 0, frame = 0
+ 489              		@ frame_needed = 0, uses_anonymous_args = 0
+ 490              		@ link register save eliminated.
+ 130:Mezcla.cpp    ****     posicionReproduccion = 0;
+ 491              		.loc 1 130 5 view .LVU129
+ 492              		.loc 1 130 26 is_stmt 0 view .LVU130
+ 493 0000 0023     		movs	r3, #0
+ 494 0002 C0F8BC34 		str	r3, [r0, #1212]
+ 131:Mezcla.cpp    ****     reproduciendo        = true;
+ 495              		.loc 1 131 5 is_stmt 1 view .LVU131
+ 496              		.loc 1 131 26 is_stmt 0 view .LVU132
+ 497 0006 0123     		movs	r3, #1
+ 498 0008 80F8B834 		strb	r3, [r0, #1208]
+ 132:Mezcla.cpp    **** }
+ 499              		.loc 1 132 1 view .LVU133
+ 500 000c 7047     		bx	lr
+ 501              		.cfi_endproc
+ 502              	.LFE3241:
+ 504              		.section	.text._ZN6Mezcla7DetenerEv,"ax",%progbits
+ 505              		.align	1
+ 506              		.global	_ZN6Mezcla7DetenerEv
+ 507              		.syntax unified
+ 508              		.thumb
+ 509              		.thumb_func
+ 510              		.fpu fpv5-d16
+ 512              	_ZN6Mezcla7DetenerEv:
+ 513              	.LVL49:
+ 514              	.LFB3242:
+ 133:Mezcla.cpp    **** 
+ 134:Mezcla.cpp    **** void Mezcla::Detener()
+ 135:Mezcla.cpp    **** {
+ 515              		.loc 1 135 1 is_stmt 1 view -0
+ 516              		.cfi_startproc
+ 517              		@ args = 0, pretend = 0, frame = 0
+ 518              		@ frame_needed = 0, uses_anonymous_args = 0
+ 519              		@ link register save eliminated.
+ 136:Mezcla.cpp    ****     reproduciendo        = false;
+ 520              		.loc 1 136 5 view .LVU135
+ 521              		.loc 1 136 26 is_stmt 0 view .LVU136
+ 522 0000 0023     		movs	r3, #0
+ 523 0002 80F8B834 		strb	r3, [r0, #1208]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 13
+
+
+ 137:Mezcla.cpp    ****     posicionReproduccion = 0;
+ 524              		.loc 1 137 5 is_stmt 1 view .LVU137
+ 525              		.loc 1 137 26 is_stmt 0 view .LVU138
+ 526 0006 C0F8BC34 		str	r3, [r0, #1212]
+ 138:Mezcla.cpp    **** }
+ 527              		.loc 1 138 1 view .LVU139
+ 528 000a 7047     		bx	lr
+ 529              		.cfi_endproc
+ 530              	.LFE3242:
+ 532              		.section	.text._ZN6Mezcla16SiguienteMuestraEv,"ax",%progbits
+ 533              		.align	1
+ 534              		.global	_ZN6Mezcla16SiguienteMuestraEv
+ 535              		.syntax unified
+ 536              		.thumb
+ 537              		.thumb_func
+ 538              		.fpu fpv5-d16
+ 540              	_ZN6Mezcla16SiguienteMuestraEv:
+ 541              	.LVL50:
+ 542              	.LFB3243:
+ 139:Mezcla.cpp    **** 
+ 140:Mezcla.cpp    **** float Mezcla::SiguienteMuestra()
+ 141:Mezcla.cpp    **** {
+ 543              		.loc 1 141 1 is_stmt 1 view -0
+ 544              		.cfi_startproc
+ 545              		@ args = 0, pretend = 0, frame = 0
+ 546              		@ frame_needed = 0, uses_anonymous_args = 0
+ 547              		@ link register save eliminated.
+ 142:Mezcla.cpp    ****     if(!reproduciendo)
+ 548              		.loc 1 142 5 view .LVU141
+ 549              		.loc 1 142 9 is_stmt 0 view .LVU142
+ 550 0000 90F8B834 		ldrb	r3, [r0, #1208]	@ zero_extendqisi2
+ 551              		.loc 1 142 5 view .LVU143
+ 552 0004 83B1     		cbz	r3, .L45
+ 143:Mezcla.cpp    ****         return 0.0f;
+ 144:Mezcla.cpp    **** 
+ 145:Mezcla.cpp    ****     float muestra = EnteroAMuestra(datos[posicionReproduccion]);
+ 553              		.loc 1 145 5 is_stmt 1 view .LVU144
+ 554              		.loc 1 145 42 is_stmt 0 view .LVU145
+ 555 0006 D0F8BC34 		ldr	r3, [r0, #1212]
+ 556              	.LVL51:
+ 557              	.LBB27:
+ 558              	.LBI27:
+ 559              		.file 2 "ajustes.h"
+   1:ajustes.h     **** // =============================================================
+   2:ajustes.h     **** //  ajustes.h  -  valores generales del dispositivo
+   3:ajustes.h     **** // =============================================================
+   4:ajustes.h     **** //  se juntan aqui para que cualquier cambio de diseno (duracion de la
+   5:ajustes.h     **** //  grabacion, cantidad de audios, colores) se haga en un solo lugar y
+   6:ajustes.h     **** //  no haya que buscarlo dentro de cada archivo
+   7:ajustes.h     **** // =============================================================
+   8:ajustes.h     **** #pragma once
+   9:ajustes.h     **** #include <cstddef>
+  10:ajustes.h     **** #include <cstdint>
+  11:ajustes.h     **** 
+  12:ajustes.h     **** // 32.000 muestras por segundo en vez de 48.000: todos los audios ocupan
+  13:ajustes.h     **** // un tercio menos de memoria. el sonido llega hasta 16 khz, que alcanza
+  14:ajustes.h     **** // para la voz y calza con el caracter lo-fi del proyecto
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 14
+
+
+  15:ajustes.h     **** constexpr float SAMPLE_RATE = 32000.0f;
+  16:ajustes.h     **** 
+  17:ajustes.h     **** // ---------- grabacion ----------
+  18:ajustes.h     **** // el readme (coreografia y audio) dice que cada sonido dura 6 segundos
+  19:ajustes.h     **** constexpr int SEGUNDOS_GRABACION = 6;
+  20:ajustes.h     **** // se exige medio segundo minimo para que un doble click no grabe
+  21:ajustes.h     **** // un sonido casi vacio (modo grabar del readme)
+  22:ajustes.h     **** constexpr float SEGUNDOS_MINIMOS_GRABACION = 0.5f;
+  23:ajustes.h     **** 
+  24:ajustes.h     **** // ---------- mezcla ----------
+  25:ajustes.h     **** // el ciclo de reproduccion dura 60 segundos (seccion audio del readme)
+  26:ajustes.h     **** constexpr int SEGUNDOS_MEZCLA = 60;
+  27:ajustes.h     **** // los audios pueden empezar en 60 segmentos, uno por segundo
+  28:ajustes.h     **** constexpr int CANTIDAD_SEGMENTOS = 60;
+  29:ajustes.h     **** // el contador de la pantalla es x/60: cada segmento recibe un solo audio
+  30:ajustes.h     **** constexpr int MAXIMO_AUDIOS = 60;
+  31:ajustes.h     **** // al editar, un audio puede durar como maximo 24 s: es lo que dura un
+  32:ajustes.h     **** // audio de 6 s a velocidad 0,25x. el bucle general sigue durando 60 s
+  33:ajustes.h     **** constexpr int SEGUNDOS_MAXIMOS_AUDIO = 24;
+  34:ajustes.h     **** 
+  35:ajustes.h     **** constexpr size_t MUESTRAS_GRABACION = (size_t)SAMPLE_RATE * SEGUNDOS_GRABACION;
+  36:ajustes.h     **** constexpr size_t MUESTRAS_MEZCLA    = (size_t)SAMPLE_RATE * SEGUNDOS_MEZCLA;
+  37:ajustes.h     **** constexpr size_t MUESTRAS_MAXIMAS_AUDIO
+  38:ajustes.h     ****     = (size_t)SAMPLE_RATE * SEGUNDOS_MAXIMOS_AUDIO;
+  39:ajustes.h     **** constexpr size_t MUESTRAS_POR_SEGMENTO = MUESTRAS_MEZCLA / CANTIDAD_SEGMENTOS;
+  40:ajustes.h     **** 
+  41:ajustes.h     **** // ---------- formato de las muestras guardadas ----------
+  42:ajustes.h     **** // los audios se guardan como numeros enteros de 16 bits (int16_t, de
+  43:ajustes.h     **** // -32768 a 32767) en vez de float (32 bits): ocupan la mitad de memoria.
+  44:ajustes.h     **** // para trabajar con los efectos se pasan a float (-1 a 1) y de vuelta
+  45:ajustes.h     **** 
+  46:ajustes.h     **** inline int16_t MuestraAEntero(float muestra)
+  47:ajustes.h     **** {
+  48:ajustes.h     ****     // lo que pasa de -1 o 1 se recorta: es lo mismo que haria la salida
+  49:ajustes.h     ****     // de audio del pod, asi lo guardado suena igual a lo escuchado
+  50:ajustes.h     ****     if(muestra > 1.0f)
+  51:ajustes.h     ****         muestra = 1.0f;
+  52:ajustes.h     ****     if(muestra < -1.0f)
+  53:ajustes.h     ****         muestra = -1.0f;
+  54:ajustes.h     ****     return (int16_t)(muestra * 32767.0f);
+  55:ajustes.h     **** }
+  56:ajustes.h     **** 
+  57:ajustes.h     **** inline float EnteroAMuestra(int16_t entero)
+ 560              		.loc 2 57 14 is_stmt 1 view .LVU146
+ 561              	.LBB28:
+  58:ajustes.h     **** {
+  59:ajustes.h     ****     return (float)entero / 32768.0f;
+ 562              		.loc 2 59 5 view .LVU147
+ 563              	.LBE28:
+ 564              	.LBE27:
+ 565              		.loc 1 145 35 is_stmt 0 view .LVU148
+ 566 000a 0268     		ldr	r2, [r0]
+ 567              	.LBB32:
+ 568              	.LBB29:
+ 569              		.loc 2 59 12 view .LVU149
+ 570 000c 32F91320 		ldrsh	r2, [r2, r3, lsl #1]
+ 571              	.LBE29:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 15
+
+
+ 572              	.LBE32:
+ 146:Mezcla.cpp    ****     posicionReproduccion++;
+ 573              		.loc 1 146 25 view .LVU150
+ 574 0010 0133     		adds	r3, r3, #1
+ 575              	.LVL52:
+ 576              	.LBB33:
+ 577              	.LBB30:
+ 578              		.loc 2 59 12 view .LVU151
+ 579 0012 00EE102A 		vmov	s0, r2	@ int
+ 580              	.LBE30:
+ 581              	.LBE33:
+ 147:Mezcla.cpp    ****     if(posicionReproduccion >= MUESTRAS_MEZCLA)
+ 582              		.loc 1 147 5 view .LVU152
+ 583 0016 064A     		ldr	r2, .L47
+ 584 0018 9342     		cmp	r3, r2
+ 585              	.LBB34:
+ 586              	.LBB31:
+ 587              		.loc 2 59 28 view .LVU153
+ 588 001a BAEEE80A 		vcvt.f32.s32	s0, s0, #15
+ 589              	.LVL53:
+ 590              		.loc 2 59 28 view .LVU154
+ 591              	.LBE31:
+ 592              	.LBE34:
+ 146:Mezcla.cpp    ****     posicionReproduccion++;
+ 593              		.loc 1 146 5 is_stmt 1 view .LVU155
+ 594              		.loc 1 147 5 view .LVU156
+ 148:Mezcla.cpp    ****         posicionReproduccion = 0; // loop: el ciclo vuelve a comenzar
+ 595              		.loc 1 148 9 view .LVU157
+ 596              		.loc 1 148 30 is_stmt 0 view .LVU158
+ 597 001e 88BF     		it	hi
+ 598 0020 0023     		movhi	r3, #0
+ 599 0022 C0F8BC34 		str	r3, [r0, #1212]
+ 600 0026 7047     		bx	lr
+ 601              	.LVL54:
+ 602              	.L45:
+ 143:Mezcla.cpp    **** 
+ 603              		.loc 1 143 16 view .LVU159
+ 604 0028 9FED020A 		vldr.32	s0, .L47+4
+ 149:Mezcla.cpp    **** 
+ 150:Mezcla.cpp    ****     // ya viene saturada desde Agregar(): no hay que hacer nada mas
+ 151:Mezcla.cpp    ****     return muestra;
+ 152:Mezcla.cpp    **** }
+ 605              		.loc 1 152 1 view .LVU160
+ 606 002c 7047     		bx	lr
+ 607              	.L48:
+ 608 002e 00BF     		.align	2
+ 609              	.L47:
+ 610 0030 FF4B1D00 		.word	1919999
+ 611 0034 00000000 		.word	0
+ 612              		.cfi_endproc
+ 613              	.LFE3243:
+ 615              		.section	.text._ZN6Mezcla7SaturarEf,"ax",%progbits
+ 616              		.align	1
+ 617              		.global	_ZN6Mezcla7SaturarEf
+ 618              		.syntax unified
+ 619              		.thumb
+ 620              		.thumb_func
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 16
+
+
+ 621              		.fpu fpv5-d16
+ 623              	_ZN6Mezcla7SaturarEf:
+ 624              	.LVL55:
+ 625              	.LFB3244:
+ 153:Mezcla.cpp    **** 
+ 154:Mezcla.cpp    **** float Mezcla::Saturar(float muestra)
+ 155:Mezcla.cpp    **** {
+ 626              		.loc 1 155 1 is_stmt 1 view -0
+ 627              		.cfi_startproc
+ 628              		@ args = 0, pretend = 0, frame = 0
+ 629              		@ frame_needed = 0, uses_anonymous_args = 0
+ 630              		@ link register save eliminated.
+ 156:Mezcla.cpp    ****     const float umbral = 0.8f;
+ 631              		.loc 1 156 5 view .LVU162
+ 157:Mezcla.cpp    ****     float       fuerza = (muestra < 0.0f) ? -muestra : muestra;
+ 632              		.loc 1 157 5 view .LVU163
+ 633              		.loc 1 157 43 is_stmt 0 view .LVU164
+ 634 0000 B5EEC00A 		vcmpe.f32	s0, #0
+ 158:Mezcla.cpp    ****     if(fuerza <= umbral)
+ 635              		.loc 1 158 5 view .LVU165
+ 636 0004 DFED155A 		vldr.32	s11, .L59
+ 157:Mezcla.cpp    ****     float       fuerza = (muestra < 0.0f) ? -muestra : muestra;
+ 637              		.loc 1 157 43 view .LVU166
+ 638 0008 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 639 000c 4CBF     		ite	mi
+ 640 000e B1EE407A 		vnegmi.f32	s14, s0
+ 641 0012 B0EE407A 		vmovpl.f32	s14, s0
+ 642              	.LVL56:
+ 643              		.loc 1 158 5 is_stmt 1 view .LVU167
+ 644 0016 B4EEE57A 		vcmpe.f32	s14, s11
+ 645 001a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 646 001e 19D9     		bls	.L55
+ 159:Mezcla.cpp    ****         return muestra;
+ 160:Mezcla.cpp    **** 
+ 161:Mezcla.cpp    ****     // lo que sobra sobre 0,8 se comprime: exceso / (1 + exceso) nunca
+ 162:Mezcla.cpp    ****     // llega a 1, asi el resultado se acerca a 1 sin pasarlo
+ 163:Mezcla.cpp    ****     float exceso    = (fuerza - umbral) / (1.0f - umbral);
+ 647              		.loc 1 163 5 view .LVU168
+ 648              		.loc 1 163 31 is_stmt 0 view .LVU169
+ 649 0020 37EE657A 		vsub.f32	s14, s14, s11
+ 650              	.LVL57:
+ 651              		.loc 1 163 11 view .LVU170
+ 652 0024 9FED0E6A 		vldr.32	s12, .L59+4
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 653              		.loc 1 164 65 view .LVU171
+ 654 0028 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 165:Mezcla.cpp    ****     return (muestra < 0.0f) ? -saturada : saturada;
+ 655              		.loc 1 165 29 view .LVU172
+ 656 002c B5EEC00A 		vcmpe.f32	s0, #0
+ 163:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 657              		.loc 1 163 11 view .LVU173
+ 658 0030 C7EE066A 		vdiv.f32	s13, s14, s12
+ 659              	.LVL58:
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 660              		.loc 1 164 5 is_stmt 1 view .LVU174
+ 661              		.loc 1 165 29 is_stmt 0 view .LVU175
+ 662 0034 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 17
+
+
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 663              		.loc 1 164 48 view .LVU176
+ 664 0038 26EE866A 		vmul.f32	s12, s13, s12
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 665              		.loc 1 164 65 view .LVU177
+ 666 003c 76EEA76A 		vadd.f32	s13, s13, s15
+ 667              	.LVL59:
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 668              		.loc 1 164 57 view .LVU178
+ 669 0040 C6EE267A 		vdiv.f32	s15, s12, s13
+ 164:Mezcla.cpp    ****     float saturada  = umbral + (1.0f - umbral) * exceso / (1.0f + exceso);
+ 670              		.loc 1 164 11 view .LVU179
+ 671 0044 77EEA57A 		vadd.f32	s15, s15, s11
+ 672              	.LVL60:
+ 673              		.loc 1 165 5 is_stmt 1 view .LVU180
+ 674              		.loc 1 165 29 is_stmt 0 view .LVU181
+ 675 0048 01D5     		bpl	.L49
+ 676              		.loc 1 165 29 discriminator 1 view .LVU182
+ 677 004a F1EE677A 		vneg.f32	s15, s15
+ 678              	.LVL61:
+ 679              	.L49:
+ 166:Mezcla.cpp    **** }
+ 680              		.loc 1 166 1 view .LVU183
+ 681 004e B0EE670A 		vmov.f32	s0, s15
+ 682              	.LVL62:
+ 683              		.loc 1 166 1 view .LVU184
+ 684 0052 7047     		bx	lr
+ 685              	.LVL63:
+ 686              	.L55:
+ 159:Mezcla.cpp    **** 
+ 687              		.loc 1 159 16 view .LVU185
+ 688 0054 F0EE407A 		vmov.f32	s15, s0
+ 689 0058 F9E7     		b	.L49
+ 690              	.L60:
+ 691 005a 00BF     		.align	2
+ 692              	.L59:
+ 693 005c CDCC4C3F 		.word	1061997773
+ 694 0060 CCCC4C3E 		.word	1045220556
+ 695              		.cfi_endproc
+ 696              	.LFE3244:
+ 698              		.section	.text._ZN6Mezcla7AgregarEPKsjti,"ax",%progbits
+ 699              		.align	1
+ 700              		.global	_ZN6Mezcla7AgregarEPKsjti
+ 701              		.syntax unified
+ 702              		.thumb
+ 703              		.thumb_func
+ 704              		.fpu fpv5-d16
+ 706              	_ZN6Mezcla7AgregarEPKsjti:
+ 707              	.LVL64:
+ 708              	.LFB3240:
+ 100:Mezcla.cpp    ****     int segmento = ElegirSegmento();
+ 709              		.loc 1 100 1 is_stmt 1 view -0
+ 710              		.cfi_startproc
+ 711              		@ args = 4, pretend = 0, frame = 0
+ 712              		@ frame_needed = 0, uses_anonymous_args = 0
+ 101:Mezcla.cpp    ****     if(segmento < 0)
+ 713              		.loc 1 101 5 view .LVU187
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 18
+
+
+ 100:Mezcla.cpp    ****     int segmento = ElegirSegmento();
+ 714              		.loc 1 100 1 is_stmt 0 view .LVU188
+ 715 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 716              		.cfi_def_cfa_offset 32
+ 717              		.cfi_offset 3, -32
+ 718              		.cfi_offset 4, -28
+ 719              		.cfi_offset 5, -24
+ 720              		.cfi_offset 6, -20
+ 721              		.cfi_offset 7, -16
+ 722              		.cfi_offset 8, -12
+ 723              		.cfi_offset 9, -8
+ 724              		.cfi_offset 14, -4
+ 100:Mezcla.cpp    ****     int segmento = ElegirSegmento();
+ 725              		.loc 1 100 1 view .LVU189
+ 726 0004 0F46     		mov	r7, r1
+ 727 0006 0446     		mov	r4, r0
+ 728 0008 1546     		mov	r5, r2
+ 729 000a 1E46     		mov	r6, r3
+ 101:Mezcla.cpp    ****     if(segmento < 0)
+ 730              		.loc 1 101 34 view .LVU190
+ 731 000c FFF7FEFF 		bl	_ZN6Mezcla14ElegirSegmentoEv
+ 732              	.LVL65:
+ 102:Mezcla.cpp    ****         return -1;
+ 733              		.loc 1 102 5 is_stmt 1 view .LVU191
+ 734 0010 011E     		subs	r1, r0, #0
+ 735 0012 5ADB     		blt	.L67
+ 105:Mezcla.cpp    ****         largo = MUESTRAS_MEZCLA;
+ 736              		.loc 1 105 5 view .LVU192
+ 737 0014 2E4A     		ldr	r2, .L70
+ 738 0016 BB1E     		subs	r3, r7, #2
+ 739 0018 AA42     		cmp	r2, r5
+ 740 001a 28BF     		it	cs
+ 741 001c 2A46     		movcs	r2, r5
+ 742              	.LVL66:
+ 110:Mezcla.cpp    ****     for(size_t i = 0; i < largo; i++)
+ 743              		.loc 1 110 5 view .LVU193
+ 110:Mezcla.cpp    ****     for(size_t i = 0; i < largo; i++)
+ 744              		.loc 1 110 12 is_stmt 0 view .LVU194
+ 745 001e 4FF4FA45 		mov	r5, #32000
+ 746 0022 4D43     		muls	r5, r1, r5
+ 747              	.LVL67:
+ 111:Mezcla.cpp    ****     {
+ 748              		.loc 1 111 5 is_stmt 1 view .LVU195
+ 111:Mezcla.cpp    ****     {
+ 749              		.loc 1 111 5 is_stmt 0 view .LVU196
+ 750 0024 05EB0209 		add	r9, r5, r2
+ 751              	.LVL68:
+ 752              	.L66:
+ 753              	.LBB43:
+ 111:Mezcla.cpp    ****     {
+ 754              		.loc 1 111 25 is_stmt 1 discriminator 3 view .LVU197
+ 755 0028 A945     		cmp	r9, r5
+ 756 002a 3AD0     		beq	.L63
+ 757              	.LBB44:
+ 113:Mezcla.cpp    ****         float  suma  = EnteroAMuestra(datos[donde]) + EnteroAMuestra(audio[i]);
+ 758              		.loc 1 113 9 discriminator 2 view .LVU198
+ 759              	.LVL69:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 19
+
+
+ 114:Mezcla.cpp    ****         datos[donde] = MuestraAEntero(Saturar(suma));
+ 760              		.loc 1 114 9 discriminator 2 view .LVU199
+ 113:Mezcla.cpp    ****         float  suma  = EnteroAMuestra(datos[donde]) + EnteroAMuestra(audio[i]);
+ 761              		.loc 1 113 16 is_stmt 0 discriminator 2 view .LVU200
+ 762 002c 2848     		ldr	r0, .L70
+ 114:Mezcla.cpp    ****         datos[donde] = MuestraAEntero(Saturar(suma));
+ 763              		.loc 1 114 50 discriminator 2 view .LVU201
+ 764 002e D4F80080 		ldr	r8, [r4]
+ 765              	.LBB45:
+ 766              	.LBB46:
+ 767              		.loc 2 59 28 discriminator 2 view .LVU202
+ 768 0032 9FED287A 		vldr.32	s14, .L70+4
+ 769              	.LBE46:
+ 770              	.LBE45:
+ 113:Mezcla.cpp    ****         float  suma  = EnteroAMuestra(datos[donde]) + EnteroAMuestra(audio[i]);
+ 771              		.loc 1 113 16 discriminator 2 view .LVU203
+ 772 0036 B5FBF0F7 		udiv	r7, r5, r0
+ 773 003a 00FB1757 		mls	r7, r0, r7, r5
+ 774              	.LVL70:
+ 775              	.LBB50:
+ 776              	.LBI50:
+  57:ajustes.h     **** {
+ 777              		.loc 2 57 14 is_stmt 1 discriminator 2 view .LVU204
+ 778              	.LBB51:
+ 779              		.loc 2 59 5 discriminator 2 view .LVU205
+ 780              		.loc 2 59 5 is_stmt 0 discriminator 2 view .LVU206
+ 781              	.LBE51:
+ 782              	.LBE50:
+ 783              	.LBB54:
+ 784              	.LBI45:
+  57:ajustes.h     **** {
+ 785              		.loc 2 57 14 is_stmt 1 discriminator 2 view .LVU207
+ 786              	.LBB47:
+ 787              		.loc 2 59 5 discriminator 2 view .LVU208
+ 788              		.loc 2 59 5 is_stmt 0 discriminator 2 view .LVU209
+ 789              	.LBE47:
+ 790              	.LBE54:
+ 791              	.LBB55:
+ 792              	.LBB52:
+ 793              		.loc 2 59 12 discriminator 2 view .LVU210
+ 794 003e 38F91700 		ldrsh	r0, [r8, r7, lsl #1]
+ 795 0042 07EE900A 		vmov	s15, r0	@ int
+ 796              	.LBE52:
+ 797              	.LBE55:
+ 798              	.LBB56:
+ 799              	.LBB48:
+ 800 0046 33F9020F 		ldrsh	r0, [r3, #2]!
+ 801 004a 00EE100A 		vmov	s0, r0	@ int
+ 802              	.LBE48:
+ 803              	.LBE56:
+ 804              	.LBB57:
+ 805              	.LBB53:
+ 806 004e F8EEE77A 		vcvt.f32.s32	s15, s15
+ 807              	.LBE53:
+ 808              	.LBE57:
+ 115:Mezcla.cpp    ****     }
+ 809              		.loc 1 115 38 discriminator 2 view .LVU211
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 20
+
+
+ 810 0052 2046     		mov	r0, r4
+ 811              	.LBB58:
+ 812              	.LBB49:
+ 813              		.loc 2 59 12 discriminator 2 view .LVU212
+ 814 0054 B8EEC00A 		vcvt.f32.s32	s0, s0
+ 815              		.loc 2 59 28 discriminator 2 view .LVU213
+ 816 0058 20EE070A 		vmul.f32	s0, s0, s14
+ 817              	.LVL71:
+ 818              		.loc 2 59 28 discriminator 2 view .LVU214
+ 819              	.LBE49:
+ 820              	.LBE58:
+ 115:Mezcla.cpp    ****     }
+ 821              		.loc 1 115 9 is_stmt 1 discriminator 2 view .LVU215
+ 115:Mezcla.cpp    ****     }
+ 822              		.loc 1 115 38 is_stmt 0 discriminator 2 view .LVU216
+ 823 005c A7EE870A 		vfma.f32	s0, s15, s14
+ 824              	.LVL72:
+ 115:Mezcla.cpp    ****     }
+ 825              		.loc 1 115 38 discriminator 2 view .LVU217
+ 826 0060 FFF7FEFF 		bl	_ZN6Mezcla7SaturarEf
+ 827              	.LVL73:
+ 828              	.LBB59:
+ 829              	.LBI59:
+  46:ajustes.h     **** {
+ 830              		.loc 2 46 16 is_stmt 1 discriminator 2 view .LVU218
+ 831              	.LBB60:
+  50:ajustes.h     ****         muestra = 1.0f;
+ 832              		.loc 2 50 5 discriminator 2 view .LVU219
+ 833 0064 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 834 0068 B4EEE70A 		vcmpe.f32	s0, s15
+ 835 006c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 836 0070 14DC     		bgt	.L68
+ 837              	.LVL74:
+  52:ajustes.h     ****         muestra = -1.0f;
+ 838              		.loc 2 52 5 view .LVU220
+ 839 0072 FFEE007A 		vmov.f32	s15, #-1.0e+0
+  53:ajustes.h     ****     return (int16_t)(muestra * 32767.0f);
+ 840              		.loc 2 53 17 is_stmt 0 view .LVU221
+ 841 0076 B4EE670A 		vcmp.f32	s0, s15
+ 842 007a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 843 007e 48BF     		it	mi
+ 844 0080 B0EE670A 		vmovmi.f32	s0, s15
+ 845              	.LVL75:
+ 846              	.L64:
+  54:ajustes.h     **** }
+ 847              		.loc 2 54 5 is_stmt 1 view .LVU222
+  54:ajustes.h     **** }
+ 848              		.loc 2 54 30 is_stmt 0 view .LVU223
+ 849 0084 DFED147A 		vldr.32	s15, .L70+8
+ 850 0088 0135     		adds	r5, r5, #1
+ 851              	.LVL76:
+  54:ajustes.h     **** }
+ 852              		.loc 2 54 30 view .LVU224
+ 853 008a 20EE270A 		vmul.f32	s0, s0, s15
+  54:ajustes.h     **** }
+ 854              		.loc 2 54 40 view .LVU225
+ 855 008e BDEEC00A 		vcvt.s32.f32	s0, s0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 21
+
+
+ 856 0092 10EE100A 		vmov	r0, s0	@ int
+ 857              	.LVL77:
+  54:ajustes.h     **** }
+ 858              		.loc 2 54 40 view .LVU226
+ 859 0096 28F81700 		strh	r0, [r8, r7, lsl #1]	@ movhi
+ 860              	.LBE60:
+ 861              	.LBE59:
+ 862              	.LBE44:
+ 111:Mezcla.cpp    ****     {
+ 863              		.loc 1 111 5 is_stmt 1 view .LVU227
+ 864              	.LVL78:
+ 111:Mezcla.cpp    ****     {
+ 865              		.loc 1 111 5 is_stmt 0 view .LVU228
+ 866 009a C5E7     		b	.L66
+ 867              	.LVL79:
+ 868              	.L68:
+ 869              	.LBB63:
+ 870              	.LBB62:
+ 871              	.LBB61:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 872              		.loc 2 51 17 view .LVU229
+ 873 009c B0EE670A 		vmov.f32	s0, s15
+ 874              	.LVL80:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 875              		.loc 2 51 17 view .LVU230
+ 876 00a0 F0E7     		b	.L64
+ 877              	.LVL81:
+ 878              	.L63:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 879              		.loc 2 51 17 view .LVU231
+ 880              	.LBE61:
+ 881              	.LBE62:
+ 882              	.LBE63:
+ 883              	.LBE43:
+ 118:Mezcla.cpp    ****     nuevo.segmento       = segmento;
+ 884              		.loc 1 118 5 is_stmt 1 view .LVU232
+ 118:Mezcla.cpp    ****     nuevo.segmento       = segmento;
+ 885              		.loc 1 118 35 is_stmt 0 view .LVU233
+ 886 00a2 D4F8B474 		ldr	r7, [r4, #1204]
+ 887              	.LVL82:
+ 119:Mezcla.cpp    ****     nuevo.largo          = (uint32_t)largo;
+ 888              		.loc 1 119 5 is_stmt 1 view .LVU234
+ 889 00a6 1425     		movs	r5, #20
+ 121:Mezcla.cpp    ****     nuevo.efectosUsados  = efectosUsados;
+ 890              		.loc 1 121 39 is_stmt 0 view .LVU235
+ 891 00a8 2046     		mov	r0, r4
+ 892 00aa 05FB0745 		mla	r5, r5, r7, r4
+ 120:Mezcla.cpp    ****     nuevo.linea          = ElegirLinea(segmento, largo);
+ 893              		.loc 1 120 26 view .LVU236
+ 894 00ae C5E90112 		strd	r1, r2, [r5, #4]
+ 121:Mezcla.cpp    ****     nuevo.efectosUsados  = efectosUsados;
+ 895              		.loc 1 121 5 is_stmt 1 view .LVU237
+ 121:Mezcla.cpp    ****     nuevo.efectosUsados  = efectosUsados;
+ 896              		.loc 1 121 39 is_stmt 0 view .LVU238
+ 897 00b2 FFF7FEFF 		bl	_ZN6Mezcla11ElegirLineaEij
+ 898              	.LVL83:
+ 123:Mezcla.cpp    ****     cantidadAudios++;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 22
+
+
+ 899              		.loc 1 123 26 view .LVU239
+ 900 00b6 089B     		ldr	r3, [sp, #32]
+ 121:Mezcla.cpp    ****     nuevo.efectosUsados  = efectosUsados;
+ 901              		.loc 1 121 26 view .LVU240
+ 902 00b8 E860     		str	r0, [r5, #12]
+ 122:Mezcla.cpp    ****     nuevo.ultimoEfecto   = ultimoEfecto;
+ 903              		.loc 1 122 5 is_stmt 1 view .LVU241
+ 123:Mezcla.cpp    ****     cantidadAudios++;
+ 904              		.loc 1 123 26 is_stmt 0 view .LVU242
+ 905 00ba 6B61     		str	r3, [r5, #20]
+ 124:Mezcla.cpp    ****     return cantidadAudios - 1;
+ 906              		.loc 1 124 19 view .LVU243
+ 907 00bc 7B1C     		adds	r3, r7, #1
+ 122:Mezcla.cpp    ****     nuevo.ultimoEfecto   = ultimoEfecto;
+ 908              		.loc 1 122 26 view .LVU244
+ 909 00be 2E82     		strh	r6, [r5, #16]	@ movhi
+ 123:Mezcla.cpp    ****     cantidadAudios++;
+ 910              		.loc 1 123 5 is_stmt 1 view .LVU245
+ 124:Mezcla.cpp    ****     return cantidadAudios - 1;
+ 911              		.loc 1 124 5 view .LVU246
+ 124:Mezcla.cpp    ****     return cantidadAudios - 1;
+ 912              		.loc 1 124 19 is_stmt 0 view .LVU247
+ 913 00c0 C4F8B434 		str	r3, [r4, #1204]
+ 125:Mezcla.cpp    **** }
+ 914              		.loc 1 125 5 is_stmt 1 view .LVU248
+ 915              	.LVL84:
+ 916              	.L61:
+ 126:Mezcla.cpp    **** 
+ 917              		.loc 1 126 1 is_stmt 0 view .LVU249
+ 918 00c4 3846     		mov	r0, r7
+ 919 00c6 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 920              	.LVL85:
+ 921              	.L67:
+ 103:Mezcla.cpp    **** 
+ 922              		.loc 1 103 17 view .LVU250
+ 923 00ca 4FF0FF37 		mov	r7, #-1
+ 924              	.LVL86:
+ 103:Mezcla.cpp    **** 
+ 925              		.loc 1 103 17 view .LVU251
+ 926 00ce F9E7     		b	.L61
+ 927              	.L71:
+ 928              		.align	2
+ 929              	.L70:
+ 930 00d0 004C1D00 		.word	1920000
+ 931 00d4 00000038 		.word	939524096
+ 932 00d8 00FEFF46 		.word	1191181824
+ 933              		.cfi_endproc
+ 934              	.LFE3240:
+ 936              		.section	.sdram_bss,"aw"
+ 937              		.align	1
+ 940              	_ZL13memoriaMezcla:
+ 941 0000 00000000 		.space	3840000
+ 941      00000000 
+ 941      00000000 
+ 941      00000000 
+ 941      00000000 
+ 942              		.text
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 23
+
+
+ 943              	.Letext0:
+ 944              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 945              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 946              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 947              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 948              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 949              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 950              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 951              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 952              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 953              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 954              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 955              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 956              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 957              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 958              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\uses_alloc
+ 959              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\tuple"
+ 960              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\functional"
+ 961              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdarg"
+ 962              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 963              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 964              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstddef"
+ 965              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 966              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 967              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 968              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 969              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 970              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 971              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 972              		.file 31 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 973              		.file 32 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_core.h"
+ 974              		.file 33 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/rng.h"
+ 975              		.file 34 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 976              		.file 35 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 977              		.file 36 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 978              		.file 37 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 979              		.file 38 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 980              		.file 39 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 981              		.file 40 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/in
+ 982              		.file 41 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff
+ 983              		.file 42 "Mezcla.h"
+ 984              		.file 43 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s 			page 24
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Mezcla.cpp
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:17     .text._ZN6Mezcla7IniciarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:25     .text._ZN6Mezcla7IniciarEv:00000000 _ZN6Mezcla7IniciarEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:76     .text._ZN6Mezcla7IniciarEv:00000028 $d
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:940    .sdram_bss:00000000 _ZL13memoriaMezcla
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:82     .text._ZN6Mezcla9EstaLlenaEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:89     .text._ZN6Mezcla9EstaLlenaEv:00000000 _ZN6Mezcla9EstaLlenaEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:111    .text._ZN6Mezcla14ElegirSegmentoEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:118    .text._ZN6Mezcla14ElegirSegmentoEv:00000000 _ZN6Mezcla14ElegirSegmentoEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:265    .text._ZN6Mezcla7SeTocanEjjjj:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:272    .text._ZN6Mezcla7SeTocanEjjjj:00000000 _ZN6Mezcla7SeTocanEjjjj
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:354    .text._ZN6Mezcla11ElegirLineaEij:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:361    .text._ZN6Mezcla11ElegirLineaEij:00000000 _ZN6Mezcla11ElegirLineaEij
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:476    .text._ZN6Mezcla10ReproducirEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:483    .text._ZN6Mezcla10ReproducirEv:00000000 _ZN6Mezcla10ReproducirEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:505    .text._ZN6Mezcla7DetenerEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:512    .text._ZN6Mezcla7DetenerEv:00000000 _ZN6Mezcla7DetenerEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:533    .text._ZN6Mezcla16SiguienteMuestraEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:540    .text._ZN6Mezcla16SiguienteMuestraEv:00000000 _ZN6Mezcla16SiguienteMuestraEv
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:610    .text._ZN6Mezcla16SiguienteMuestraEv:00000030 $d
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:616    .text._ZN6Mezcla7SaturarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:623    .text._ZN6Mezcla7SaturarEf:00000000 _ZN6Mezcla7SaturarEf
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:693    .text._ZN6Mezcla7SaturarEf:0000005c $d
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:699    .text._ZN6Mezcla7AgregarEPKsjti:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:706    .text._ZN6Mezcla7AgregarEPKsjti:00000000 _ZN6Mezcla7AgregarEPKsjti
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:930    .text._ZN6Mezcla7AgregarEPKsjti:000000d0 $d
+C:\Users\Hp\AppData\Local\Temp\ccegAf1F.s:937    .sdram_bss:00000000 $d
+
+UNDEFINED SYMBOLS
+memset
+_ZN5daisy6Random4InitEv
+_ZN5daisy6Random8GetValueEv

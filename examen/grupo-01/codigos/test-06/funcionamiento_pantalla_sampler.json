@@ -1,0 +1,248 @@
+{
+  "project": {
+    "name": "Interfaz visual del sampler",
+    "purpose": "Definir el funcionamiento completo de la pantalla del dispositivo sampler.",
+    "language": "es",
+    "format_version": "1.0",
+    "notes": [
+      "Este archivo describe estados, elementos visuales y transiciones de pantalla.",
+      "JSON almacena la configuración; la animación y los cambios de pantalla deben implementarse en el firmware."
+    ]
+  },
+  "display": {
+    "orientation": "landscape",
+    "background_color": "#000000",
+    "style": {
+      "visual_language": "minimalista, composición orgánica basada en puntos y círculos",
+      "margins": "amplios",
+      "text_color": "#FFFFFF",
+      "avoid_unconfirmed_fixed_measurements": true
+    },
+    "hardware_resolution_note": "La resolución exacta y el área útil deben ajustarse a la configuración real de la TFT ILI9341."
+  },
+  "global_visual_rules": {
+    "background": "negro",
+    "audio_visual_unit": "circulo",
+    "circle_duration_mapping": {
+      "minimum_duration_seconds": 1,
+      "maximum_duration_seconds": 6,
+      "rule": "El diámetro del círculo aumenta progresivamente según la duración del audio.",
+      "diameter_changes_during_movement": false
+    },
+    "audio_color": {
+      "rule": "Cada audio conserva su color durante el desplazamiento.",
+      "changes_during_movement": false
+    },
+    "counter": {
+      "format": "X/60",
+      "position": "superior_derecha",
+      "behavior": "permanece fijo mientras se reproduce la animación de la pantalla neutra",
+      "meaning": "cantidad de audios almacenados respecto del máximo de 60"
+    },
+    "status_label": {
+      "position": "inferior_derecha"
+    }
+  },
+  "states": [
+    {
+      "id": "startup",
+      "name": "Inicio",
+      "sequence": [
+        "El dispositivo se enciende mediante alimentación de 5 V.",
+        "La pantalla muestra el nombre del proyecto.",
+        "Se reproduce una animación gráfica breve.",
+        "La interfaz cambia al estado neutro."
+      ],
+      "next_state": "neutral"
+    },
+    {
+      "id": "neutral",
+      "name": "Neutro / reproducción",
+      "visual_elements": {
+        "rows": 3,
+        "row_layout": "tres líneas horizontales distribuidas en la zona central de la pantalla",
+        "circles": "cada círculo representa un audio almacenado",
+        "distribution": "los audios se distribuyen entre las tres líneas",
+        "overlap_rule": "pueden coincidir visualmente audios de líneas diferentes; dentro de una misma línea se mantiene la separación entre audios",
+        "spacing": "variable y orgánico",
+        "counter": "X/60 en la esquina superior derecha",
+        "status_label": "neutro en la esquina inferior derecha"
+      },
+      "animation": {
+        "direction": "right_to_left",
+        "continuous": true,
+        "all_rows_same_speed": true,
+        "circle_size_constant": true,
+        "circle_color_constant": true,
+        "wraparound": "cuando un círculo sale completamente por el borde izquierdo, reaparece inmediatamente por el borde derecho",
+        "pause_on_wraparound": false
+      },
+      "audio_circle_rules": {
+        "one_circle_per_saved_audio": true,
+        "diameter_represents_duration": true,
+        "duration_range_seconds": [
+          1,
+          6
+        ],
+        "diameter_scale": "progresiva",
+        "positioning": "espaciado variable"
+      },
+      "counter_behavior": "muestra la cantidad actual de audios almacenados y permanece fijo durante el movimiento",
+      "entry_conditions": [
+        "finalización de la animación de inicio",
+        "finalización del guardado de un audio"
+      ],
+      "possible_next_states": [
+        "recording",
+        "saving"
+      ]
+    },
+    {
+      "id": "recording",
+      "name": "Grabación",
+      "visual_elements": {
+        "main_visual": "esfera formada por puntos o círculos de colores",
+        "timer": {
+          "position": "superior_derecha",
+          "format": "MM:SS",
+          "countdown_from_seconds": 6,
+          "countdown_to_seconds": 0
+        },
+        "status_label": "Grabando",
+        "status_position": "inferior_derecha"
+      },
+      "animation": {
+        "sphere_behavior": "se expande y se contrae durante la captura",
+        "duration_limit_seconds": 6
+      },
+      "interaction": {
+        "start": "al activar la grabación mediante el control físico correspondiente",
+        "early_finish": "la grabación puede finalizar antes de los seis segundos mediante el control correspondiente",
+        "automatic_finish": "la captura termina al llegar el contador a 00:00"
+      },
+      "next_state": "editing"
+    },
+    {
+      "id": "editing",
+      "name": "Edición",
+      "visual_elements": {
+        "background": "#000000",
+        "main_visual": "representación gráfica de los 60 puntos/círculos",
+        "uniform_color": "todos los círculos adoptan un único color asociado al efecto seleccionado",
+        "effect_name": {
+          "position": "superior_derecha",
+          "behavior": "muestra el nombre del efecto activo"
+        },
+        "status_label": {
+          "text": "editar...",
+          "position": "inferior_derecha"
+        }
+      },
+      "animation": {
+        "direction": "left_to_right",
+        "continuous": true,
+        "all_circles_same_direction": true,
+        "all_circles_same_color": true
+      },
+      "effects": [
+        {
+          "name": "Neutro",
+          "color": "#F04455"
+        },
+        {
+          "name": "Ascenso",
+          "color": "#83D64A"
+        },
+        {
+          "name": "Rebote",
+          "color": "#9B4ACB"
+        },
+        {
+          "name": "Tono",
+          "color": "#354FE8"
+        },
+        {
+          "name": "Pulsación",
+          "color": "#F4D735"
+        },
+        {
+          "name": "Triturador",
+          "color": "#65D8E8"
+        },
+        {
+          "name": "Roboto",
+          "color": "#F39A35"
+        },
+        {
+          "name": "Velocidad",
+          "color": "#FFFFFF"
+        }
+      ],
+      "effect_selection_behavior": "al seleccionar un efecto, el nombre y el color de todos los círculos cambian para representar ese efecto",
+      "modification_behavior": "se pueden aplicar y confirmar varias modificaciones sobre el mismo audio, acumulándolas según el funcionamiento del dispositivo",
+      "confirmation": {
+        "status_label": "guardado",
+        "status_position": "inferior_derecha",
+        "meaning": "la modificación del efecto seleccionado fue confirmada"
+      },
+      "next_state": "saving"
+    },
+    {
+      "id": "saving",
+      "name": "Guardando",
+      "visual_elements": {
+        "base_composition": "se conserva la composición gráfica de tres líneas del estado neutro",
+        "movement": "congelado",
+        "circle_colors": "los círculos alternan entre los colores de los efectos utilizados durante la edición",
+        "counter": "se mantiene visible durante el proceso si corresponde a la composición neutra"
+      },
+      "animation": {
+        "rows_frozen": true,
+        "circles_alternate_between_applied_effect_colors": true
+      },
+      "completion": [
+        "Al terminar el guardado, la interfaz vuelve al estado neutro.",
+        "Aparece un nuevo círculo que representa el audio guardado.",
+        "El contador aumenta en una unidad, por ejemplo, de 10/60 a 11/60.",
+        "Las tres líneas retoman el movimiento continuo de derecha a izquierda."
+      ],
+      "next_state": "neutral"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "startup",
+      "to": "neutral",
+      "trigger": "fin de la animación inicial"
+    },
+    {
+      "from": "neutral",
+      "to": "recording",
+      "trigger": "activar grabación"
+    },
+    {
+      "from": "recording",
+      "to": "editing",
+      "trigger": "finalizar captura, por botón o por llegar a 00:00"
+    },
+    {
+      "from": "editing",
+      "to": "saving",
+      "trigger": "confirmar y guardar la edición"
+    },
+    {
+      "from": "saving",
+      "to": "neutral",
+      "trigger": "finalizar guardado"
+    }
+  ],
+  "implementation_parameters_to_define_later": [
+    "velocidad exacta de desplazamiento de los círculos",
+    "diámetros exactos para las duraciones de 1 a 6 segundos",
+    "separación mínima y máxima entre círculos",
+    "duración de la animación de inicio",
+    "frecuencia y amplitud de expansión/contracción de la esfera durante la grabación",
+    "regla exacta para distribuir nuevos audios entre las tres líneas",
+    "comportamiento visual cuando se alcanza el límite de 60 audios"
+  ]
+}
