@@ -1,0 +1,2544 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"PantallaILI9341.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN15PantallaILI934112DefinirColorEhhhh,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN15PantallaILI934112DefinirColorEhhhh
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN15PantallaILI934112DefinirColorEhhhh:
+  26              	.LVL0:
+  27              	.LFB3250:
+  28              		.file 1 "PantallaILI9341.cpp"
+   1:PantallaILI9341.cpp **** #include "PantallaILI9341.h"
+   2:PantallaILI9341.cpp **** #include <cstring>
+   3:PantallaILI9341.cpp **** 
+   4:PantallaILI9341.cpp **** using namespace daisy;
+   5:PantallaILI9341.cpp **** 
+   6:PantallaILI9341.cpp **** bool PantallaILI9341::Iniciar(uint8_t* memoriaImagen)
+   7:PantallaILI9341.cpp **** {
+   8:PantallaILI9341.cpp ****     imagen = memoriaImagen;
+   9:PantallaILI9341.cpp ****     // todos los colores parten en negro hasta que se definan
+  10:PantallaILI9341.cpp ****     memset(paletaRojo, 0, sizeof(paletaRojo));
+  11:PantallaILI9341.cpp ****     memset(paletaVerde, 0, sizeof(paletaVerde));
+  12:PantallaILI9341.cpp ****     memset(paletaAzul, 0, sizeof(paletaAzul));
+  13:PantallaILI9341.cpp **** 
+  14:PantallaILI9341.cpp ****     pinCS.Init(seed::D7, GPIO::Mode::OUTPUT);
+  15:PantallaILI9341.cpp ****     pinDC.Init(seed::D11, GPIO::Mode::OUTPUT);
+  16:PantallaILI9341.cpp ****     pinReset.Init(seed::D12, GPIO::Mode::OUTPUT);
+  17:PantallaILI9341.cpp ****     pinCS.Write(true); // cs en alto = la pantalla no escucha todavia
+  18:PantallaILI9341.cpp **** 
+  19:PantallaILI9341.cpp ****     SpiHandle::Config configuracion;
+  20:PantallaILI9341.cpp ****     configuracion.periph    = SpiHandle::Config::Peripheral::SPI_1;
+  21:PantallaILI9341.cpp ****     configuracion.mode      = SpiHandle::Config::Mode::MASTER;
+  22:PantallaILI9341.cpp ****     configuracion.direction = SpiHandle::Config::Direction::TWO_LINES_TX_ONLY;
+  23:PantallaILI9341.cpp ****     configuracion.nss       = SpiHandle::Config::NSS::SOFT;
+  24:PantallaILI9341.cpp ****     configuracion.datasize  = 8;
+  25:PantallaILI9341.cpp ****     // misma velocidad que funciono con la st7789 en test-04. si la imagen
+  26:PantallaILI9341.cpp ****     // sale con errores, probar con PS_8 (mas lento)
+  27:PantallaILI9341.cpp ****     configuracion.baud_prescaler  = SpiHandle::Config::BaudPrescaler::PS_8;
+  28:PantallaILI9341.cpp ****     configuracion.clock_polarity  = SpiHandle::Config::ClockPolarity::LOW;
+  29:PantallaILI9341.cpp ****     configuracion.clock_phase     = SpiHandle::Config::ClockPhase::ONE_EDGE;
+  30:PantallaILI9341.cpp ****     configuracion.pin_config.sclk = seed::D8;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 2
+
+
+  31:PantallaILI9341.cpp ****     configuracion.pin_config.mosi = seed::D10;
+  32:PantallaILI9341.cpp ****     configuracion.pin_config.miso = Pin(); // la pantalla no responde
+  33:PantallaILI9341.cpp ****     configuracion.pin_config.nss  = Pin(); // cs se maneja a mano
+  34:PantallaILI9341.cpp ****     if(spi.Init(configuracion) != SpiHandle::Result::OK)
+  35:PantallaILI9341.cpp ****         return false;
+  36:PantallaILI9341.cpp **** 
+  37:PantallaILI9341.cpp ****     // reinicio por hardware: la pantalla parte siempre desde el mismo estado
+  38:PantallaILI9341.cpp ****     pinReset.Write(false);
+  39:PantallaILI9341.cpp ****     System::Delay(20);
+  40:PantallaILI9341.cpp ****     pinReset.Write(true);
+  41:PantallaILI9341.cpp ****     System::Delay(150);
+  42:PantallaILI9341.cpp **** 
+  43:PantallaILI9341.cpp ****     // secuencia de inicio del ili9341 (la misma que usan las librerias
+  44:PantallaILI9341.cpp ****     // conocidas, como la de adafruit). ajusta voltajes y colores internos
+  45:PantallaILI9341.cpp ****     struct Paso
+  46:PantallaILI9341.cpp ****     {
+  47:PantallaILI9341.cpp ****         uint8_t comando;
+  48:PantallaILI9341.cpp ****         uint8_t cantidad;
+  49:PantallaILI9341.cpp ****         uint8_t datos[15];
+  50:PantallaILI9341.cpp ****     };
+  51:PantallaILI9341.cpp ****     static const Paso pasos[] = {
+  52:PantallaILI9341.cpp ****         {0x01, 0, {}}, // reinicio por software
+  53:PantallaILI9341.cpp ****         {0xEF, 3, {0x03, 0x80, 0x02}},
+  54:PantallaILI9341.cpp ****         {0xCF, 3, {0x00, 0xC1, 0x30}},
+  55:PantallaILI9341.cpp ****         {0xED, 4, {0x64, 0x03, 0x12, 0x81}},
+  56:PantallaILI9341.cpp ****         {0xE8, 3, {0x85, 0x00, 0x78}},
+  57:PantallaILI9341.cpp ****         {0xCB, 5, {0x39, 0x2C, 0x00, 0x34, 0x02}},
+  58:PantallaILI9341.cpp ****         {0xF7, 1, {0x20}},
+  59:PantallaILI9341.cpp ****         {0xEA, 2, {0x00, 0x00}},
+  60:PantallaILI9341.cpp ****         {0xC0, 1, {0x23}},       // energia 1
+  61:PantallaILI9341.cpp ****         {0xC1, 1, {0x10}},       // energia 2
+  62:PantallaILI9341.cpp ****         {0xC5, 2, {0x3E, 0x28}}, // voltaje vcom
+  63:PantallaILI9341.cpp ****         {0xC7, 1, {0x86}},
+  64:PantallaILI9341.cpp ****         {0x36, 1, {PANTALLA_ORIENTACION}},
+  65:PantallaILI9341.cpp ****         {0x37, 1, {0x00}},
+  66:PantallaILI9341.cpp ****         {0x3A, 1, {0x55}}, // 16 bits por pixel
+  67:PantallaILI9341.cpp ****         {0xB1, 2, {0x00, 0x18}},
+  68:PantallaILI9341.cpp ****         {0xB6, 3, {0x08, 0x82, 0x27}},
+  69:PantallaILI9341.cpp ****         {0xF2, 1, {0x00}},
+  70:PantallaILI9341.cpp ****         {0x26, 1, {0x01}}, // curva gamma
+  71:PantallaILI9341.cpp ****         {0xE0,
+  72:PantallaILI9341.cpp ****          15,
+  73:PantallaILI9341.cpp ****          {0x0F,
+  74:PantallaILI9341.cpp ****           0x31,
+  75:PantallaILI9341.cpp ****           0x2B,
+  76:PantallaILI9341.cpp ****           0x0C,
+  77:PantallaILI9341.cpp ****           0x0E,
+  78:PantallaILI9341.cpp ****           0x08,
+  79:PantallaILI9341.cpp ****           0x4E,
+  80:PantallaILI9341.cpp ****           0xF1,
+  81:PantallaILI9341.cpp ****           0x37,
+  82:PantallaILI9341.cpp ****           0x07,
+  83:PantallaILI9341.cpp ****           0x10,
+  84:PantallaILI9341.cpp ****           0x03,
+  85:PantallaILI9341.cpp ****           0x0E,
+  86:PantallaILI9341.cpp ****           0x09,
+  87:PantallaILI9341.cpp ****           0x00}},
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 3
+
+
+  88:PantallaILI9341.cpp ****         {0xE1,
+  89:PantallaILI9341.cpp ****          15,
+  90:PantallaILI9341.cpp ****          {0x00,
+  91:PantallaILI9341.cpp ****           0x0E,
+  92:PantallaILI9341.cpp ****           0x14,
+  93:PantallaILI9341.cpp ****           0x03,
+  94:PantallaILI9341.cpp ****           0x11,
+  95:PantallaILI9341.cpp ****           0x07,
+  96:PantallaILI9341.cpp ****           0x31,
+  97:PantallaILI9341.cpp ****           0xC1,
+  98:PantallaILI9341.cpp ****           0x48,
+  99:PantallaILI9341.cpp ****           0x08,
+ 100:PantallaILI9341.cpp ****           0x0F,
+ 101:PantallaILI9341.cpp ****           0x0C,
+ 102:PantallaILI9341.cpp ****           0x31,
+ 103:PantallaILI9341.cpp ****           0x36,
+ 104:PantallaILI9341.cpp ****           0x0F}},
+ 105:PantallaILI9341.cpp ****     };
+ 106:PantallaILI9341.cpp ****     for(const Paso& paso : pasos)
+ 107:PantallaILI9341.cpp ****     {
+ 108:PantallaILI9341.cpp ****         Comando(paso.comando, paso.datos, paso.cantidad);
+ 109:PantallaILI9341.cpp ****         if(paso.comando == 0x01)
+ 110:PantallaILI9341.cpp ****             System::Delay(150); // el reinicio necesita tiempo
+ 111:PantallaILI9341.cpp ****     }
+ 112:PantallaILI9341.cpp **** 
+ 113:PantallaILI9341.cpp ****     Comando(0x11, nullptr, 0); // salir de reposo
+ 114:PantallaILI9341.cpp ****     System::Delay(120);
+ 115:PantallaILI9341.cpp **** 
+ 116:PantallaILI9341.cpp ****     // se envia la imagen en negro antes de encender, para no mostrar
+ 117:PantallaILI9341.cpp ****     // basura de la memoria de la pantalla
+ 118:PantallaILI9341.cpp ****     Limpiar();
+ 119:PantallaILI9341.cpp ****     EnviarTodo(0.0f);
+ 120:PantallaILI9341.cpp ****     Comando(0x29, nullptr, 0); // encender imagen
+ 121:PantallaILI9341.cpp ****     return true;
+ 122:PantallaILI9341.cpp **** }
+ 123:PantallaILI9341.cpp **** 
+ 124:PantallaILI9341.cpp **** // ---------------------------------------------------------------------------
+ 125:PantallaILI9341.cpp **** // dibujo en la copia de la imagen
+ 126:PantallaILI9341.cpp **** // ---------------------------------------------------------------------------
+ 127:PantallaILI9341.cpp **** 
+ 128:PantallaILI9341.cpp **** void PantallaILI9341::DefinirColor(uint8_t indice,
+ 129:PantallaILI9341.cpp ****                                    uint8_t rojo,
+ 130:PantallaILI9341.cpp ****                                    uint8_t verde,
+ 131:PantallaILI9341.cpp ****                                    uint8_t azul)
+ 132:PantallaILI9341.cpp **** {
+  29              		.loc 1 132 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 4, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+ 133:PantallaILI9341.cpp ****     paletaRojo[indice]  = rojo;
+  34              		.loc 1 133 5 view .LVU1
+  35              		.loc 1 133 25 is_stmt 0 view .LVU2
+  36 0000 0144     		add	r1, r1, r0
+  37              	.LVL1:
+ 134:PantallaILI9341.cpp ****     paletaVerde[indice] = verde;
+  38              		.loc 1 134 25 view .LVU3
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 4
+
+
+  39 0002 81F84431 		strb	r3, [r1, #324]
+ 135:PantallaILI9341.cpp ****     paletaAzul[indice]  = azul;
+  40              		.loc 1 135 25 view .LVU4
+  41 0006 9DF80030 		ldrb	r3, [sp]	@ zero_extendqisi2
+  42              	.LVL2:
+ 133:PantallaILI9341.cpp ****     paletaRojo[indice]  = rojo;
+  43              		.loc 1 133 25 view .LVU5
+  44 000a 81F84420 		strb	r2, [r1, #68]
+ 134:PantallaILI9341.cpp ****     paletaVerde[indice] = verde;
+  45              		.loc 1 134 5 is_stmt 1 view .LVU6
+  46              		.loc 1 135 5 view .LVU7
+  47              		.loc 1 135 25 is_stmt 0 view .LVU8
+  48 000e 81F84432 		strb	r3, [r1, #580]
+ 136:PantallaILI9341.cpp **** }
+  49              		.loc 1 136 1 view .LVU9
+  50 0012 7047     		bx	lr
+  51              		.cfi_endproc
+  52              	.LFE3250:
+  54              		.section	.text._ZN15PantallaILI93417LimpiarEv,"ax",%progbits
+  55              		.align	1
+  56              		.global	_ZN15PantallaILI93417LimpiarEv
+  57              		.syntax unified
+  58              		.thumb
+  59              		.thumb_func
+  60              		.fpu fpv5-d16
+  62              	_ZN15PantallaILI93417LimpiarEv:
+  63              	.LVL3:
+  64              	.LFB3251:
+ 137:PantallaILI9341.cpp **** 
+ 138:PantallaILI9341.cpp **** void PantallaILI9341::Limpiar()
+ 139:PantallaILI9341.cpp **** {
+  65              		.loc 1 139 1 is_stmt 1 view -0
+  66              		.cfi_startproc
+  67              		@ args = 0, pretend = 0, frame = 0
+  68              		@ frame_needed = 0, uses_anonymous_args = 0
+  69              		@ link register save eliminated.
+ 140:PantallaILI9341.cpp ****     // el color 0 es el fondo, asi que basta con llenar de ceros
+ 141:PantallaILI9341.cpp ****     memset(imagen, 0, PANTALLA_ANCHO * PANTALLA_ALTO);
+  70              		.loc 1 141 5 view .LVU11
+  71              		.loc 1 141 11 is_stmt 0 view .LVU12
+  72 0000 4FF49632 		mov	r2, #76800
+  73 0004 0021     		movs	r1, #0
+  74 0006 006C     		ldr	r0, [r0, #64]
+  75              	.LVL4:
+  76              		.loc 1 141 11 view .LVU13
+  77 0008 FFF7FEBF 		b	memset
+  78              	.LVL5:
+  79              		.cfi_endproc
+  80              	.LFE3251:
+  82              		.section	.text._ZN15PantallaILI93418RecortarERiS0_S0_S0_,"ax",%progbits
+  83              		.align	1
+  84              		.global	_ZN15PantallaILI93418RecortarERiS0_S0_S0_
+  85              		.syntax unified
+  86              		.thumb
+  87              		.thumb_func
+  88              		.fpu fpv5-d16
+  90              	_ZN15PantallaILI93418RecortarERiS0_S0_S0_:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 5
+
+
+  91              	.LVL6:
+  92              	.LFB3256:
+ 142:PantallaILI9341.cpp **** }
+ 143:PantallaILI9341.cpp **** 
+ 144:PantallaILI9341.cpp **** void PantallaILI9341::Rectangulo(int     x,
+ 145:PantallaILI9341.cpp ****                                  int     y,
+ 146:PantallaILI9341.cpp ****                                  int     ancho,
+ 147:PantallaILI9341.cpp ****                                  int     alto,
+ 148:PantallaILI9341.cpp ****                                  uint8_t color)
+ 149:PantallaILI9341.cpp **** {
+ 150:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 151:PantallaILI9341.cpp ****         return;
+ 152:PantallaILI9341.cpp ****     for(int fila = y; fila < y + alto; fila++)
+ 153:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 154:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 155:PantallaILI9341.cpp **** }
+ 156:PantallaILI9341.cpp **** 
+ 157:PantallaILI9341.cpp **** void PantallaILI9341::Circulo(int centroX, int centroY, int radio, uint8_t color)
+ 158:PantallaILI9341.cpp **** {
+ 159:PantallaILI9341.cpp ****     // se recorre el cuadrado que rodea al circulo y se pintan solo los
+ 160:PantallaILI9341.cpp ****     // pixeles que quedan dentro (x^2 + y^2 <= radio^2). el + radio / 2
+ 161:PantallaILI9341.cpp ****     // redondea el borde para que no se vea tan cuadrado
+ 162:PantallaILI9341.cpp ****     for(int j = -radio; j <= radio; j++)
+ 163:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 164:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 165:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 166:PantallaILI9341.cpp **** }
+ 167:PantallaILI9341.cpp **** 
+ 168:PantallaILI9341.cpp **** void PantallaILI9341::Texto(int            x,
+ 169:PantallaILI9341.cpp ****                             int            y,
+ 170:PantallaILI9341.cpp ****                             const char*    texto,
+ 171:PantallaILI9341.cpp ****                             const FontDef& fuente,
+ 172:PantallaILI9341.cpp ****                             uint8_t        color)
+ 173:PantallaILI9341.cpp **** {
+ 174:PantallaILI9341.cpp ****     // cada letra es una grilla de bits: 1 = pixel pintado
+ 175:PantallaILI9341.cpp ****     for(; *texto; texto++, x += fuente.FontWidth)
+ 176:PantallaILI9341.cpp ****     {
+ 177:PantallaILI9341.cpp ****         if(*texto < 32 || *texto > 126) // la fuente solo trae ascii
+ 178:PantallaILI9341.cpp ****             continue;
+ 179:PantallaILI9341.cpp ****         for(int fila = 0; fila < fuente.FontHeight; fila++)
+ 180:PantallaILI9341.cpp ****         {
+ 181:PantallaILI9341.cpp ****             uint16_t bits = fuente.data[(*texto - 32) * fuente.FontHeight + fila];
+ 182:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 183:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 184:PantallaILI9341.cpp ****                     Rectangulo(x + columna, y + fila, 1, 1, color);
+ 185:PantallaILI9341.cpp ****         }
+ 186:PantallaILI9341.cpp ****     }
+ 187:PantallaILI9341.cpp **** }
+ 188:PantallaILI9341.cpp **** 
+ 189:PantallaILI9341.cpp **** // ---------------------------------------------------------------------------
+ 190:PantallaILI9341.cpp **** // envio a la pantalla
+ 191:PantallaILI9341.cpp **** // ---------------------------------------------------------------------------
+ 192:PantallaILI9341.cpp **** 
+ 193:PantallaILI9341.cpp **** void PantallaILI9341::EnviarTodo(float brillo)
+ 194:PantallaILI9341.cpp **** {
+ 195:PantallaILI9341.cpp ****     // la paleta se traduce una sola vez por cuadro al formato de la
+ 196:PantallaILI9341.cpp ****     // pantalla, ya con el brillo aplicado
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 6
+
+
+ 197:PantallaILI9341.cpp ****     uint16_t paleta[256];
+ 198:PantallaILI9341.cpp ****     for(int i = 0; i < 256; i++)
+ 199:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 200:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 201:PantallaILI9341.cpp ****                              (uint8_t)(paletaAzul[i] * brillo));
+ 202:PantallaILI9341.cpp **** 
+ 203:PantallaILI9341.cpp ****     // se elige la zona donde se escribe (toda la pantalla) y despues se
+ 204:PantallaILI9341.cpp ****     // mandan los colores seguidos
+ 205:PantallaILI9341.cpp ****     Ventana(0x2A, 0, PANTALLA_ANCHO - 1); // columnas
+ 206:PantallaILI9341.cpp ****     Ventana(0x2B, 0, PANTALLA_ALTO - 1);  // filas
+ 207:PantallaILI9341.cpp ****     Comando(0x2C, nullptr, 0);            // empezar a escribir
+ 208:PantallaILI9341.cpp **** 
+ 209:PantallaILI9341.cpp ****     pinDC.Write(true); // dc en alto = lo que sigue son datos
+ 210:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 211:PantallaILI9341.cpp ****     // fila por fila, porque el spi no puede mandar mas de 65.535 bytes
+ 212:PantallaILI9341.cpp ****     // de una vez
+ 213:PantallaILI9341.cpp ****     for(int y = 0; y < PANTALLA_ALTO; y++)
+ 214:PantallaILI9341.cpp ****     {
+ 215:PantallaILI9341.cpp ****         // cada numero de color de la fila se cambia por su color real
+ 216:PantallaILI9341.cpp ****         const uint8_t* origen = &imagen[y * PANTALLA_ANCHO];
+ 217:PantallaILI9341.cpp ****         for(int x = 0; x < PANTALLA_ANCHO; x++)
+ 218:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 219:PantallaILI9341.cpp ****         spi.BlockingTransmit((uint8_t*)fila, PANTALLA_ANCHO * sizeof(uint16_t));
+ 220:PantallaILI9341.cpp ****     }
+ 221:PantallaILI9341.cpp ****     pinCS.Write(true);
+ 222:PantallaILI9341.cpp **** }
+ 223:PantallaILI9341.cpp **** 
+ 224:PantallaILI9341.cpp **** bool PantallaILI9341::Recortar(int& x, int& y, int& ancho, int& alto)
+ 225:PantallaILI9341.cpp **** {
+  93              		.loc 1 225 1 is_stmt 1 view -0
+  94              		.cfi_startproc
+  95              		@ args = 4, pretend = 0, frame = 0
+  96              		@ frame_needed = 0, uses_anonymous_args = 0
+ 226:PantallaILI9341.cpp ****     // lo que queda fuera de la pantalla no se dibuja, asi no se escribe
+ 227:PantallaILI9341.cpp ****     // fuera de la memoria de la imagen
+ 228:PantallaILI9341.cpp ****     if(x < 0)
+  97              		.loc 1 228 5 view .LVU15
+ 225:PantallaILI9341.cpp ****     // lo que queda fuera de la pantalla no se dibuja, asi no se escribe
+  98              		.loc 1 225 1 is_stmt 0 view .LVU16
+  99 0000 30B5     		push	{r4, r5, lr}
+ 100              		.cfi_def_cfa_offset 12
+ 101              		.cfi_offset 4, -12
+ 102              		.cfi_offset 5, -8
+ 103              		.cfi_offset 14, -4
+ 104              		.loc 1 228 8 view .LVU17
+ 105 0002 0D68     		ldr	r5, [r1]
+ 225:PantallaILI9341.cpp ****     // lo que queda fuera de la pantalla no se dibuja, asi no se escribe
+ 106              		.loc 1 225 1 view .LVU18
+ 107 0004 0398     		ldr	r0, [sp, #12]
+ 108              	.LVL7:
+ 109              		.loc 1 228 5 view .LVU19
+ 110 0006 002D     		cmp	r5, #0
+ 111 0008 04DA     		bge	.L4
+ 229:PantallaILI9341.cpp ****     {
+ 230:PantallaILI9341.cpp ****         ancho += x;
+ 112              		.loc 1 230 9 is_stmt 1 view .LVU20
+ 113              		.loc 1 230 15 is_stmt 0 view .LVU21
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 7
+
+
+ 114 000a 1C68     		ldr	r4, [r3]
+ 115 000c 2C44     		add	r4, r4, r5
+ 116 000e 1C60     		str	r4, [r3]
+ 231:PantallaILI9341.cpp ****         x = 0;
+ 117              		.loc 1 231 9 is_stmt 1 view .LVU22
+ 118              		.loc 1 231 11 is_stmt 0 view .LVU23
+ 119 0010 0024     		movs	r4, #0
+ 120 0012 0C60     		str	r4, [r1]
+ 121              	.L4:
+ 232:PantallaILI9341.cpp ****     }
+ 233:PantallaILI9341.cpp ****     if(y < 0)
+ 122              		.loc 1 233 5 is_stmt 1 view .LVU24
+ 123              		.loc 1 233 8 is_stmt 0 view .LVU25
+ 124 0014 1568     		ldr	r5, [r2]
+ 125              		.loc 1 233 5 view .LVU26
+ 126 0016 002D     		cmp	r5, #0
+ 127 0018 04DA     		bge	.L5
+ 234:PantallaILI9341.cpp ****     {
+ 235:PantallaILI9341.cpp ****         alto += y;
+ 128              		.loc 1 235 9 is_stmt 1 view .LVU27
+ 129              		.loc 1 235 14 is_stmt 0 view .LVU28
+ 130 001a 0468     		ldr	r4, [r0]
+ 131 001c 2C44     		add	r4, r4, r5
+ 132 001e 0460     		str	r4, [r0]
+ 236:PantallaILI9341.cpp ****         y = 0;
+ 133              		.loc 1 236 9 is_stmt 1 view .LVU29
+ 134              		.loc 1 236 11 is_stmt 0 view .LVU30
+ 135 0020 0024     		movs	r4, #0
+ 136 0022 1460     		str	r4, [r2]
+ 137              	.L5:
+ 237:PantallaILI9341.cpp ****     }
+ 238:PantallaILI9341.cpp ****     if(x + ancho > PANTALLA_ANCHO)
+ 138              		.loc 1 238 5 is_stmt 1 view .LVU31
+ 139              		.loc 1 238 8 is_stmt 0 view .LVU32
+ 140 0024 0968     		ldr	r1, [r1]
+ 141              	.LVL8:
+ 142              		.loc 1 238 10 view .LVU33
+ 143 0026 1C68     		ldr	r4, [r3]
+ 144 0028 0C44     		add	r4, r4, r1
+ 145              		.loc 1 238 5 view .LVU34
+ 146 002a B4F5A07F 		cmp	r4, #320
+ 239:PantallaILI9341.cpp ****         ancho = PANTALLA_ANCHO - x;
+ 147              		.loc 1 239 9 is_stmt 1 view .LVU35
+ 148              		.loc 1 239 32 is_stmt 0 view .LVU36
+ 149 002e C4BF     		itt	gt
+ 150 0030 C1F5A071 		rsbgt	r1, r1, #320
+ 151              		.loc 1 239 15 view .LVU37
+ 152 0034 1960     		strgt	r1, [r3]
+ 240:PantallaILI9341.cpp ****     if(y + alto > PANTALLA_ALTO)
+ 153              		.loc 1 240 5 is_stmt 1 view .LVU38
+ 154              		.loc 1 240 8 is_stmt 0 view .LVU39
+ 155 0036 1268     		ldr	r2, [r2]
+ 156              	.LVL9:
+ 157              		.loc 1 240 10 view .LVU40
+ 158 0038 0168     		ldr	r1, [r0]
+ 159 003a 1144     		add	r1, r1, r2
+ 160              		.loc 1 240 5 view .LVU41
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 8
+
+
+ 161 003c F029     		cmp	r1, #240
+ 241:PantallaILI9341.cpp ****         alto = PANTALLA_ALTO - y;
+ 162              		.loc 1 241 9 is_stmt 1 view .LVU42
+ 163              		.loc 1 241 30 is_stmt 0 view .LVU43
+ 164 003e C4BF     		itt	gt
+ 165 0040 C2F1F002 		rsbgt	r2, r2, #240
+ 166              		.loc 1 241 14 view .LVU44
+ 167 0044 0260     		strgt	r2, [r0]
+ 242:PantallaILI9341.cpp ****     return ancho > 0 && alto > 0;
+ 168              		.loc 1 242 5 is_stmt 1 view .LVU45
+ 169              		.loc 1 242 22 is_stmt 0 view .LVU46
+ 170 0046 1B68     		ldr	r3, [r3]
+ 171              	.LVL10:
+ 172              		.loc 1 242 22 view .LVU47
+ 173 0048 002B     		cmp	r3, #0
+ 174 004a 05DD     		ble	.L9
+ 175              		.loc 1 242 22 discriminator 1 view .LVU48
+ 176 004c 0068     		ldr	r0, [r0]
+ 177 004e 0028     		cmp	r0, #0
+ 178 0050 D4BF     		ite	le
+ 179 0052 0020     		movle	r0, #0
+ 180 0054 0120     		movgt	r0, #1
+ 181              	.L8:
+ 243:PantallaILI9341.cpp **** }
+ 182              		.loc 1 243 1 discriminator 6 view .LVU49
+ 183 0056 30BD     		pop	{r4, r5, pc}
+ 184              	.LVL11:
+ 185              	.L9:
+ 242:PantallaILI9341.cpp ****     return ancho > 0 && alto > 0;
+ 186              		.loc 1 242 22 view .LVU50
+ 187 0058 0020     		movs	r0, #0
+ 188 005a FCE7     		b	.L8
+ 189              		.cfi_endproc
+ 190              	.LFE3256:
+ 192              		.section	.text._ZN15PantallaILI934110RectanguloEiiiih,"ax",%progbits
+ 193              		.align	1
+ 194              		.global	_ZN15PantallaILI934110RectanguloEiiiih
+ 195              		.syntax unified
+ 196              		.thumb
+ 197              		.thumb_func
+ 198              		.fpu fpv5-d16
+ 200              	_ZN15PantallaILI934110RectanguloEiiiih:
+ 201              	.LVL12:
+ 202              	.LFB3252:
+ 149:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 203              		.loc 1 149 1 is_stmt 1 view -0
+ 204              		.cfi_startproc
+ 205              		@ args = 8, pretend = 0, frame = 16
+ 206              		@ frame_needed = 0, uses_anonymous_args = 0
+ 150:PantallaILI9341.cpp ****         return;
+ 207              		.loc 1 150 5 view .LVU52
+ 149:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 208              		.loc 1 149 1 is_stmt 0 view .LVU53
+ 209 0000 70B5     		push	{r4, r5, r6, lr}
+ 210              		.cfi_def_cfa_offset 16
+ 211              		.cfi_offset 4, -16
+ 212              		.cfi_offset 5, -12
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 9
+
+
+ 213              		.cfi_offset 6, -8
+ 214              		.cfi_offset 14, -4
+ 215 0002 86B0     		sub	sp, sp, #24
+ 216              		.cfi_def_cfa_offset 40
+ 149:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 217              		.loc 1 149 1 view .LVU54
+ 218 0004 0446     		mov	r4, r0
+ 219 0006 0393     		str	r3, [sp, #12]
+ 150:PantallaILI9341.cpp ****         return;
+ 220              		.loc 1 150 17 view .LVU55
+ 221 0008 0AAB     		add	r3, sp, #40
+ 222              	.LVL13:
+ 149:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 223              		.loc 1 149 1 view .LVU56
+ 224 000a 9DF82C50 		ldrb	r5, [sp, #44]	@ zero_extendqisi2
+ 150:PantallaILI9341.cpp ****         return;
+ 225              		.loc 1 150 17 view .LVU57
+ 226 000e 0093     		str	r3, [sp]
+ 227 0010 03AB     		add	r3, sp, #12
+ 228              	.LVL14:
+ 149:PantallaILI9341.cpp ****     if(!Recortar(x, y, ancho, alto))
+ 229              		.loc 1 149 1 view .LVU58
+ 230 0012 CDE90421 		strd	r2, r1, [sp, #16]
+ 150:PantallaILI9341.cpp ****         return;
+ 231              		.loc 1 150 17 view .LVU59
+ 232 0016 04AA     		add	r2, sp, #16
+ 233              	.LVL15:
+ 150:PantallaILI9341.cpp ****         return;
+ 234              		.loc 1 150 17 view .LVU60
+ 235 0018 05A9     		add	r1, sp, #20
+ 236              	.LVL16:
+ 150:PantallaILI9341.cpp ****         return;
+ 237              		.loc 1 150 17 view .LVU61
+ 238 001a FFF7FEFF 		bl	_ZN15PantallaILI93418RecortarERiS0_S0_S0_
+ 239              	.LVL17:
+ 150:PantallaILI9341.cpp ****         return;
+ 240              		.loc 1 150 5 view .LVU62
+ 241 001e A8B1     		cbz	r0, .L10
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 242              		.loc 1 152 5 is_stmt 1 view .LVU63
+ 243              	.LBB22:
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 244              		.loc 1 152 13 is_stmt 0 view .LVU64
+ 245 0020 049B     		ldr	r3, [sp, #16]
+ 246              	.LVL18:
+ 247              	.L14:
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 248              		.loc 1 152 28 is_stmt 1 discriminator 1 view .LVU65
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 249              		.loc 1 152 32 is_stmt 0 discriminator 1 view .LVU66
+ 250 0022 049A     		ldr	r2, [sp, #16]
+ 251 0024 0A99     		ldr	r1, [sp, #40]
+ 252 0026 0A44     		add	r2, r2, r1
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 253              		.loc 1 152 28 discriminator 1 view .LVU67
+ 254 0028 9A42     		cmp	r2, r3
+ 255 002a 0FDD     		ble	.L10
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 10
+
+
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 256              		.loc 1 152 28 discriminator 1 view .LVU68
+ 257              	.LBE22:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 258              		.loc 1 153 9 is_stmt 1 view .LVU69
+ 259 002c 4FF4A071 		mov	r1, #320
+ 260              	.LBB24:
+ 261              	.LBB23:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 262              		.loc 1 153 17 is_stmt 0 view .LVU70
+ 263 0030 059A     		ldr	r2, [sp, #20]
+ 264              	.LVL19:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 265              		.loc 1 153 17 view .LVU71
+ 266 0032 5943     		muls	r1, r3, r1
+ 267              	.L13:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 268              		.loc 1 153 38 is_stmt 1 discriminator 3 view .LVU72
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 269              		.loc 1 153 42 is_stmt 0 discriminator 3 view .LVU73
+ 270 0034 0598     		ldr	r0, [sp, #20]
+ 271 0036 039E     		ldr	r6, [sp, #12]
+ 272 0038 3044     		add	r0, r0, r6
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 273              		.loc 1 153 38 discriminator 3 view .LVU74
+ 274 003a 9042     		cmp	r0, r2
+ 275 003c 04DD     		ble	.L12
+ 154:PantallaILI9341.cpp **** }
+ 276              		.loc 1 154 13 is_stmt 1 discriminator 2 view .LVU75
+ 154:PantallaILI9341.cpp **** }
+ 277              		.loc 1 154 53 is_stmt 0 discriminator 2 view .LVU76
+ 278 003e 206C     		ldr	r0, [r4, #64]
+ 279 0040 1044     		add	r0, r0, r2
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 280              		.loc 1 153 9 discriminator 2 view .LVU77
+ 281 0042 0132     		adds	r2, r2, #1
+ 282              	.LVL20:
+ 154:PantallaILI9341.cpp **** }
+ 283              		.loc 1 154 53 discriminator 2 view .LVU78
+ 284 0044 4554     		strb	r5, [r0, r1]
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 285              		.loc 1 153 9 is_stmt 1 discriminator 2 view .LVU79
+ 286              	.LVL21:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 287              		.loc 1 153 9 is_stmt 0 discriminator 2 view .LVU80
+ 288 0046 F5E7     		b	.L13
+ 289              	.L12:
+ 153:PantallaILI9341.cpp ****             imagen[fila * PANTALLA_ANCHO + columna] = color;
+ 290              		.loc 1 153 9 discriminator 2 view .LVU81
+ 291              	.LBE23:
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 292              		.loc 1 152 5 is_stmt 1 discriminator 2 view .LVU82
+ 293 0048 0133     		adds	r3, r3, #1
+ 294              	.LVL22:
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 295              		.loc 1 152 5 is_stmt 0 discriminator 2 view .LVU83
+ 296 004a EAE7     		b	.L14
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 11
+
+
+ 297              	.LVL23:
+ 298              	.L10:
+ 152:PantallaILI9341.cpp ****         for(int columna = x; columna < x + ancho; columna++)
+ 299              		.loc 1 152 5 discriminator 2 view .LVU84
+ 300              	.LBE24:
+ 155:PantallaILI9341.cpp **** 
+ 301              		.loc 1 155 1 view .LVU85
+ 302 004c 06B0     		add	sp, sp, #24
+ 303              		.cfi_def_cfa_offset 16
+ 304              		@ sp needed
+ 305 004e 70BD     		pop	{r4, r5, r6, pc}
+ 155:PantallaILI9341.cpp **** 
+ 306              		.loc 1 155 1 view .LVU86
+ 307              		.cfi_endproc
+ 308              	.LFE3252:
+ 310              		.section	.text._ZN15PantallaILI93417CirculoEiiih,"ax",%progbits
+ 311              		.align	1
+ 312              		.global	_ZN15PantallaILI93417CirculoEiiih
+ 313              		.syntax unified
+ 314              		.thumb
+ 315              		.thumb_func
+ 316              		.fpu fpv5-d16
+ 318              	_ZN15PantallaILI93417CirculoEiiih:
+ 319              	.LVL24:
+ 320              	.LFB3253:
+ 158:PantallaILI9341.cpp ****     // se recorre el cuadrado que rodea al circulo y se pintan solo los
+ 321              		.loc 1 158 1 is_stmt 1 view -0
+ 322              		.cfi_startproc
+ 323              		@ args = 4, pretend = 0, frame = 8
+ 324              		@ frame_needed = 0, uses_anonymous_args = 0
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 325              		.loc 1 162 5 view .LVU88
+ 158:PantallaILI9341.cpp ****     // se recorre el cuadrado que rodea al circulo y se pintan solo los
+ 326              		.loc 1 158 1 is_stmt 0 view .LVU89
+ 327 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 328              		.cfi_def_cfa_offset 36
+ 329              		.cfi_offset 4, -36
+ 330              		.cfi_offset 5, -32
+ 331              		.cfi_offset 6, -28
+ 332              		.cfi_offset 7, -24
+ 333              		.cfi_offset 8, -20
+ 334              		.cfi_offset 9, -16
+ 335              		.cfi_offset 10, -12
+ 336              		.cfi_offset 11, -8
+ 337              		.cfi_offset 14, -4
+ 338 0004 85B0     		sub	sp, sp, #20
+ 339              		.cfi_def_cfa_offset 56
+ 158:PantallaILI9341.cpp ****     // se recorre el cuadrado que rodea al circulo y se pintan solo los
+ 340              		.loc 1 158 1 view .LVU90
+ 341 0006 1C46     		mov	r4, r3
+ 342 0008 0F46     		mov	r7, r1
+ 343 000a 9046     		mov	r8, r2
+ 344 000c 9DF83830 		ldrb	r3, [sp, #56]	@ zero_extendqisi2
+ 345              	.LVL25:
+ 346              	.LBB25:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 347              		.loc 1 162 13 view .LVU91
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 12
+
+
+ 348 0010 C4F10009 		rsb	r9, r4, #0
+ 349              	.LVL26:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 350              		.loc 1 162 13 view .LVU92
+ 351              	.LBE25:
+ 158:PantallaILI9341.cpp ****     // se recorre el cuadrado que rodea al circulo y se pintan solo los
+ 352              		.loc 1 158 1 view .LVU93
+ 353 0014 0293     		str	r3, [sp, #8]
+ 354              	.LBB29:
+ 355              	.LBB26:
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 356              		.loc 1 164 55 view .LVU94
+ 357 0016 04EBD473 		add	r3, r4, r4, lsr #31
+ 358              	.LBE26:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 359              		.loc 1 162 13 view .LVU95
+ 360 001a 4D46     		mov	r5, r9
+ 361              	.LBB27:
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 362              		.loc 1 164 55 view .LVU96
+ 363 001c 5B10     		asrs	r3, r3, #1
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 364              		.loc 1 164 47 view .LVU97
+ 365 001e 04FB043A 		mla	r10, r4, r4, r3
+ 366              	.LVL27:
+ 367              	.L23:
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 368              		.loc 1 164 47 view .LVU98
+ 369              	.LBE27:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 370              		.loc 1 162 27 is_stmt 1 discriminator 1 view .LVU99
+ 371 0022 A542     		cmp	r5, r4
+ 372 0024 17DC     		bgt	.L18
+ 373              	.LBB28:
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 374              		.loc 1 164 26 is_stmt 0 view .LVU100
+ 375 0026 05FB05FB 		mul	fp, r5, r5
+ 163:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 376              		.loc 1 163 17 view .LVU101
+ 377 002a 4E46     		mov	r6, r9
+ 378              	.L22:
+ 379              	.LVL28:
+ 163:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 380              		.loc 1 163 31 is_stmt 1 discriminator 1 view .LVU102
+ 381 002c A642     		cmp	r6, r4
+ 382 002e 10DC     		bgt	.L20
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 383              		.loc 1 164 13 view .LVU103
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 384              		.loc 1 164 22 is_stmt 0 view .LVU104
+ 385 0030 06FB06B3 		mla	r3, r6, r6, fp
+ 164:PantallaILI9341.cpp ****                 Rectangulo(centroX + i, centroY + j, 1, 1, color);
+ 386              		.loc 1 164 13 view .LVU105
+ 387 0034 5345     		cmp	r3, r10
+ 388 0036 0ADC     		bgt	.L21
+ 165:PantallaILI9341.cpp **** }
+ 389              		.loc 1 165 17 is_stmt 1 view .LVU106
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 13
+
+
+ 165:PantallaILI9341.cpp **** }
+ 390              		.loc 1 165 27 is_stmt 0 view .LVU107
+ 391 0038 029B     		ldr	r3, [sp, #8]
+ 392 003a 08EB0502 		add	r2, r8, r5
+ 393 003e B919     		adds	r1, r7, r6
+ 394 0040 0390     		str	r0, [sp, #12]
+ 395 0042 0193     		str	r3, [sp, #4]
+ 396 0044 0123     		movs	r3, #1
+ 397 0046 0093     		str	r3, [sp]
+ 398 0048 FFF7FEFF 		bl	_ZN15PantallaILI934110RectanguloEiiiih
+ 399              	.LVL29:
+ 400 004c 0398     		ldr	r0, [sp, #12]
+ 401              	.L21:
+ 163:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 402              		.loc 1 163 9 is_stmt 1 discriminator 2 view .LVU108
+ 403 004e 0136     		adds	r6, r6, #1
+ 404              	.LVL30:
+ 163:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 405              		.loc 1 163 9 is_stmt 0 discriminator 2 view .LVU109
+ 406 0050 ECE7     		b	.L22
+ 407              	.L20:
+ 163:PantallaILI9341.cpp ****             if(i * i + j * j <= radio * radio + radio / 2)
+ 408              		.loc 1 163 9 discriminator 2 view .LVU110
+ 409              	.LBE28:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 410              		.loc 1 162 5 is_stmt 1 discriminator 2 view .LVU111
+ 411 0052 0135     		adds	r5, r5, #1
+ 412              	.LVL31:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 413              		.loc 1 162 5 is_stmt 0 discriminator 2 view .LVU112
+ 414 0054 E5E7     		b	.L23
+ 415              	.LVL32:
+ 416              	.L18:
+ 162:PantallaILI9341.cpp ****         for(int i = -radio; i <= radio; i++)
+ 417              		.loc 1 162 5 discriminator 2 view .LVU113
+ 418              	.LBE29:
+ 166:PantallaILI9341.cpp **** 
+ 419              		.loc 1 166 1 view .LVU114
+ 420 0056 05B0     		add	sp, sp, #20
+ 421              		.cfi_def_cfa_offset 36
+ 422              		@ sp needed
+ 423 0058 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 166:PantallaILI9341.cpp **** 
+ 424              		.loc 1 166 1 view .LVU115
+ 425              		.cfi_endproc
+ 426              	.LFE3253:
+ 428              		.section	.text._ZN15PantallaILI93415TextoEiiPKcRK7FontDefh,"ax",%progbits
+ 429              		.align	1
+ 430              		.global	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+ 431              		.syntax unified
+ 432              		.thumb
+ 433              		.thumb_func
+ 434              		.fpu fpv5-d16
+ 436              	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh:
+ 437              	.LVL33:
+ 438              	.LFB3254:
+ 173:PantallaILI9341.cpp ****     // cada letra es una grilla de bits: 1 = pixel pintado
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 14
+
+
+ 439              		.loc 1 173 1 is_stmt 1 view -0
+ 440              		.cfi_startproc
+ 441              		@ args = 8, pretend = 0, frame = 8
+ 442              		@ frame_needed = 0, uses_anonymous_args = 0
+ 173:PantallaILI9341.cpp ****     // cada letra es una grilla de bits: 1 = pixel pintado
+ 443              		.loc 1 173 1 is_stmt 0 view .LVU117
+ 444 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 445              		.cfi_def_cfa_offset 36
+ 446              		.cfi_offset 4, -36
+ 447              		.cfi_offset 5, -32
+ 448              		.cfi_offset 6, -28
+ 449              		.cfi_offset 7, -24
+ 450              		.cfi_offset 8, -20
+ 451              		.cfi_offset 9, -16
+ 452              		.cfi_offset 10, -12
+ 453              		.cfi_offset 11, -8
+ 454              		.cfi_offset 14, -4
+ 455 0004 85B0     		sub	sp, sp, #20
+ 456              		.cfi_def_cfa_offset 56
+ 173:PantallaILI9341.cpp ****     // cada letra es una grilla de bits: 1 = pixel pintado
+ 457              		.loc 1 173 1 view .LVU118
+ 458 0006 0C46     		mov	r4, r1
+ 459 0008 9146     		mov	r9, r2
+ 460 000a 5D1E     		subs	r5, r3, #1
+ 461 000c DDF83880 		ldr	r8, [sp, #56]
+ 462 0010 9DF83CA0 		ldrb	r10, [sp, #60]	@ zero_extendqisi2
+ 463              	.LVL34:
+ 464              	.L31:
+ 175:PantallaILI9341.cpp ****     {
+ 465              		.loc 1 175 5 is_stmt 1 discriminator 1 view .LVU119
+ 466              	.LBB30:
+ 175:PantallaILI9341.cpp ****     {
+ 467              		.loc 1 175 11 discriminator 1 view .LVU120
+ 468 0014 15F8013F 		ldrb	r3, [r5, #1]!	@ zero_extendqisi2
+ 469              	.LVL35:
+ 175:PantallaILI9341.cpp ****     {
+ 470              		.loc 1 175 11 is_stmt 0 discriminator 1 view .LVU121
+ 471 0018 6BB3     		cbz	r3, .L24
+ 472              	.LBB31:
+ 177:PantallaILI9341.cpp ****             continue;
+ 473              		.loc 1 177 9 is_stmt 1 view .LVU122
+ 474 001a 203B     		subs	r3, r3, #32
+ 475 001c 5E2B     		cmp	r3, #94
+ 476 001e 26D8     		bhi	.L26
+ 477              	.LBB32:
+ 179:PantallaILI9341.cpp ****         {
+ 478              		.loc 1 179 17 is_stmt 0 view .LVU123
+ 479 0020 0026     		movs	r6, #0
+ 480              	.L30:
+ 481              	.LVL36:
+ 179:PantallaILI9341.cpp ****         {
+ 482              		.loc 1 179 32 is_stmt 1 discriminator 1 view .LVU124
+ 179:PantallaILI9341.cpp ****         {
+ 483              		.loc 1 179 41 is_stmt 0 discriminator 1 view .LVU125
+ 484 0022 98F80120 		ldrb	r2, [r8, #1]	@ zero_extendqisi2
+ 179:PantallaILI9341.cpp ****         {
+ 485              		.loc 1 179 32 discriminator 1 view .LVU126
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 15
+
+
+ 486 0026 B242     		cmp	r2, r6
+ 487 0028 21DD     		ble	.L26
+ 488              	.LBB33:
+ 181:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 489              		.loc 1 181 13 is_stmt 1 view .LVU127
+ 181:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 490              		.loc 1 181 42 is_stmt 0 view .LVU128
+ 491 002a 2B78     		ldrb	r3, [r5]	@ zero_extendqisi2
+ 492              	.LBB34:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 493              		.loc 1 182 21 view .LVU129
+ 494 002c 0027     		movs	r7, #0
+ 495              	.LBE34:
+ 181:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 496              		.loc 1 181 49 view .LVU130
+ 497 002e 203B     		subs	r3, r3, #32
+ 181:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 498              		.loc 1 181 81 view .LVU131
+ 499 0030 02FB0363 		mla	r3, r2, r3, r6
+ 181:PantallaILI9341.cpp ****             for(int columna = 0; columna < fuente.FontWidth; columna++)
+ 500              		.loc 1 181 22 view .LVU132
+ 501 0034 D8F80420 		ldr	r2, [r8, #4]
+ 502 0038 32F813B0 		ldrh	fp, [r2, r3, lsl #1]
+ 503              	.LVL37:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 504              		.loc 1 182 13 is_stmt 1 view .LVU133
+ 505              	.L29:
+ 506              	.LBB35:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 507              		.loc 1 182 42 discriminator 1 view .LVU134
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 508              		.loc 1 182 51 is_stmt 0 discriminator 1 view .LVU135
+ 509 003c 98F80030 		ldrb	r3, [r8]	@ zero_extendqisi2
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 510              		.loc 1 182 42 discriminator 1 view .LVU136
+ 511 0040 BB42     		cmp	r3, r7
+ 512 0042 12DD     		ble	.L27
+ 183:PantallaILI9341.cpp ****                     Rectangulo(x + columna, y + fila, 1, 1, color);
+ 513              		.loc 1 183 17 is_stmt 1 view .LVU137
+ 183:PantallaILI9341.cpp ****                     Rectangulo(x + columna, y + fila, 1, 1, color);
+ 514              		.loc 1 183 35 is_stmt 0 view .LVU138
+ 515 0044 4FF40043 		mov	r3, #32768
+ 516 0048 3B41     		asrs	r3, r3, r7
+ 183:PantallaILI9341.cpp ****                     Rectangulo(x + columna, y + fila, 1, 1, color);
+ 517              		.loc 1 183 17 view .LVU139
+ 518 004a 13EA0B0F 		tst	r3, fp
+ 519 004e 0AD0     		beq	.L28
+ 184:PantallaILI9341.cpp ****         }
+ 520              		.loc 1 184 21 is_stmt 1 view .LVU140
+ 184:PantallaILI9341.cpp ****         }
+ 521              		.loc 1 184 31 is_stmt 0 view .LVU141
+ 522 0050 0123     		movs	r3, #1
+ 523 0052 06EB0902 		add	r2, r6, r9
+ 524 0056 E119     		adds	r1, r4, r7
+ 525 0058 CDF804A0 		str	r10, [sp, #4]
+ 526 005c 0093     		str	r3, [sp]
+ 527 005e 0390     		str	r0, [sp, #12]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 16
+
+
+ 528 0060 FFF7FEFF 		bl	_ZN15PantallaILI934110RectanguloEiiiih
+ 529              	.LVL38:
+ 530 0064 0398     		ldr	r0, [sp, #12]
+ 531              	.L28:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 532              		.loc 1 182 13 is_stmt 1 discriminator 2 view .LVU142
+ 533 0066 0137     		adds	r7, r7, #1
+ 534              	.LVL39:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 535              		.loc 1 182 13 is_stmt 0 discriminator 2 view .LVU143
+ 536 0068 E8E7     		b	.L29
+ 537              	.L27:
+ 182:PantallaILI9341.cpp ****                 if(bits & (0x8000 >> columna))
+ 538              		.loc 1 182 13 discriminator 2 view .LVU144
+ 539              	.LBE35:
+ 540              	.LBE33:
+ 179:PantallaILI9341.cpp ****         {
+ 541              		.loc 1 179 9 is_stmt 1 discriminator 2 view .LVU145
+ 542 006a 0136     		adds	r6, r6, #1
+ 543              	.LVL40:
+ 179:PantallaILI9341.cpp ****         {
+ 544              		.loc 1 179 9 is_stmt 0 discriminator 2 view .LVU146
+ 545 006c D9E7     		b	.L30
+ 546              	.LVL41:
+ 547              	.L26:
+ 179:PantallaILI9341.cpp ****         {
+ 548              		.loc 1 179 9 discriminator 2 view .LVU147
+ 549              	.LBE32:
+ 550              	.LBE31:
+ 175:PantallaILI9341.cpp ****     {
+ 551              		.loc 1 175 5 is_stmt 1 view .LVU148
+ 175:PantallaILI9341.cpp ****     {
+ 552              		.loc 1 175 40 is_stmt 0 view .LVU149
+ 553 006e 98F80030 		ldrb	r3, [r8]	@ zero_extendqisi2
+ 175:PantallaILI9341.cpp ****     {
+ 554              		.loc 1 175 30 view .LVU150
+ 555 0072 1C44     		add	r4, r4, r3
+ 556              	.LVL42:
+ 175:PantallaILI9341.cpp ****     {
+ 557              		.loc 1 175 5 view .LVU151
+ 558 0074 CEE7     		b	.L31
+ 559              	.LVL43:
+ 560              	.L24:
+ 175:PantallaILI9341.cpp ****     {
+ 561              		.loc 1 175 5 view .LVU152
+ 562              	.LBE30:
+ 187:PantallaILI9341.cpp **** 
+ 563              		.loc 1 187 1 view .LVU153
+ 564 0076 05B0     		add	sp, sp, #20
+ 565              		.cfi_def_cfa_offset 36
+ 566              		@ sp needed
+ 567 0078 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 187:PantallaILI9341.cpp **** 
+ 568              		.loc 1 187 1 view .LVU154
+ 569              		.cfi_endproc
+ 570              	.LFE3254:
+ 572              		.section	.text._ZN15PantallaILI93417ComandoEhPKhj,"ax",%progbits
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 17
+
+
+ 573              		.align	1
+ 574              		.global	_ZN15PantallaILI93417ComandoEhPKhj
+ 575              		.syntax unified
+ 576              		.thumb
+ 577              		.thumb_func
+ 578              		.fpu fpv5-d16
+ 580              	_ZN15PantallaILI93417ComandoEhPKhj:
+ 581              	.LVL44:
+ 582              	.LFB3257:
+ 244:PantallaILI9341.cpp **** 
+ 245:PantallaILI9341.cpp **** void PantallaILI9341::Comando(uint8_t comando, const uint8_t* datos, size_t cantidad)
+ 246:PantallaILI9341.cpp **** {
+ 583              		.loc 1 246 1 is_stmt 1 view -0
+ 584              		.cfi_startproc
+ 585              		@ args = 0, pretend = 0, frame = 8
+ 586              		@ frame_needed = 0, uses_anonymous_args = 0
+ 247:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 587              		.loc 1 247 5 view .LVU156
+ 246:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 588              		.loc 1 246 1 is_stmt 0 view .LVU157
+ 589 0000 2DE9F341 		push	{r0, r1, r4, r5, r6, r7, r8, lr}
+ 590              		.cfi_def_cfa_offset 32
+ 591              		.cfi_offset 4, -24
+ 592              		.cfi_offset 5, -20
+ 593              		.cfi_offset 6, -16
+ 594              		.cfi_offset 7, -12
+ 595              		.cfi_offset 8, -8
+ 596              		.cfi_offset 14, -4
+ 246:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 597              		.loc 1 246 1 view .LVU158
+ 598 0004 0446     		mov	r4, r0
+ 599              		.loc 1 247 16 view .LVU159
+ 600 0006 071D     		adds	r7, r0, #4
+ 246:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 601              		.loc 1 246 1 view .LVU160
+ 602 0008 8DF80710 		strb	r1, [sp, #7]
+ 603              		.loc 1 247 16 view .LVU161
+ 604 000c 0021     		movs	r1, #0
+ 605              	.LVL45:
+ 248:PantallaILI9341.cpp ****     pinDC.Write(false); // dc en bajo = esto es un comando
+ 606              		.loc 1 248 16 view .LVU162
+ 607 000e 04F11808 		add	r8, r4, #24
+ 247:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 608              		.loc 1 247 16 view .LVU163
+ 609 0012 3846     		mov	r0, r7
+ 610              	.LVL46:
+ 246:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 611              		.loc 1 246 1 view .LVU164
+ 612 0014 1D46     		mov	r5, r3
+ 613 0016 1646     		mov	r6, r2
+ 247:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 614              		.loc 1 247 16 view .LVU165
+ 615 0018 FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 616              	.LVL47:
+ 617              		.loc 1 248 5 is_stmt 1 view .LVU166
+ 618              		.loc 1 248 16 is_stmt 0 view .LVU167
+ 619 001c 0021     		movs	r1, #0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 18
+
+
+ 620 001e 4046     		mov	r0, r8
+ 621 0020 FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 622              	.LVL48:
+ 249:PantallaILI9341.cpp ****     spi.BlockingTransmit(&comando, 1);
+ 623              		.loc 1 249 5 is_stmt 1 view .LVU168
+ 624              		.loc 1 249 25 is_stmt 0 view .LVU169
+ 625 0024 6423     		movs	r3, #100
+ 626 0026 0122     		movs	r2, #1
+ 627 0028 0DF10701 		add	r1, sp, #7
+ 628 002c 2046     		mov	r0, r4
+ 629 002e FFF7FEFF 		bl	_ZN5daisy9SpiHandle16BlockingTransmitEPhjm
+ 630              	.LVL49:
+ 250:PantallaILI9341.cpp ****     if(cantidad > 0)
+ 631              		.loc 1 250 5 is_stmt 1 view .LVU170
+ 632 0032 4DB1     		cbz	r5, .L36
+ 251:PantallaILI9341.cpp ****     {
+ 252:PantallaILI9341.cpp ****         pinDC.Write(true); // dc en alto = esto son datos del comando
+ 633              		.loc 1 252 9 view .LVU171
+ 634              		.loc 1 252 20 is_stmt 0 view .LVU172
+ 635 0034 0121     		movs	r1, #1
+ 636 0036 4046     		mov	r0, r8
+ 637 0038 FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 638              	.LVL50:
+ 253:PantallaILI9341.cpp ****         spi.BlockingTransmit(const_cast<uint8_t*>(datos), cantidad);
+ 639              		.loc 1 253 9 is_stmt 1 view .LVU173
+ 640              		.loc 1 253 29 is_stmt 0 view .LVU174
+ 641 003c 6423     		movs	r3, #100
+ 642 003e 2A46     		mov	r2, r5
+ 643 0040 3146     		mov	r1, r6
+ 644 0042 2046     		mov	r0, r4
+ 645 0044 FFF7FEFF 		bl	_ZN5daisy9SpiHandle16BlockingTransmitEPhjm
+ 646              	.LVL51:
+ 647              	.L36:
+ 254:PantallaILI9341.cpp ****     }
+ 255:PantallaILI9341.cpp ****     pinCS.Write(true);
+ 648              		.loc 1 255 5 is_stmt 1 view .LVU175
+ 649              		.loc 1 255 16 is_stmt 0 view .LVU176
+ 650 0048 0121     		movs	r1, #1
+ 651 004a 3846     		mov	r0, r7
+ 652 004c FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 653              	.LVL52:
+ 256:PantallaILI9341.cpp **** }
+ 654              		.loc 1 256 1 view .LVU177
+ 655 0050 02B0     		add	sp, sp, #8
+ 656              		.cfi_def_cfa_offset 24
+ 657              		@ sp needed
+ 658 0052 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 659              		.loc 1 256 1 view .LVU178
+ 660              		.cfi_endproc
+ 661              	.LFE3257:
+ 663              		.section	.text._ZN15PantallaILI93417VentanaEhii,"ax",%progbits
+ 664              		.align	1
+ 665              		.global	_ZN15PantallaILI93417VentanaEhii
+ 666              		.syntax unified
+ 667              		.thumb
+ 668              		.thumb_func
+ 669              		.fpu fpv5-d16
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 19
+
+
+ 671              	_ZN15PantallaILI93417VentanaEhii:
+ 672              	.LVL53:
+ 673              	.LFB3258:
+ 257:PantallaILI9341.cpp **** 
+ 258:PantallaILI9341.cpp **** void PantallaILI9341::Ventana(uint8_t comando, int desde, int hasta)
+ 259:PantallaILI9341.cpp **** {
+ 674              		.loc 1 259 1 is_stmt 1 view -0
+ 675              		.cfi_startproc
+ 676              		@ args = 0, pretend = 0, frame = 8
+ 677              		@ frame_needed = 0, uses_anonymous_args = 0
+ 260:PantallaILI9341.cpp ****     const uint8_t datos[4] = {(uint8_t)(desde >> 8),
+ 678              		.loc 1 260 5 view .LVU180
+ 259:PantallaILI9341.cpp ****     const uint8_t datos[4] = {(uint8_t)(desde >> 8),
+ 679              		.loc 1 259 1 is_stmt 0 view .LVU181
+ 680 0000 13B5     		push	{r0, r1, r4, lr}
+ 681              		.cfi_def_cfa_offset 16
+ 682              		.cfi_offset 4, -8
+ 683              		.cfi_offset 14, -4
+ 684              		.loc 1 260 47 view .LVU182
+ 685 0002 1412     		asrs	r4, r2, #8
+ 261:PantallaILI9341.cpp ****                               (uint8_t)desde,
+ 262:PantallaILI9341.cpp ****                               (uint8_t)(hasta >> 8),
+ 263:PantallaILI9341.cpp ****                               (uint8_t)hasta};
+ 686              		.loc 1 263 45 view .LVU183
+ 687 0004 8DF80520 		strb	r2, [sp, #5]
+ 688 0008 8DF80730 		strb	r3, [sp, #7]
+ 264:PantallaILI9341.cpp ****     Comando(comando, datos, 4);
+ 689              		.loc 1 264 5 is_stmt 1 view .LVU184
+ 262:PantallaILI9341.cpp ****                               (uint8_t)hasta};
+ 690              		.loc 1 262 47 is_stmt 0 view .LVU185
+ 691 000c 1A12     		asrs	r2, r3, #8
+ 692              	.LVL54:
+ 693              		.loc 1 264 12 view .LVU186
+ 694 000e 0423     		movs	r3, #4
+ 695              	.LVL55:
+ 263:PantallaILI9341.cpp ****     Comando(comando, datos, 4);
+ 696              		.loc 1 263 45 view .LVU187
+ 697 0010 8DF80440 		strb	r4, [sp, #4]
+ 698 0014 8DF80620 		strb	r2, [sp, #6]
+ 699              		.loc 1 264 12 view .LVU188
+ 700 0018 0DEB0302 		add	r2, sp, r3
+ 701 001c FFF7FEFF 		bl	_ZN15PantallaILI93417ComandoEhPKhj
+ 702              	.LVL56:
+ 265:PantallaILI9341.cpp **** }
+ 703              		.loc 1 265 1 view .LVU189
+ 704 0020 02B0     		add	sp, sp, #8
+ 705              		.cfi_def_cfa_offset 8
+ 706              		@ sp needed
+ 707 0022 10BD     		pop	{r4, pc}
+ 708              		.cfi_endproc
+ 709              	.LFE3258:
+ 711              		.section	.text._ZN15PantallaILI934110EnviarTodoEf,"ax",%progbits
+ 712              		.align	1
+ 713              		.global	_ZN15PantallaILI934110EnviarTodoEf
+ 714              		.syntax unified
+ 715              		.thumb
+ 716              		.thumb_func
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 20
+
+
+ 717              		.fpu fpv5-d16
+ 719              	_ZN15PantallaILI934110EnviarTodoEf:
+ 720              	.LVL57:
+ 721              	.LFB3255:
+ 194:PantallaILI9341.cpp ****     // la paleta se traduce una sola vez por cuadro al formato de la
+ 722              		.loc 1 194 1 is_stmt 1 view -0
+ 723              		.cfi_startproc
+ 724              		@ args = 0, pretend = 0, frame = 520
+ 725              		@ frame_needed = 0, uses_anonymous_args = 0
+ 197:PantallaILI9341.cpp ****     for(int i = 0; i < 256; i++)
+ 726              		.loc 1 197 5 view .LVU191
+ 198:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 727              		.loc 1 198 5 view .LVU192
+ 728              	.LBB42:
+ 198:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 729              		.loc 1 198 22 view .LVU193
+ 730              	.LBE42:
+ 194:PantallaILI9341.cpp ****     // la paleta se traduce una sola vez por cuadro al formato de la
+ 731              		.loc 1 194 1 is_stmt 0 view .LVU194
+ 732 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 733              		.cfi_def_cfa_offset 20
+ 734              		.cfi_offset 4, -20
+ 735              		.cfi_offset 5, -16
+ 736              		.cfi_offset 6, -12
+ 737              		.cfi_offset 7, -8
+ 738              		.cfi_offset 14, -4
+ 739 0002 ADF5037D 		sub	sp, sp, #524
+ 740              		.cfi_def_cfa_offset 544
+ 194:PantallaILI9341.cpp ****     // la paleta se traduce una sola vez por cuadro al formato de la
+ 741              		.loc 1 194 1 view .LVU195
+ 742 0006 0446     		mov	r4, r0
+ 743 0008 00F14401 		add	r1, r0, #68
+ 744 000c 02A8     		add	r0, sp, #8
+ 745              	.LVL58:
+ 194:PantallaILI9341.cpp ****     // la paleta se traduce una sola vez por cuadro al formato de la
+ 746              		.loc 1 194 1 view .LVU196
+ 747 000e 04F5A276 		add	r6, r4, #324
+ 748 0012 0546     		mov	r5, r0
+ 749              	.LVL59:
+ 750              	.L42:
+ 751              	.LBB53:
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 752              		.loc 1 199 9 is_stmt 1 discriminator 2 view .LVU197
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 753              		.loc 1 199 52 is_stmt 0 discriminator 2 view .LVU198
+ 754 0014 11F8013B 		ldrb	r3, [r1], #1	@ zero_extendqisi2
+ 755 0018 07EE903A 		vmov	s15, r3	@ int
+ 200:PantallaILI9341.cpp ****                              (uint8_t)(paletaAzul[i] * brillo));
+ 756              		.loc 1 200 53 discriminator 2 view .LVU199
+ 757 001c 91F8FF30 		ldrb	r3, [r1, #255]	@ zero_extendqisi2
+ 198:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 758              		.loc 1 198 22 discriminator 2 view .LVU200
+ 759 0020 8E42     		cmp	r6, r1
+ 200:PantallaILI9341.cpp ****                              (uint8_t)(paletaAzul[i] * brillo));
+ 760              		.loc 1 200 53 discriminator 2 view .LVU201
+ 761 0022 07EE103A 		vmov	s14, r3	@ int
+ 201:PantallaILI9341.cpp **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 21
+
+
+ 762              		.loc 1 201 52 discriminator 2 view .LVU202
+ 763 0026 91F8FF31 		ldrb	r3, [r1, #511]	@ zero_extendqisi2
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 764              		.loc 1 199 54 discriminator 2 view .LVU203
+ 765 002a F8EEE77A 		vcvt.f32.s32	s15, s15
+ 200:PantallaILI9341.cpp ****                              (uint8_t)(paletaAzul[i] * brillo));
+ 766              		.loc 1 200 55 discriminator 2 view .LVU204
+ 767 002e B8EEC77A 		vcvt.f32.s32	s14, s14
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 768              		.loc 1 199 54 discriminator 2 view .LVU205
+ 769 0032 67EE807A 		vmul.f32	s15, s15, s0
+ 200:PantallaILI9341.cpp ****                              (uint8_t)(paletaAzul[i] * brillo));
+ 770              		.loc 1 200 55 discriminator 2 view .LVU206
+ 771 0036 27EE007A 		vmul.f32	s14, s14, s0
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 772              		.loc 1 199 29 discriminator 2 view .LVU207
+ 773 003a FCEEE77A 		vcvt.u32.f32	s15, s15
+ 774 003e BCEEC77A 		vcvt.u32.f32	s14, s14
+ 775 0042 8DED017A 		vstr.32	s14, [sp, #4]	@ int
+ 201:PantallaILI9341.cpp **** 
+ 776              		.loc 1 201 52 discriminator 2 view .LVU208
+ 777 0046 07EE103A 		vmov	s14, r3	@ int
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 778              		.loc 1 199 29 discriminator 2 view .LVU209
+ 779 004a 9DF80470 		ldrb	r7, [sp, #4]	@ zero_extendqisi2
+ 780              	.LVL60:
+ 781              	.LBB43:
+ 782              	.LBI43:
+ 783              		.file 2 "PantallaILI9341.h"
+   1:PantallaILI9341.h **** // =============================================================
+   2:PantallaILI9341.h **** //  PantallaILI9341.h  -  controlador de la pantalla tft 2,4" (spi)
+   3:PantallaILI9341.h **** // =============================================================
+   4:PantallaILI9341.h **** //  modulo de afel de 240 x 320 con tactil. se usa acostada (320 de ancho
+   5:PantallaILI9341.h **** //  y 240 de alto) porque las lineas de circulos se mueven de lado.
+   6:PantallaILI9341.h **** //  el tactil (xpt2046) no se usa
+   7:PantallaILI9341.h **** //
+   8:PantallaILI9341.h **** //  todo se dibuja primero en una copia de la imagen y despues se envia
+   9:PantallaILI9341.h **** //  completa. asi la pantalla no parpadea mientras se dibuja
+  10:PantallaILI9341.h **** //
+  11:PantallaILI9341.h **** //  la copia guarda un numero de color por pixel (0 a 255) y no el color
+  12:PantallaILI9341.h **** //  completo: ocupa 75 kb en vez de 150 kb. una "paleta" dice que color
+  13:PantallaILI9341.h **** //  real es cada numero, y se traduce fila por fila al enviar. como la
+  14:PantallaILI9341.h **** //  interfaz usa pocos colores (negro, blanco y los de los efectos),
+  15:PantallaILI9341.h **** //  256 alcanzan de sobra
+  16:PantallaILI9341.h **** //
+  17:PantallaILI9341.h **** //  conexion (mismos pines que la st7789 de test-04):
+  18:PantallaILI9341.h **** //    pantalla   daisy seed
+  19:PantallaILI9341.h **** //    vcc        3v3 digital
+  20:PantallaILI9341.h **** //    gnd        gnd
+  21:PantallaILI9341.h **** //    cs         d7
+  22:PantallaILI9341.h **** //    reset      d12
+  23:PantallaILI9341.h **** //    dc         d11
+  24:PantallaILI9341.h **** //    sdi(mosi)  d10
+  25:PantallaILI9341.h **** //    sck        d8
+  26:PantallaILI9341.h **** //    led        3v3 digital (luz de fondo siempre encendida)
+  27:PantallaILI9341.h **** //    sdo(miso)  sin conectar (la pantalla no necesita responder)
+  28:PantallaILI9341.h **** // =============================================================
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 22
+
+
+  29:PantallaILI9341.h **** #pragma once
+  30:PantallaILI9341.h **** #include "daisy_seed.h"
+  31:PantallaILI9341.h **** #include "util/oled_fonts.h"
+  32:PantallaILI9341.h **** 
+  33:PantallaILI9341.h **** constexpr int PANTALLA_ANCHO = 320;
+  34:PantallaILI9341.h **** constexpr int PANTALLA_ALTO  = 240;
+  35:PantallaILI9341.h **** 
+  36:PantallaILI9341.h **** // orientacion (registro 0x36 "madctl"): 0x28 = acostada. si la imagen
+  37:PantallaILI9341.h **** // sale de cabeza, probar con 0xe8. si el rojo y el azul salen cambiados,
+  38:PantallaILI9341.h **** // quitar el 0x08 (0x20 o 0xe0)
+  39:PantallaILI9341.h **** constexpr uint8_t PANTALLA_ORIENTACION = 0x28;
+  40:PantallaILI9341.h **** 
+  41:PantallaILI9341.h **** // color rgb565 (5 bits rojo, 6 verde, 5 azul) con los bytes en el orden
+  42:PantallaILI9341.h **** // que espera la pantalla. es constexpr para que se calcule al compilar
+  43:PantallaILI9341.h **** constexpr uint16_t Color565(uint8_t rojo, uint8_t verde, uint8_t azul)
+ 784              		.loc 2 43 20 is_stmt 1 discriminator 2 view .LVU210
+ 785              	.LBB44:
+  44:PantallaILI9341.h **** {
+  45:PantallaILI9341.h ****     return (uint16_t)(((rojo & 0xF8) | (verde >> 5))
+ 786              		.loc 2 45 5 discriminator 2 view .LVU211
+ 787              		.loc 2 45 5 is_stmt 0 discriminator 2 view .LVU212
+ 788              	.LBE44:
+ 789              	.LBE43:
+ 201:PantallaILI9341.cpp **** 
+ 790              		.loc 1 201 54 discriminator 2 view .LVU213
+ 791 004e B8EEC77A 		vcvt.f32.s32	s14, s14
+ 792              	.LBB49:
+ 793              	.LBB45:
+  46:PantallaILI9341.h ****                       | ((((verde & 0x1C) << 3) | (azul >> 3)) << 8));
+ 794              		.loc 2 46 43 discriminator 2 view .LVU214
+ 795 0052 4FEAC703 		lsl	r3, r7, #3
+ 796              	.LBE45:
+ 797              	.LBE49:
+ 201:PantallaILI9341.cpp **** 
+ 798              		.loc 1 201 54 discriminator 2 view .LVU215
+ 799 0056 27EE007A 		vmul.f32	s14, s14, s0
+ 800              	.LBB50:
+ 801              	.LBB46:
+ 802              		.loc 2 46 43 discriminator 2 view .LVU216
+ 803 005a 03F0E003 		and	r3, r3, #224
+ 804              	.LBE46:
+ 805              	.LBE50:
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 806              		.loc 1 199 29 discriminator 2 view .LVU217
+ 807 005e BCEEC77A 		vcvt.u32.f32	s14, s14
+ 808 0062 17EE102A 		vmov	r2, s14	@ int
+ 809              	.LBB51:
+ 810              	.LBB47:
+ 811              		.loc 2 46 57 discriminator 2 view .LVU218
+ 812 0066 C2F3C402 		ubfx	r2, r2, #3, #5
+ 813              		.loc 2 46 49 discriminator 2 view .LVU219
+ 814 006a 42EA0302 		orr	r2, r2, r3
+ 815              	.LBE47:
+ 816              	.LBE51:
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 817              		.loc 1 199 29 discriminator 2 view .LVU220
+ 818 006e 17EE903A 		vmov	r3, s15	@ int
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 23
+
+
+ 819              	.LBB52:
+ 820              	.LBB48:
+  45:PantallaILI9341.h ****                       | ((((verde & 0x1C) << 3) | (azul >> 3)) << 8));
+ 821              		.loc 2 45 30 discriminator 2 view .LVU221
+ 822 0072 23F00703 		bic	r3, r3, #7
+  45:PantallaILI9341.h ****                       | ((((verde & 0x1C) << 3) | (azul >> 3)) << 8));
+ 823              		.loc 2 45 38 discriminator 2 view .LVU222
+ 824 0076 43EA5713 		orr	r3, r3, r7, lsr #5
+ 825 007a DBB2     		uxtb	r3, r3
+ 826              		.loc 2 46 23 discriminator 2 view .LVU223
+ 827 007c 43EA0223 		orr	r3, r3, r2, lsl #8
+ 828              	.LBE48:
+ 829              	.LBE52:
+ 199:PantallaILI9341.cpp ****                              (uint8_t)(paletaVerde[i] * brillo),
+ 830              		.loc 1 199 19 discriminator 2 view .LVU224
+ 831 0080 20F8023B 		strh	r3, [r0], #2	@ movhi
+ 198:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 832              		.loc 1 198 5 is_stmt 1 discriminator 2 view .LVU225
+ 198:PantallaILI9341.cpp ****         paleta[i] = Color565((uint8_t)(paletaRojo[i] * brillo),
+ 833              		.loc 1 198 22 discriminator 2 view .LVU226
+ 834 0084 C6D1     		bne	.L42
+ 835              	.LBE53:
+ 205:PantallaILI9341.cpp ****     Ventana(0x2B, 0, PANTALLA_ALTO - 1);  // filas
+ 836              		.loc 1 205 5 view .LVU227
+ 205:PantallaILI9341.cpp ****     Ventana(0x2B, 0, PANTALLA_ALTO - 1);  // filas
+ 837              		.loc 1 205 12 is_stmt 0 view .LVU228
+ 838 0086 40F23F13 		movw	r3, #319
+ 839 008a 0022     		movs	r2, #0
+ 840 008c 2A21     		movs	r1, #42
+ 841 008e 2046     		mov	r0, r4
+ 842 0090 FFF7FEFF 		bl	_ZN15PantallaILI93417VentanaEhii
+ 843              	.LVL61:
+ 206:PantallaILI9341.cpp ****     Comando(0x2C, nullptr, 0);            // empezar a escribir
+ 844              		.loc 1 206 5 is_stmt 1 view .LVU229
+ 206:PantallaILI9341.cpp ****     Comando(0x2C, nullptr, 0);            // empezar a escribir
+ 845              		.loc 1 206 12 is_stmt 0 view .LVU230
+ 846 0094 EF23     		movs	r3, #239
+ 847 0096 0022     		movs	r2, #0
+ 848 0098 2B21     		movs	r1, #43
+ 849 009a 2046     		mov	r0, r4
+ 210:PantallaILI9341.cpp ****     // fila por fila, porque el spi no puede mandar mas de 65.535 bytes
+ 850              		.loc 1 210 16 view .LVU231
+ 851 009c 271D     		adds	r7, r4, #4
+ 206:PantallaILI9341.cpp ****     Comando(0x2C, nullptr, 0);            // empezar a escribir
+ 852              		.loc 1 206 12 view .LVU232
+ 853 009e FFF7FEFF 		bl	_ZN15PantallaILI93417VentanaEhii
+ 854              	.LVL62:
+ 207:PantallaILI9341.cpp **** 
+ 855              		.loc 1 207 5 is_stmt 1 view .LVU233
+ 207:PantallaILI9341.cpp **** 
+ 856              		.loc 1 207 12 is_stmt 0 view .LVU234
+ 857 00a2 0023     		movs	r3, #0
+ 858 00a4 2C21     		movs	r1, #44
+ 859 00a6 2046     		mov	r0, r4
+ 860 00a8 1A46     		mov	r2, r3
+ 210:PantallaILI9341.cpp ****     // fila por fila, porque el spi no puede mandar mas de 65.535 bytes
+ 861              		.loc 1 210 16 view .LVU235
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 24
+
+
+ 862 00aa 0026     		movs	r6, #0
+ 207:PantallaILI9341.cpp **** 
+ 863              		.loc 1 207 12 view .LVU236
+ 864 00ac FFF7FEFF 		bl	_ZN15PantallaILI93417ComandoEhPKhj
+ 865              	.LVL63:
+ 209:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 866              		.loc 1 209 5 is_stmt 1 view .LVU237
+ 209:PantallaILI9341.cpp ****     pinCS.Write(false);
+ 867              		.loc 1 209 16 is_stmt 0 view .LVU238
+ 868 00b0 0121     		movs	r1, #1
+ 869 00b2 04F11800 		add	r0, r4, #24
+ 870 00b6 FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 871              	.LVL64:
+ 210:PantallaILI9341.cpp ****     // fila por fila, porque el spi no puede mandar mas de 65.535 bytes
+ 872              		.loc 1 210 5 is_stmt 1 view .LVU239
+ 210:PantallaILI9341.cpp ****     // fila por fila, porque el spi no puede mandar mas de 65.535 bytes
+ 873              		.loc 1 210 16 is_stmt 0 view .LVU240
+ 874 00ba 0021     		movs	r1, #0
+ 875 00bc 3846     		mov	r0, r7
+ 876 00be FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 877              	.LVL65:
+ 213:PantallaILI9341.cpp ****     {
+ 878              		.loc 1 213 5 is_stmt 1 view .LVU241
+ 879              	.LBB54:
+ 213:PantallaILI9341.cpp ****     {
+ 880              		.loc 1 213 22 view .LVU242
+ 881              	.L44:
+ 882              	.LBB55:
+ 216:PantallaILI9341.cpp ****         for(int x = 0; x < PANTALLA_ANCHO; x++)
+ 883              		.loc 1 216 9 view .LVU243
+ 217:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 884              		.loc 1 217 9 view .LVU244
+ 885              	.LBB56:
+ 217:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 886              		.loc 1 217 26 view .LVU245
+ 887 00c2 226C     		ldr	r2, [r4, #64]
+ 888 00c4 04F55173 		add	r3, r4, #836
+ 889 00c8 04F2C450 		addw	r0, r4, #1476
+ 890 00cc 3244     		add	r2, r2, r6
+ 891              	.LVL66:
+ 217:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 892              		.loc 1 217 26 is_stmt 0 view .LVU246
+ 893 00ce 1946     		mov	r1, r3
+ 894              	.LVL67:
+ 895              	.L43:
+ 218:PantallaILI9341.cpp ****         spi.BlockingTransmit((uint8_t*)fila, PANTALLA_ANCHO * sizeof(uint16_t));
+ 896              		.loc 1 218 13 is_stmt 1 discriminator 2 view .LVU247
+ 218:PantallaILI9341.cpp ****         spi.BlockingTransmit((uint8_t*)fila, PANTALLA_ANCHO * sizeof(uint16_t));
+ 897              		.loc 1 218 38 is_stmt 0 discriminator 2 view .LVU248
+ 898 00d0 12F801CB 		ldrb	ip, [r2], #1	@ zero_extendqisi2
+ 899              	.LVL68:
+ 218:PantallaILI9341.cpp ****         spi.BlockingTransmit((uint8_t*)fila, PANTALLA_ANCHO * sizeof(uint16_t));
+ 900              		.loc 1 218 21 discriminator 2 view .LVU249
+ 901 00d4 35F81CC0 		ldrh	ip, [r5, ip, lsl #1]
+ 902 00d8 23F802CB 		strh	ip, [r3], #2	@ movhi
+ 217:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 903              		.loc 1 217 9 is_stmt 1 discriminator 2 view .LVU250
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 25
+
+
+ 904              	.LVL69:
+ 217:PantallaILI9341.cpp ****             fila[x] = paleta[origen[x]];
+ 905              		.loc 1 217 26 discriminator 2 view .LVU251
+ 906 00dc 9842     		cmp	r0, r3
+ 907 00de F7D1     		bne	.L43
+ 908              	.LBE56:
+ 219:PantallaILI9341.cpp ****     }
+ 909              		.loc 1 219 9 discriminator 2 view .LVU252
+ 910              	.LBE55:
+ 213:PantallaILI9341.cpp ****     {
+ 911              		.loc 1 213 22 is_stmt 0 discriminator 2 view .LVU253
+ 912 00e0 06F5A076 		add	r6, r6, #320
+ 913              	.LVL70:
+ 914              	.LBB57:
+ 219:PantallaILI9341.cpp ****     }
+ 915              		.loc 1 219 29 discriminator 2 view .LVU254
+ 916 00e4 6423     		movs	r3, #100
+ 917 00e6 4FF42072 		mov	r2, #640
+ 918              	.LVL71:
+ 219:PantallaILI9341.cpp ****     }
+ 919              		.loc 1 219 29 discriminator 2 view .LVU255
+ 920 00ea 2046     		mov	r0, r4
+ 921 00ec FFF7FEFF 		bl	_ZN5daisy9SpiHandle16BlockingTransmitEPhjm
+ 922              	.LVL72:
+ 219:PantallaILI9341.cpp ****     }
+ 923              		.loc 1 219 29 discriminator 2 view .LVU256
+ 924              	.LBE57:
+ 213:PantallaILI9341.cpp ****     {
+ 925              		.loc 1 213 5 is_stmt 1 discriminator 2 view .LVU257
+ 213:PantallaILI9341.cpp ****     {
+ 926              		.loc 1 213 22 discriminator 2 view .LVU258
+ 927 00f0 B6F5963F 		cmp	r6, #76800
+ 928 00f4 E5D1     		bne	.L44
+ 929              	.LBE54:
+ 221:PantallaILI9341.cpp **** }
+ 930              		.loc 1 221 5 view .LVU259
+ 221:PantallaILI9341.cpp **** }
+ 931              		.loc 1 221 16 is_stmt 0 view .LVU260
+ 932 00f6 0121     		movs	r1, #1
+ 933 00f8 3846     		mov	r0, r7
+ 222:PantallaILI9341.cpp **** 
+ 934              		.loc 1 222 1 view .LVU261
+ 935 00fa 0DF5037D 		add	sp, sp, #524
+ 936              		.cfi_def_cfa_offset 20
+ 937              		@ sp needed
+ 938 00fe BDE8F040 		pop	{r4, r5, r6, r7, lr}
+ 939              		.cfi_restore 14
+ 940              		.cfi_restore 7
+ 941              		.cfi_restore 6
+ 942              		.cfi_restore 5
+ 943              		.cfi_restore 4
+ 944              		.cfi_def_cfa_offset 0
+ 945              	.LVL73:
+ 221:PantallaILI9341.cpp **** }
+ 946              		.loc 1 221 16 view .LVU262
+ 947 0102 FFF7FEBF 		b	_ZN5daisy4GPIO5WriteEb
+ 948              	.LVL74:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 26
+
+
+ 221:PantallaILI9341.cpp **** }
+ 949              		.loc 1 221 16 view .LVU263
+ 950              		.cfi_endproc
+ 951              	.LFE3255:
+ 953              		.section	.text._ZN15PantallaILI93417IniciarEPh,"ax",%progbits
+ 954              		.align	1
+ 955              		.global	_ZN15PantallaILI93417IniciarEPh
+ 956              		.syntax unified
+ 957              		.thumb
+ 958              		.thumb_func
+ 959              		.fpu fpv5-d16
+ 961              	_ZN15PantallaILI93417IniciarEPh:
+ 962              	.LVL75:
+ 963              	.LFB3249:
+   7:PantallaILI9341.cpp ****     imagen = memoriaImagen;
+ 964              		.loc 1 7 1 is_stmt 1 view -0
+ 965              		.cfi_startproc
+ 966              		@ args = 0, pretend = 0, frame = 40
+ 967              		@ frame_needed = 0, uses_anonymous_args = 0
+   8:PantallaILI9341.cpp ****     // todos los colores parten en negro hasta que se definan
+ 968              		.loc 1 8 5 view .LVU265
+   7:PantallaILI9341.cpp ****     imagen = memoriaImagen;
+ 969              		.loc 1 7 1 is_stmt 0 view .LVU266
+ 970 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 971              		.cfi_def_cfa_offset 20
+ 972              		.cfi_offset 4, -20
+ 973              		.cfi_offset 5, -16
+ 974              		.cfi_offset 6, -12
+ 975              		.cfi_offset 7, -8
+ 976              		.cfi_offset 14, -4
+ 977 0002 0546     		mov	r5, r0
+ 978 0004 8DB0     		sub	sp, sp, #52
+ 979              		.cfi_def_cfa_offset 72
+   8:PantallaILI9341.cpp ****     // todos los colores parten en negro hasta que se definan
+ 980              		.loc 1 8 12 view .LVU267
+ 981 0006 0164     		str	r1, [r0, #64]
+  10:PantallaILI9341.cpp ****     memset(paletaVerde, 0, sizeof(paletaVerde));
+ 982              		.loc 1 10 5 is_stmt 1 view .LVU268
+  10:PantallaILI9341.cpp ****     memset(paletaVerde, 0, sizeof(paletaVerde));
+ 983              		.loc 1 10 11 is_stmt 0 view .LVU269
+ 984 0008 4FF48072 		mov	r2, #256
+ 985 000c 0021     		movs	r1, #0
+ 986              	.LVL76:
+  10:PantallaILI9341.cpp ****     memset(paletaVerde, 0, sizeof(paletaVerde));
+ 987              		.loc 1 10 11 view .LVU270
+ 988 000e 4430     		adds	r0, r0, #68
+ 989              	.LVL77:
+  10:PantallaILI9341.cpp ****     memset(paletaVerde, 0, sizeof(paletaVerde));
+ 990              		.loc 1 10 11 view .LVU271
+ 991 0010 FFF7FEFF 		bl	memset
+ 992              	.LVL78:
+  11:PantallaILI9341.cpp ****     memset(paletaAzul, 0, sizeof(paletaAzul));
+ 993              		.loc 1 11 5 is_stmt 1 view .LVU272
+  11:PantallaILI9341.cpp ****     memset(paletaAzul, 0, sizeof(paletaAzul));
+ 994              		.loc 1 11 11 is_stmt 0 view .LVU273
+ 995 0014 4FF48072 		mov	r2, #256
+ 996 0018 0021     		movs	r1, #0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 27
+
+
+ 997 001a 05F5A270 		add	r0, r5, #324
+ 998 001e FFF7FEFF 		bl	memset
+ 999              	.LVL79:
+  12:PantallaILI9341.cpp **** 
+ 1000              		.loc 1 12 5 is_stmt 1 view .LVU274
+  12:PantallaILI9341.cpp **** 
+ 1001              		.loc 1 12 11 is_stmt 0 view .LVU275
+ 1002 0022 4FF48072 		mov	r2, #256
+ 1003 0026 0021     		movs	r1, #0
+ 1004 0028 05F51170 		add	r0, r5, #580
+ 1005 002c FFF7FEFF 		bl	memset
+ 1006              	.LVL80:
+  14:PantallaILI9341.cpp ****     pinDC.Init(seed::D11, GPIO::Mode::OUTPUT);
+ 1007              		.loc 1 14 5 is_stmt 1 view .LVU276
+  14:PantallaILI9341.cpp ****     pinDC.Init(seed::D11, GPIO::Mode::OUTPUT);
+ 1008              		.loc 1 14 15 is_stmt 0 view .LVU277
+ 1009 0030 444B     		ldr	r3, .L54
+ 1010 0032 0024     		movs	r4, #0
+ 1011 0034 2F1D     		adds	r7, r5, #4
+ 1012 0036 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1013 0038 0122     		movs	r2, #1
+ 1014 003a 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 1015 003c 2346     		mov	r3, r4
+ 1016 003e 0094     		str	r4, [sp]
+  16:PantallaILI9341.cpp ****     pinCS.Write(true); // cs en alto = la pantalla no escucha todavia
+ 1017              		.loc 1 16 18 view .LVU278
+ 1018 0040 05F12C06 		add	r6, r5, #44
+  14:PantallaILI9341.cpp ****     pinDC.Init(seed::D11, GPIO::Mode::OUTPUT);
+ 1019              		.loc 1 14 15 view .LVU279
+ 1020 0044 41EA0021 		orr	r1, r1, r0, lsl #8
+ 1021 0048 3846     		mov	r0, r7
+ 1022 004a FFF7FEFF 		bl	_ZN5daisy4GPIO4InitENS_3PinENS0_4ModeENS0_4PullENS0_5SpeedE
+ 1023              	.LVL81:
+  15:PantallaILI9341.cpp ****     pinReset.Init(seed::D12, GPIO::Mode::OUTPUT);
+ 1024              		.loc 1 15 5 is_stmt 1 view .LVU280
+  15:PantallaILI9341.cpp ****     pinReset.Init(seed::D12, GPIO::Mode::OUTPUT);
+ 1025              		.loc 1 15 15 is_stmt 0 view .LVU281
+ 1026 004e 3E4B     		ldr	r3, .L54+4
+ 1027 0050 0122     		movs	r2, #1
+ 1028 0052 0094     		str	r4, [sp]
+ 1029 0054 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1030 0056 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 1031 0058 2346     		mov	r3, r4
+ 1032 005a 41EA0021 		orr	r1, r1, r0, lsl #8
+ 1033 005e 05F11800 		add	r0, r5, #24
+ 1034 0062 FFF7FEFF 		bl	_ZN5daisy4GPIO4InitENS_3PinENS0_4ModeENS0_4PullENS0_5SpeedE
+ 1035              	.LVL82:
+  16:PantallaILI9341.cpp ****     pinCS.Write(true); // cs en alto = la pantalla no escucha todavia
+ 1036              		.loc 1 16 5 is_stmt 1 view .LVU282
+  16:PantallaILI9341.cpp ****     pinCS.Write(true); // cs en alto = la pantalla no escucha todavia
+ 1037              		.loc 1 16 18 is_stmt 0 view .LVU283
+ 1038 0066 394B     		ldr	r3, .L54+8
+ 1039 0068 0122     		movs	r2, #1
+ 1040 006a 0094     		str	r4, [sp]
+ 1041 006c 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1042 006e 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 1043 0070 2346     		mov	r3, r4
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 28
+
+
+ 1044 0072 41EA0021 		orr	r1, r1, r0, lsl #8
+ 1045 0076 3046     		mov	r0, r6
+ 1046 0078 FFF7FEFF 		bl	_ZN5daisy4GPIO4InitENS_3PinENS0_4ModeENS0_4PullENS0_5SpeedE
+ 1047              	.LVL83:
+  17:PantallaILI9341.cpp **** 
+ 1048              		.loc 1 17 5 is_stmt 1 view .LVU284
+  17:PantallaILI9341.cpp **** 
+ 1049              		.loc 1 17 16 is_stmt 0 view .LVU285
+ 1050 007c 3846     		mov	r0, r7
+ 1051 007e 0121     		movs	r1, #1
+ 1052              	.LBB78:
+ 1053              	.LBB79:
+ 1054              	.LBB80:
+ 1055              		.file 3 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/spi.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #pragma once
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #ifndef DSY_SPI_H
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #define DSY_SPI_H
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #include "daisy_core.h"
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #if !UNIT_TEST
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #include "util/hal_map.h"
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** #endif
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** /* TODO:
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** - Add documentation
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** - Add IT
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** */
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** namespace daisy
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** {
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** /** @addtogroup serial
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** @{
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** */
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** /**  Handler for serial peripheral interface */
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** class SpiHandle
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** {
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****   public:
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****     struct Config
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****     {
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class Peripheral
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_1,
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_2,
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_3,
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_4,
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_5,
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SPI_6,
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class Mode
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             MASTER,
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SLAVE,
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 29
+
+
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class Direction
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             TWO_LINES,
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             TWO_LINES_TX_ONLY,
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             TWO_LINES_RX_ONLY,
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             ONE_LINE,
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class ClockPolarity
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             LOW,
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             HIGH,
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class ClockPhase
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             ONE_EDGE,
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             TWO_EDGE,
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class NSS
+  65:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  66:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             SOFT,
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             HARD_INPUT,
+  68:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             HARD_OUTPUT,
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         enum class BaudPrescaler
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_2,
+  74:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_4,
+  75:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_8,
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_16,
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_32,
+  78:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_64,
+  79:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_128,
+  80:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             PS_256,
+  81:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         };
+  82:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  83:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         struct
+  84:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  85:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             Pin sclk; /**< & */
+  86:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             Pin miso; /**< & */
+  87:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             Pin mosi; /**< & */
+  88:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             Pin nss;  /**< & */
+  89:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         } pin_config;
+  90:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h **** 
+  91:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         Config()
+  92:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+  93:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             // user must specify periph, mode, direction, nss, and pin_config
+  94:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             datasize       = 8;
+ 1056              		.loc 3 94 28 view .LVU286
+ 1057 0080 0127     		movs	r7, #1
+ 1058              	.LBE80:
+ 1059              	.LBE79:
+ 1060              	.LBE78:
+  17:PantallaILI9341.cpp **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 30
+
+
+ 1061              		.loc 1 17 16 view .LVU287
+ 1062 0082 FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 1063              	.LVL84:
+  19:PantallaILI9341.cpp ****     configuracion.periph    = SpiHandle::Config::Peripheral::SPI_1;
+ 1064              		.loc 1 19 5 is_stmt 1 view .LVU288
+ 1065              	.LBB93:
+ 1066              	.LBI78:
+  91:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****         {
+ 1067              		.loc 3 91 9 view .LVU289
+ 1068              	.LBB89:
+ 1069              	.LBB86:
+ 1070              	.LBB81:
+ 1071              	.LBI81:
+  84:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             Pin sclk; /**< & */
+ 1072              		.loc 3 84 9 view .LVU290
+ 1073              	.LBB82:
+ 1074              	.LBI82:
+ 1075              		.file 4 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_core.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #pragma once
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #ifndef DSY_CORE_HW_H
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define DSY_CORE_HW_H /**< & */
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #include <stdint.h>
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #include <stdlib.h>
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #if defined(_MSC_VER)
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define FORCE_INLINE __forceinline /**< & */
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #elif defined(__clang__)
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define FORCE_INLINE inline __attribute__((always_inline)) /**< & */
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #pragma clang diagnostic ignored "-Wduplicate-decl-specifier"
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #elif defined(__GNUC__)
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define FORCE_INLINE inline __attribute__((always_inline)) /**< & */
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #else
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #error unknown compiler
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #endif
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** @addtogroup utility
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     @{
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** Macro for area of memory that is configured as cacheless
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** This should be used primarily for DMA buffers, and the like.
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define DMA_BUFFER_MEM_SECTION __attribute__((section(".sram1_bss")))
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** 
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** THE DTCM RAM section is also non-cached. However, is not suitable 
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** for DMA transfers. Performance is on par with internal SRAM w/ 
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** cache enabled.
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define DTCM_MEM_SECTION __attribute__((section(".dtcmram_bss")))
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define FBIPMAX 0.999985f             /**< close to 1.0f-LSB at 16 bit */
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define FBIPMIN (-FBIPMAX)            /**< - (1 - LSB) */
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define U82F_SCALE 0.0078740f         /**< 1 / 127 */
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define F2U8_SCALE 127.0f             /**< 128 - 1 */
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define S82F_SCALE 0.0078125f         /**< 1 / (2**7) */
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define F2S8_SCALE 127.0f             /**< (2 ** 7) - 1 */
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define S162F_SCALE 3.0517578125e-05f /**< 1 / (2** 15) */
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 31
+
+
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define F2S16_SCALE 32767.0f          /**< (2 ** 15) - 1 */
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define F2S24_SCALE 8388608.0f        /**< 2 ** 23 */
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define S242F_SCALE 1.192092896e-07f  /**< 1 / (2 ** 23) */
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define S24SIGN 0x800000              /**< 2 ** 23 */
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define S322F_SCALE 4.6566129e-10f    /**< 1 / (2** 31) */
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define F2S32_SCALE 2147483647.f      /**< (2 ** 31) - 1 */
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** shorthand macro for simplifying the reading of the left 
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  *  channel of a non-interleaved output buffer named out */
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define OUT_L out[0]
+  51:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  52:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** shorthand macro for simplifying the reading of the right 
+  53:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  *  channel of a non-interleaved output buffer named out */
+  54:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define OUT_R out[1]
+  55:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  56:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** shorthand macro for simplifying the reading of the left 
+  57:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  *  channel of a non-interleaved input buffer named in */
+  58:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define IN_L in[0]
+  59:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  60:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** shorthand macro for simplifying the reading of the right 
+  61:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  *  channel of a non-interleaved input buffer named in */
+  62:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #define IN_R in[1]
+  63:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  64:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** 
+  65:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Computes cube.
+  66:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \param x Number to be cubed
+  67:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \return x ^ 3
+  68:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  69:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float cube(float x)
+  70:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+  71:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (x * x) * x;
+  72:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+  73:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  74:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** 
+  75:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts unsigned 8-bit to float
+  76:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \param x Number to be scaled.
+  77:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \return Scaled number.
+  78:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  79:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float u82f(uint8_t x)
+  80:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+  81:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return ((float)x - 127.f) * U82F_SCALE;
+  82:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+  83:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  84:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+  85:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts float to unsigned 8-bit
+  86:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+  87:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE uint8_t f2u8(float x)
+  88:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+  89:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+  90:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+  91:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (uint8_t)((x * F2U8_SCALE) + F2U8_SCALE);
+  92:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+  93:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  94:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+  95:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** 
+  96:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts Signed 8-bit to float
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 32
+
+
+  97:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \param x Number to be scaled.
+  98:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \return Scaled number.
+  99:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+ 100:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float s82f(int8_t x)
+ 101:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 102:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (float)x * S82F_SCALE;
+ 103:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 104:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 105:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ 106:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts float to Signed 8-bit
+ 107:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+ 108:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE int8_t f2s8(float x)
+ 109:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 110:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 111:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 112:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (int32_t)(x * F2S8_SCALE);
+ 113:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 114:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 115:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** 
+ 116:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts Signed 16-bit to float
+ 117:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \param x Number to be scaled.
+ 118:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     \return Scaled number.
+ 119:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+ 120:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float s162f(int16_t x)
+ 121:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 122:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (float)x * S162F_SCALE;
+ 123:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 124:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 125:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ 126:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts float to Signed 16-bit
+ 127:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** */
+ 128:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE int16_t f2s16(float x)
+ 129:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 130:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 131:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 132:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (int32_t)(x * F2S16_SCALE);
+ 133:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 134:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 135:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ 136:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts Signed 24-bit to float
+ 137:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  */
+ 138:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float s242f(int32_t x)
+ 139:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 140:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = (x ^ S24SIGN) - S24SIGN; //sign extend aka ((x<<8)>>8)
+ 141:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (float)x * S242F_SCALE;
+ 142:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 143:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ 144:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts float to Signed 24-bit
+ 145:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  */
+ 146:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE int32_t f2s24(float x)
+ 147:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 148:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 149:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 150:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (int32_t)(x * F2S24_SCALE);
+ 151:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 152:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 153:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 33
+
+
+ 154:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts Signed 32-bit to float
+ 155:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  */
+ 156:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE float s322f(int32_t x)
+ 157:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 158:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (float)x * S322F_SCALE;
+ 159:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 160:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /**
+ 161:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     Converts float to Signed 24-bit
+ 162:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****  */
+ 163:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** FORCE_INLINE int32_t f2s32(float x)
+ 164:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 165:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 166:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 167:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     return (int32_t)(x * F2S32_SCALE);
+ 168:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** }
+ 169:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 170:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** #ifdef __cplusplus
+ 171:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 172:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** namespace daisy
+ 173:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 174:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** @brief GPIO Port names */
+ 175:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** enum GPIOPort
+ 176:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 177:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTA, /**< Port A */
+ 178:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTB, /**< Port B */
+ 179:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTC, /**< Port C */
+ 180:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTD, /**< Port D */
+ 181:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTE, /**< Port E */
+ 182:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTF, /**< Port F */
+ 183:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTG, /**< Port G */
+ 184:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTH, /**< Port H */
+ 185:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTI, /**< Port I */
+ 186:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTJ, /**< Port J */
+ 187:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTK, /**< Port K */
+ 188:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     PORTX, /**< Used as a dummy port to signal an invalid pin. */
+ 189:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** };
+ 190:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 191:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** /** @brief representation of hardware port/pin combination */
+ 192:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** struct Pin
+ 193:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** {
+ 194:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     GPIOPort port;
+ 195:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     uint8_t  pin;
+ 196:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 197:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     /** @brief Constructor creates a valid pin. 
+ 198:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****      *  @param pt GPIOPort between PA, and PK corresponding to STM32 Port.
+ 199:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****      *  @param pn pin number in range of 0-15
+ 200:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     */
+ 201:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     constexpr Pin(const GPIOPort pt, const uint8_t pn) : port(pt), pin(pn) {}
+ 202:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h **** 
+ 203:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     /** @brief Basic Constructor creates an invalid Pin object */
+ 204:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src\daisy_core.h ****     constexpr Pin() : port(PORTX), pin(255) {}
+ 1076              		.loc 4 204 15 view .LVU291
+ 1077              		.loc 4 204 15 is_stmt 0 view .LVU292
+ 1078              	.LBE82:
+ 1079              	.LBB83:
+ 1080              	.LBI83:
+ 1081              		.loc 4 204 15 is_stmt 1 view .LVU293
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 34
+
+
+ 1082              		.loc 4 204 15 is_stmt 0 view .LVU294
+ 1083              	.LBE83:
+ 1084              	.LBB84:
+ 1085              	.LBI84:
+ 1086              		.loc 4 204 15 is_stmt 1 view .LVU295
+ 1087              		.loc 4 204 15 is_stmt 0 view .LVU296
+ 1088              	.LBE84:
+ 1089              	.LBB85:
+ 1090              	.LBI85:
+ 1091              		.loc 4 204 15 is_stmt 1 view .LVU297
+ 1092              		.loc 4 204 15 is_stmt 0 view .LVU298
+ 1093              	.LBE85:
+ 1094              	.LBE81:
+ 1095              		.loc 3 94 13 is_stmt 1 view .LVU299
+  95:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             clock_polarity = ClockPolarity::LOW;
+ 1096              		.loc 3 95 13 view .LVU300
+  96:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             clock_phase    = ClockPhase::ONE_EDGE;
+ 1097              		.loc 3 96 13 view .LVU301
+  97:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             baud_prescaler = BaudPrescaler::PS_8;
+ 1098              		.loc 3 97 13 view .LVU302
+ 1099              		.loc 3 97 13 is_stmt 0 view .LVU303
+ 1100              	.LBE86:
+ 1101              	.LBE89:
+ 1102              	.LBE93:
+  20:PantallaILI9341.cpp ****     configuracion.mode      = SpiHandle::Config::Mode::MASTER;
+ 1103              		.loc 1 20 5 is_stmt 1 view .LVU304
+  21:PantallaILI9341.cpp ****     configuracion.direction = SpiHandle::Config::Direction::TWO_LINES_TX_ONLY;
+ 1104              		.loc 1 21 5 view .LVU305
+  22:PantallaILI9341.cpp ****     configuracion.nss       = SpiHandle::Config::NSS::SOFT;
+ 1105              		.loc 1 22 5 view .LVU306
+  23:PantallaILI9341.cpp ****     configuracion.datasize  = 8;
+ 1106              		.loc 1 23 5 view .LVU307
+ 1107              	.LBB94:
+ 1108              	.LBB90:
+  92:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             // user must specify periph, mode, direction, nss, and pin_config
+ 1109              		.loc 3 92 9 is_stmt 0 view .LVU308
+ 1110 0086 4FF07F43 		mov	r3, #-16777216
+ 1111              	.LBE90:
+ 1112              	.LBE94:
+  34:PantallaILI9341.cpp ****         return false;
+ 1113              		.loc 1 34 16 view .LVU309
+ 1114 008a 02A9     		add	r1, sp, #8
+ 1115 008c 2846     		mov	r0, r5
+  23:PantallaILI9341.cpp ****     configuracion.datasize  = 8;
+ 1116              		.loc 1 23 29 view .LVU310
+ 1117 008e 0A94     		str	r4, [sp, #40]
+ 1118              	.LBB95:
+ 1119              	.LBB91:
+  92:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             // user must specify periph, mode, direction, nss, and pin_config
+ 1120              		.loc 3 92 9 view .LVU311
+ 1121 0090 CDE90233 		strd	r3, r3, [sp, #8]
+ 1122              	.LBB87:
+  94:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             clock_polarity = ClockPolarity::LOW;
+ 1123              		.loc 3 94 28 view .LVU312
+ 1124 0094 0823     		movs	r3, #8
+ 1125 0096 CDE90673 		strd	r7, r3, [sp, #24]
+ 1126              		.loc 3 97 28 view .LVU313
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 35
+
+
+ 1127 009a 0223     		movs	r3, #2
+ 1128 009c 0B93     		str	r3, [sp, #44]
+ 1129              	.LBE87:
+ 1130              	.LBE91:
+ 1131              	.LBE95:
+  24:PantallaILI9341.cpp ****     // misma velocidad que funciono con la st7789 en test-04. si la imagen
+ 1132              		.loc 1 24 5 is_stmt 1 view .LVU314
+  27:PantallaILI9341.cpp ****     configuracion.clock_polarity  = SpiHandle::Config::ClockPolarity::LOW;
+ 1133              		.loc 1 27 5 view .LVU315
+  28:PantallaILI9341.cpp ****     configuracion.clock_phase     = SpiHandle::Config::ClockPhase::ONE_EDGE;
+ 1134              		.loc 1 28 5 view .LVU316
+  29:PantallaILI9341.cpp ****     configuracion.pin_config.sclk = seed::D8;
+ 1135              		.loc 1 29 5 view .LVU317
+  30:PantallaILI9341.cpp ****     configuracion.pin_config.mosi = seed::D10;
+ 1136              		.loc 1 30 5 view .LVU318
+  30:PantallaILI9341.cpp ****     configuracion.pin_config.mosi = seed::D10;
+ 1137              		.loc 1 30 35 is_stmt 0 view .LVU319
+ 1138 009e 2C4B     		ldr	r3, .L54+12
+ 1139 00a0 1B88     		ldrh	r3, [r3]	@ unaligned
+ 1140 00a2 ADF80830 		strh	r3, [sp, #8]	@ unaligned
+  31:PantallaILI9341.cpp ****     configuracion.pin_config.miso = Pin(); // la pantalla no responde
+ 1141              		.loc 1 31 5 is_stmt 1 view .LVU320
+  31:PantallaILI9341.cpp ****     configuracion.pin_config.miso = Pin(); // la pantalla no responde
+ 1142              		.loc 1 31 35 is_stmt 0 view .LVU321
+ 1143 00a6 2B4B     		ldr	r3, .L54+16
+ 1144 00a8 1B88     		ldrh	r3, [r3]	@ unaligned
+ 1145 00aa ADF80C30 		strh	r3, [sp, #12]	@ unaligned
+  32:PantallaILI9341.cpp ****     configuracion.pin_config.nss  = Pin(); // cs se maneja a mano
+ 1146              		.loc 1 32 5 is_stmt 1 view .LVU322
+ 1147              	.LVL85:
+ 1148              	.LBB96:
+ 1149              	.LBI96:
+ 1150              		.loc 4 204 15 view .LVU323
+ 1151              		.loc 4 204 15 is_stmt 0 view .LVU324
+ 1152              	.LBE96:
+  32:PantallaILI9341.cpp ****     configuracion.pin_config.nss  = Pin(); // cs se maneja a mano
+ 1153              		.loc 1 32 35 view .LVU325
+ 1154 00ae 0B23     		movs	r3, #11
+  21:PantallaILI9341.cpp ****     configuracion.direction = SpiHandle::Config::Direction::TWO_LINES_TX_ONLY;
+ 1155              		.loc 1 21 29 view .LVU326
+ 1156 00b0 CDE90444 		strd	r4, r4, [sp, #16]
+ 1157              	.LBB97:
+ 1158              	.LBB92:
+ 1159              	.LBB88:
+  96:C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per\spi.h ****             baud_prescaler = BaudPrescaler::PS_8;
+ 1160              		.loc 3 96 28 view .LVU327
+ 1161 00b4 CDE90844 		strd	r4, r4, [sp, #32]
+ 1162              	.LBE88:
+ 1163              	.LBE92:
+ 1164              	.LBE97:
+  32:PantallaILI9341.cpp ****     configuracion.pin_config.nss  = Pin(); // cs se maneja a mano
+ 1165              		.loc 1 32 35 view .LVU328
+ 1166 00b8 8DF80A30 		strb	r3, [sp, #10]
+  33:PantallaILI9341.cpp ****     if(spi.Init(configuracion) != SpiHandle::Result::OK)
+ 1167              		.loc 1 33 5 is_stmt 1 view .LVU329
+ 1168              	.LVL86:
+ 1169              	.LBB98:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 36
+
+
+ 1170              	.LBI98:
+ 1171              		.loc 4 204 15 view .LVU330
+ 1172              		.loc 4 204 15 is_stmt 0 view .LVU331
+ 1173              	.LBE98:
+  33:PantallaILI9341.cpp ****     if(spi.Init(configuracion) != SpiHandle::Result::OK)
+ 1174              		.loc 1 33 35 view .LVU332
+ 1175 00bc 8DF80E30 		strb	r3, [sp, #14]
+  34:PantallaILI9341.cpp ****         return false;
+ 1176              		.loc 1 34 5 is_stmt 1 view .LVU333
+  34:PantallaILI9341.cpp ****         return false;
+ 1177              		.loc 1 34 16 is_stmt 0 view .LVU334
+ 1178 00c0 FFF7FEFF 		bl	_ZN5daisy9SpiHandle4InitERKNS0_6ConfigE
+ 1179              	.LVL87:
+  34:PantallaILI9341.cpp ****         return false;
+ 1180              		.loc 1 34 5 view .LVU335
+ 1181 00c4 0146     		mov	r1, r0
+ 1182 00c6 D8BB     		cbnz	r0, .L52
+  38:PantallaILI9341.cpp ****     System::Delay(20);
+ 1183              		.loc 1 38 5 is_stmt 1 view .LVU336
+  38:PantallaILI9341.cpp ****     System::Delay(20);
+ 1184              		.loc 1 38 19 is_stmt 0 view .LVU337
+ 1185 00c8 3046     		mov	r0, r6
+  41:PantallaILI9341.cpp **** 
+ 1186              		.loc 1 41 18 view .LVU338
+ 1187 00ca 1524     		movs	r4, #21
+  38:PantallaILI9341.cpp ****     System::Delay(20);
+ 1188              		.loc 1 38 19 view .LVU339
+ 1189 00cc FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 1190              	.LVL88:
+  39:PantallaILI9341.cpp ****     pinReset.Write(true);
+ 1191              		.loc 1 39 5 is_stmt 1 view .LVU340
+  39:PantallaILI9341.cpp ****     pinReset.Write(true);
+ 1192              		.loc 1 39 18 is_stmt 0 view .LVU341
+ 1193 00d0 1420     		movs	r0, #20
+ 1194 00d2 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 1195              	.LVL89:
+  40:PantallaILI9341.cpp ****     System::Delay(150);
+ 1196              		.loc 1 40 5 is_stmt 1 view .LVU342
+  40:PantallaILI9341.cpp ****     System::Delay(150);
+ 1197              		.loc 1 40 19 is_stmt 0 view .LVU343
+ 1198 00d6 3046     		mov	r0, r6
+ 1199 00d8 3946     		mov	r1, r7
+ 1200 00da 1F4E     		ldr	r6, .L54+20
+ 1201 00dc FFF7FEFF 		bl	_ZN5daisy4GPIO5WriteEb
+ 1202              	.LVL90:
+  41:PantallaILI9341.cpp **** 
+ 1203              		.loc 1 41 5 is_stmt 1 view .LVU344
+  41:PantallaILI9341.cpp **** 
+ 1204              		.loc 1 41 18 is_stmt 0 view .LVU345
+ 1205 00e0 9620     		movs	r0, #150
+ 1206 00e2 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 1207              	.LVL91:
+  45:PantallaILI9341.cpp ****     {
+ 1208              		.loc 1 45 5 is_stmt 1 view .LVU346
+  51:PantallaILI9341.cpp ****         {0x01, 0, {}}, // reinicio por software
+ 1209              		.loc 1 51 5 view .LVU347
+ 106:PantallaILI9341.cpp ****     {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 37
+
+
+ 1210              		.loc 1 106 5 view .LVU348
+ 1211              	.LBB99:
+ 106:PantallaILI9341.cpp ****     {
+ 1212              		.loc 1 106 28 view .LVU349
+ 1213              	.L51:
+ 108:PantallaILI9341.cpp ****         if(paso.comando == 0x01)
+ 1214              		.loc 1 108 9 discriminator 2 view .LVU350
+ 108:PantallaILI9341.cpp ****         if(paso.comando == 0x01)
+ 1215              		.loc 1 108 16 is_stmt 0 discriminator 2 view .LVU351
+ 1216 00e6 16F8013C 		ldrb	r3, [r6, #-1]	@ zero_extendqisi2
+ 1217 00ea 3246     		mov	r2, r6
+ 1218 00ec 16F8021C 		ldrb	r1, [r6, #-2]	@ zero_extendqisi2
+ 1219 00f0 2846     		mov	r0, r5
+ 1220 00f2 FFF7FEFF 		bl	_ZN15PantallaILI93417ComandoEhPKhj
+ 1221              	.LVL92:
+ 109:PantallaILI9341.cpp ****             System::Delay(150); // el reinicio necesita tiempo
+ 1222              		.loc 1 109 9 is_stmt 1 discriminator 2 view .LVU352
+ 1223 00f6 16F8023C 		ldrb	r3, [r6, #-2]	@ zero_extendqisi2
+ 1224 00fa 012B     		cmp	r3, #1
+ 1225 00fc 02D1     		bne	.L50
+ 110:PantallaILI9341.cpp ****     }
+ 1226              		.loc 1 110 13 view .LVU353
+ 110:PantallaILI9341.cpp ****     }
+ 1227              		.loc 1 110 26 is_stmt 0 view .LVU354
+ 1228 00fe 9620     		movs	r0, #150
+ 1229 0100 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 1230              	.LVL93:
+ 1231              	.L50:
+ 106:PantallaILI9341.cpp ****     {
+ 1232              		.loc 1 106 5 is_stmt 1 discriminator 3 view .LVU355
+ 106:PantallaILI9341.cpp ****     {
+ 1233              		.loc 1 106 28 discriminator 3 view .LVU356
+ 1234 0104 013C     		subs	r4, r4, #1
+ 1235 0106 06F11106 		add	r6, r6, #17
+ 1236              	.LVL94:
+ 106:PantallaILI9341.cpp ****     {
+ 1237              		.loc 1 106 28 is_stmt 0 discriminator 3 view .LVU357
+ 1238 010a ECD1     		bne	.L51
+ 1239              	.LBE99:
+ 113:PantallaILI9341.cpp ****     System::Delay(120);
+ 1240              		.loc 1 113 5 is_stmt 1 view .LVU358
+ 113:PantallaILI9341.cpp ****     System::Delay(120);
+ 1241              		.loc 1 113 12 is_stmt 0 view .LVU359
+ 1242 010c 2346     		mov	r3, r4
+ 1243 010e 2246     		mov	r2, r4
+ 1244 0110 1121     		movs	r1, #17
+ 1245 0112 2846     		mov	r0, r5
+ 1246 0114 FFF7FEFF 		bl	_ZN15PantallaILI93417ComandoEhPKhj
+ 1247              	.LVL95:
+ 114:PantallaILI9341.cpp **** 
+ 1248              		.loc 1 114 5 is_stmt 1 view .LVU360
+ 114:PantallaILI9341.cpp **** 
+ 1249              		.loc 1 114 18 is_stmt 0 view .LVU361
+ 1250 0118 7820     		movs	r0, #120
+ 1251 011a FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 1252              	.LVL96:
+ 118:PantallaILI9341.cpp ****     EnviarTodo(0.0f);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 38
+
+
+ 1253              		.loc 1 118 5 is_stmt 1 view .LVU362
+ 118:PantallaILI9341.cpp ****     EnviarTodo(0.0f);
+ 1254              		.loc 1 118 12 is_stmt 0 view .LVU363
+ 1255 011e 2846     		mov	r0, r5
+ 1256 0120 FFF7FEFF 		bl	_ZN15PantallaILI93417LimpiarEv
+ 1257              	.LVL97:
+ 119:PantallaILI9341.cpp ****     Comando(0x29, nullptr, 0); // encender imagen
+ 1258              		.loc 1 119 5 is_stmt 1 view .LVU364
+ 119:PantallaILI9341.cpp ****     Comando(0x29, nullptr, 0); // encender imagen
+ 1259              		.loc 1 119 15 is_stmt 0 view .LVU365
+ 1260 0124 9FED0D0A 		vldr.32	s0, .L54+24
+ 1261 0128 2846     		mov	r0, r5
+ 1262 012a FFF7FEFF 		bl	_ZN15PantallaILI934110EnviarTodoEf
+ 1263              	.LVL98:
+ 120:PantallaILI9341.cpp ****     return true;
+ 1264              		.loc 1 120 5 is_stmt 1 view .LVU366
+ 120:PantallaILI9341.cpp ****     return true;
+ 1265              		.loc 1 120 12 is_stmt 0 view .LVU367
+ 1266 012e 2846     		mov	r0, r5
+ 1267 0130 2346     		mov	r3, r4
+ 1268 0132 2246     		mov	r2, r4
+ 1269 0134 2921     		movs	r1, #41
+ 1270 0136 FFF7FEFF 		bl	_ZN15PantallaILI93417ComandoEhPKhj
+ 1271              	.LVL99:
+ 121:PantallaILI9341.cpp **** }
+ 1272              		.loc 1 121 5 is_stmt 1 view .LVU368
+ 121:PantallaILI9341.cpp **** }
+ 1273              		.loc 1 121 12 is_stmt 0 view .LVU369
+ 1274 013a 0120     		movs	r0, #1
+ 1275              	.LVL100:
+ 1276              	.L49:
+ 122:PantallaILI9341.cpp **** 
+ 1277              		.loc 1 122 1 view .LVU370
+ 1278 013c 0DB0     		add	sp, sp, #52
+ 1279              		.cfi_remember_state
+ 1280              		.cfi_def_cfa_offset 20
+ 1281              		@ sp needed
+ 1282 013e F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1283              	.LVL101:
+ 1284              	.L52:
+ 1285              		.cfi_restore_state
+  35:PantallaILI9341.cpp **** 
+ 1286              		.loc 1 35 16 view .LVU371
+ 1287 0140 2046     		mov	r0, r4
+ 1288 0142 FBE7     		b	.L49
+ 1289              	.L55:
+ 1290              		.align	2
+ 1291              	.L54:
+ 1292 0144 00000000 		.word	.LANCHOR0
+ 1293 0148 00000000 		.word	.LANCHOR1
+ 1294 014c 00000000 		.word	.LANCHOR2
+ 1295 0150 00000000 		.word	.LANCHOR3
+ 1296 0154 00000000 		.word	.LANCHOR4
+ 1297 0158 02000000 		.word	.LANCHOR5+2
+ 1298 015c 00000000 		.word	0
+ 1299              		.cfi_endproc
+ 1300              	.LFE3249:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 39
+
+
+ 1302              		.section	.rodata._ZN5daisy4seedL2D7E,"a"
+ 1303              		.set	.LANCHOR0,. + 0
+ 1306              	_ZN5daisy4seedL2D7E:
+ 1307 0000 06       		.byte	6
+ 1308 0001 0A       		.byte	10
+ 1309              		.section	.rodata._ZN5daisy4seedL2D8E,"a"
+ 1310              		.set	.LANCHOR3,. + 0
+ 1313              	_ZN5daisy4seedL2D8E:
+ 1314 0000 06       		.byte	6
+ 1315 0001 0B       		.byte	11
+ 1316              		.section	.rodata._ZN5daisy4seedL3D10E,"a"
+ 1317              		.set	.LANCHOR4,. + 0
+ 1320              	_ZN5daisy4seedL3D10E:
+ 1321 0000 01       		.byte	1
+ 1322 0001 05       		.byte	5
+ 1323              		.section	.rodata._ZN5daisy4seedL3D11E,"a"
+ 1324              		.set	.LANCHOR1,. + 0
+ 1327              	_ZN5daisy4seedL3D11E:
+ 1328 0000 01       		.byte	1
+ 1329 0001 08       		.byte	8
+ 1330              		.section	.rodata._ZN5daisy4seedL3D12E,"a"
+ 1331              		.set	.LANCHOR2,. + 0
+ 1334              	_ZN5daisy4seedL3D12E:
+ 1335 0000 01       		.byte	1
+ 1336 0001 09       		.byte	9
+ 1337              		.section	.rodata._ZZN15PantallaILI93417IniciarEPhE5pasos,"a"
+ 1338              		.set	.LANCHOR5,. + 0
+ 1341              	_ZZN15PantallaILI93417IniciarEPhE5pasos:
+ 1342 0000 01       		.byte	1
+ 1343 0001 00       		.byte	0
+ 1344 0002 00       		.ascii	"\000"
+ 1345 0003 00000000 		.space	14
+ 1345      00000000 
+ 1345      00000000 
+ 1345      0000
+ 1346 0011 EF       		.byte	-17
+ 1347 0012 03       		.byte	3
+ 1348 0013 03800200 		.ascii	"\003\200\002\000"
+ 1349 0017 00000000 		.space	11
+ 1349      00000000 
+ 1349      000000
+ 1350 0022 CF       		.byte	-49
+ 1351 0023 03       		.byte	3
+ 1352 0024 00C13000 		.ascii	"\000\3010\000"
+ 1353 0028 00000000 		.space	11
+ 1353      00000000 
+ 1353      000000
+ 1354 0033 ED       		.byte	-19
+ 1355 0034 04       		.byte	4
+ 1356 0035 64031281 		.ascii	"d\003\022\201\000"
+ 1356      00
+ 1357 003a 00000000 		.space	10
+ 1357      00000000 
+ 1357      0000
+ 1358 0044 E8       		.byte	-24
+ 1359 0045 03       		.byte	3
+ 1360 0046 85007800 		.ascii	"\205\000x\000"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 40
+
+
+ 1361 004a 00000000 		.space	11
+ 1361      00000000 
+ 1361      000000
+ 1362 0055 CB       		.byte	-53
+ 1363 0056 05       		.byte	5
+ 1364 0057 392C0034 		.ascii	"9,\0004\002\000"
+ 1364      0200
+ 1365 005d 00000000 		.space	9
+ 1365      00000000 
+ 1365      00
+ 1366 0066 F7       		.byte	-9
+ 1367 0067 01       		.byte	1
+ 1368 0068 2000     		.ascii	" \000"
+ 1369 006a 00000000 		.space	13
+ 1369      00000000 
+ 1369      00000000 
+ 1369      00
+ 1370 0077 EA       		.byte	-22
+ 1371 0078 02       		.byte	2
+ 1372 0079 000000   		.ascii	"\000\000\000"
+ 1373 007c 00000000 		.space	12
+ 1373      00000000 
+ 1373      00000000 
+ 1374 0088 C0       		.byte	-64
+ 1375 0089 01       		.byte	1
+ 1376 008a 2300     		.ascii	"#\000"
+ 1377 008c 00000000 		.space	13
+ 1377      00000000 
+ 1377      00000000 
+ 1377      00
+ 1378 0099 C1       		.byte	-63
+ 1379 009a 01       		.byte	1
+ 1380 009b 1000     		.ascii	"\020\000"
+ 1381 009d 00000000 		.space	13
+ 1381      00000000 
+ 1381      00000000 
+ 1381      00
+ 1382 00aa C5       		.byte	-59
+ 1383 00ab 02       		.byte	2
+ 1384 00ac 3E2800   		.ascii	">(\000"
+ 1385 00af 00000000 		.space	12
+ 1385      00000000 
+ 1385      00000000 
+ 1386 00bb C7       		.byte	-57
+ 1387 00bc 01       		.byte	1
+ 1388 00bd 8600     		.ascii	"\206\000"
+ 1389 00bf 00000000 		.space	13
+ 1389      00000000 
+ 1389      00000000 
+ 1389      00
+ 1390 00cc 36       		.byte	54
+ 1391 00cd 01       		.byte	1
+ 1392 00ce 2800     		.ascii	"(\000"
+ 1393 00d0 00000000 		.space	13
+ 1393      00000000 
+ 1393      00000000 
+ 1393      00
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 41
+
+
+ 1394 00dd 37       		.byte	55
+ 1395 00de 01       		.byte	1
+ 1396 00df 0000     		.ascii	"\000\000"
+ 1397 00e1 00000000 		.space	13
+ 1397      00000000 
+ 1397      00000000 
+ 1397      00
+ 1398 00ee 3A       		.byte	58
+ 1399 00ef 01       		.byte	1
+ 1400 00f0 5500     		.ascii	"U\000"
+ 1401 00f2 00000000 		.space	13
+ 1401      00000000 
+ 1401      00000000 
+ 1401      00
+ 1402 00ff B1       		.byte	-79
+ 1403 0100 02       		.byte	2
+ 1404 0101 001800   		.ascii	"\000\030\000"
+ 1405 0104 00000000 		.space	12
+ 1405      00000000 
+ 1405      00000000 
+ 1406 0110 B6       		.byte	-74
+ 1407 0111 03       		.byte	3
+ 1408 0112 08822700 		.ascii	"\010\202'\000"
+ 1409 0116 00000000 		.space	11
+ 1409      00000000 
+ 1409      000000
+ 1410 0121 F2       		.byte	-14
+ 1411 0122 01       		.byte	1
+ 1412 0123 0000     		.ascii	"\000\000"
+ 1413 0125 00000000 		.space	13
+ 1413      00000000 
+ 1413      00000000 
+ 1413      00
+ 1414 0132 26       		.byte	38
+ 1415 0133 01       		.byte	1
+ 1416 0134 0100     		.ascii	"\001\000"
+ 1417 0136 00000000 		.space	13
+ 1417      00000000 
+ 1417      00000000 
+ 1417      00
+ 1418 0143 E0       		.byte	-32
+ 1419 0144 0F       		.byte	15
+ 1420 0145 0F312B0C 		.ascii	"\0171+\014\016\010N\3617\007\020\003\016\011\000"
+ 1420      0E084EF1 
+ 1420      37071003 
+ 1420      0E0900
+ 1421 0154 E1       		.byte	-31
+ 1422 0155 0F       		.byte	15
+ 1423 0156 000E1403 		.ascii	"\000\016\024\003\021\0071\301H\010\017\01416\017"
+ 1423      110731C1 
+ 1423      48080F0C 
+ 1423      31360F
+ 1424              		.text
+ 1425              	.Letext0:
+ 1426              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1427              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 1428              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 42
+
+
+ 1429              		.file 8 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 1430              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 1431              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 1432              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 1433              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 1434              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 1435              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 1436              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 1437              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 1438              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 1439              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 1440              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\uses_alloc
+ 1441              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\tuple"
+ 1442              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\functional"
+ 1443              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdarg"
+ 1444              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 1445              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 1446              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstddef"
+ 1447              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 1448              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 1449              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 1450              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 1451              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 1452              		.file 31 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 1453              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 1454              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 1455              		.file 34 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/tim.h"
+ 1456              		.file 35 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys/system.h"
+ 1457              		.file 36 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/gpio.h"
+ 1458              		.file 37 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 1459              		.file 38 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 1460              		.file 39 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 1461              		.file 40 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_seed.h"
+ 1462              		.file 41 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 1463              		.file 42 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 1464              		.file 43 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/oled_fonts.h"
+ 1465              		.file 44 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 1466              		.file 45 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/in
+ 1467              		.file 46 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff
+ 1468              		.file 47 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s 			page 43
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 PantallaILI9341.cpp
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:17     .text._ZN15PantallaILI934112DefinirColorEhhhh:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:25     .text._ZN15PantallaILI934112DefinirColorEhhhh:00000000 _ZN15PantallaILI934112DefinirColorEhhhh
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:55     .text._ZN15PantallaILI93417LimpiarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:62     .text._ZN15PantallaILI93417LimpiarEv:00000000 _ZN15PantallaILI93417LimpiarEv
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:83     .text._ZN15PantallaILI93418RecortarERiS0_S0_S0_:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:90     .text._ZN15PantallaILI93418RecortarERiS0_S0_S0_:00000000 _ZN15PantallaILI93418RecortarERiS0_S0_S0_
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:193    .text._ZN15PantallaILI934110RectanguloEiiiih:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:200    .text._ZN15PantallaILI934110RectanguloEiiiih:00000000 _ZN15PantallaILI934110RectanguloEiiiih
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:311    .text._ZN15PantallaILI93417CirculoEiiih:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:318    .text._ZN15PantallaILI93417CirculoEiiih:00000000 _ZN15PantallaILI93417CirculoEiiih
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:429    .text._ZN15PantallaILI93415TextoEiiPKcRK7FontDefh:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:436    .text._ZN15PantallaILI93415TextoEiiPKcRK7FontDefh:00000000 _ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:573    .text._ZN15PantallaILI93417ComandoEhPKhj:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:580    .text._ZN15PantallaILI93417ComandoEhPKhj:00000000 _ZN15PantallaILI93417ComandoEhPKhj
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:664    .text._ZN15PantallaILI93417VentanaEhii:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:671    .text._ZN15PantallaILI93417VentanaEhii:00000000 _ZN15PantallaILI93417VentanaEhii
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:712    .text._ZN15PantallaILI934110EnviarTodoEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:719    .text._ZN15PantallaILI934110EnviarTodoEf:00000000 _ZN15PantallaILI934110EnviarTodoEf
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:954    .text._ZN15PantallaILI93417IniciarEPh:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:961    .text._ZN15PantallaILI93417IniciarEPh:00000000 _ZN15PantallaILI93417IniciarEPh
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1292   .text._ZN15PantallaILI93417IniciarEPh:00000144 $d
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1306   .rodata._ZN5daisy4seedL2D7E:00000000 _ZN5daisy4seedL2D7E
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1313   .rodata._ZN5daisy4seedL2D8E:00000000 _ZN5daisy4seedL2D8E
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1320   .rodata._ZN5daisy4seedL3D10E:00000000 _ZN5daisy4seedL3D10E
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1327   .rodata._ZN5daisy4seedL3D11E:00000000 _ZN5daisy4seedL3D11E
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1334   .rodata._ZN5daisy4seedL3D12E:00000000 _ZN5daisy4seedL3D12E
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1341   .rodata._ZZN15PantallaILI93417IniciarEPhE5pasos:00000000 _ZZN15PantallaILI93417IniciarEPhE5pasos
+C:\Users\Hp\AppData\Local\Temp\ccAYRvPT.s:1345   .rodata._ZZN15PantallaILI93417IniciarEPhE5pasos:00000003 $d
+
+UNDEFINED SYMBOLS
+memset
+_ZN5daisy4GPIO5WriteEb
+_ZN5daisy9SpiHandle16BlockingTransmitEPhjm
+_ZN5daisy4GPIO4InitENS_3PinENS0_4ModeENS0_4PullENS0_5SpeedE
+_ZN5daisy9SpiHandle4InitERKNS0_6ConfigE
+_ZN5daisy6System5DelayEm

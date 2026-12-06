@@ -1,0 +1,652 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"Efecto.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN6Efecto9ModificarEf,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN6Efecto9ModificarEf
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN6Efecto9ModificarEf:
+  26              	.LVL0:
+  27              	.LFB3746:
+  28              		.file 1 "efectos/Efecto.cpp"
+   1:efectos/Efecto.cpp **** #include "Efecto.h"
+   2:efectos/Efecto.cpp **** #include <cmath>
+   3:efectos/Efecto.cpp **** 
+   4:efectos/Efecto.cpp **** float MapaLineal(float perilla, float minimo, float maximo)
+   5:efectos/Efecto.cpp **** {
+   6:efectos/Efecto.cpp ****     return minimo + perilla * (maximo - minimo);
+   7:efectos/Efecto.cpp **** }
+   8:efectos/Efecto.cpp **** 
+   9:efectos/Efecto.cpp **** float MapaLog(float perilla, float minimo, float maximo)
+  10:efectos/Efecto.cpp **** {
+  11:efectos/Efecto.cpp ****     // minimo * (maximo / minimo) ^ perilla recorre el rango multiplicando,
+  12:efectos/Efecto.cpp ****     // igual que una octava duplica la frecuencia
+  13:efectos/Efecto.cpp ****     return minimo * powf(maximo / minimo, perilla);
+  14:efectos/Efecto.cpp **** }
+  15:efectos/Efecto.cpp **** 
+  16:efectos/Efecto.cpp **** float MezclaSecoMojado(float seco, float mojado, float mezcla)
+  17:efectos/Efecto.cpp **** {
+  18:efectos/Efecto.cpp ****     return seco * (1.0f - mezcla) + mojado * mezcla;
+  19:efectos/Efecto.cpp **** }
+  20:efectos/Efecto.cpp **** 
+  21:efectos/Efecto.cpp **** // =============================================================
+  22:efectos/Efecto.cpp **** 
+  23:efectos/Efecto.cpp **** Efecto::Efecto(const char* nombreEnPantalla)
+  24:efectos/Efecto.cpp **** : nombre(nombreEnPantalla),
+  25:efectos/Efecto.cpp ****   parametro1(0.0f),
+  26:efectos/Efecto.cpp ****   parametro2(0.0f),
+  27:efectos/Efecto.cpp ****   sampleRate(48000.0f),
+  28:efectos/Efecto.cpp ****   posicionAudio(0.0),
+  29:efectos/Efecto.cpp ****   largoAudio(1.0)
+  30:efectos/Efecto.cpp **** {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 2
+
+
+  31:efectos/Efecto.cpp **** }
+  32:efectos/Efecto.cpp **** 
+  33:efectos/Efecto.cpp **** void Efecto::Iniciar(float sampleRateNuevo)
+  34:efectos/Efecto.cpp **** {
+  35:efectos/Efecto.cpp ****     sampleRate = sampleRateNuevo;
+  36:efectos/Efecto.cpp ****     Reiniciar();
+  37:efectos/Efecto.cpp **** }
+  38:efectos/Efecto.cpp **** 
+  39:efectos/Efecto.cpp **** void Efecto::Reiniciar()
+  40:efectos/Efecto.cpp **** {
+  41:efectos/Efecto.cpp ****     Preparar();
+  42:efectos/Efecto.cpp ****     Actualizar();
+  43:efectos/Efecto.cpp **** }
+  44:efectos/Efecto.cpp **** 
+  45:efectos/Efecto.cpp **** void Efecto::CambiarParametros(float perilla1, float perilla2)
+  46:efectos/Efecto.cpp **** {
+  47:efectos/Efecto.cpp ****     // las perillas tiemblan un poco aunque nadie las toque. bajo este
+  48:efectos/Efecto.cpp ****     // umbral se considera que no se movieron, asi no se recalcula en cada
+  49:efectos/Efecto.cpp ****     // bloque de audio
+  50:efectos/Efecto.cpp ****     const float umbral = 0.002f;
+  51:efectos/Efecto.cpp ****     if(fabsf(perilla1 - parametro1) < umbral
+  52:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+  53:efectos/Efecto.cpp ****         return;
+  54:efectos/Efecto.cpp ****     parametro1 = perilla1;
+  55:efectos/Efecto.cpp ****     parametro2 = perilla2;
+  56:efectos/Efecto.cpp ****     Actualizar();
+  57:efectos/Efecto.cpp **** }
+  58:efectos/Efecto.cpp **** 
+  59:efectos/Efecto.cpp **** float Efecto::Modificar(float muestra)
+  60:efectos/Efecto.cpp **** {
+  29              		.loc 1 60 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  61:efectos/Efecto.cpp ****     return muestra;
+  34              		.loc 1 61 5 view .LVU1
+  62:efectos/Efecto.cpp **** }
+  35              		.loc 1 62 1 is_stmt 0 view .LVU2
+  36 0000 7047     		bx	lr
+  37              		.cfi_endproc
+  38              	.LFE3746:
+  40              		.section	.text._ZN6Efecto9VelocidadEv,"ax",%progbits
+  41              		.align	1
+  42              		.global	_ZN6Efecto9VelocidadEv
+  43              		.syntax unified
+  44              		.thumb
+  45              		.thumb_func
+  46              		.fpu fpv5-d16
+  48              	_ZN6Efecto9VelocidadEv:
+  49              	.LVL1:
+  50              	.LFB3747:
+  63:efectos/Efecto.cpp **** 
+  64:efectos/Efecto.cpp **** float Efecto::Velocidad()
+  65:efectos/Efecto.cpp **** {
+  51              		.loc 1 65 1 is_stmt 1 view -0
+  52              		.cfi_startproc
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 3
+
+
+  53              		@ args = 0, pretend = 0, frame = 0
+  54              		@ frame_needed = 0, uses_anonymous_args = 0
+  55              		@ link register save eliminated.
+  66:efectos/Efecto.cpp ****     return 1.0f;
+  56              		.loc 1 66 5 view .LVU4
+  67:efectos/Efecto.cpp **** }
+  57              		.loc 1 67 1 is_stmt 0 view .LVU5
+  58 0000 B7EE000A 		vmov.f32	s0, #1.0e+0
+  59 0004 7047     		bx	lr
+  60              		.cfi_endproc
+  61              	.LFE3747:
+  63              		.section	.text._ZN6Efecto12SigueSonandoEv,"ax",%progbits
+  64              		.align	1
+  65              		.global	_ZN6Efecto12SigueSonandoEv
+  66              		.syntax unified
+  67              		.thumb
+  68              		.thumb_func
+  69              		.fpu fpv5-d16
+  71              	_ZN6Efecto12SigueSonandoEv:
+  72              	.LVL2:
+  73              	.LFB3748:
+  68:efectos/Efecto.cpp **** 
+  69:efectos/Efecto.cpp **** bool Efecto::SigueSonando()
+  70:efectos/Efecto.cpp **** {
+  74              		.loc 1 70 1 is_stmt 1 view -0
+  75              		.cfi_startproc
+  76              		@ args = 0, pretend = 0, frame = 0
+  77              		@ frame_needed = 0, uses_anonymous_args = 0
+  78              		@ link register save eliminated.
+  71:efectos/Efecto.cpp ****     return false;
+  79              		.loc 1 71 5 view .LVU7
+  72:efectos/Efecto.cpp **** }
+  80              		.loc 1 72 1 is_stmt 0 view .LVU8
+  81 0000 0020     		movs	r0, #0
+  82              	.LVL3:
+  83              		.loc 1 72 1 view .LVU9
+  84 0002 7047     		bx	lr
+  85              		.cfi_endproc
+  86              	.LFE3748:
+  88              		.section	.text._ZN6Efecto8PrepararEv,"ax",%progbits
+  89              		.align	1
+  90              		.global	_ZN6Efecto8PrepararEv
+  91              		.syntax unified
+  92              		.thumb
+  93              		.thumb_func
+  94              		.fpu fpv5-d16
+  96              	_ZN6Efecto8PrepararEv:
+  97              	.LVL4:
+  98              	.LFB3749:
+  73:efectos/Efecto.cpp **** 
+  74:efectos/Efecto.cpp **** // neutro no tiene nada que preparar ni actualizar
+  75:efectos/Efecto.cpp **** void Efecto::Preparar() {}
+  99              		.loc 1 75 25 is_stmt 1 view -0
+ 100              		.cfi_startproc
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 103              		@ link register save eliminated.
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 4
+
+
+ 104              		.loc 1 75 26 is_stmt 0 view .LVU11
+ 105 0000 7047     		bx	lr
+ 106              		.cfi_endproc
+ 107              	.LFE3749:
+ 109              		.global	_ZN6Efecto10ActualizarEv
+ 110              		.thumb_set _ZN6Efecto10ActualizarEv,_ZN6Efecto8PrepararEv
+ 111              		.section	.text._Z10MapaLinealfff,"ax",%progbits
+ 112              		.align	1
+ 113              		.global	_Z10MapaLinealfff
+ 114              		.syntax unified
+ 115              		.thumb
+ 116              		.thumb_func
+ 117              		.fpu fpv5-d16
+ 119              	_Z10MapaLinealfff:
+ 120              	.LVL5:
+ 121              	.LFB3737:
+   5:efectos/Efecto.cpp ****     return minimo + perilla * (maximo - minimo);
+ 122              		.loc 1 5 1 is_stmt 1 view -0
+ 123              		.cfi_startproc
+ 124              		@ args = 0, pretend = 0, frame = 0
+ 125              		@ frame_needed = 0, uses_anonymous_args = 0
+ 126              		@ link register save eliminated.
+   6:efectos/Efecto.cpp **** }
+ 127              		.loc 1 6 5 view .LVU13
+   6:efectos/Efecto.cpp **** }
+ 128              		.loc 1 6 39 is_stmt 0 view .LVU14
+ 129 0000 31EE601A 		vsub.f32	s2, s2, s1
+ 130              	.LVL6:
+   7:efectos/Efecto.cpp **** 
+ 131              		.loc 1 7 1 view .LVU15
+ 132 0004 E1EE000A 		vfma.f32	s1, s2, s0
+ 133              	.LVL7:
+   7:efectos/Efecto.cpp **** 
+ 134              		.loc 1 7 1 view .LVU16
+ 135 0008 B0EE600A 		vmov.f32	s0, s1
+ 136              	.LVL8:
+   7:efectos/Efecto.cpp **** 
+ 137              		.loc 1 7 1 view .LVU17
+ 138 000c 7047     		bx	lr
+ 139              		.cfi_endproc
+ 140              	.LFE3737:
+ 142              		.section	.text._Z7MapaLogfff,"ax",%progbits
+ 143              		.align	1
+ 144              		.global	_Z7MapaLogfff
+ 145              		.syntax unified
+ 146              		.thumb
+ 147              		.thumb_func
+ 148              		.fpu fpv5-d16
+ 150              	_Z7MapaLogfff:
+ 151              	.LVL9:
+ 152              	.LFB3738:
+  10:efectos/Efecto.cpp ****     // minimo * (maximo / minimo) ^ perilla recorre el rango multiplicando,
+ 153              		.loc 1 10 1 is_stmt 1 view -0
+ 154              		.cfi_startproc
+ 155              		@ args = 0, pretend = 0, frame = 0
+ 156              		@ frame_needed = 0, uses_anonymous_args = 0
+  13:efectos/Efecto.cpp **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 5
+
+
+ 157              		.loc 1 13 5 view .LVU19
+  10:efectos/Efecto.cpp ****     // minimo * (maximo / minimo) ^ perilla recorre el rango multiplicando,
+ 158              		.loc 1 10 1 is_stmt 0 view .LVU20
+ 159 0000 08B5     		push	{r3, lr}
+ 160              		.cfi_def_cfa_offset 8
+ 161              		.cfi_offset 3, -8
+ 162              		.cfi_offset 14, -4
+ 163 0002 2DED028B 		vpush.64	{d8}
+ 164              		.cfi_def_cfa_offset 16
+ 165              		.cfi_offset 80, -16
+ 166              		.cfi_offset 81, -12
+  10:efectos/Efecto.cpp ****     // minimo * (maximo / minimo) ^ perilla recorre el rango multiplicando,
+ 167              		.loc 1 10 1 view .LVU21
+ 168 0006 B0EE608A 		vmov.f32	s16, s1
+  13:efectos/Efecto.cpp **** }
+ 169              		.loc 1 13 25 view .LVU22
+ 170 000a F0EE400A 		vmov.f32	s1, s0
+ 171              	.LVL10:
+  13:efectos/Efecto.cpp **** }
+ 172              		.loc 1 13 25 view .LVU23
+ 173 000e 81EE080A 		vdiv.f32	s0, s2, s16
+ 174              	.LVL11:
+  13:efectos/Efecto.cpp **** }
+ 175              		.loc 1 13 25 view .LVU24
+ 176 0012 FFF7FEFF 		bl	powf
+ 177              	.LVL12:
+  14:efectos/Efecto.cpp **** 
+ 178              		.loc 1 14 1 view .LVU25
+ 179 0016 20EE080A 		vmul.f32	s0, s0, s16
+ 180 001a BDEC028B 		vldm	sp!, {d8}
+ 181              		.cfi_restore 80
+ 182              		.cfi_restore 81
+ 183              		.cfi_def_cfa_offset 8
+ 184              	.LVL13:
+  14:efectos/Efecto.cpp **** 
+ 185              		.loc 1 14 1 view .LVU26
+ 186 001e 08BD     		pop	{r3, pc}
+ 187              		.cfi_endproc
+ 188              	.LFE3738:
+ 190              		.section	.text._Z16MezclaSecoMojadofff,"ax",%progbits
+ 191              		.align	1
+ 192              		.global	_Z16MezclaSecoMojadofff
+ 193              		.syntax unified
+ 194              		.thumb
+ 195              		.thumb_func
+ 196              		.fpu fpv5-d16
+ 198              	_Z16MezclaSecoMojadofff:
+ 199              	.LVL14:
+ 200              	.LFB3739:
+  17:efectos/Efecto.cpp ****     return seco * (1.0f - mezcla) + mojado * mezcla;
+ 201              		.loc 1 17 1 is_stmt 1 view -0
+ 202              		.cfi_startproc
+ 203              		@ args = 0, pretend = 0, frame = 0
+ 204              		@ frame_needed = 0, uses_anonymous_args = 0
+ 205              		@ link register save eliminated.
+  18:efectos/Efecto.cpp **** }
+ 206              		.loc 1 18 5 view .LVU28
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 6
+
+
+  18:efectos/Efecto.cpp **** }
+ 207              		.loc 1 18 25 is_stmt 0 view .LVU29
+ 208 0000 F7EE007A 		vmov.f32	s15, #1.0e+0
+  18:efectos/Efecto.cpp **** }
+ 209              		.loc 1 18 44 view .LVU30
+ 210 0004 61EE200A 		vmul.f32	s1, s2, s1
+ 211              	.LVL15:
+  18:efectos/Efecto.cpp **** }
+ 212              		.loc 1 18 25 view .LVU31
+ 213 0008 77EEC17A 		vsub.f32	s15, s15, s2
+  19:efectos/Efecto.cpp **** 
+ 214              		.loc 1 19 1 view .LVU32
+ 215 000c E7EE800A 		vfma.f32	s1, s15, s0
+ 216 0010 B0EE600A 		vmov.f32	s0, s1
+ 217              	.LVL16:
+  19:efectos/Efecto.cpp **** 
+ 218              		.loc 1 19 1 view .LVU33
+ 219 0014 7047     		bx	lr
+ 220              		.cfi_endproc
+ 221              	.LFE3739:
+ 223              		.section	.text._ZN6EfectoC2EPKc,"ax",%progbits
+ 224              		.align	1
+ 225              		.global	_ZN6EfectoC2EPKc
+ 226              		.syntax unified
+ 227              		.thumb
+ 228              		.thumb_func
+ 229              		.fpu fpv5-d16
+ 231              	_ZN6EfectoC2EPKc:
+ 232              	.LVL17:
+ 233              	.LFB3741:
+  23:efectos/Efecto.cpp **** : nombre(nombreEnPantalla),
+ 234              		.loc 1 23 1 is_stmt 1 view -0
+ 235              		.cfi_startproc
+ 236              		@ args = 0, pretend = 0, frame = 0
+ 237              		@ frame_needed = 0, uses_anonymous_args = 0
+ 238              	.LBB2:
+  29:efectos/Efecto.cpp **** {
+ 239              		.loc 1 29 17 is_stmt 0 view .LVU35
+ 240 0000 084A     		ldr	r2, .L9
+ 241              	.LBE2:
+  23:efectos/Efecto.cpp **** : nombre(nombreEnPantalla),
+ 242              		.loc 1 23 1 view .LVU36
+ 243 0002 30B5     		push	{r4, r5, lr}
+ 244              		.cfi_def_cfa_offset 12
+ 245              		.cfi_offset 4, -12
+ 246              		.cfi_offset 5, -8
+ 247              		.cfi_offset 14, -4
+ 248              	.LBB3:
+  29:efectos/Efecto.cpp **** {
+ 249              		.loc 1 29 17 view .LVU37
+ 250 0004 C0E90021 		strd	r2, r1, [r0]
+ 251 0008 0024     		movs	r4, #0
+ 252 000a 0022     		movs	r2, #0
+ 253 000c 0025     		movs	r5, #0
+ 254 000e 8260     		str	r2, [r0, #8]	@ float
+ 255 0010 C260     		str	r2, [r0, #12]	@ float
+ 256 0012 054A     		ldr	r2, .L9+4
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 7
+
+
+ 257 0014 C0E90645 		strd	r4, [r0, #24]
+ 258 0018 0024     		movs	r4, #0
+ 259 001a 044D     		ldr	r5, .L9+8
+ 260 001c 0261     		str	r2, [r0, #16]	@ float
+ 261 001e C0E90845 		strd	r4, [r0, #32]
+ 262              	.LBE3:
+  31:efectos/Efecto.cpp **** 
+ 263              		.loc 1 31 1 view .LVU38
+ 264 0022 30BD     		pop	{r4, r5, pc}
+ 265              	.L10:
+ 266              		.align	2
+ 267              	.L9:
+ 268 0024 08000000 		.word	.LANCHOR0+8
+ 269 0028 00803B47 		.word	1195081728
+ 270 002c 0000F03F 		.word	1072693248
+ 271              		.cfi_endproc
+ 272              	.LFE3741:
+ 274              		.global	_ZN6EfectoC1EPKc
+ 275              		.thumb_set _ZN6EfectoC1EPKc,_ZN6EfectoC2EPKc
+ 276              		.section	.text._ZN6Efecto9ReiniciarEv,"ax",%progbits
+ 277              		.align	1
+ 278              		.global	_ZN6Efecto9ReiniciarEv
+ 279              		.syntax unified
+ 280              		.thumb
+ 281              		.thumb_func
+ 282              		.fpu fpv5-d16
+ 284              	_ZN6Efecto9ReiniciarEv:
+ 285              	.LVL18:
+ 286              	.LFB3744:
+  40:efectos/Efecto.cpp ****     Preparar();
+ 287              		.loc 1 40 1 is_stmt 1 view -0
+ 288              		.cfi_startproc
+ 289              		@ args = 0, pretend = 0, frame = 0
+ 290              		@ frame_needed = 0, uses_anonymous_args = 0
+  41:efectos/Efecto.cpp ****     Actualizar();
+ 291              		.loc 1 41 5 view .LVU40
+  41:efectos/Efecto.cpp ****     Actualizar();
+ 292              		.loc 1 41 14 is_stmt 0 view .LVU41
+ 293 0000 0368     		ldr	r3, [r0]
+  40:efectos/Efecto.cpp ****     Preparar();
+ 294              		.loc 1 40 1 view .LVU42
+ 295 0002 10B5     		push	{r4, lr}
+ 296              		.cfi_def_cfa_offset 8
+ 297              		.cfi_offset 4, -8
+ 298              		.cfi_offset 14, -4
+  40:efectos/Efecto.cpp ****     Preparar();
+ 299              		.loc 1 40 1 view .LVU43
+ 300 0004 0446     		mov	r4, r0
+  41:efectos/Efecto.cpp ****     Actualizar();
+ 301              		.loc 1 41 13 view .LVU44
+ 302 0006 DB68     		ldr	r3, [r3, #12]
+ 303 0008 9847     		blx	r3
+ 304              	.LVL19:
+  42:efectos/Efecto.cpp **** }
+ 305              		.loc 1 42 5 is_stmt 1 view .LVU45
+  42:efectos/Efecto.cpp **** }
+ 306              		.loc 1 42 16 is_stmt 0 view .LVU46
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 8
+
+
+ 307 000a 2368     		ldr	r3, [r4]
+  42:efectos/Efecto.cpp **** }
+ 308              		.loc 1 42 15 view .LVU47
+ 309 000c 2046     		mov	r0, r4
+ 310 000e 1B69     		ldr	r3, [r3, #16]
+  43:efectos/Efecto.cpp **** 
+ 311              		.loc 1 43 1 view .LVU48
+ 312 0010 BDE81040 		pop	{r4, lr}
+ 313              		.cfi_restore 14
+ 314              		.cfi_restore 4
+ 315              		.cfi_def_cfa_offset 0
+ 316              	.LVL20:
+  42:efectos/Efecto.cpp **** }
+ 317              		.loc 1 42 15 view .LVU49
+ 318 0014 1847     		bx	r3	@ indirect register sibling call
+ 319              	.LVL21:
+  42:efectos/Efecto.cpp **** }
+ 320              		.loc 1 42 15 view .LVU50
+ 321              		.cfi_endproc
+ 322              	.LFE3744:
+ 324              		.section	.text._ZN6Efecto7IniciarEf,"ax",%progbits
+ 325              		.align	1
+ 326              		.global	_ZN6Efecto7IniciarEf
+ 327              		.syntax unified
+ 328              		.thumb
+ 329              		.thumb_func
+ 330              		.fpu fpv5-d16
+ 332              	_ZN6Efecto7IniciarEf:
+ 333              	.LVL22:
+ 334              	.LFB3743:
+  34:efectos/Efecto.cpp ****     sampleRate = sampleRateNuevo;
+ 335              		.loc 1 34 1 is_stmt 1 view -0
+ 336              		.cfi_startproc
+ 337              		@ args = 0, pretend = 0, frame = 0
+ 338              		@ frame_needed = 0, uses_anonymous_args = 0
+ 339              		@ link register save eliminated.
+  35:efectos/Efecto.cpp ****     Reiniciar();
+ 340              		.loc 1 35 5 view .LVU52
+  35:efectos/Efecto.cpp ****     Reiniciar();
+ 341              		.loc 1 35 16 is_stmt 0 view .LVU53
+ 342 0000 80ED040A 		vstr.32	s0, [r0, #16]
+  36:efectos/Efecto.cpp **** }
+ 343              		.loc 1 36 5 is_stmt 1 view .LVU54
+  36:efectos/Efecto.cpp **** }
+ 344              		.loc 1 36 14 is_stmt 0 view .LVU55
+ 345 0004 FFF7FEBF 		b	_ZN6Efecto9ReiniciarEv
+ 346              	.LVL23:
+  36:efectos/Efecto.cpp **** }
+ 347              		.loc 1 36 14 view .LVU56
+ 348              		.cfi_endproc
+ 349              	.LFE3743:
+ 351              		.section	.text._ZN6Efecto17CambiarParametrosEff,"ax",%progbits
+ 352              		.align	1
+ 353              		.global	_ZN6Efecto17CambiarParametrosEff
+ 354              		.syntax unified
+ 355              		.thumb
+ 356              		.thumb_func
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 9
+
+
+ 357              		.fpu fpv5-d16
+ 359              	_ZN6Efecto17CambiarParametrosEff:
+ 360              	.LVL24:
+ 361              	.LFB3745:
+  46:efectos/Efecto.cpp ****     // las perillas tiemblan un poco aunque nadie las toque. bajo este
+ 362              		.loc 1 46 1 is_stmt 1 view -0
+ 363              		.cfi_startproc
+ 364              		@ args = 0, pretend = 0, frame = 0
+ 365              		@ frame_needed = 0, uses_anonymous_args = 0
+ 366              		@ link register save eliminated.
+  50:efectos/Efecto.cpp ****     if(fabsf(perilla1 - parametro1) < umbral
+ 367              		.loc 1 50 5 view .LVU58
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 368              		.loc 1 51 5 view .LVU59
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 369              		.loc 1 51 23 is_stmt 0 view .LVU60
+ 370 0000 D0ED027A 		vldr.32	s15, [r0, #8]
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 371              		.loc 1 51 5 view .LVU61
+ 372 0004 9FED0E7A 		vldr.32	s14, .L18
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 373              		.loc 1 51 23 view .LVU62
+ 374 0008 70EE677A 		vsub.f32	s15, s0, s15
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 375              		.loc 1 51 13 view .LVU63
+ 376 000c F0EEE77A 		vabs.f32	s15, s15
+  51:efectos/Efecto.cpp ****        && fabsf(perilla2 - parametro2) < umbral)
+ 377              		.loc 1 51 5 view .LVU64
+ 378 0010 F4EEC77A 		vcmpe.f32	s15, s14
+ 379 0014 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 380 0018 0AD5     		bpl	.L14
+  52:efectos/Efecto.cpp ****         return;
+ 381              		.loc 1 52 26 view .LVU65
+ 382 001a D0ED037A 		vldr.32	s15, [r0, #12]
+ 383 001e 70EEE77A 		vsub.f32	s15, s1, s15
+  52:efectos/Efecto.cpp ****         return;
+ 384              		.loc 1 52 16 view .LVU66
+ 385 0022 F0EEE77A 		vabs.f32	s15, s15
+  52:efectos/Efecto.cpp ****         return;
+ 386              		.loc 1 52 8 view .LVU67
+ 387 0026 F4EEC77A 		vcmpe.f32	s15, s14
+ 388 002a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 389 002e 06D4     		bmi	.L13
+ 390              	.L14:
+  54:efectos/Efecto.cpp ****     parametro2 = perilla2;
+ 391              		.loc 1 54 5 is_stmt 1 view .LVU68
+  56:efectos/Efecto.cpp **** }
+ 392              		.loc 1 56 16 is_stmt 0 view .LVU69
+ 393 0030 0368     		ldr	r3, [r0]
+  54:efectos/Efecto.cpp ****     parametro2 = perilla2;
+ 394              		.loc 1 54 16 view .LVU70
+ 395 0032 80ED020A 		vstr.32	s0, [r0, #8]
+  55:efectos/Efecto.cpp ****     Actualizar();
+ 396              		.loc 1 55 5 is_stmt 1 view .LVU71
+  56:efectos/Efecto.cpp **** }
+ 397              		.loc 1 56 15 is_stmt 0 view .LVU72
+ 398 0036 1B69     		ldr	r3, [r3, #16]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 10
+
+
+  55:efectos/Efecto.cpp ****     Actualizar();
+ 399              		.loc 1 55 16 view .LVU73
+ 400 0038 C0ED030A 		vstr.32	s1, [r0, #12]
+  56:efectos/Efecto.cpp **** }
+ 401              		.loc 1 56 5 is_stmt 1 view .LVU74
+  56:efectos/Efecto.cpp **** }
+ 402              		.loc 1 56 15 is_stmt 0 view .LVU75
+ 403 003c 1847     		bx	r3	@ indirect register sibling call
+ 404              	.LVL25:
+ 405              	.L13:
+  57:efectos/Efecto.cpp **** 
+ 406              		.loc 1 57 1 view .LVU76
+ 407 003e 7047     		bx	lr
+ 408              	.L19:
+ 409              		.align	2
+ 410              	.L18:
+ 411 0040 6F12033B 		.word	990057071
+ 412              		.cfi_endproc
+ 413              	.LFE3745:
+ 415              		.global	_ZTV6Efecto
+ 416              		.section	.rodata._ZTV6Efecto,"a"
+ 417              		.align	2
+ 418              		.set	.LANCHOR0,. + 0
+ 421              	_ZTV6Efecto:
+ 422 0000 00000000 		.word	0
+ 423 0004 00000000 		.word	0
+ 424 0008 00000000 		.word	_ZN6Efecto9ModificarEf
+ 425 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 426 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 427 0014 00000000 		.word	_ZN6Efecto8PrepararEv
+ 428 0018 00000000 		.word	_ZN6Efecto10ActualizarEv
+ 429              		.text
+ 430              	.Letext0:
+ 431              		.file 2 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 432              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 433              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 434              		.file 5 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 435              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 436              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 437              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 438              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 439              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 440              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 441              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 442              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 443              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 444              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 445              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 446              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 447              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 448              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 449              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 450              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 451              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 452              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 453              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 454              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 11
+
+
+ 455              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 456              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 457              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 458              		.file 29 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 459              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 460              		.file 31 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 461              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 462              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 463              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 464              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 465              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 466              		.file 37 "efectos/Efecto.h"
+ 467              		.file 38 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Efecto.cpp
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:17     .text._ZN6Efecto9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:25     .text._ZN6Efecto9ModificarEf:00000000 _ZN6Efecto9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:41     .text._ZN6Efecto9VelocidadEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:48     .text._ZN6Efecto9VelocidadEv:00000000 _ZN6Efecto9VelocidadEv
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:64     .text._ZN6Efecto12SigueSonandoEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:71     .text._ZN6Efecto12SigueSonandoEv:00000000 _ZN6Efecto12SigueSonandoEv
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:89     .text._ZN6Efecto8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:96     .text._ZN6Efecto8PrepararEv:00000000 _ZN6Efecto8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:96     .text._ZN6Efecto8PrepararEv:00000000 _ZN6Efecto10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:112    .text._Z10MapaLinealfff:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:119    .text._Z10MapaLinealfff:00000000 _Z10MapaLinealfff
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:143    .text._Z7MapaLogfff:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:150    .text._Z7MapaLogfff:00000000 _Z7MapaLogfff
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:191    .text._Z16MezclaSecoMojadofff:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:198    .text._Z16MezclaSecoMojadofff:00000000 _Z16MezclaSecoMojadofff
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:224    .text._ZN6EfectoC2EPKc:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:231    .text._ZN6EfectoC2EPKc:00000000 _ZN6EfectoC2EPKc
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:268    .text._ZN6EfectoC2EPKc:00000024 $d
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:231    .text._ZN6EfectoC2EPKc:00000000 _ZN6EfectoC1EPKc
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:277    .text._ZN6Efecto9ReiniciarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:284    .text._ZN6Efecto9ReiniciarEv:00000000 _ZN6Efecto9ReiniciarEv
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:325    .text._ZN6Efecto7IniciarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:332    .text._ZN6Efecto7IniciarEf:00000000 _ZN6Efecto7IniciarEf
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:352    .text._ZN6Efecto17CambiarParametrosEff:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:359    .text._ZN6Efecto17CambiarParametrosEff:00000000 _ZN6Efecto17CambiarParametrosEff
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:411    .text._ZN6Efecto17CambiarParametrosEff:00000040 $d
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:421    .rodata._ZTV6Efecto:00000000 _ZTV6Efecto
+C:\Users\Hp\AppData\Local\Temp\ccLaByNG.s:417    .rodata._ZTV6Efecto:00000000 $d
+
+UNDEFINED SYMBOLS
+powf

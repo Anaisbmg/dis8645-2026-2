@@ -1,0 +1,787 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoTono.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN10EfectoTono12SigueSonandoEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN10EfectoTono12SigueSonandoEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN10EfectoTono12SigueSonandoEv:
+  26              	.LVL0:
+  27              	.LFB3744:
+  28              		.file 1 "efectos/EfectoTono.cpp"
+   1:efectos/EfectoTono.cpp **** #include "EfectoTono.h"
+   2:efectos/EfectoTono.cpp **** #include <cmath>
+   3:efectos/EfectoTono.cpp **** #include <cstring>
+   4:efectos/EfectoTono.cpp **** 
+   5:efectos/EfectoTono.cpp **** EfectoTono::EfectoTono()
+   6:efectos/EfectoTono.cpp **** : Efecto("Tono"),
+   7:efectos/EfectoTono.cpp ****   posicionEscritura(0),
+   8:efectos/EfectoTono.cpp ****   fase(0.0f),
+   9:efectos/EfectoTono.cpp ****   ventana(2048.0f),
+  10:efectos/EfectoTono.cpp ****   semitonos(0),
+  11:efectos/EfectoTono.cpp ****   razon(1.0f)
+  12:efectos/EfectoTono.cpp **** {
+  13:efectos/EfectoTono.cpp **** }
+  14:efectos/EfectoTono.cpp **** 
+  15:efectos/EfectoTono.cpp **** void EfectoTono::Preparar()
+  16:efectos/EfectoTono.cpp **** {
+  17:efectos/EfectoTono.cpp ****     // se borra el buffer para que no suene un resto del audio anterior
+  18:efectos/EfectoTono.cpp ****     memset(buffer, 0, sizeof(buffer));
+  19:efectos/EfectoTono.cpp ****     posicionEscritura = 0;
+  20:efectos/EfectoTono.cpp ****     fase              = 0.0f;
+  21:efectos/EfectoTono.cpp **** }
+  22:efectos/EfectoTono.cpp **** 
+  23:efectos/EfectoTono.cpp **** void EfectoTono::Actualizar()
+  24:efectos/EfectoTono.cpp **** {
+  25:efectos/EfectoTono.cpp ****     // se redondea a semitonos enteros porque asi el control es predecible
+  26:efectos/EfectoTono.cpp ****     // y al centro de la perilla queda una zona amplia sin cambio
+  27:efectos/EfectoTono.cpp ****     semitonos = (int)roundf(MapaLineal(parametro1, -12.0f, 12.0f));
+  28:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+  29:efectos/EfectoTono.cpp ****     razon = powf(2.0f, semitonos / 12.0f);
+  30:efectos/EfectoTono.cpp **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 2
+
+
+  31:efectos/EfectoTono.cpp **** 
+  32:efectos/EfectoTono.cpp **** float EfectoTono::LeerBuffer(float retardo)
+  33:efectos/EfectoTono.cpp **** {
+  34:efectos/EfectoTono.cpp ****     // lee "retardo" muestras hacia atras, entre dos muestras si hace falta
+  35:efectos/EfectoTono.cpp ****     float posicion = (float)posicionEscritura - retardo;
+  36:efectos/EfectoTono.cpp ****     while(posicion < 0.0f)
+  37:efectos/EfectoTono.cpp ****         posicion += TONO_LARGO_BUFFER;
+  38:efectos/EfectoTono.cpp ****     int   i0       = (int)posicion;
+  39:efectos/EfectoTono.cpp ****     float fraccion = posicion - (float)i0;
+  40:efectos/EfectoTono.cpp ****     int   i1       = (i0 + 1) % TONO_LARGO_BUFFER;
+  41:efectos/EfectoTono.cpp ****     i0 %= TONO_LARGO_BUFFER;
+  42:efectos/EfectoTono.cpp ****     return buffer[i0] + (buffer[i1] - buffer[i0]) * fraccion;
+  43:efectos/EfectoTono.cpp **** }
+  44:efectos/EfectoTono.cpp **** 
+  45:efectos/EfectoTono.cpp **** float EfectoTono::Modificar(float muestra)
+  46:efectos/EfectoTono.cpp **** {
+  47:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+  48:efectos/EfectoTono.cpp **** 
+  49:efectos/EfectoTono.cpp ****     // la fase recorre la ventana mas rapido o mas lento segun la razon:
+  50:efectos/EfectoTono.cpp ****     // leer mas rapido de lo que se escribe sube el tono
+  51:efectos/EfectoTono.cpp ****     fase += (1.0f - razon) / ventana;
+  52:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+  53:efectos/EfectoTono.cpp **** 
+  54:efectos/EfectoTono.cpp ****     // la segunda lectura va media ventana desfasada. cuando una llega al
+  55:efectos/EfectoTono.cpp ****     // borde (y saltaria), la otra esta al medio y suena fuerte
+  56:efectos/EfectoTono.cpp ****     float faseB = fase + 0.5f;
+  57:efectos/EfectoTono.cpp ****     faseB -= floorf(faseB);
+  58:efectos/EfectoTono.cpp **** 
+  59:efectos/EfectoTono.cpp ****     float lecturaA = LeerBuffer(fase * ventana + 1.0f);
+  60:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+  61:efectos/EfectoTono.cpp **** 
+  62:efectos/EfectoTono.cpp ****     // ventanas seno: cada lectura entra y sale suave, asi no hay clicks
+  63:efectos/EfectoTono.cpp ****     float volumenA = sinf(PI_F * fase);
+  64:efectos/EfectoTono.cpp ****     float volumenB = sinf(PI_F * faseB);
+  65:efectos/EfectoTono.cpp **** 
+  66:efectos/EfectoTono.cpp ****     posicionEscritura = (posicionEscritura + 1) % TONO_LARGO_BUFFER;
+  67:efectos/EfectoTono.cpp **** 
+  68:efectos/EfectoTono.cpp ****     float mojado = lecturaA * volumenA + lecturaB * volumenB;
+  69:efectos/EfectoTono.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+  70:efectos/EfectoTono.cpp **** }
+  71:efectos/EfectoTono.cpp **** 
+  72:efectos/EfectoTono.cpp **** bool EfectoTono::SigueSonando()
+  73:efectos/EfectoTono.cpp **** {
+  29              		.loc 1 73 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  74:efectos/EfectoTono.cpp ****     // el buffer guarda un poco de audio que sale despues del final
+  75:efectos/EfectoTono.cpp ****     return true;
+  34              		.loc 1 75 5 view .LVU1
+  76:efectos/EfectoTono.cpp **** }
+  35              		.loc 1 76 1 is_stmt 0 view .LVU2
+  36 0000 0120     		movs	r0, #1
+  37              	.LVL1:
+  38              		.loc 1 76 1 view .LVU3
+  39 0002 7047     		bx	lr
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 3
+
+
+  40              		.cfi_endproc
+  41              	.LFE3744:
+  43              		.section	.text._ZN10EfectoTono8PrepararEv,"ax",%progbits
+  44              		.align	1
+  45              		.global	_ZN10EfectoTono8PrepararEv
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  49              		.fpu fpv5-d16
+  51              	_ZN10EfectoTono8PrepararEv:
+  52              	.LVL2:
+  53              	.LFB3740:
+  16:efectos/EfectoTono.cpp ****     // se borra el buffer para que no suene un resto del audio anterior
+  54              		.loc 1 16 1 is_stmt 1 view -0
+  55              		.cfi_startproc
+  56              		@ args = 0, pretend = 0, frame = 0
+  57              		@ frame_needed = 0, uses_anonymous_args = 0
+  18:efectos/EfectoTono.cpp ****     posicionEscritura = 0;
+  58              		.loc 1 18 5 view .LVU5
+  16:efectos/EfectoTono.cpp ****     // se borra el buffer para que no suene un resto del audio anterior
+  59              		.loc 1 16 1 is_stmt 0 view .LVU6
+  60 0000 10B5     		push	{r4, lr}
+  61              		.cfi_def_cfa_offset 8
+  62              		.cfi_offset 4, -8
+  63              		.cfi_offset 14, -4
+  16:efectos/EfectoTono.cpp ****     // se borra el buffer para que no suene un resto del audio anterior
+  64              		.loc 1 16 1 view .LVU7
+  65 0002 0446     		mov	r4, r0
+  18:efectos/EfectoTono.cpp ****     posicionEscritura = 0;
+  66              		.loc 1 18 11 view .LVU8
+  67 0004 4FF48042 		mov	r2, #16384
+  68 0008 0021     		movs	r1, #0
+  69 000a 2830     		adds	r0, r0, #40
+  70              	.LVL3:
+  18:efectos/EfectoTono.cpp ****     posicionEscritura = 0;
+  71              		.loc 1 18 11 view .LVU9
+  72 000c FFF7FEFF 		bl	memset
+  73              	.LVL4:
+  19:efectos/EfectoTono.cpp ****     fase              = 0.0f;
+  74              		.loc 1 19 5 is_stmt 1 view .LVU10
+  19:efectos/EfectoTono.cpp ****     fase              = 0.0f;
+  75              		.loc 1 19 23 is_stmt 0 view .LVU11
+  76 0010 04F58044 		add	r4, r4, #16384
+  77              	.LVL5:
+  19:efectos/EfectoTono.cpp ****     fase              = 0.0f;
+  78              		.loc 1 19 23 view .LVU12
+  79 0014 0023     		movs	r3, #0
+  80 0016 A362     		str	r3, [r4, #40]
+  20:efectos/EfectoTono.cpp **** }
+  81              		.loc 1 20 5 is_stmt 1 view .LVU13
+  20:efectos/EfectoTono.cpp **** }
+  82              		.loc 1 20 23 is_stmt 0 view .LVU14
+  83 0018 0023     		movs	r3, #0
+  84 001a E362     		str	r3, [r4, #44]	@ float
+  21:efectos/EfectoTono.cpp **** 
+  85              		.loc 1 21 1 view .LVU15
+  86 001c 10BD     		pop	{r4, pc}
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 4
+
+
+  21:efectos/EfectoTono.cpp **** 
+  87              		.loc 1 21 1 view .LVU16
+  88              		.cfi_endproc
+  89              	.LFE3740:
+  91              		.section	.text._ZN10EfectoTono10ActualizarEv,"ax",%progbits
+  92              		.align	1
+  93              		.global	_ZN10EfectoTono10ActualizarEv
+  94              		.syntax unified
+  95              		.thumb
+  96              		.thumb_func
+  97              		.fpu fpv5-d16
+  99              	_ZN10EfectoTono10ActualizarEv:
+ 100              	.LVL6:
+ 101              	.LFB3741:
+  24:efectos/EfectoTono.cpp ****     // se redondea a semitonos enteros porque asi el control es predecible
+ 102              		.loc 1 24 1 is_stmt 1 view -0
+ 103              		.cfi_startproc
+ 104              		@ args = 0, pretend = 0, frame = 0
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 106              		.loc 1 27 5 view .LVU18
+  24:efectos/EfectoTono.cpp ****     // se redondea a semitonos enteros porque asi el control es predecible
+ 107              		.loc 1 24 1 is_stmt 0 view .LVU19
+ 108 0000 10B5     		push	{r4, lr}
+ 109              		.cfi_def_cfa_offset 8
+ 110              		.cfi_offset 4, -8
+ 111              		.cfi_offset 14, -4
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 112              		.loc 1 27 28 view .LVU20
+ 113 0002 B2EE081A 		vmov.f32	s2, #1.2e+1
+  24:efectos/EfectoTono.cpp ****     // se redondea a semitonos enteros porque asi el control es predecible
+ 114              		.loc 1 24 1 view .LVU21
+ 115 0006 0446     		mov	r4, r0
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 116              		.loc 1 27 28 view .LVU22
+ 117 0008 FAEE080A 		vmov.f32	s1, #-1.2e+1
+ 118 000c 90ED020A 		vldr.32	s0, [r0, #8]
+ 119 0010 FFF7FEFF 		bl	_Z10MapaLinealfff
+ 120              	.LVL7:
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 121              		.loc 1 27 28 view .LVU23
+ 122 0014 B8FE400A 		vrinta.f32	s0, s0
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 123              		.loc 1 27 17 view .LVU24
+ 124 0018 FDEEC00A 		vcvt.s32.f32	s1, s0
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 125              		.loc 1 27 15 view .LVU25
+ 126 001c 04F58044 		add	r4, r4, #16384
+ 127              	.LVL8:
+  29:efectos/EfectoTono.cpp **** }
+ 128              		.loc 1 29 17 view .LVU26
+ 129 0020 F2EE087A 		vmov.f32	s15, #1.2e+1
+ 130 0024 B0EE000A 		vmov.f32	s0, #2.0e+0
+  27:efectos/EfectoTono.cpp ****     // cada semitono multiplica la frecuencia por la raiz 12 de 2
+ 131              		.loc 1 27 15 view .LVU27
+ 132 0028 C4ED0D0A 		vstr.32	s1, [r4, #52]	@ int
+  29:efectos/EfectoTono.cpp **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 5
+
+
+ 133              		.loc 1 29 5 is_stmt 1 view .LVU28
+  29:efectos/EfectoTono.cpp **** }
+ 134              		.loc 1 29 17 is_stmt 0 view .LVU29
+ 135 002c F8EEE00A 		vcvt.f32.s32	s1, s1
+ 136 0030 C0EEA70A 		vdiv.f32	s1, s1, s15
+ 137 0034 FFF7FEFF 		bl	powf
+ 138              	.LVL9:
+  29:efectos/EfectoTono.cpp **** }
+ 139              		.loc 1 29 11 view .LVU30
+ 140 0038 84ED0E0A 		vstr.32	s0, [r4, #56]
+  30:efectos/EfectoTono.cpp **** 
+ 141              		.loc 1 30 1 view .LVU31
+ 142 003c 10BD     		pop	{r4, pc}
+  30:efectos/EfectoTono.cpp **** 
+ 143              		.loc 1 30 1 view .LVU32
+ 144              		.cfi_endproc
+ 145              	.LFE3741:
+ 147              		.section	.rodata._ZN10EfectoTonoC2Ev.str1.1,"aMS",%progbits,1
+ 148              	.LC0:
+ 149 0000 546F6E6F 		.ascii	"Tono\000"
+ 149      00
+ 150              		.section	.text._ZN10EfectoTonoC2Ev,"ax",%progbits
+ 151              		.align	1
+ 152              		.global	_ZN10EfectoTonoC2Ev
+ 153              		.syntax unified
+ 154              		.thumb
+ 155              		.thumb_func
+ 156              		.fpu fpv5-d16
+ 158              	_ZN10EfectoTonoC2Ev:
+ 159              	.LVL10:
+ 160              	.LFB3738:
+   5:efectos/EfectoTono.cpp **** : Efecto("Tono"),
+ 161              		.loc 1 5 1 is_stmt 1 view -0
+ 162              		.cfi_startproc
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+   5:efectos/EfectoTono.cpp **** : Efecto("Tono"),
+ 165              		.loc 1 5 1 is_stmt 0 view .LVU34
+ 166 0000 10B5     		push	{r4, lr}
+ 167              		.cfi_def_cfa_offset 8
+ 168              		.cfi_offset 4, -8
+ 169              		.cfi_offset 14, -4
+ 170              	.LBB2:
+  11:efectos/EfectoTono.cpp **** {
+ 171              		.loc 1 11 13 view .LVU35
+ 172 0002 0A49     		ldr	r1, .L5
+ 173              	.LBE2:
+   5:efectos/EfectoTono.cpp **** : Efecto("Tono"),
+ 174              		.loc 1 5 1 view .LVU36
+ 175 0004 0446     		mov	r4, r0
+ 176              	.LBB3:
+  11:efectos/EfectoTono.cpp **** {
+ 177              		.loc 1 11 13 view .LVU37
+ 178 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 179              	.LVL11:
+  11:efectos/EfectoTono.cpp **** {
+ 180              		.loc 1 11 13 view .LVU38
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 6
+
+
+ 181 000a 094B     		ldr	r3, .L5+4
+ 182 000c 0022     		movs	r2, #0
+ 183 000e 0021     		movs	r1, #0
+ 184 0010 2360     		str	r3, [r4]
+ 185 0012 04F58043 		add	r3, r4, #16384
+ 186              	.LBE3:
+  13:efectos/EfectoTono.cpp **** 
+ 187              		.loc 1 13 1 view .LVU39
+ 188 0016 2046     		mov	r0, r4
+ 189              	.LBB4:
+  11:efectos/EfectoTono.cpp **** {
+ 190              		.loc 1 11 13 view .LVU40
+ 191 0018 9A62     		str	r2, [r3, #40]
+ 192 001a D962     		str	r1, [r3, #44]	@ float
+ 193 001c 4FF08A41 		mov	r1, #1157627904
+ 194 0020 5A63     		str	r2, [r3, #52]
+ 195 0022 4FF07E52 		mov	r2, #1065353216
+ 196 0026 1963     		str	r1, [r3, #48]	@ float
+ 197 0028 9A63     		str	r2, [r3, #56]	@ float
+ 198              	.LBE4:
+  13:efectos/EfectoTono.cpp **** 
+ 199              		.loc 1 13 1 view .LVU41
+ 200 002a 10BD     		pop	{r4, pc}
+ 201              	.LVL12:
+ 202              	.L6:
+  13:efectos/EfectoTono.cpp **** 
+ 203              		.loc 1 13 1 view .LVU42
+ 204              		.align	2
+ 205              	.L5:
+ 206 002c 00000000 		.word	.LC0
+ 207 0030 08000000 		.word	.LANCHOR0+8
+ 208              		.cfi_endproc
+ 209              	.LFE3738:
+ 211              		.global	_ZN10EfectoTonoC1Ev
+ 212              		.thumb_set _ZN10EfectoTonoC1Ev,_ZN10EfectoTonoC2Ev
+ 213              		.section	.text._ZN10EfectoTono10LeerBufferEf,"ax",%progbits
+ 214              		.align	1
+ 215              		.global	_ZN10EfectoTono10LeerBufferEf
+ 216              		.syntax unified
+ 217              		.thumb
+ 218              		.thumb_func
+ 219              		.fpu fpv5-d16
+ 221              	_ZN10EfectoTono10LeerBufferEf:
+ 222              	.LVL13:
+ 223              	.LFB3742:
+  33:efectos/EfectoTono.cpp ****     // lee "retardo" muestras hacia atras, entre dos muestras si hace falta
+ 224              		.loc 1 33 1 is_stmt 1 view -0
+ 225              		.cfi_startproc
+ 226              		@ args = 0, pretend = 0, frame = 0
+ 227              		@ frame_needed = 0, uses_anonymous_args = 0
+ 228              		@ link register save eliminated.
+  35:efectos/EfectoTono.cpp ****     while(posicion < 0.0f)
+ 229              		.loc 1 35 5 view .LVU44
+  35:efectos/EfectoTono.cpp ****     while(posicion < 0.0f)
+ 230              		.loc 1 35 29 is_stmt 0 view .LVU45
+ 231 0000 00F58043 		add	r3, r0, #16384
+  35:efectos/EfectoTono.cpp ****     while(posicion < 0.0f)
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 7
+
+
+ 232              		.loc 1 35 22 view .LVU46
+ 233 0004 93ED0A7A 		vldr.32	s14, [r3, #40]	@ int
+ 234 0008 B8EEC77A 		vcvt.f32.s32	s14, s14
+  35:efectos/EfectoTono.cpp ****     while(posicion < 0.0f)
+ 235              		.loc 1 35 11 view .LVU47
+ 236 000c 77EE407A 		vsub.f32	s15, s14, s0
+ 237              	.LVL14:
+ 238              	.L10:
+  36:efectos/EfectoTono.cpp ****         posicion += TONO_LARGO_BUFFER;
+ 239              		.loc 1 36 5 is_stmt 1 view .LVU48
+  36:efectos/EfectoTono.cpp ****         posicion += TONO_LARGO_BUFFER;
+ 240              		.loc 1 36 20 view .LVU49
+ 241 0010 F5EEC07A 		vcmpe.f32	s15, #0
+ 242 0014 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 243 0018 04D5     		bpl	.L12
+  37:efectos/EfectoTono.cpp ****     int   i0       = (int)posicion;
+ 244              		.loc 1 37 9 view .LVU50
+  37:efectos/EfectoTono.cpp ****     int   i0       = (int)posicion;
+ 245              		.loc 1 37 18 is_stmt 0 view .LVU51
+ 246 001a 9FED147A 		vldr.32	s14, .L13
+ 247 001e 77EE877A 		vadd.f32	s15, s15, s14
+ 248              	.LVL15:
+  36:efectos/EfectoTono.cpp ****         posicion += TONO_LARGO_BUFFER;
+ 249              		.loc 1 36 5 view .LVU52
+ 250 0022 F5E7     		b	.L10
+ 251              	.L12:
+  38:efectos/EfectoTono.cpp ****     float fraccion = posicion - (float)i0;
+ 252              		.loc 1 38 5 is_stmt 1 view .LVU53
+  38:efectos/EfectoTono.cpp ****     float fraccion = posicion - (float)i0;
+ 253              		.loc 1 38 11 is_stmt 0 view .LVU54
+ 254 0024 BDEEE77A 		vcvt.s32.f32	s14, s15
+ 255 0028 17EE103A 		vmov	r3, s14	@ int
+ 256              	.LVL16:
+  39:efectos/EfectoTono.cpp ****     int   i1       = (i0 + 1) % TONO_LARGO_BUFFER;
+ 257              		.loc 1 39 5 is_stmt 1 view .LVU55
+  40:efectos/EfectoTono.cpp ****     i0 %= TONO_LARGO_BUFFER;
+ 258              		.loc 1 40 5 view .LVU56
+  41:efectos/EfectoTono.cpp ****     return buffer[i0] + (buffer[i1] - buffer[i0]) * fraccion;
+ 259              		.loc 1 41 5 view .LVU57
+  42:efectos/EfectoTono.cpp **** }
+ 260              		.loc 1 42 5 view .LVU58
+  39:efectos/EfectoTono.cpp ****     int   i1       = (i0 + 1) % TONO_LARGO_BUFFER;
+ 261              		.loc 1 39 33 is_stmt 0 view .LVU59
+ 262 002c B8EEC77A 		vcvt.f32.s32	s14, s14
+  41:efectos/EfectoTono.cpp ****     return buffer[i0] + (buffer[i1] - buffer[i0]) * fraccion;
+ 263              		.loc 1 41 8 view .LVU60
+ 264 0030 5942     		rsbs	r1, r3, #0
+ 265 0032 C3F30B02 		ubfx	r2, r3, #0, #12
+  39:efectos/EfectoTono.cpp ****     int   i1       = (i0 + 1) % TONO_LARGO_BUFFER;
+ 266              		.loc 1 39 11 view .LVU61
+ 267 0036 77EEC77A 		vsub.f32	s15, s15, s14
+ 268              	.LVL17:
+  41:efectos/EfectoTono.cpp ****     return buffer[i0] + (buffer[i1] - buffer[i0]) * fraccion;
+ 269              		.loc 1 41 8 view .LVU62
+ 270 003a C1F30B01 		ubfx	r1, r1, #0, #12
+ 271 003e 58BF     		it	pl
+ 272 0040 4A42     		rsbpl	r2, r1, #0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 8
+
+
+  42:efectos/EfectoTono.cpp **** }
+ 273              		.loc 1 42 21 view .LVU63
+ 274 0042 00EB8202 		add	r2, r0, r2, lsl #2
+ 275 0046 92ED0A0A 		vldr.32	s0, [r2, #40]
+ 276              	.LVL18:
+  40:efectos/EfectoTono.cpp ****     i0 %= TONO_LARGO_BUFFER;
+ 277              		.loc 1 40 26 view .LVU64
+ 278 004a 5A1C     		adds	r2, r3, #1
+  40:efectos/EfectoTono.cpp ****     i0 %= TONO_LARGO_BUFFER;
+ 279              		.loc 1 40 11 view .LVU65
+ 280 004c 5142     		rsbs	r1, r2, #0
+ 281 004e C2F30B02 		ubfx	r2, r2, #0, #12
+ 282 0052 C1F30B01 		ubfx	r1, r1, #0, #12
+ 283 0056 58BF     		it	pl
+ 284 0058 4A42     		rsbpl	r2, r1, #0
+  42:efectos/EfectoTono.cpp **** }
+ 285              		.loc 1 42 35 view .LVU66
+ 286 005a 00EB8200 		add	r0, r0, r2, lsl #2
+ 287              	.LVL19:
+  42:efectos/EfectoTono.cpp **** }
+ 288              		.loc 1 42 37 view .LVU67
+ 289 005e D0ED0A6A 		vldr.32	s13, [r0, #40]
+ 290 0062 76EEC06A 		vsub.f32	s13, s13, s0
+  43:efectos/EfectoTono.cpp **** 
+ 291              		.loc 1 43 1 view .LVU68
+ 292 0066 A6EEA70A 		vfma.f32	s0, s13, s15
+ 293 006a 7047     		bx	lr
+ 294              	.L14:
+ 295              		.align	2
+ 296              	.L13:
+ 297 006c 00008045 		.word	1166016512
+ 298              		.cfi_endproc
+ 299              	.LFE3742:
+ 301              		.section	.text._ZN10EfectoTono9ModificarEf,"ax",%progbits
+ 302              		.align	1
+ 303              		.global	_ZN10EfectoTono9ModificarEf
+ 304              		.syntax unified
+ 305              		.thumb
+ 306              		.thumb_func
+ 307              		.fpu fpv5-d16
+ 309              	_ZN10EfectoTono9ModificarEf:
+ 310              	.LVL20:
+ 311              	.LFB3743:
+  46:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+ 312              		.loc 1 46 1 is_stmt 1 view -0
+ 313              		.cfi_startproc
+ 314              		@ args = 0, pretend = 0, frame = 0
+ 315              		@ frame_needed = 0, uses_anonymous_args = 0
+  47:efectos/EfectoTono.cpp **** 
+ 316              		.loc 1 47 5 view .LVU70
+  46:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+ 317              		.loc 1 46 1 is_stmt 0 view .LVU71
+ 318 0000 70B5     		push	{r4, r5, r6, lr}
+ 319              		.cfi_def_cfa_offset 16
+ 320              		.cfi_offset 4, -16
+ 321              		.cfi_offset 5, -12
+ 322              		.cfi_offset 6, -8
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 9
+
+
+ 323              		.cfi_offset 14, -4
+  47:efectos/EfectoTono.cpp **** 
+ 324              		.loc 1 47 12 view .LVU72
+ 325 0002 00F58046 		add	r6, r0, #16384
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 326              		.loc 1 51 19 view .LVU73
+ 327 0006 F7EE005A 		vmov.f32	s11, #1.0e+0
+  46:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+ 328              		.loc 1 46 1 view .LVU74
+ 329 000a 0546     		mov	r5, r0
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 330              		.loc 1 51 19 view .LVU75
+ 331 000c D6ED0E7A 		vldr.32	s15, [r6, #56]
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 332              		.loc 1 51 30 view .LVU76
+ 333 0010 96ED0C5A 		vldr.32	s10, [r6, #48]
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 334              		.loc 1 51 19 view .LVU77
+ 335 0014 75EEE77A 		vsub.f32	s15, s11, s15
+  47:efectos/EfectoTono.cpp **** 
+ 336              		.loc 1 47 12 view .LVU78
+ 337 0018 B46A     		ldr	r4, [r6, #40]
+  46:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+ 338              		.loc 1 46 1 view .LVU79
+ 339 001a 2DED068B 		vpush.64	{d8, d9, d10}
+ 340              		.cfi_def_cfa_offset 40
+ 341              		.cfi_offset 80, -40
+ 342              		.cfi_offset 81, -36
+ 343              		.cfi_offset 82, -32
+ 344              		.cfi_offset 83, -28
+ 345              		.cfi_offset 84, -24
+ 346              		.cfi_offset 85, -20
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 347              		.loc 1 51 28 view .LVU80
+ 348 001e 87EE856A 		vdiv.f32	s12, s15, s10
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 349              		.loc 1 51 10 view .LVU81
+ 350 0022 D6ED0B7A 		vldr.32	s15, [r6, #44]
+  47:efectos/EfectoTono.cpp **** 
+ 351              		.loc 1 47 31 view .LVU82
+ 352 0026 00EB8403 		add	r3, r0, r4, lsl #2
+  63:efectos/EfectoTono.cpp ****     float volumenB = sinf(PI_F * faseB);
+ 353              		.loc 1 63 26 view .LVU83
+ 354 002a DFED24AA 		vldr.32	s21, .L16
+  47:efectos/EfectoTono.cpp **** 
+ 355              		.loc 1 47 31 view .LVU84
+ 356 002e 83ED0A0A 		vstr.32	s0, [r3, #40]
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 357              		.loc 1 51 5 is_stmt 1 view .LVU85
+  56:efectos/EfectoTono.cpp ****     faseB -= floorf(faseB);
+ 358              		.loc 1 56 11 is_stmt 0 view .LVU86
+ 359 0032 B6EE008A 		vmov.f32	s16, #5.0e-1
+  46:efectos/EfectoTono.cpp ****     buffer[posicionEscritura] = muestra;
+ 360              		.loc 1 46 1 view .LVU87
+ 361 0036 B0EE409A 		vmov.f32	s18, s0
+  59:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+ 362              		.loc 1 59 32 view .LVU88
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 10
+
+
+ 363 003a B0EE650A 		vmov.f32	s0, s11
+ 364              	.LVL21:
+  51:efectos/EfectoTono.cpp ****     fase -= floorf(fase);
+ 365              		.loc 1 51 10 view .LVU89
+ 366 003e 36EE276A 		vadd.f32	s12, s12, s15
+  52:efectos/EfectoTono.cpp **** 
+ 367              		.loc 1 52 5 is_stmt 1 view .LVU90
+  52:efectos/EfectoTono.cpp **** 
+ 368              		.loc 1 52 19 is_stmt 0 view .LVU91
+ 369 0042 FBFE467A 		vrintm.f32	s15, s12
+  52:efectos/EfectoTono.cpp **** 
+ 370              		.loc 1 52 10 view .LVU92
+ 371 0046 36EE676A 		vsub.f32	s12, s12, s15
+  56:efectos/EfectoTono.cpp ****     faseB -= floorf(faseB);
+ 372              		.loc 1 56 11 view .LVU93
+ 373 004a 36EE088A 		vadd.f32	s16, s12, s16
+  52:efectos/EfectoTono.cpp **** 
+ 374              		.loc 1 52 10 view .LVU94
+ 375 004e 86ED0B6A 		vstr.32	s12, [r6, #44]
+  56:efectos/EfectoTono.cpp ****     faseB -= floorf(faseB);
+ 376              		.loc 1 56 5 is_stmt 1 view .LVU95
+ 377              	.LVL22:
+  57:efectos/EfectoTono.cpp **** 
+ 378              		.loc 1 57 5 view .LVU96
+  59:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+ 379              		.loc 1 59 32 is_stmt 0 view .LVU97
+ 380 0052 A5EE060A 		vfma.f32	s0, s10, s12
+  57:efectos/EfectoTono.cpp **** 
+ 381              		.loc 1 57 20 view .LVU98
+ 382 0056 FBFE487A 		vrintm.f32	s15, s16
+  57:efectos/EfectoTono.cpp **** 
+ 383              		.loc 1 57 11 view .LVU99
+ 384 005a 38EE678A 		vsub.f32	s16, s16, s15
+ 385              	.LVL23:
+  59:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+ 386              		.loc 1 59 5 is_stmt 1 view .LVU100
+  59:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+ 387              		.loc 1 59 32 is_stmt 0 view .LVU101
+ 388 005e FFF7FEFF 		bl	_ZN10EfectoTono10LeerBufferEf
+ 389              	.LVL24:
+  60:efectos/EfectoTono.cpp **** 
+ 390              		.loc 1 60 32 view .LVU102
+ 391 0062 2846     		mov	r0, r5
+  59:efectos/EfectoTono.cpp ****     float lecturaB = LeerBuffer(faseB * ventana + 1.0f);
+ 392              		.loc 1 59 32 view .LVU103
+ 393 0064 B0EE40AA 		vmov.f32	s20, s0
+ 394              	.LVL25:
+  60:efectos/EfectoTono.cpp **** 
+ 395              		.loc 1 60 5 is_stmt 1 view .LVU104
+  60:efectos/EfectoTono.cpp **** 
+ 396              		.loc 1 60 32 is_stmt 0 view .LVU105
+ 397 0068 E5EE085A 		vfma.f32	s11, s10, s16
+ 398 006c B0EE650A 		vmov.f32	s0, s11
+ 399              	.LVL26:
+  60:efectos/EfectoTono.cpp **** 
+ 400              		.loc 1 60 32 view .LVU106
+ 401 0070 FFF7FEFF 		bl	_ZN10EfectoTono10LeerBufferEf
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 11
+
+
+ 402              	.LVL27:
+ 403 0074 F0EE408A 		vmov.f32	s17, s0
+ 404              	.LVL28:
+  63:efectos/EfectoTono.cpp ****     float volumenB = sinf(PI_F * faseB);
+ 405              		.loc 1 63 5 is_stmt 1 view .LVU107
+  63:efectos/EfectoTono.cpp ****     float volumenB = sinf(PI_F * faseB);
+ 406              		.loc 1 63 26 is_stmt 0 view .LVU108
+ 407 0078 26EE2A0A 		vmul.f32	s0, s12, s21
+ 408              	.LVL29:
+  63:efectos/EfectoTono.cpp ****     float volumenB = sinf(PI_F * faseB);
+ 409              		.loc 1 63 26 view .LVU109
+ 410 007c FFF7FEFF 		bl	sinf
+ 411              	.LVL30:
+ 412 0080 F0EE409A 		vmov.f32	s19, s0
+ 413              	.LVL31:
+  64:efectos/EfectoTono.cpp **** 
+ 414              		.loc 1 64 5 is_stmt 1 view .LVU110
+  64:efectos/EfectoTono.cpp **** 
+ 415              		.loc 1 64 26 is_stmt 0 view .LVU111
+ 416 0084 28EE2A0A 		vmul.f32	s0, s16, s21
+ 417              	.LVL32:
+  64:efectos/EfectoTono.cpp **** 
+ 418              		.loc 1 64 26 view .LVU112
+ 419 0088 FFF7FEFF 		bl	sinf
+ 420              	.LVL33:
+  66:efectos/EfectoTono.cpp **** 
+ 421              		.loc 1 66 5 is_stmt 1 view .LVU113
+  66:efectos/EfectoTono.cpp **** 
+ 422              		.loc 1 66 44 is_stmt 0 view .LVU114
+ 423 008c 631C     		adds	r3, r4, #1
+  68:efectos/EfectoTono.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+ 424              		.loc 1 68 51 view .LVU115
+ 425 008e 68EE800A 		vmul.f32	s1, s17, s0
+  69:efectos/EfectoTono.cpp **** }
+ 426              		.loc 1 69 28 view .LVU116
+ 427 0092 95ED031A 		vldr.32	s2, [r5, #12]
+  66:efectos/EfectoTono.cpp **** 
+ 428              		.loc 1 66 49 view .LVU117
+ 429 0096 5A42     		rsbs	r2, r3, #0
+  69:efectos/EfectoTono.cpp **** }
+ 430              		.loc 1 69 28 view .LVU118
+ 431 0098 B0EE490A 		vmov.f32	s0, s18
+ 432              	.LVL34:
+  66:efectos/EfectoTono.cpp **** 
+ 433              		.loc 1 66 49 view .LVU119
+ 434 009c C3F30B03 		ubfx	r3, r3, #0, #12
+ 435 00a0 C2F30B02 		ubfx	r2, r2, #0, #12
+  69:efectos/EfectoTono.cpp **** }
+ 436              		.loc 1 69 28 view .LVU120
+ 437 00a4 EAEE290A 		vfma.f32	s1, s20, s19
+  66:efectos/EfectoTono.cpp **** 
+ 438              		.loc 1 66 49 view .LVU121
+ 439 00a8 58BF     		it	pl
+ 440 00aa 5342     		rsbpl	r3, r2, #0
+  70:efectos/EfectoTono.cpp **** 
+ 441              		.loc 1 70 1 view .LVU122
+ 442 00ac BDEC068B 		vldm	sp!, {d8-d10}
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 12
+
+
+ 443              		.cfi_restore 84
+ 444              		.cfi_restore 85
+ 445              		.cfi_restore 82
+ 446              		.cfi_restore 83
+ 447              		.cfi_restore 80
+ 448              		.cfi_restore 81
+ 449              		.cfi_def_cfa_offset 16
+ 450              	.LVL35:
+  66:efectos/EfectoTono.cpp **** 
+ 451              		.loc 1 66 23 view .LVU123
+ 452 00b0 B362     		str	r3, [r6, #40]
+  68:efectos/EfectoTono.cpp ****     return MezclaSecoMojado(muestra, mojado, parametro2);
+ 453              		.loc 1 68 5 is_stmt 1 view .LVU124
+ 454              	.LVL36:
+  69:efectos/EfectoTono.cpp **** }
+ 455              		.loc 1 69 5 view .LVU125
+  70:efectos/EfectoTono.cpp **** 
+ 456              		.loc 1 70 1 is_stmt 0 view .LVU126
+ 457 00b2 BDE87040 		pop	{r4, r5, r6, lr}
+ 458              		.cfi_restore 14
+ 459              		.cfi_restore 6
+ 460              		.cfi_restore 5
+ 461              		.cfi_restore 4
+ 462              		.cfi_def_cfa_offset 0
+ 463              	.LVL37:
+  69:efectos/EfectoTono.cpp **** }
+ 464              		.loc 1 69 28 view .LVU127
+ 465 00b6 FFF7FEBF 		b	_Z16MezclaSecoMojadofff
+ 466              	.LVL38:
+ 467              	.L17:
+  69:efectos/EfectoTono.cpp **** }
+ 468              		.loc 1 69 28 view .LVU128
+ 469 00ba 00BF     		.align	2
+ 470              	.L16:
+ 471 00bc DB0F4940 		.word	1078530011
+ 472              		.cfi_endproc
+ 473              	.LFE3743:
+ 475              		.global	_ZTV10EfectoTono
+ 476              		.section	.rodata._ZTV10EfectoTono,"a"
+ 477              		.align	2
+ 478              		.set	.LANCHOR0,. + 0
+ 481              	_ZTV10EfectoTono:
+ 482 0000 00000000 		.word	0
+ 483 0004 00000000 		.word	0
+ 484 0008 00000000 		.word	_ZN10EfectoTono9ModificarEf
+ 485 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 486 0010 00000000 		.word	_ZN10EfectoTono12SigueSonandoEv
+ 487 0014 00000000 		.word	_ZN10EfectoTono8PrepararEv
+ 488 0018 00000000 		.word	_ZN10EfectoTono10ActualizarEv
+ 489              		.text
+ 490              	.Letext0:
+ 491              		.file 2 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 492              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 493              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 494              		.file 5 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 495              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 496              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 13
+
+
+ 497              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 498              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 499              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 500              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 501              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 502              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 503              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 504              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 505              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 506              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 507              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 508              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 509              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 510              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 511              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 512              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 513              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 514              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 515              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 516              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 517              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 518              		.file 29 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 519              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 520              		.file 31 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 521              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 522              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 523              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 524              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 525              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 526              		.file 37 "efectos/EfectoTono.h"
+ 527              		.file 38 "efectos/Efecto.h"
+ 528              		.file 39 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoTono.cpp
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:17     .text._ZN10EfectoTono12SigueSonandoEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:25     .text._ZN10EfectoTono12SigueSonandoEv:00000000 _ZN10EfectoTono12SigueSonandoEv
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:44     .text._ZN10EfectoTono8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:51     .text._ZN10EfectoTono8PrepararEv:00000000 _ZN10EfectoTono8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:92     .text._ZN10EfectoTono10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:99     .text._ZN10EfectoTono10ActualizarEv:00000000 _ZN10EfectoTono10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:151    .text._ZN10EfectoTonoC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:158    .text._ZN10EfectoTonoC2Ev:00000000 _ZN10EfectoTonoC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:206    .text._ZN10EfectoTonoC2Ev:0000002c $d
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:158    .text._ZN10EfectoTonoC2Ev:00000000 _ZN10EfectoTonoC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:214    .text._ZN10EfectoTono10LeerBufferEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:221    .text._ZN10EfectoTono10LeerBufferEf:00000000 _ZN10EfectoTono10LeerBufferEf
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:297    .text._ZN10EfectoTono10LeerBufferEf:0000006c $d
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:302    .text._ZN10EfectoTono9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:309    .text._ZN10EfectoTono9ModificarEf:00000000 _ZN10EfectoTono9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:471    .text._ZN10EfectoTono9ModificarEf:000000bc $d
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:481    .rodata._ZTV10EfectoTono:00000000 _ZTV10EfectoTono
+C:\Users\Hp\AppData\Local\Temp\ccOQ8Mmh.s:477    .rodata._ZTV10EfectoTono:00000000 $d
+
+UNDEFINED SYMBOLS
+memset
+_Z10MapaLinealfff
+powf
+_ZN6EfectoC2EPKc
+sinf
+_Z16MezclaSecoMojadofff
+_ZN6Efecto9VelocidadEv

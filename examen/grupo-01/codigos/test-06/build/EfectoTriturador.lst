@@ -1,0 +1,449 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoTriturador.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN16EfectoTriturador8PrepararEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN16EfectoTriturador8PrepararEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN16EfectoTriturador8PrepararEv:
+  26              	.LVL0:
+  27              	.LFB3740:
+  28              		.file 1 "efectos/EfectoTriturador.cpp"
+   1:efectos/EfectoTriturador.cpp **** #include "EfectoTriturador.h"
+   2:efectos/EfectoTriturador.cpp **** 
+   3:efectos/EfectoTriturador.cpp **** EfectoTriturador::EfectoTriturador() : Efecto("Triturador") {}
+   4:efectos/EfectoTriturador.cpp **** 
+   5:efectos/EfectoTriturador.cpp **** void EfectoTriturador::Preparar()
+   6:efectos/EfectoTriturador.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+   7:efectos/EfectoTriturador.cpp ****     decimator.Init();
+  34              		.loc 1 7 5 view .LVU1
+  35              		.loc 1 7 19 is_stmt 0 view .LVU2
+  36 0000 2830     		adds	r0, r0, #40
+  37              	.LVL1:
+  38              		.loc 1 7 19 view .LVU3
+  39 0002 FFF7FEBF 		b	_ZN7daisysp9Decimator4InitEv
+  40              	.LVL2:
+  41              		.loc 1 7 19 view .LVU4
+  42              		.cfi_endproc
+  43              	.LFE3740:
+  45              		.section	.text._ZN16EfectoTriturador10ActualizarEv,"ax",%progbits
+  46              		.align	1
+  47              		.global	_ZN16EfectoTriturador10ActualizarEv
+  48              		.syntax unified
+  49              		.thumb
+  50              		.thumb_func
+  51              		.fpu fpv5-d16
+  53              	_ZN16EfectoTriturador10ActualizarEv:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 2
+
+
+  54              	.LVL3:
+  55              	.LFB3741:
+   8:efectos/EfectoTriturador.cpp **** }
+   9:efectos/EfectoTriturador.cpp **** 
+  10:efectos/EfectoTriturador.cpp **** void EfectoTriturador::Actualizar()
+  11:efectos/EfectoTriturador.cpp **** {
+  56              		.loc 1 11 1 is_stmt 1 view -0
+  57              		.cfi_startproc
+  58              		@ args = 0, pretend = 0, frame = 0
+  59              		@ frame_needed = 0, uses_anonymous_args = 0
+  12:efectos/EfectoTriturador.cpp ****     decimator.SetBitcrushFactor(parametro1);
+  60              		.loc 1 12 5 view .LVU6
+  61              	.LBB12:
+  62              	.LBB13:
+  63              		.file 2 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects/decimator.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #ifndef DECIMATOR_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #define DECIMATOR_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #include <stdint.h>
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #ifdef __cplusplus
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** namespace daisysp
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** {
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** /** Performs downsampling and bitcrush effects
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** */
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** class Decimator
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** {
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****   public:
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     Decimator() {}
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     ~Decimator() {}
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     /** Initializes downsample module
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     */
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     void Init();
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     /** Applies downsample and bitcrush effects to input signal.
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         \return one sample. This should be called once per sample period. 
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     */
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     float Process(float input);
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     /** Sets amount of downsample 
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         Input range: 
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     */
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     inline void SetDownsampleFactor(float downsample_factor)
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     {
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         downsample_factor_ = downsample_factor;
+  40:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     }
+  41:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  42:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     /** Sets amount of bitcrushing 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 3
+
+
+  43:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         Input range: 0...1.0
+  44:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     */
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     inline void SetBitcrushFactor(float bitcrush_factor)
+  46:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     {
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bitcrush_factor_ = bitcrush_factor;
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bits_to_crush_   = (uint32_t)(bitcrush_factor * kMaxBitsToCrush);
+  64              		.loc 2 48 57 is_stmt 0 view .LVU7
+  65 0000 90F82830 		ldrb	r3, [r0, #40]	@ zero_extendqisi2
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+  50:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****             = 2.0f - (bitcrush_factor * 16.0f) + (float)(bits_to_crush_);
+  66              		.loc 2 50 20 view .LVU8
+  67 0004 B3EE006A 		vmov.f32	s12, #1.6e+1
+  68              	.LBE13:
+  69              	.LBE12:
+  70              		.loc 1 12 32 view .LVU9
+  71 0008 D0ED026A 		vldr.32	s13, [r0, #8]
+  72              	.LVL4:
+  73              	.LBB19:
+  74              	.LBI12:
+  45:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     {
+  75              		.loc 2 45 17 is_stmt 1 view .LVU10
+  76              	.LBB14:
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bits_to_crush_   = (uint32_t)(bitcrush_factor * kMaxBitsToCrush);
+  77              		.loc 2 47 9 view .LVU11
+  78              		.loc 2 50 20 is_stmt 0 view .LVU12
+  79 000c B0EE007A 		vmov.f32	s14, #2.0e+0
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+  80              		.loc 2 48 57 view .LVU13
+  81 0010 07EE903A 		vmov	s15, r3	@ int
+  82              	.LBE14:
+  83              	.LBE19:
+  13:efectos/EfectoTriturador.cpp ****     // sobre 0,95 el audio queda practicamente congelado en un valor
+  14:efectos/EfectoTriturador.cpp ****     decimator.SetDownsampleFactor(MapaLineal(parametro2, 0.0f, 0.95f));
+  84              		.loc 1 14 34 view .LVU14
+  85 0014 9FED0F1A 		vldr.32	s2, .L3
+  86 0018 DFED0F0A 		vldr.32	s1, .L3+4
+  87              	.LBB20:
+  88              	.LBB15:
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+  89              		.loc 2 48 55 view .LVU15
+  90 001c F8EEE77A 		vcvt.f32.s32	s15, s15
+  91              	.LBE15:
+  92              	.LBE20:
+  93              		.loc 1 14 34 view .LVU16
+  94 0020 90ED030A 		vldr.32	s0, [r0, #12]
+  95              	.LBB21:
+  96              	.LBB16:
+  97              		.loc 2 50 20 view .LVU17
+  98 0024 A6EEC67A 		vfms.f32	s14, s13, s12
+  47:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bits_to_crush_   = (uint32_t)(bitcrush_factor * kMaxBitsToCrush);
+  99              		.loc 2 47 26 view .LVU18
+ 100 0028 C0ED0C6A 		vstr.32	s13, [r0, #48]
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+ 101              		.loc 2 48 9 is_stmt 1 view .LVU19
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+ 102              		.loc 2 48 55 is_stmt 0 view .LVU20
+ 103 002c 67EEA67A 		vmul.f32	s15, s15, s13
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 4
+
+
+ 104              	.LBE16:
+ 105              	.LBE21:
+  11:efectos/EfectoTriturador.cpp ****     decimator.SetBitcrushFactor(parametro1);
+ 106              		.loc 1 11 1 view .LVU21
+ 107 0030 10B5     		push	{r4, lr}
+ 108              		.cfi_def_cfa_offset 8
+ 109              		.cfi_offset 4, -8
+ 110              		.cfi_offset 14, -4
+ 111              	.LBB22:
+ 112              	.LBB17:
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+ 113              		.loc 2 48 28 view .LVU22
+ 114 0032 FCEEE77A 		vcvt.u32.f32	s15, s15
+ 115              	.LBE17:
+ 116              	.LBE22:
+  11:efectos/EfectoTriturador.cpp ****     decimator.SetBitcrushFactor(parametro1);
+ 117              		.loc 1 11 1 view .LVU23
+ 118 0036 0446     		mov	r4, r0
+ 119              	.LBB23:
+ 120              	.LBB18:
+  48:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****         bit_overflow_
+ 121              		.loc 2 48 26 view .LVU24
+ 122 0038 C0ED0D7A 		vstr.32	s15, [r0, #52]	@ int
+  49:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****             = 2.0f - (bitcrush_factor * 16.0f) + (float)(bits_to_crush_);
+ 123              		.loc 2 49 9 is_stmt 1 view .LVU25
+ 124              		.loc 2 50 50 is_stmt 0 view .LVU26
+ 125 003c F8EE677A 		vcvt.f32.u32	s15, s15
+ 126              		.loc 2 50 48 view .LVU27
+ 127 0040 77EE877A 		vadd.f32	s15, s15, s14
+ 128              		.loc 2 50 13 view .LVU28
+ 129 0044 C0ED137A 		vstr.32	s15, [r0, #76]
+ 130              	.LVL5:
+ 131              		.loc 2 50 13 view .LVU29
+ 132              	.LBE18:
+ 133              	.LBE23:
+ 134              		.loc 1 14 5 is_stmt 1 view .LVU30
+ 135              		.loc 1 14 34 is_stmt 0 view .LVU31
+ 136 0048 FFF7FEFF 		bl	_Z10MapaLinealfff
+ 137              	.LVL6:
+ 138              	.LBB24:
+ 139              	.LBI24:
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     {
+ 140              		.loc 2 37 17 is_stmt 1 view .LVU32
+ 141              	.LBB25:
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     }
+ 142              		.loc 2 39 9 view .LVU33
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     }
+ 143              		.loc 2 39 28 is_stmt 0 view .LVU34
+ 144 004c 84ED0B0A 		vstr.32	s0, [r4, #44]
+ 145              	.LVL7:
+  39:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     }
+ 146              		.loc 2 39 28 view .LVU35
+ 147              	.LBE25:
+ 148              	.LBE24:
+  15:efectos/EfectoTriturador.cpp **** }
+ 149              		.loc 1 15 1 view .LVU36
+ 150 0050 10BD     		pop	{r4, pc}
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 5
+
+
+ 151              	.LVL8:
+ 152              	.L4:
+ 153              		.loc 1 15 1 view .LVU37
+ 154 0052 00BF     		.align	2
+ 155              	.L3:
+ 156 0054 3333733F 		.word	1064514355
+ 157 0058 00000000 		.word	0
+ 158              		.cfi_endproc
+ 159              	.LFE3741:
+ 161              		.section	.text._ZN16EfectoTriturador9ModificarEf,"ax",%progbits
+ 162              		.align	1
+ 163              		.global	_ZN16EfectoTriturador9ModificarEf
+ 164              		.syntax unified
+ 165              		.thumb
+ 166              		.thumb_func
+ 167              		.fpu fpv5-d16
+ 169              	_ZN16EfectoTriturador9ModificarEf:
+ 170              	.LVL9:
+ 171              	.LFB3742:
+  16:efectos/EfectoTriturador.cpp **** 
+  17:efectos/EfectoTriturador.cpp **** float EfectoTriturador::Modificar(float muestra)
+  18:efectos/EfectoTriturador.cpp **** {
+ 172              		.loc 1 18 1 is_stmt 1 view -0
+ 173              		.cfi_startproc
+ 174              		@ args = 0, pretend = 0, frame = 0
+ 175              		@ frame_needed = 0, uses_anonymous_args = 0
+ 176              		@ link register save eliminated.
+  19:efectos/EfectoTriturador.cpp ****     return decimator.Process(muestra);
+ 177              		.loc 1 19 5 view .LVU39
+ 178              		.loc 1 19 29 is_stmt 0 view .LVU40
+ 179 0000 2830     		adds	r0, r0, #40
+ 180              	.LVL10:
+ 181              		.loc 1 19 29 view .LVU41
+ 182 0002 FFF7FEBF 		b	_ZN7daisysp9Decimator7ProcessEf
+ 183              	.LVL11:
+ 184              		.loc 1 19 29 view .LVU42
+ 185              		.cfi_endproc
+ 186              	.LFE3742:
+ 188              		.section	.rodata._ZN16EfectoTrituradorC2Ev.str1.1,"aMS",%progbits,1
+ 189              	.LC0:
+ 190 0000 54726974 		.ascii	"Triturador\000"
+ 190      75726164 
+ 190      6F7200
+ 191              		.section	.text._ZN16EfectoTrituradorC2Ev,"ax",%progbits
+ 192              		.align	1
+ 193              		.global	_ZN16EfectoTrituradorC2Ev
+ 194              		.syntax unified
+ 195              		.thumb
+ 196              		.thumb_func
+ 197              		.fpu fpv5-d16
+ 199              	_ZN16EfectoTrituradorC2Ev:
+ 200              	.LVL12:
+ 201              	.LFB3738:
+   3:efectos/EfectoTriturador.cpp **** 
+ 202              		.loc 1 3 1 is_stmt 1 view -0
+ 203              		.cfi_startproc
+ 204              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 6
+
+
+ 205              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoTriturador.cpp **** 
+ 206              		.loc 1 3 1 is_stmt 0 view .LVU44
+ 207 0000 10B5     		push	{r4, lr}
+ 208              		.cfi_def_cfa_offset 8
+ 209              		.cfi_offset 4, -8
+ 210              		.cfi_offset 14, -4
+ 211              	.LBB26:
+   3:efectos/EfectoTriturador.cpp **** 
+ 212              		.loc 1 3 59 view .LVU45
+ 213 0002 0549     		ldr	r1, .L7
+ 214              	.LBE26:
+   3:efectos/EfectoTriturador.cpp **** 
+ 215              		.loc 1 3 1 view .LVU46
+ 216 0004 0446     		mov	r4, r0
+ 217              	.LBB29:
+   3:efectos/EfectoTriturador.cpp **** 
+ 218              		.loc 1 3 59 view .LVU47
+ 219 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 220              	.LVL13:
+   3:efectos/EfectoTriturador.cpp **** 
+ 221              		.loc 1 3 59 view .LVU48
+ 222 000a 044B     		ldr	r3, .L7+4
+ 223              	.LBE29:
+   3:efectos/EfectoTriturador.cpp **** 
+ 224              		.loc 1 3 62 view .LVU49
+ 225 000c 2046     		mov	r0, r4
+ 226              	.LBB30:
+   3:efectos/EfectoTriturador.cpp **** 
+ 227              		.loc 1 3 59 view .LVU50
+ 228 000e 2360     		str	r3, [r4]
+ 229              	.LVL14:
+ 230              	.LBB27:
+ 231              	.LBI27:
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     ~Decimator() {}
+ 232              		.loc 2 22 5 is_stmt 1 view .LVU51
+ 233              	.LBB28:
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     ~Decimator() {}
+ 234              		.loc 2 22 17 is_stmt 0 view .LVU52
+ 235 0010 1023     		movs	r3, #16
+ 236 0012 84F82830 		strb	r3, [r4, #40]
+ 237              	.LVL15:
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     ~Decimator() {}
+ 238              		.loc 2 22 17 view .LVU53
+ 239              	.LBE28:
+ 240              	.LBE27:
+ 241              	.LBE30:
+   3:efectos/EfectoTriturador.cpp **** 
+ 242              		.loc 1 3 62 view .LVU54
+ 243 0016 10BD     		pop	{r4, pc}
+ 244              	.LVL16:
+ 245              	.L8:
+   3:efectos/EfectoTriturador.cpp **** 
+ 246              		.loc 1 3 62 view .LVU55
+ 247              		.align	2
+ 248              	.L7:
+ 249 0018 00000000 		.word	.LC0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 7
+
+
+ 250 001c 08000000 		.word	.LANCHOR0+8
+ 251              		.cfi_endproc
+ 252              	.LFE3738:
+ 254              		.global	_ZN16EfectoTrituradorC1Ev
+ 255              		.thumb_set _ZN16EfectoTrituradorC1Ev,_ZN16EfectoTrituradorC2Ev
+ 256              		.global	_ZTV16EfectoTriturador
+ 257              		.section	.rodata._ZTV16EfectoTriturador,"a"
+ 258              		.align	2
+ 259              		.set	.LANCHOR0,. + 0
+ 262              	_ZTV16EfectoTriturador:
+ 263 0000 00000000 		.word	0
+ 264 0004 00000000 		.word	0
+ 265 0008 00000000 		.word	_ZN16EfectoTriturador9ModificarEf
+ 266 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 267 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 268 0014 00000000 		.word	_ZN16EfectoTriturador8PrepararEv
+ 269 0018 00000000 		.word	_ZN16EfectoTriturador10ActualizarEv
+ 270              		.text
+ 271              	.Letext0:
+ 272              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 273              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 274              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 275              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 276              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 277              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 278              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 279              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 280              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 281              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 282              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 283              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 284              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 285              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 286              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 287              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 288              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 289              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 290              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 291              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 292              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 293              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 294              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 295              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 296              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 297              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 298              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 299              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 300              		.file 31 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 301              		.file 32 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 302              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 303              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 304              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 305              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 306              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 307              		.file 38 "<built-in>"
+ 308              		.file 39 "efectos/EfectoTriturador.h"
+ 309              		.file 40 "efectos/Efecto.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 8
+
+
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoTriturador.cpp
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:17     .text._ZN16EfectoTriturador8PrepararEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:25     .text._ZN16EfectoTriturador8PrepararEv:00000000 _ZN16EfectoTriturador8PrepararEv
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:46     .text._ZN16EfectoTriturador10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:53     .text._ZN16EfectoTriturador10ActualizarEv:00000000 _ZN16EfectoTriturador10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:156    .text._ZN16EfectoTriturador10ActualizarEv:00000054 $d
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:162    .text._ZN16EfectoTriturador9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:169    .text._ZN16EfectoTriturador9ModificarEf:00000000 _ZN16EfectoTriturador9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:192    .text._ZN16EfectoTrituradorC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:199    .text._ZN16EfectoTrituradorC2Ev:00000000 _ZN16EfectoTrituradorC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:249    .text._ZN16EfectoTrituradorC2Ev:00000018 $d
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:199    .text._ZN16EfectoTrituradorC2Ev:00000000 _ZN16EfectoTrituradorC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:262    .rodata._ZTV16EfectoTriturador:00000000 _ZTV16EfectoTriturador
+C:\Users\Hp\AppData\Local\Temp\ccv866Vf.s:258    .rodata._ZTV16EfectoTriturador:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN7daisysp9Decimator4InitEv
+_Z10MapaLinealfff
+_ZN7daisysp9Decimator7ProcessEf
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv
+_ZN6Efecto12SigueSonandoEv

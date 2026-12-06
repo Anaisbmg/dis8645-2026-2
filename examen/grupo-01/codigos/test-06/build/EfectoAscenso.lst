@@ -1,0 +1,451 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"EfectoAscenso.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN13EfectoAscenso9ModificarEf,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN13EfectoAscenso9ModificarEf
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN13EfectoAscenso9ModificarEf:
+  26              	.LVL0:
+  27              	.LFB3741:
+  28              		.file 1 "efectos/EfectoAscenso.cpp"
+   1:efectos/EfectoAscenso.cpp **** #include "EfectoAscenso.h"
+   2:efectos/EfectoAscenso.cpp **** 
+   3:efectos/EfectoAscenso.cpp **** EfectoAscenso::EfectoAscenso()
+   4:efectos/EfectoAscenso.cpp **** : Efecto("Ascenso"), segundosAttack(0.005f), segundosRelease(0.005f)
+   5:efectos/EfectoAscenso.cpp **** {
+   6:efectos/EfectoAscenso.cpp **** }
+   7:efectos/EfectoAscenso.cpp **** 
+   8:efectos/EfectoAscenso.cpp **** void EfectoAscenso::Actualizar()
+   9:efectos/EfectoAscenso.cpp **** {
+  10:efectos/EfectoAscenso.cpp ****     // logaritmico porque la diferencia entre 0,01 s y 0,1 s se escucha
+  11:efectos/EfectoAscenso.cpp ****     // tanto como la diferencia entre 0,3 s y 3 s
+  12:efectos/EfectoAscenso.cpp ****     segundosAttack  = MapaLog(parametro1, 0.005f, 3.0f);
+  13:efectos/EfectoAscenso.cpp ****     segundosRelease = MapaLog(parametro2, 0.005f, 3.0f);
+  14:efectos/EfectoAscenso.cpp **** }
+  15:efectos/EfectoAscenso.cpp **** 
+  16:efectos/EfectoAscenso.cpp **** float EfectoAscenso::Modificar(float muestra)
+  17:efectos/EfectoAscenso.cpp **** {
+  29              		.loc 1 17 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  18:efectos/EfectoAscenso.cpp ****     float segundo = (float)(posicionAudio / sampleRate);
+  34              		.loc 1 18 5 view .LVU1
+  35              		.loc 1 18 45 is_stmt 0 view .LVU2
+  36 0000 90ED045A 		vldr.32	s10, [r0, #16]
+  37              		.loc 1 18 43 view .LVU3
+  38 0004 90ED067B 		vldr.64	d7, [r0, #24]
+  39              		.loc 1 18 45 view .LVU4
+  40 0008 B7EEC55A 		vcvt.f64.f32	d5, s10
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 2
+
+
+  19:efectos/EfectoAscenso.cpp ****     float total   = (float)(largoAudio / sampleRate);
+  41              		.loc 1 19 40 view .LVU5
+  42 000c 90ED084B 		vldr.64	d4, [r0, #32]
+  18:efectos/EfectoAscenso.cpp ****     float segundo = (float)(posicionAudio / sampleRate);
+  43              		.loc 1 18 43 view .LVU6
+  44 0010 87EE056B 		vdiv.f64	d6, d7, d5
+  45              		.loc 1 19 40 view .LVU7
+  46 0014 84EE057B 		vdiv.f64	d7, d4, d5
+  20:efectos/EfectoAscenso.cpp **** 
+  21:efectos/EfectoAscenso.cpp ****     float attack  = segundosAttack;
+  47              		.loc 1 21 11 view .LVU8
+  48 0018 D0ED0A5A 		vldr.32	s11, [r0, #40]
+  18:efectos/EfectoAscenso.cpp ****     float total   = (float)(largoAudio / sampleRate);
+  49              		.loc 1 18 11 view .LVU9
+  50 001c B7EEC66B 		vcvt.f32.f64	s12, d6
+  51              	.LVL1:
+  19:efectos/EfectoAscenso.cpp ****     float total   = (float)(largoAudio / sampleRate);
+  52              		.loc 1 19 5 is_stmt 1 view .LVU10
+  22:efectos/EfectoAscenso.cpp ****     float release = segundosRelease;
+  53              		.loc 1 22 11 is_stmt 0 view .LVU11
+  54 0020 D0ED0B6A 		vldr.32	s13, [r0, #44]
+  55              	.LBB2:
+  23:efectos/EfectoAscenso.cpp **** 
+  24:efectos/EfectoAscenso.cpp ****     // si el audio es mas corto que attack + release, se achican los dos en
+  25:efectos/EfectoAscenso.cpp ****     // la misma proporcion, para que el sonido alcance a aparecer y apagarse
+  26:efectos/EfectoAscenso.cpp ****     if(attack + release > total)
+  56              		.loc 1 26 15 view .LVU12
+  57 0024 35EEA65A 		vadd.f32	s10, s11, s13
+  58              	.LBE2:
+  19:efectos/EfectoAscenso.cpp **** 
+  59              		.loc 1 19 11 view .LVU13
+  60 0028 B7EEC77B 		vcvt.f32.f64	s14, d7
+  61              	.LVL2:
+  21:efectos/EfectoAscenso.cpp ****     float release = segundosRelease;
+  62              		.loc 1 21 5 is_stmt 1 view .LVU14
+  22:efectos/EfectoAscenso.cpp **** 
+  63              		.loc 1 22 5 view .LVU15
+  64              		.loc 1 26 5 view .LVU16
+  65              	.LBB5:
+  66 002c B4EEC75A 		vcmpe.f32	s10, s14
+  67 0030 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  68              	.LBB3:
+  27:efectos/EfectoAscenso.cpp ****     {
+  28:efectos/EfectoAscenso.cpp ****         float proporcion = total / (attack + release);
+  69              		.loc 1 28 9 view .LVU17
+  70              		.loc 1 28 15 is_stmt 0 view .LVU18
+  71 0034 C8BF     		it	gt
+  72 0036 C7EE057A 		vdivgt.f32	s15, s14, s10
+  73              	.LVL3:
+  29:efectos/EfectoAscenso.cpp ****         attack *= proporcion;
+  74              		.loc 1 29 9 is_stmt 1 view .LVU19
+  75              	.LBE3:
+  76              	.LBE5:
+  30:efectos/EfectoAscenso.cpp ****         release *= proporcion;
+  31:efectos/EfectoAscenso.cpp ****     }
+  32:efectos/EfectoAscenso.cpp **** 
+  33:efectos/EfectoAscenso.cpp ****     // ganancia 0 = silencio, 1 = volumen original
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 3
+
+
+  34:efectos/EfectoAscenso.cpp ****     float ganancia = 1.0f;
+  35:efectos/EfectoAscenso.cpp **** 
+  36:efectos/EfectoAscenso.cpp ****     // al inicio el volumen sube de 0 a 1 durante el attack
+  37:efectos/EfectoAscenso.cpp ****     if(segundo < attack)
+  38:efectos/EfectoAscenso.cpp ****         ganancia = segundo / attack;
+  39:efectos/EfectoAscenso.cpp **** 
+  40:efectos/EfectoAscenso.cpp ****     // al final baja de 1 a 0 durante el release
+  41:efectos/EfectoAscenso.cpp ****     float restante = total - segundo;
+  77              		.loc 1 41 11 is_stmt 0 view .LVU20
+  78 003a 37EE467A 		vsub.f32	s14, s14, s12
+  79              	.LVL4:
+  80              	.LBB6:
+  81              	.LBB4:
+  29:efectos/EfectoAscenso.cpp ****         attack *= proporcion;
+  82              		.loc 1 29 16 view .LVU21
+  83 003e C4BF     		itt	gt
+  84 0040 65EEA75A 		vmulgt.f32	s11, s11, s15
+  85              	.LVL5:
+  30:efectos/EfectoAscenso.cpp ****         release *= proporcion;
+  86              		.loc 1 30 9 is_stmt 1 view .LVU22
+  30:efectos/EfectoAscenso.cpp ****         release *= proporcion;
+  87              		.loc 1 30 17 is_stmt 0 view .LVU23
+  88 0044 66EEA76A 		vmulgt.f32	s13, s13, s15
+  89              	.LVL6:
+  30:efectos/EfectoAscenso.cpp ****         release *= proporcion;
+  90              		.loc 1 30 17 view .LVU24
+  91              	.LBE4:
+  92              	.LBE6:
+  34:efectos/EfectoAscenso.cpp **** 
+  93              		.loc 1 34 5 is_stmt 1 view .LVU25
+  37:efectos/EfectoAscenso.cpp ****         ganancia = segundo / attack;
+  94              		.loc 1 37 5 view .LVU26
+  95 0048 F4EEC65A 		vcmpe.f32	s11, s12
+  96 004c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  38:efectos/EfectoAscenso.cpp **** 
+  97              		.loc 1 38 9 view .LVU27
+  98              	.LBB7:
+  42:efectos/EfectoAscenso.cpp ****     if(restante < release)
+  99              		.loc 1 42 5 is_stmt 0 view .LVU28
+ 100 0050 F4EEC76A 		vcmpe.f32	s13, s14
+ 101              	.LBE7:
+  38:efectos/EfectoAscenso.cpp **** 
+ 102              		.loc 1 38 18 view .LVU29
+ 103 0054 CCBF     		ite	gt
+ 104 0056 C6EE257A 		vdivgt.f32	s15, s12, s11
+ 105              	.LVL7:
+  34:efectos/EfectoAscenso.cpp **** 
+ 106              		.loc 1 34 11 view .LVU30
+ 107 005a F7EE007A 		vmovle.f32	s15, #1.0e+0
+ 108              	.LVL8:
+  41:efectos/EfectoAscenso.cpp ****     if(restante < release)
+ 109              		.loc 1 41 5 is_stmt 1 view .LVU31
+ 110              		.loc 1 42 5 view .LVU32
+ 111              	.LBB9:
+ 112 005e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 113 0062 07DD     		ble	.L6
+ 114              	.LBB8:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 4
+
+
+  43:efectos/EfectoAscenso.cpp ****     {
+  44:efectos/EfectoAscenso.cpp ****         float bajada = restante / release;
+ 115              		.loc 1 44 9 view .LVU33
+ 116              		.loc 1 44 15 is_stmt 0 view .LVU34
+ 117 0064 87EE266A 		vdiv.f32	s12, s14, s13
+ 118              	.LVL9:
+  45:efectos/EfectoAscenso.cpp ****         if(bajada < ganancia)
+ 119              		.loc 1 45 9 is_stmt 1 view .LVU35
+  46:efectos/EfectoAscenso.cpp ****             ganancia = bajada;
+ 120              		.loc 1 46 22 is_stmt 0 view .LVU36
+ 121 0068 F4EE467A 		vcmp.f32	s15, s12
+ 122 006c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 123 0070 76FE277A 		vselgt.f32	s15, s12, s15
+ 124              	.LVL10:
+ 125              	.L6:
+ 126              		.loc 1 46 22 view .LVU37
+ 127              	.LBE8:
+ 128              	.LBE9:
+  47:efectos/EfectoAscenso.cpp ****     }
+  48:efectos/EfectoAscenso.cpp **** 
+  49:efectos/EfectoAscenso.cpp ****     if(ganancia < 0.0f)
+ 129              		.loc 1 49 5 is_stmt 1 view .LVU38
+ 130 0074 F5EEC07A 		vcmpe.f32	s15, #0
+ 131 0078 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  50:efectos/EfectoAscenso.cpp ****         ganancia = 0.0f;
+ 132              		.loc 1 50 18 is_stmt 0 view .LVU39
+ 133 007c 48BF     		it	mi
+ 134 007e DFED027A 		vldrmi.32	s15, .L18
+ 135              	.LVL11:
+  51:efectos/EfectoAscenso.cpp ****     return muestra * ganancia;
+ 136              		.loc 1 51 5 is_stmt 1 view .LVU40
+  52:efectos/EfectoAscenso.cpp **** }
+ 137              		.loc 1 52 1 is_stmt 0 view .LVU41
+ 138 0082 27EE800A 		vmul.f32	s0, s15, s0
+ 139              	.LVL12:
+ 140              		.loc 1 52 1 view .LVU42
+ 141 0086 7047     		bx	lr
+ 142              	.L19:
+ 143              		.align	2
+ 144              	.L18:
+ 145 0088 00000000 		.word	0
+ 146              		.cfi_endproc
+ 147              	.LFE3741:
+ 149              		.section	.text._ZN13EfectoAscenso10ActualizarEv,"ax",%progbits
+ 150              		.align	1
+ 151              		.global	_ZN13EfectoAscenso10ActualizarEv
+ 152              		.syntax unified
+ 153              		.thumb
+ 154              		.thumb_func
+ 155              		.fpu fpv5-d16
+ 157              	_ZN13EfectoAscenso10ActualizarEv:
+ 158              	.LVL13:
+ 159              	.LFB3740:
+   9:efectos/EfectoAscenso.cpp ****     // logaritmico porque la diferencia entre 0,01 s y 0,1 s se escucha
+ 160              		.loc 1 9 1 is_stmt 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ args = 0, pretend = 0, frame = 8
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 5
+
+
+ 163              		@ frame_needed = 0, uses_anonymous_args = 0
+  12:efectos/EfectoAscenso.cpp ****     segundosRelease = MapaLog(parametro2, 0.005f, 3.0f);
+ 164              		.loc 1 12 5 view .LVU44
+  12:efectos/EfectoAscenso.cpp ****     segundosRelease = MapaLog(parametro2, 0.005f, 3.0f);
+ 165              		.loc 1 12 30 is_stmt 0 view .LVU45
+ 166 0000 DFED0C0A 		vldr.32	s1, .L21
+ 167 0004 B0EE081A 		vmov.f32	s2, #3.0e+0
+ 168 0008 90ED020A 		vldr.32	s0, [r0, #8]
+   9:efectos/EfectoAscenso.cpp ****     // logaritmico porque la diferencia entre 0,01 s y 0,1 s se escucha
+ 169              		.loc 1 9 1 view .LVU46
+ 170 000c 13B5     		push	{r0, r1, r4, lr}
+ 171              		.cfi_def_cfa_offset 16
+ 172              		.cfi_offset 4, -8
+ 173              		.cfi_offset 14, -4
+   9:efectos/EfectoAscenso.cpp ****     // logaritmico porque la diferencia entre 0,01 s y 0,1 s se escucha
+ 174              		.loc 1 9 1 view .LVU47
+ 175 000e 0446     		mov	r4, r0
+  12:efectos/EfectoAscenso.cpp ****     segundosRelease = MapaLog(parametro2, 0.005f, 3.0f);
+ 176              		.loc 1 12 30 view .LVU48
+ 177 0010 CDED010A 		vstr.32	s1, [sp, #4]	@ int
+ 178 0014 FFF7FEFF 		bl	_Z7MapaLogfff
+ 179              	.LVL14:
+  13:efectos/EfectoAscenso.cpp **** }
+ 180              		.loc 1 13 30 view .LVU49
+ 181 0018 B0EE081A 		vmov.f32	s2, #3.0e+0
+ 182 001c DDED010A 		vldr.32	s1, [sp, #4]	@ int
+  12:efectos/EfectoAscenso.cpp ****     segundosRelease = MapaLog(parametro2, 0.005f, 3.0f);
+ 183              		.loc 1 12 21 view .LVU50
+ 184 0020 84ED0A0A 		vstr.32	s0, [r4, #40]
+  13:efectos/EfectoAscenso.cpp **** }
+ 185              		.loc 1 13 5 is_stmt 1 view .LVU51
+  13:efectos/EfectoAscenso.cpp **** }
+ 186              		.loc 1 13 30 is_stmt 0 view .LVU52
+ 187 0024 94ED030A 		vldr.32	s0, [r4, #12]
+ 188 0028 FFF7FEFF 		bl	_Z7MapaLogfff
+ 189              	.LVL15:
+  13:efectos/EfectoAscenso.cpp **** }
+ 190              		.loc 1 13 21 view .LVU53
+ 191 002c 84ED0B0A 		vstr.32	s0, [r4, #44]
+  14:efectos/EfectoAscenso.cpp **** 
+ 192              		.loc 1 14 1 view .LVU54
+ 193 0030 02B0     		add	sp, sp, #8
+ 194              		.cfi_def_cfa_offset 8
+ 195              		@ sp needed
+ 196 0032 10BD     		pop	{r4, pc}
+ 197              	.LVL16:
+ 198              	.L22:
+  14:efectos/EfectoAscenso.cpp **** 
+ 199              		.loc 1 14 1 view .LVU55
+ 200              		.align	2
+ 201              	.L21:
+ 202 0034 0AD7A33B 		.word	1000593162
+ 203              		.cfi_endproc
+ 204              	.LFE3740:
+ 206              		.section	.rodata._ZN13EfectoAscensoC2Ev.str1.1,"aMS",%progbits,1
+ 207              	.LC0:
+ 208 0000 41736365 		.ascii	"Ascenso\000"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 6
+
+
+ 208      6E736F00 
+ 209              		.section	.text._ZN13EfectoAscensoC2Ev,"ax",%progbits
+ 210              		.align	1
+ 211              		.global	_ZN13EfectoAscensoC2Ev
+ 212              		.syntax unified
+ 213              		.thumb
+ 214              		.thumb_func
+ 215              		.fpu fpv5-d16
+ 217              	_ZN13EfectoAscensoC2Ev:
+ 218              	.LVL17:
+ 219              	.LFB3738:
+   3:efectos/EfectoAscenso.cpp **** : Efecto("Ascenso"), segundosAttack(0.005f), segundosRelease(0.005f)
+ 220              		.loc 1 3 1 is_stmt 1 view -0
+ 221              		.cfi_startproc
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+   3:efectos/EfectoAscenso.cpp **** : Efecto("Ascenso"), segundosAttack(0.005f), segundosRelease(0.005f)
+ 224              		.loc 1 3 1 is_stmt 0 view .LVU57
+ 225 0000 10B5     		push	{r4, lr}
+ 226              		.cfi_def_cfa_offset 8
+ 227              		.cfi_offset 4, -8
+ 228              		.cfi_offset 14, -4
+ 229              	.LBB10:
+   4:efectos/EfectoAscenso.cpp **** {
+ 230              		.loc 1 4 68 view .LVU58
+ 231 0002 0549     		ldr	r1, .L24
+ 232              	.LBE10:
+   3:efectos/EfectoAscenso.cpp **** : Efecto("Ascenso"), segundosAttack(0.005f), segundosRelease(0.005f)
+ 233              		.loc 1 3 1 view .LVU59
+ 234 0004 0446     		mov	r4, r0
+ 235              	.LBB11:
+   4:efectos/EfectoAscenso.cpp **** {
+ 236              		.loc 1 4 68 view .LVU60
+ 237 0006 FFF7FEFF 		bl	_ZN6EfectoC2EPKc
+ 238              	.LVL18:
+   4:efectos/EfectoAscenso.cpp **** {
+ 239              		.loc 1 4 68 view .LVU61
+ 240 000a 044B     		ldr	r3, .L24+4
+ 241              	.LBE11:
+   6:efectos/EfectoAscenso.cpp **** 
+ 242              		.loc 1 6 1 view .LVU62
+ 243 000c 2046     		mov	r0, r4
+ 244              	.LBB12:
+   4:efectos/EfectoAscenso.cpp **** {
+ 245              		.loc 1 4 68 view .LVU63
+ 246 000e 2360     		str	r3, [r4]
+ 247 0010 034B     		ldr	r3, .L24+8
+ 248 0012 A362     		str	r3, [r4, #40]	@ float
+ 249 0014 E362     		str	r3, [r4, #44]	@ float
+ 250              	.LBE12:
+   6:efectos/EfectoAscenso.cpp **** 
+ 251              		.loc 1 6 1 view .LVU64
+ 252 0016 10BD     		pop	{r4, pc}
+ 253              	.LVL19:
+ 254              	.L25:
+   6:efectos/EfectoAscenso.cpp **** 
+ 255              		.loc 1 6 1 view .LVU65
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 7
+
+
+ 256              		.align	2
+ 257              	.L24:
+ 258 0018 00000000 		.word	.LC0
+ 259 001c 08000000 		.word	.LANCHOR0+8
+ 260 0020 0AD7A33B 		.word	1000593162
+ 261              		.cfi_endproc
+ 262              	.LFE3738:
+ 264              		.global	_ZN13EfectoAscensoC1Ev
+ 265              		.thumb_set _ZN13EfectoAscensoC1Ev,_ZN13EfectoAscensoC2Ev
+ 266              		.global	_ZTV13EfectoAscenso
+ 267              		.section	.rodata._ZTV13EfectoAscenso,"a"
+ 268              		.align	2
+ 269              		.set	.LANCHOR0,. + 0
+ 272              	_ZTV13EfectoAscenso:
+ 273 0000 00000000 		.word	0
+ 274 0004 00000000 		.word	0
+ 275 0008 00000000 		.word	_ZN13EfectoAscenso9ModificarEf
+ 276 000c 00000000 		.word	_ZN6Efecto9VelocidadEv
+ 277 0010 00000000 		.word	_ZN6Efecto12SigueSonandoEv
+ 278 0014 00000000 		.word	_ZN6Efecto8PrepararEv
+ 279 0018 00000000 		.word	_ZN13EfectoAscenso10ActualizarEv
+ 280              		.text
+ 281              	.Letext0:
+ 282              		.file 2 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 283              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 284              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 285              		.file 5 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 286              		.file 6 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 287              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 288              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 289              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 290              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 291              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 292              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 293              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 294              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 295              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 296              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 297              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 298              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 299              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\charconv.h
+ 300              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 301              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 302              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 303              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 304              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 305              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 306              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 307              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 308              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 309              		.file 29 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 310              		.file 30 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 311              		.file 31 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 312              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 313              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 314              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 315              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 8
+
+
+ 316              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 317              		.file 37 "efectos/EfectoAscenso.h"
+ 318              		.file 38 "<built-in>"
+ 319              		.file 39 "efectos/Efecto.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 EfectoAscenso.cpp
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:17     .text._ZN13EfectoAscenso9ModificarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:25     .text._ZN13EfectoAscenso9ModificarEf:00000000 _ZN13EfectoAscenso9ModificarEf
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:145    .text._ZN13EfectoAscenso9ModificarEf:00000088 $d
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:150    .text._ZN13EfectoAscenso10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:157    .text._ZN13EfectoAscenso10ActualizarEv:00000000 _ZN13EfectoAscenso10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:202    .text._ZN13EfectoAscenso10ActualizarEv:00000034 $d
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:210    .text._ZN13EfectoAscensoC2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:217    .text._ZN13EfectoAscensoC2Ev:00000000 _ZN13EfectoAscensoC2Ev
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:258    .text._ZN13EfectoAscensoC2Ev:00000018 $d
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:217    .text._ZN13EfectoAscensoC2Ev:00000000 _ZN13EfectoAscensoC1Ev
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:272    .rodata._ZTV13EfectoAscenso:00000000 _ZTV13EfectoAscenso
+C:\Users\Hp\AppData\Local\Temp\ccwa9C9w.s:268    .rodata._ZTV13EfectoAscenso:00000000 $d
+
+UNDEFINED SYMBOLS
+_Z7MapaLogfff
+_ZN6EfectoC2EPKc
+_ZN6Efecto9VelocidadEv
+_ZN6Efecto12SigueSonandoEv
+_ZN6Efecto8PrepararEv

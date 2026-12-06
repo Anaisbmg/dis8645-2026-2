@@ -1005,6 +1005,108 @@ Cómo arreglarlo:
 4. **Volumen con solo 2 perillas:** ¿dónde va el volumen en el Pod?
 5. **La contradicción del README:** al cambiar de efecto sin presionar el botón del encoder, ¿se pierde el cambio o se guarda?
 
+### v06 — `codigos/test-06`
+
+Primera versión completa para el Daisy Pod Rev 5: grabar, editar, guardar en la mezcla, reproducir, pantalla, luces y tarjeta SD. Parte de `test-05` y corrige los errores de la revisión v04. Compila sin errores ni advertencias, pero **no se ha probado en el Pod**. Detalle de controles y conexiones en [`codigos/test-06/readme.md`](./codigos/test-06/readme.md).
+
+#### Decisiones del grupo
+
+| # | Tema | Decisión |
+|---|---|---|
+| 1 | Efectos | 9 posiciones: Neutro + los 7 de la tabla de colores + **Filtro** (rosado), que es el pasa altos y pasa bajos de `test-05`. |
+| 2 | Ascenso | Attack y release reales: el audio aparece al inicio de cada vuelta y se apaga al final (responde la pregunta 1 de v04). |
+| 3 | Volumen | Un potenciómetro extra en D22 (ADC7) para el volumen general. No hay volumen específico (pregunta 4 de v04). |
+| 4 | Pantalla | TFT 2,4" de afel, controlador ILI9341, sin táctil, con los mismos pines de `test-04`. |
+| 5 | Mezcla | Un solo buffer de 60 s donde se suma cada audio (irreversible), guardado en la SD. Al sumar se satura y la distorsión queda para siempre. |
+| 6 | Cambiar de efecto sin `guardarEdicion` | Los cambios se pierden (pregunta 5 de v04). |
+| 7 | Velocidad | Como una cinta: también cambia el tono (pregunta 3 de v04). |
+| 8 | Tres líneas | Cada audio va en la primera línea donde no se superpone con otro. Si choca en las tres, va en la tercera. |
+| 9 | Grabación | Por el jack de entrada del Pod, 6 s máximo (pregunta 2 de v04). |
+
+#### Errores de v04 corregidos
+
+- **a)** Ahora tiene `makefile` y `main.cpp`, y las rutas de los `#include` calzan con las carpetas.
+- **b)** Tono usa el cambio de tono de `test-04`. Velocidad ya no corrige el tono.
+- **c)** Un audio en edición puede crecer hasta 24 s (6 s a 0,25x). Si se corta, la pantalla muestra **guardado 24s**.
+- **d)** Al girar el encoder se reinicia el efecto nuevo: no suena la cola vieja del rebote.
+
+También se siguen las instrucciones de esta sección: solo atributos públicos, cada clase con `.h` y `.cpp`, comentarios sin tildes ni mayúsculas, nombres de archivo en minúsculas salvo las clases y términos del README (`botonGrabar`, `guardarEdicion`, `volumenGeneral`, `conjuntoDeAudios`, `Lucecitas`, `SDCard`).
+
+#### Valores elegidos sin especificación (revisar)
+
+Ninguno de estos está definido en el README:
+
+- **Nombre en la presentación:** `GRUPO-01` (decisión 5 de v02). Se cambia en `NOMBRE_PROYECTO`, en `Pantalla.h`.
+- **Un audio por segmento:** como el contador es `X/60`, cada audio empieza en un segundo distinto, elegido al azar entre los libres. Los audios se siguen superponiendo porque duran más de 1 s.
+- **Saturación al sumar:** bajo 0,8 el sonido pasa igual; sobre 0,8 se comprime suave hacia 1.
+- **Después de `guardarEdicion` se sigue en el mismo efecto** (Luces, punto 7). Por eso el efecto se sigue escuchando encima del audio ya modificado, y presionar de nuevo lo aplica otra vez.
+- **Rangos de cada perilla:** ver la tabla de efectos en `test-06/readme.md`.
+- **Color de cada círculo en Neutro:** el del último efecto aplicado a ese audio. Rojo si no tiene efectos.
+- **Esfera de grabación:** 9 anillos de puntos con los colores del PDF; solo se ve la mitad de adelante. El tamaño en cada segundo está medido en `pdfs/visuales.pdf`.
+- **Círculos en las líneas:** radio de 2 a 7 píxeles (1 a 6 s), dibujados al centro del tiempo que dura cada audio. Cada segundo libre se marca con un punto pequeño.
+- **Guardado:** dura al menos 1,5 s y los colores cambian cada 300 ms.
+- **Luces:** led 1 sobre SW1 y led 2 sobre SW2. Led 1 se apaga con la mezcla llena y led 2 si no hay audios. Mientras suena la mezcla, led 2 queda fijo. La confirmación de `guardarEdicion` apaga led 1 durante 200 ms.
+- **Desvanecer entre vistas:** 0,25 s para apagar y 0,25 s para encender.
+
+#### Para probar en el Pod
+
+1. La pantalla: orientación y colores (`PANTALLA_ORIENTACION`) y velocidad del SPI (`PS_4`, o `PS_8` si sale con errores).
+2. Que D22 esté libre en el Pod y que el potenciómetro responda.
+3. La tarjeta SD: la primera vez crea `mezcla.wav` (3,8 MB); conviene medir cuánto demora.
+4. La pantalla se actualiza unas 8 a 10 veces por segundo. Si se ve lenta, se puede enviar solo la zona central.
+
+#### Inconsistencias que siguen en el README
+
+1. *Interfaz* dice que el botón GRABAR graba 10 s; *Coreografía* y *Audio* dicen 6 s.
+2. *Interfaz* dice "Perilla Encoder: selecciona los 8 efectos" y la tabla de colores tiene 7 efectos más Neutro. Falta agregar **Filtro (rosado)**.
+3. *Interfaz* pone un botón de reproducción/detener y un volumen en la zona de reproducción, y un "Botón GUARDAR" en la coreografía. En el Pod, guardar es el mismo botón de grabar.
+4. *Luces*, punto 1: "cada luz corresponde a uno de los nueve efectos", pero ahora son 2 luces.
+5. *Pseudocódigo*, *Modo Grabar* y *Conexiones* siguen describiendo la Raspberry Pi Pico, 9 botones, sliders, 30 s y 200 audios.
+6. La *Coreografía*, punto 03, todavía nombra el "volumen específico", que se quitó.
+7. El BOM todavía lista la pantalla OLED de 0,96" en vez de la TFT de 2,4".
+
+#### Memoria y visuales (segunda parte de v06)
+
+Cambios pedidos después de la primera entrega de `test-06`. Las visuales siguen `codigos/test-06/funcionamiento_pantalla_sampler.json` y, para medidas y colores, `pdfs/visuales.pdf`.
+
+**Memoria**
+
+| # | Cambio | Ahorro |
+|---|---|---|
+| 1 | Un audio en edición dura como máximo 24 s. El bucle general sigue durando 60 s. | Buffers de edición: de 60 s a 24 s |
+| 2 | Audios, edición y mezcla en `int16_t` (16 bits) en vez de `float`. La mezcla se satura al sumar. | La mitad de cada buffer |
+| 3 | Frecuencia de muestreo de 48 kHz a 32 kHz. | Un tercio de cada buffer |
+| 4 | Se graba directo en la memoria del modo editar, sin copiar. | 1,15 MB y la copia al pasar a editar |
+| 5 | Pantalla con paleta de 256 colores (1 byte por píxel). | 75 KB |
+
+La SDRAM pasa de **36,3 MB a 7,3 MB** (de 54 % a 11 %). La imagen de la pantalla ahora cabe en la memoria interna, que es más rápida, por eso la SRAM sube de 91 KB a 169 KB (33 %).
+
+Consecuencias:
+
+- A 32 kHz el sonido llega hasta 16 kHz. El pasa bajos de Filtro ahora llega hasta 14 kHz.
+- `mezcla.wav` ahora es de 16 bits a 32 kHz (3,8 MB). Una mezcla grabada con la versión anterior se reemplaza por una vacía.
+- La flash quedó al 99,97 % con `-O2`. Se compila con `-Os` (optimizar tamaño) y queda en 97,2 %.
+
+**Visuales**
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| Colores de los efectos | Aproximados | Los del JSON (`#F04455`, `#83D64A`, …). Filtro no está en el JSON y queda rosado. |
+| Nombres de los efectos | `ASCENSO`, `PULSACION`… | `Ascenso`, `Pulsacion`… en el color del efecto |
+| Textos de estado | `NEUTRO`, `GRABANDO`, `EDITAR...` | `neutro`, `Grabando`, `editar...`, `guardado` |
+| Durante la reproducción | `REPRODUCIENDO` | `neutro` (el JSON lo llama "Neutro / reproducción") |
+| Líneas | Separadas 40 px, al centro | Juntas (19 px), como en el PDF |
+| Esfera de grabación | 60 puntos blancos que giran | Anillos de colores; crece hasta el segundo 2 y se achica hasta 00:00 |
+| Edición | Con un círculo extra para el audio nuevo | Solo la composición de las 3 líneas, del color del efecto |
+| Guardando | Texto `GUARDANDO` | Sin texto, solo el contador |
+
+**Diferencias que quedan entre el JSON, el PDF y el README**
+
+1. El JSON tiene 8 efectos; el dispositivo tiene 9 porque se agregó Filtro.
+2. El JSON escribe `neutro`, `editar...` y `guardado` en minúscula, pero `Grabando` con mayúscula. El PDF usa `Editar...` y `Guardado`. Se siguió el JSON.
+3. El JSON deja para después la velocidad de desplazamiento, los diámetros, la separación, la animación de inicio, la esfera, el reparto entre líneas y qué mostrar con 60/60. Se usaron los valores de arriba y los de "Valores elegidos sin especificación".
+4. La tabla de colores del README (*Identificación de efectos*) dice "Naranjo", "Celeste"… pero no tiene los códigos del JSON.
+
 ## Bibliografía
 
 * Analogue Media Technologies. (2025, 18 de marzo). *C-20 black audio cassettes*. https://www.duplication.com/c-20-black-audio-cassettes.html

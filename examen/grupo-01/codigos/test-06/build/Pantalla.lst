@@ -1,0 +1,3627 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"Pantalla.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._Z14EscribirNumeroPcmi,"axG",%progbits,_Z14EscribirNumeroPcmi,comdat
+  17              		.align	1
+  18              		.weak	_Z14EscribirNumeroPcmi
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_Z14EscribirNumeroPcmi:
+  26              	.LVL0:
+  27              	.LFB5389:
+  28              		.file 1 "texto.h"
+   1:texto.h       **** // =============================================================
+   2:texto.h       **** //  texto.h  -  escribir numeros como texto
+   3:texto.h       **** // =============================================================
+   4:texto.h       **** //  reemplaza a snprintf, que ocupa varios kb y no cabia en la memoria
+   5:texto.h       **** //  flash del daisy (128 kb)
+   6:texto.h       **** // =============================================================
+   7:texto.h       **** #pragma once
+   8:texto.h       **** 
+   9:texto.h       **** // escribe "numero" (0 o positivo) en "destino" y devuelve cuantas letras
+  10:texto.h       **** // escribio. "cifras" rellena con ceros a la izquierda (cifras = 2 -> "06")
+  11:texto.h       **** inline int EscribirNumero(char* destino, unsigned long numero, int cifras = 1)
+  12:texto.h       **** {
+  29              		.loc 1 12 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 16
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  13:texto.h       ****     // se arman las cifras al reves (de la ultima a la primera) y despues
+  14:texto.h       ****     // se dan vuelta
+  15:texto.h       ****     char reves[12];
+  33              		.loc 1 15 5 view .LVU1
+  16:texto.h       ****     int  cantidad = 0;
+  34              		.loc 1 16 5 view .LVU2
+  12:texto.h       ****     // se arman las cifras al reves (de la ultima a la primera) y despues
+  35              		.loc 1 12 1 is_stmt 0 view .LVU3
+  36 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  37              		.cfi_def_cfa_offset 20
+  38              		.cfi_offset 4, -20
+  39              		.cfi_offset 5, -16
+  40              		.cfi_offset 6, -12
+  41              		.cfi_offset 7, -8
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 2
+
+
+  42              		.cfi_offset 14, -4
+  43 0002 85B0     		sub	sp, sp, #20
+  44              		.cfi_def_cfa_offset 40
+  12:texto.h       ****     // se arman las cifras al reves (de la ultima a la primera) y despues
+  45              		.loc 1 12 1 view .LVU4
+  46 0004 0446     		mov	r4, r0
+  47              		.loc 1 16 10 view .LVU5
+  48 0006 0020     		movs	r0, #0
+  49              	.LVL1:
+  50              		.loc 1 16 10 view .LVU6
+  51 0008 01AF     		add	r7, sp, #4
+  52 000a 3E46     		mov	r6, r7
+  53              	.LVL2:
+  54              	.L5:
+  17:texto.h       ****     do
+  55              		.loc 1 17 5 is_stmt 1 view .LVU7
+  18:texto.h       ****     {
+  19:texto.h       ****         reves[cantidad++] = (char)('0' + numero % 10);
+  56              		.loc 1 19 9 view .LVU8
+  57              		.loc 1 19 49 is_stmt 0 view .LVU9
+  58 000c 0A23     		movs	r3, #10
+  59 000e 0546     		mov	r5, r0
+  60              		.loc 1 19 23 view .LVU10
+  61 0010 0130     		adds	r0, r0, #1
+  62              	.LVL3:
+  63              		.loc 1 19 49 view .LVU11
+  64 0012 B1FBF3FC 		udiv	ip, r1, r3
+  65 0016 03FB1C13 		mls	r3, r3, ip, r1
+  66              		.loc 1 19 40 view .LVU12
+  67 001a 3033     		adds	r3, r3, #48
+  68              		.loc 1 19 27 view .LVU13
+  69 001c 07F8013B 		strb	r3, [r7], #1
+  20:texto.h       ****         numero /= 10;
+  70              		.loc 1 20 9 is_stmt 1 view .LVU14
+  71 0020 0B46     		mov	r3, r1
+  72              		.loc 1 20 16 is_stmt 0 view .LVU15
+  73 0022 6146     		mov	r1, ip
+  74              	.LVL4:
+  21:texto.h       ****     } while(numero > 0 || cantidad < cifras);
+  75              		.loc 1 21 24 is_stmt 1 view .LVU16
+  76 0024 092B     		cmp	r3, #9
+  77 0026 F1D8     		bhi	.L5
+  78              		.loc 1 21 24 is_stmt 0 discriminator 1 view .LVU17
+  79 0028 9042     		cmp	r0, r2
+  80 002a EFDB     		blt	.L5
+  81 002c 7319     		adds	r3, r6, r5
+  82 002e 621E     		subs	r2, r4, #1
+  83              	.LVL5:
+  84              		.loc 1 21 24 discriminator 1 view .LVU18
+  85 0030 2544     		add	r5, r5, r4
+  86              	.LVL6:
+  87              	.L3:
+  88              	.LBB23:
+  22:texto.h       **** 
+  23:texto.h       ****     for(int i = 0; i < cantidad; i++)
+  24:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+  89              		.loc 1 24 9 is_stmt 1 discriminator 2 view .LVU19
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 3
+
+
+  90              		.loc 1 24 44 is_stmt 0 discriminator 2 view .LVU20
+  91 0032 13F80119 		ldrb	r1, [r3], #-1	@ zero_extendqisi2
+  92              		.loc 1 24 20 discriminator 2 view .LVU21
+  93 0036 02F8011F 		strb	r1, [r2, #1]!
+  23:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+  94              		.loc 1 23 5 is_stmt 1 discriminator 2 view .LVU22
+  23:texto.h       ****         destino[i] = reves[cantidad - 1 - i];
+  95              		.loc 1 23 22 discriminator 2 view .LVU23
+  96 003a AA42     		cmp	r2, r5
+  97 003c F9D1     		bne	.L3
+  98              	.LBE23:
+  25:texto.h       ****     destino[cantidad] = 0; // fin del texto
+  99              		.loc 1 25 5 view .LVU24
+ 100              		.loc 1 25 23 is_stmt 0 view .LVU25
+ 101 003e 0023     		movs	r3, #0
+ 102 0040 2354     		strb	r3, [r4, r0]
+  26:texto.h       ****     return cantidad;
+ 103              		.loc 1 26 5 is_stmt 1 view .LVU26
+  27:texto.h       **** }
+ 104              		.loc 1 27 1 is_stmt 0 view .LVU27
+ 105 0042 05B0     		add	sp, sp, #20
+ 106              		.cfi_def_cfa_offset 20
+ 107              		@ sp needed
+ 108 0044 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 109              		.loc 1 27 1 view .LVU28
+ 110              		.cfi_endproc
+ 111              	.LFE5389:
+ 113              		.section	.text._ZN8Pantalla7IniciarEPh,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	_ZN8Pantalla7IniciarEPh
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 119              		.fpu fpv5-d16
+ 121              	_ZN8Pantalla7IniciarEPh:
+ 122              	.LVL7:
+ 123              	.LFB5390:
+ 124              		.file 2 "Pantalla.cpp"
+   1:Pantalla.cpp  **** #include "Pantalla.h"
+   2:Pantalla.cpp  **** #include "texto.h"
+   3:Pantalla.cpp  **** #include <cmath>
+   4:Pantalla.cpp  **** #include <cstring>
+   5:Pantalla.cpp  **** 
+   6:Pantalla.cpp  **** using namespace daisy;
+   7:Pantalla.cpp  **** 
+   8:Pantalla.cpp  **** // un cuadro cada 40 ms como minimo. enviar la imagen completa demora
+   9:Pantalla.cpp  **** // otro poco, asi que quedan unos 8 a 10 cuadros por segundo
+  10:Pantalla.cpp  **** constexpr uint32_t MS_POR_CUADRO = 40;
+  11:Pantalla.cpp  **** 
+  12:Pantalla.cpp  **** // cuanto dura cada mitad del desvanecer (apagar y encender), en segundos
+  13:Pantalla.cpp  **** constexpr float SEGUNDOS_DESVANECER = 0.25f;
+  14:Pantalla.cpp  **** 
+  15:Pantalla.cpp  **** // cuanto se ve "guardado" despues de presionar guardarEdicion
+  16:Pantalla.cpp  **** constexpr uint32_t MS_TEXTO_GUARDADO = 1500;
+  17:Pantalla.cpp  **** 
+  18:Pantalla.cpp  **** // cada segmento de 1 s ocupa este ancho en las lineas. asi el ciclo
+  19:Pantalla.cpp  **** // completo de 60 s cabe justo en el ancho de la pantalla, y un circulo
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 4
+
+
+  20:Pantalla.cpp  **** // que sale por la izquierda vuelve a entrar por la derecha
+  21:Pantalla.cpp  **** constexpr float PIXELES_POR_SEGMENTO
+  22:Pantalla.cpp  ****     = (float)PANTALLA_ANCHO / (float)CANTIDAD_SEGMENTOS;
+  23:Pantalla.cpp  **** 
+  24:Pantalla.cpp  **** // colores de las franjas de la esfera de grabacion (pdfs/visuales.pdf),
+  25:Pantalla.cpp  **** // de arriba hacia el centro. abajo se repiten en espejo
+  26:Pantalla.cpp  **** static const ColorEfecto COLORES_ESFERA[5] = {
+  27:Pantalla.cpp  ****     {243, 130, 50},  // naranjo
+  28:Pantalla.cpp  ****     {85, 95, 235},   // azul
+  29:Pantalla.cpp  ****     {245, 225, 30},  // amarillo
+  30:Pantalla.cpp  ****     {165, 235, 125}, // verde claro
+  31:Pantalla.cpp  ****     {232, 22, 110},  // rosado fuerte (el ecuador)
+  32:Pantalla.cpp  **** };
+  33:Pantalla.cpp  **** 
+  34:Pantalla.cpp  **** void Pantalla::Iniciar(uint8_t* memoriaImagen)
+  35:Pantalla.cpp  **** {
+ 125              		.loc 2 35 1 is_stmt 1 view -0
+ 126              		.cfi_startproc
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+  36:Pantalla.cpp  ****     hayPantalla = tft.Iniciar(memoriaImagen);
+ 129              		.loc 2 36 5 view .LVU30
+  35:Pantalla.cpp  ****     hayPantalla = tft.Iniciar(memoriaImagen);
+ 130              		.loc 2 35 1 is_stmt 0 view .LVU31
+ 131 0000 73B5     		push	{r0, r1, r4, r5, r6, lr}
+ 132              		.cfi_def_cfa_offset 24
+ 133              		.cfi_offset 4, -16
+ 134              		.cfi_offset 5, -12
+ 135              		.cfi_offset 6, -8
+ 136              		.cfi_offset 14, -4
+  35:Pantalla.cpp  ****     hayPantalla = tft.Iniciar(memoriaImagen);
+ 137              		.loc 2 35 1 view .LVU32
+ 138 0002 0446     		mov	r4, r0
+ 139              		.loc 2 36 30 view .LVU33
+ 140 0004 FFF7FEFF 		bl	_ZN15PantallaILI93417IniciarEPh
+ 141              	.LVL8:
+  37:Pantalla.cpp  **** 
+  38:Pantalla.cpp  ****     // la paleta se arma una sola vez: despues solo se usan los numeros
+  39:Pantalla.cpp  ****     tft.DefinirColor(COLOR_NEGRO, 0, 0, 0);
+ 142              		.loc 2 39 21 view .LVU34
+ 143 0008 0023     		movs	r3, #0
+ 144 000a 2A4E     		ldr	r6, .L11
+  36:Pantalla.cpp  **** 
+ 145              		.loc 2 36 17 view .LVU35
+ 146 000c 84F8C405 		strb	r0, [r4, #1476]
+ 147              		.loc 2 39 5 is_stmt 1 view .LVU36
+ 148              		.loc 2 39 21 is_stmt 0 view .LVU37
+ 149 0010 2046     		mov	r0, r4
+ 150 0012 1A46     		mov	r2, r3
+ 151 0014 1946     		mov	r1, r3
+ 152 0016 0093     		str	r3, [sp]
+  40:Pantalla.cpp  ****     tft.DefinirColor(COLOR_BLANCO, 255, 255, 255);
+  41:Pantalla.cpp  ****     tft.DefinirColor(COLOR_GRIS, 150, 150, 150);
+ 153              		.loc 2 41 21 view .LVU38
+ 154 0018 0325     		movs	r5, #3
+  39:Pantalla.cpp  ****     tft.DefinirColor(COLOR_BLANCO, 255, 255, 255);
+ 155              		.loc 2 39 21 view .LVU39
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 5
+
+
+ 156 001a FFF7FEFF 		bl	_ZN15PantallaILI934112DefinirColorEhhhh
+ 157              	.LVL9:
+  40:Pantalla.cpp  ****     tft.DefinirColor(COLOR_BLANCO, 255, 255, 255);
+ 158              		.loc 2 40 5 is_stmt 1 view .LVU40
+  40:Pantalla.cpp  ****     tft.DefinirColor(COLOR_BLANCO, 255, 255, 255);
+ 159              		.loc 2 40 21 is_stmt 0 view .LVU41
+ 160 001e FF23     		movs	r3, #255
+ 161 0020 0121     		movs	r1, #1
+ 162 0022 2046     		mov	r0, r4
+ 163 0024 1A46     		mov	r2, r3
+ 164 0026 0093     		str	r3, [sp]
+ 165 0028 FFF7FEFF 		bl	_ZN15PantallaILI934112DefinirColorEhhhh
+ 166              	.LVL10:
+ 167              		.loc 2 41 5 is_stmt 1 view .LVU42
+ 168              		.loc 2 41 21 is_stmt 0 view .LVU43
+ 169 002c 9623     		movs	r3, #150
+ 170 002e 0221     		movs	r1, #2
+ 171 0030 2046     		mov	r0, r4
+ 172 0032 1A46     		mov	r2, r3
+ 173 0034 0093     		str	r3, [sp]
+ 174 0036 FFF7FEFF 		bl	_ZN15PantallaILI934112DefinirColorEhhhh
+ 175              	.LVL11:
+  42:Pantalla.cpp  ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+ 176              		.loc 2 42 5 is_stmt 1 view .LVU44
+ 177              	.LBB24:
+ 178              		.loc 2 42 22 view .LVU45
+ 179              	.L7:
+  43:Pantalla.cpp  ****         tft.DefinirColor(COLOR_EFECTO + i,
+ 180              		.loc 2 43 9 discriminator 2 view .LVU46
+ 181              		.loc 2 43 25 is_stmt 0 discriminator 2 view .LVU47
+ 182 003a 2946     		mov	r1, r5
+  42:Pantalla.cpp  ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+ 183              		.loc 2 42 22 discriminator 2 view .LVU48
+ 184 003c 0135     		adds	r5, r5, #1
+ 185              		.loc 2 43 25 discriminator 2 view .LVU49
+ 186 003e B378     		ldrb	r3, [r6, #2]	@ zero_extendqisi2
+ 187 0040 2046     		mov	r0, r4
+  42:Pantalla.cpp  ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+ 188              		.loc 2 42 22 discriminator 2 view .LVU50
+ 189 0042 EDB2     		uxtb	r5, r5
+ 190 0044 0336     		adds	r6, r6, #3
+ 191              		.loc 2 43 25 discriminator 2 view .LVU51
+ 192 0046 0093     		str	r3, [sp]
+ 193 0048 16F8023C 		ldrb	r3, [r6, #-2]	@ zero_extendqisi2
+ 194 004c 16F8032C 		ldrb	r2, [r6, #-3]	@ zero_extendqisi2
+ 195 0050 FFF7FEFF 		bl	_ZN15PantallaILI934112DefinirColorEhhhh
+ 196              	.LVL12:
+  42:Pantalla.cpp  ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+ 197              		.loc 2 42 5 is_stmt 1 discriminator 2 view .LVU52
+  42:Pantalla.cpp  ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+ 198              		.loc 2 42 22 discriminator 2 view .LVU53
+ 199 0054 0C2D     		cmp	r5, #12
+ 200 0056 F0D1     		bne	.L7
+ 201 0058 174E     		ldr	r6, .L11+4
+ 202              	.L8:
+ 203              	.LBE24:
+ 204              	.LBB25:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 6
+
+
+  44:Pantalla.cpp  ****                          COLORES_EFECTOS[i].rojo,
+  45:Pantalla.cpp  ****                          COLORES_EFECTOS[i].verde,
+  46:Pantalla.cpp  ****                          COLORES_EFECTOS[i].azul);
+  47:Pantalla.cpp  ****     for(int i = 0; i < 5; i++)
+  48:Pantalla.cpp  ****         tft.DefinirColor(COLOR_ESFERA + i,
+ 205              		.loc 2 48 9 discriminator 2 view .LVU54
+ 206              		.loc 2 48 25 is_stmt 0 discriminator 2 view .LVU55
+ 207 005a 2946     		mov	r1, r5
+  47:Pantalla.cpp  ****         tft.DefinirColor(COLOR_ESFERA + i,
+ 208              		.loc 2 47 22 discriminator 2 view .LVU56
+ 209 005c 0135     		adds	r5, r5, #1
+ 210              		.loc 2 48 25 discriminator 2 view .LVU57
+ 211 005e B378     		ldrb	r3, [r6, #2]	@ zero_extendqisi2
+ 212 0060 2046     		mov	r0, r4
+  47:Pantalla.cpp  ****         tft.DefinirColor(COLOR_ESFERA + i,
+ 213              		.loc 2 47 22 discriminator 2 view .LVU58
+ 214 0062 EDB2     		uxtb	r5, r5
+ 215 0064 0336     		adds	r6, r6, #3
+ 216              		.loc 2 48 25 discriminator 2 view .LVU59
+ 217 0066 0093     		str	r3, [sp]
+ 218 0068 16F8023C 		ldrb	r3, [r6, #-2]	@ zero_extendqisi2
+ 219 006c 16F8032C 		ldrb	r2, [r6, #-3]	@ zero_extendqisi2
+ 220 0070 FFF7FEFF 		bl	_ZN15PantallaILI934112DefinirColorEhhhh
+ 221              	.LVL13:
+  47:Pantalla.cpp  ****         tft.DefinirColor(COLOR_ESFERA + i,
+ 222              		.loc 2 47 5 is_stmt 1 discriminator 2 view .LVU60
+  47:Pantalla.cpp  ****         tft.DefinirColor(COLOR_ESFERA + i,
+ 223              		.loc 2 47 22 discriminator 2 view .LVU61
+ 224 0074 112D     		cmp	r5, #17
+ 225 0076 F0D1     		bne	.L8
+ 226              	.LBE25:
+  49:Pantalla.cpp  ****                          COLORES_ESFERA[i].rojo,
+  50:Pantalla.cpp  ****                          COLORES_ESFERA[i].verde,
+  51:Pantalla.cpp  ****                          COLORES_ESFERA[i].azul);
+  52:Pantalla.cpp  **** 
+  53:Pantalla.cpp  ****     vistaPedida     = VISTA_PRESENTACION;
+ 227              		.loc 2 53 5 view .LVU62
+ 228              		.loc 2 53 21 is_stmt 0 view .LVU63
+ 229 0078 0025     		movs	r5, #0
+  54:Pantalla.cpp  ****     vistaActual     = VISTA_PRESENTACION;
+  55:Pantalla.cpp  ****     brillo          = 0.0f; // la presentacion aparece desde negro
+ 230              		.loc 2 55 21 view .LVU64
+ 231 007a 04F5BC63 		add	r3, r4, #1504
+ 232 007e 0026     		movs	r6, #0
+  53:Pantalla.cpp  ****     vistaActual     = VISTA_PRESENTACION;
+ 233              		.loc 2 53 21 view .LVU65
+ 234 0080 C4F8D855 		str	r5, [r4, #1496]
+  54:Pantalla.cpp  ****     vistaActual     = VISTA_PRESENTACION;
+ 235              		.loc 2 54 5 is_stmt 1 view .LVU66
+  54:Pantalla.cpp  ****     vistaActual     = VISTA_PRESENTACION;
+ 236              		.loc 2 54 21 is_stmt 0 view .LVU67
+ 237 0084 C4F8DC55 		str	r5, [r4, #1500]
+ 238              		.loc 2 55 5 is_stmt 1 view .LVU68
+ 239              		.loc 2 55 21 is_stmt 0 view .LVU69
+ 240 0088 1E60     		str	r6, [r3]	@ float
+  56:Pantalla.cpp  ****     ultimoCuadro    = System::GetNow();
+ 241              		.loc 2 56 5 is_stmt 1 view .LVU70
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 7
+
+
+ 242              		.loc 2 56 37 is_stmt 0 view .LVU71
+ 243 008a FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
+ 244              	.LVL14:
+  57:Pantalla.cpp  ****     inicioVista     = ultimoCuadro;
+  58:Pantalla.cpp  ****     desplazamiento  = 0.0f;
+ 245              		.loc 2 58 21 view .LVU72
+ 246 008e 04F2EC53 		addw	r3, r4, #1516
+  56:Pantalla.cpp  ****     ultimoCuadro    = System::GetNow();
+ 247              		.loc 2 56 21 view .LVU73
+ 248 0092 C4F8E405 		str	r0, [r4, #1508]
+  57:Pantalla.cpp  ****     inicioVista     = ultimoCuadro;
+ 249              		.loc 2 57 5 is_stmt 1 view .LVU74
+  59:Pantalla.cpp  ****     audiosVisibles  = 0;
+  60:Pantalla.cpp  ****     guardadosVistos = 0;
+  61:Pantalla.cpp  ****     momentoGuardado = 0;
+  62:Pantalla.cpp  ****     avanceCarga     = -1.0f;
+ 250              		.loc 2 62 21 is_stmt 0 view .LVU75
+ 251 0096 04F2FC54 		addw	r4, r4, #1532
+ 252              	.LVL15:
+  57:Pantalla.cpp  ****     inicioVista     = ultimoCuadro;
+ 253              		.loc 2 57 21 view .LVU76
+ 254 009a 44F8140C 		str	r0, [r4, #-20]
+  58:Pantalla.cpp  ****     audiosVisibles  = 0;
+ 255              		.loc 2 58 5 is_stmt 1 view .LVU77
+  58:Pantalla.cpp  ****     audiosVisibles  = 0;
+ 256              		.loc 2 58 21 is_stmt 0 view .LVU78
+ 257 009e 1E60     		str	r6, [r3]	@ float
+  59:Pantalla.cpp  ****     audiosVisibles  = 0;
+ 258              		.loc 2 59 5 is_stmt 1 view .LVU79
+ 259              		.loc 2 62 21 is_stmt 0 view .LVU80
+ 260 00a0 064B     		ldr	r3, .L11+8
+  59:Pantalla.cpp  ****     audiosVisibles  = 0;
+ 261              		.loc 2 59 21 view .LVU81
+ 262 00a2 44F80C5C 		str	r5, [r4, #-12]
+  60:Pantalla.cpp  ****     momentoGuardado = 0;
+ 263              		.loc 2 60 5 is_stmt 1 view .LVU82
+  60:Pantalla.cpp  ****     momentoGuardado = 0;
+ 264              		.loc 2 60 21 is_stmt 0 view .LVU83
+ 265 00a6 44F8085C 		str	r5, [r4, #-8]
+  61:Pantalla.cpp  ****     avanceCarga     = -1.0f;
+ 266              		.loc 2 61 5 is_stmt 1 view .LVU84
+  61:Pantalla.cpp  ****     avanceCarga     = -1.0f;
+ 267              		.loc 2 61 21 is_stmt 0 view .LVU85
+ 268 00aa 44F8045C 		str	r5, [r4, #-4]
+ 269              		.loc 2 62 5 is_stmt 1 view .LVU86
+ 270              		.loc 2 62 21 is_stmt 0 view .LVU87
+ 271 00ae 2360     		str	r3, [r4]	@ float
+  63:Pantalla.cpp  **** }
+ 272              		.loc 2 63 1 view .LVU88
+ 273 00b0 02B0     		add	sp, sp, #8
+ 274              		.cfi_def_cfa_offset 16
+ 275              		@ sp needed
+ 276 00b2 70BD     		pop	{r4, r5, r6, pc}
+ 277              	.LVL16:
+ 278              	.L12:
+ 279              		.loc 2 63 1 view .LVU89
+ 280              		.align	2
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 8
+
+
+ 281              	.L11:
+ 282 00b4 00000000 		.word	.LANCHOR0
+ 283 00b8 00000000 		.word	.LANCHOR1
+ 284 00bc 000080BF 		.word	-1082130432
+ 285              		.cfi_endproc
+ 286              	.LFE5390:
+ 288              		.section	.rodata._ZN8Pantalla19DibujarPresentacionEv.str1.1,"aMS",%progbits,1
+ 289              	.LC0:
+ 290 0000 47525550 		.ascii	"GRUPO-01\000"
+ 290      4F2D3031 
+ 290      00
+ 291              		.section	.text._ZN8Pantalla19DibujarPresentacionEv,"ax",%progbits
+ 292              		.align	1
+ 293              		.global	_ZN8Pantalla19DibujarPresentacionEv
+ 294              		.syntax unified
+ 295              		.thumb
+ 296              		.thumb_func
+ 297              		.fpu fpv5-d16
+ 299              	_ZN8Pantalla19DibujarPresentacionEv:
+ 300              	.LVL17:
+ 301              	.LFB5392:
+  64:Pantalla.cpp  **** 
+  65:Pantalla.cpp  **** void Pantalla::Actualizar()
+  66:Pantalla.cpp  **** {
+  67:Pantalla.cpp  ****     uint32_t ahora = System::GetNow();
+  68:Pantalla.cpp  **** 
+  69:Pantalla.cpp  ****     // sin pantalla se cambia de vista al tiro, para que el programa
+  70:Pantalla.cpp  ****     // principal no se quede esperando un desvanecer que no ocurre
+  71:Pantalla.cpp  ****     if(!hayPantalla)
+  72:Pantalla.cpp  ****     {
+  73:Pantalla.cpp  ****         vistaActual = vistaPedida;
+  74:Pantalla.cpp  ****         return;
+  75:Pantalla.cpp  ****     }
+  76:Pantalla.cpp  **** 
+  77:Pantalla.cpp  ****     if(ahora - ultimoCuadro < MS_POR_CUADRO)
+  78:Pantalla.cpp  ****         return;
+  79:Pantalla.cpp  ****     // tiempo desde el cuadro anterior. se limita para que una pausa larga
+  80:Pantalla.cpp  ****     // (por ejemplo leyendo la tarjeta) no produzca un salto enorme
+  81:Pantalla.cpp  ****     float segundos = (float)(ahora - ultimoCuadro) / 1000.0f;
+  82:Pantalla.cpp  ****     if(segundos > 0.2f)
+  83:Pantalla.cpp  ****         segundos = 0.2f;
+  84:Pantalla.cpp  ****     ultimoCuadro = ahora;
+  85:Pantalla.cpp  **** 
+  86:Pantalla.cpp  ****     // ---- desvanecer: se apaga la vista vieja y se enciende la nueva ----
+  87:Pantalla.cpp  ****     if(vistaPedida != vistaActual)
+  88:Pantalla.cpp  ****     {
+  89:Pantalla.cpp  ****         brillo -= segundos / SEGUNDOS_DESVANECER;
+  90:Pantalla.cpp  ****         if(brillo <= 0.0f)
+  91:Pantalla.cpp  ****         {
+  92:Pantalla.cpp  ****             brillo      = 0.0f;
+  93:Pantalla.cpp  ****             vistaActual = vistaPedida;
+  94:Pantalla.cpp  ****             inicioVista = ahora;
+  95:Pantalla.cpp  ****             if(vistaActual == VISTA_EDICION)
+  96:Pantalla.cpp  ****             {
+  97:Pantalla.cpp  ****                 // se parte sin el "guardado" de una edicion anterior
+  98:Pantalla.cpp  ****                 guardadosVistos = modoEditar->cantidadGuardados;
+  99:Pantalla.cpp  ****                 momentoGuardado = 0;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 9
+
+
+ 100:Pantalla.cpp  ****             }
+ 101:Pantalla.cpp  ****         }
+ 102:Pantalla.cpp  ****     }
+ 103:Pantalla.cpp  ****     else if(brillo < 1.0f)
+ 104:Pantalla.cpp  ****     {
+ 105:Pantalla.cpp  ****         brillo += segundos / SEGUNDOS_DESVANECER;
+ 106:Pantalla.cpp  ****         if(brillo > 1.0f)
+ 107:Pantalla.cpp  ****             brillo = 1.0f;
+ 108:Pantalla.cpp  ****     }
+ 109:Pantalla.cpp  **** 
+ 110:Pantalla.cpp  ****     // ---- movimiento de las lineas ----
+ 111:Pantalla.cpp  ****     // todas a la misma velocidad: una vuelta completa en 60 s, igual que
+ 112:Pantalla.cpp  ****     // la mezcla. en guardado la grafica queda congelada
+ 113:Pantalla.cpp  ****     if(vistaActual != VISTA_GUARDADO)
+ 114:Pantalla.cpp  ****     {
+ 115:Pantalla.cpp  ****         desplazamiento += segundos * PIXELES_POR_SEGMENTO;
+ 116:Pantalla.cpp  ****         if(desplazamiento >= PANTALLA_ANCHO)
+ 117:Pantalla.cpp  ****             desplazamiento -= PANTALLA_ANCHO;
+ 118:Pantalla.cpp  ****     }
+ 119:Pantalla.cpp  **** 
+ 120:Pantalla.cpp  ****     tft.Limpiar();
+ 121:Pantalla.cpp  ****     switch(vistaActual)
+ 122:Pantalla.cpp  ****     {
+ 123:Pantalla.cpp  ****         case VISTA_PRESENTACION: DibujarPresentacion(); break;
+ 124:Pantalla.cpp  ****         case VISTA_NEUTRO: DibujarNeutro(); break;
+ 125:Pantalla.cpp  ****         case VISTA_GRABACION: DibujarGrabacion(); break;
+ 126:Pantalla.cpp  ****         case VISTA_EDICION: DibujarEdicion(); break;
+ 127:Pantalla.cpp  ****         case VISTA_GUARDADO: DibujarGuardado(); break;
+ 128:Pantalla.cpp  ****     }
+ 129:Pantalla.cpp  ****     tft.EnviarTodo(brillo);
+ 130:Pantalla.cpp  **** }
+ 131:Pantalla.cpp  **** 
+ 132:Pantalla.cpp  **** // =============================================================
+ 133:Pantalla.cpp  **** //  vistas
+ 134:Pantalla.cpp  **** // =============================================================
+ 135:Pantalla.cpp  **** 
+ 136:Pantalla.cpp  **** void Pantalla::DibujarPresentacion()
+ 137:Pantalla.cpp  **** {
+ 302              		.loc 2 137 1 is_stmt 1 view -0
+ 303              		.cfi_startproc
+ 304              		@ args = 0, pretend = 0, frame = 0
+ 305              		@ frame_needed = 0, uses_anonymous_args = 0
+ 138:Pantalla.cpp  ****     float segundos = (float)(System::GetNow() - inicioVista) / 1000.0f;
+ 306              		.loc 2 138 5 view .LVU91
+ 137:Pantalla.cpp  ****     float segundos = (float)(System::GetNow() - inicioVista) / 1000.0f;
+ 307              		.loc 2 137 1 is_stmt 0 view .LVU92
+ 308 0000 70B5     		push	{r4, r5, r6, lr}
+ 309              		.cfi_def_cfa_offset 16
+ 310              		.cfi_offset 4, -16
+ 311              		.cfi_offset 5, -12
+ 312              		.cfi_offset 6, -8
+ 313              		.cfi_offset 14, -4
+ 314 0002 0446     		mov	r4, r0
+ 315 0004 2DED028B 		vpush.64	{d8}
+ 316              		.cfi_def_cfa_offset 24
+ 317              		.cfi_offset 80, -24
+ 318              		.cfi_offset 81, -20
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 10
+
+
+ 319 0008 82B0     		sub	sp, sp, #8
+ 320              		.cfi_def_cfa_offset 32
+ 321              		.loc 2 138 44 view .LVU93
+ 322 000a FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
+ 323              	.LVL18:
+ 324              		.loc 2 138 47 view .LVU94
+ 325 000e D4F8E835 		ldr	r3, [r4, #1512]
+ 326              		.loc 2 138 64 view .LVU95
+ 327 0012 DFED486A 		vldr.32	s13, .L29
+ 328              		.loc 2 138 47 view .LVU96
+ 329 0016 C01A     		subs	r0, r0, r3
+ 330              		.loc 2 138 22 view .LVU97
+ 331 0018 07EE900A 		vmov	s15, r0	@ int
+ 332 001c F8EE677A 		vcvt.f32.u32	s15, s15
+ 333              		.loc 2 138 64 view .LVU98
+ 334 0020 87EEA67A 		vdiv.f32	s14, s15, s13
+ 335              	.LVL19:
+ 139:Pantalla.cpp  **** 
+ 140:Pantalla.cpp  ****     if(segundos < 1.5f)
+ 336              		.loc 2 140 5 is_stmt 1 view .LVU99
+ 337              	.LBB26:
+ 338 0024 F7EE086A 		vmov.f32	s13, #1.5e+0
+ 339 0028 B4EEE67A 		vcmpe.f32	s14, s13
+ 340 002c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 341 0030 3BD5     		bpl	.L28
+ 342              	.LBB27:
+ 141:Pantalla.cpp  ****     {
+ 142:Pantalla.cpp  ****         // primero el nombre del proyecto, centrado
+ 143:Pantalla.cpp  ****         int ancho = (int)strlen(NOMBRE_PROYECTO) * Font_16x26.FontWidth;
+ 343              		.loc 2 143 9 view .LVU100
+ 344              	.LVL20:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 345              		.loc 2 144 9 view .LVU101
+ 145:Pantalla.cpp  ****                   (PANTALLA_ALTO - Font_16x26.FontHeight) / 2,
+ 346              		.loc 2 145 47 is_stmt 0 view .LVU102
+ 347 0032 414B     		ldr	r3, .L29+4
+ 348              	.LVL21:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 349              		.loc 2 144 18 view .LVU103
+ 350 0034 0120     		movs	r0, #1
+ 351              		.loc 2 145 47 view .LVU104
+ 352 0036 5A78     		ldrb	r2, [r3, #1]	@ zero_extendqisi2
+ 143:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 353              		.loc 2 143 13 view .LVU105
+ 354 0038 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 355              		.loc 2 145 34 view .LVU106
+ 356 003a C2F1F002 		rsb	r2, r2, #240
+ 143:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 357              		.loc 2 143 13 view .LVU107
+ 358 003e C900     		lsls	r1, r1, #3
+ 359              	.LVL22:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 360              		.loc 2 144 18 view .LVU108
+ 361 0040 02EBD272 		add	r2, r2, r2, lsr #31
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 362              		.loc 2 144 35 view .LVU109
+ 363 0044 C1F5A071 		rsb	r1, r1, #320
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 11
+
+
+ 364              	.LVL23:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 365              		.loc 2 144 18 view .LVU110
+ 366 0048 0241     		asrs	r2, r2, r0
+ 367 004a 0141     		asrs	r1, r1, r0
+ 368 004c CDE90030 		strd	r3, r0, [sp]
+ 369 0050 3A4B     		ldr	r3, .L29+8
+ 370              	.LVL24:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 371              		.loc 2 144 18 view .LVU111
+ 372 0052 2046     		mov	r0, r4
+ 373 0054 FFF7FEFF 		bl	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+ 374              	.LVL25:
+ 375              	.L16:
+ 144:Pantalla.cpp  ****         tft.Texto((PANTALLA_ANCHO - ancho) / 2,
+ 376              		.loc 2 144 18 view .LVU112
+ 377              	.LBE27:
+ 378              	.LBE26:
+ 146:Pantalla.cpp  ****                   NOMBRE_PROYECTO,
+ 147:Pantalla.cpp  ****                   Font_16x26,
+ 148:Pantalla.cpp  ****                   COLOR_BLANCO);
+ 149:Pantalla.cpp  ****     }
+ 150:Pantalla.cpp  ****     else
+ 151:Pantalla.cpp  ****     {
+ 152:Pantalla.cpp  ****         // despues la animacion: los puntos salen del centro y se ordenan
+ 153:Pantalla.cpp  ****         // en las 3 lineas, anticipando la vista neutro
+ 154:Pantalla.cpp  ****         float avance = (segundos - 1.5f) / 1.5f;
+ 155:Pantalla.cpp  ****         if(avance > 1.0f)
+ 156:Pantalla.cpp  ****             avance = 1.0f;
+ 157:Pantalla.cpp  ****         // empieza rapido y frena al llegar, para que se vea mas natural
+ 158:Pantalla.cpp  ****         float suave = 1.0f - (1.0f - avance) * (1.0f - avance);
+ 159:Pantalla.cpp  **** 
+ 160:Pantalla.cpp  ****         const float centroX = PANTALLA_ANCHO * 0.5f;
+ 161:Pantalla.cpp  ****         const float centroY = PANTALLA_ALTO * 0.5f;
+ 162:Pantalla.cpp  ****         for(int linea = 0; linea < CANTIDAD_LINEAS; linea++)
+ 163:Pantalla.cpp  ****         {
+ 164:Pantalla.cpp  ****             for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 165:Pantalla.cpp  ****             {
+ 166:Pantalla.cpp  ****                 float destinoX = (s + 0.5f) * PIXELES_POR_SEGMENTO;
+ 167:Pantalla.cpp  ****                 float destinoY = (float)LineaY(linea);
+ 168:Pantalla.cpp  ****                 int   x        = (int)(centroX + (destinoX - centroX) * suave);
+ 169:Pantalla.cpp  ****                 int   y        = (int)(centroY + (destinoY - centroY) * suave);
+ 170:Pantalla.cpp  ****                 tft.Circulo(x, y, 1, COLOR_BLANCO);
+ 171:Pantalla.cpp  ****             }
+ 172:Pantalla.cpp  ****         }
+ 173:Pantalla.cpp  ****     }
+ 174:Pantalla.cpp  **** 
+ 175:Pantalla.cpp  ****     // barra de carga de la tarjeta sd, solo mientras se esta leyendo
+ 176:Pantalla.cpp  ****     if(avanceCarga >= 0.0f)
+ 379              		.loc 2 176 5 is_stmt 1 view .LVU113
+ 380              	.LBB36:
+ 381              		.loc 2 176 8 is_stmt 0 view .LVU114
+ 382 0058 04F2FC56 		addw	r6, r4, #1532
+ 383              		.loc 2 176 5 view .LVU115
+ 384 005c D6ED007A 		vldr.32	s15, [r6]
+ 385 0060 F5EEC07A 		vcmpe.f32	s15, #0
+ 386 0064 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 12
+
+
+ 387 0068 1BDB     		blt	.L13
+ 388              	.LBB37:
+ 177:Pantalla.cpp  ****     {
+ 178:Pantalla.cpp  ****         const int barraX = 60, barraY = 205, barraAncho = 200, barraAlto = 4;
+ 389              		.loc 2 178 9 is_stmt 1 view .LVU116
+ 390              	.LVL26:
+ 179:Pantalla.cpp  ****         tft.Rectangulo(barraX, barraY, barraAncho, barraAlto, COLOR_GRIS);
+ 391              		.loc 2 179 9 view .LVU117
+ 392              		.loc 2 179 23 is_stmt 0 view .LVU118
+ 393 006a 0425     		movs	r5, #4
+ 394 006c 0223     		movs	r3, #2
+ 395 006e CD22     		movs	r2, #205
+ 396 0070 3C21     		movs	r1, #60
+ 397 0072 2046     		mov	r0, r4
+ 398 0074 CDE90053 		strd	r5, r3, [sp]
+ 399 0078 C823     		movs	r3, #200
+ 400 007a FFF7FEFF 		bl	_ZN15PantallaILI934110RectanguloEiiiih
+ 401              	.LVL27:
+ 180:Pantalla.cpp  ****         tft.Rectangulo(
+ 402              		.loc 2 180 9 is_stmt 1 view .LVU119
+ 181:Pantalla.cpp  ****             barraX, barraY, (int)(barraAncho * avanceCarga), barraAlto, COLOR_BLANCO);
+ 403              		.loc 2 181 46 is_stmt 0 view .LVU120
+ 404 007e D6ED007A 		vldr.32	s15, [r6]
+ 405 0082 9FED2F7A 		vldr.32	s14, .L29+12
+ 180:Pantalla.cpp  ****         tft.Rectangulo(
+ 406              		.loc 2 180 23 view .LVU121
+ 407 0086 0123     		movs	r3, #1
+ 408 0088 CD22     		movs	r2, #205
+ 409 008a 3C21     		movs	r1, #60
+ 410              		.loc 2 181 46 view .LVU122
+ 411 008c 67EE877A 		vmul.f32	s15, s15, s14
+ 180:Pantalla.cpp  ****         tft.Rectangulo(
+ 412              		.loc 2 180 23 view .LVU123
+ 413 0090 2046     		mov	r0, r4
+ 414 0092 CDE90053 		strd	r5, r3, [sp]
+ 415 0096 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 416 009a 17EE903A 		vmov	r3, s15	@ int
+ 417 009e FFF7FEFF 		bl	_ZN15PantallaILI934110RectanguloEiiiih
+ 418              	.LVL28:
+ 419              	.L13:
+ 180:Pantalla.cpp  ****         tft.Rectangulo(
+ 420              		.loc 2 180 23 view .LVU124
+ 421              	.LBE37:
+ 422              	.LBE36:
+ 182:Pantalla.cpp  ****     }
+ 183:Pantalla.cpp  **** }
+ 423              		.loc 2 183 1 view .LVU125
+ 424 00a2 02B0     		add	sp, sp, #8
+ 425              		.cfi_remember_state
+ 426              		.cfi_def_cfa_offset 24
+ 427              		@ sp needed
+ 428 00a4 BDEC028B 		vldm	sp!, {d8}
+ 429              		.cfi_restore 80
+ 430              		.cfi_restore 81
+ 431              		.cfi_def_cfa_offset 16
+ 432 00a8 70BD     		pop	{r4, r5, r6, pc}
+ 433              	.LVL29:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 13
+
+
+ 434              	.L28:
+ 435              		.cfi_restore_state
+ 436              	.LBB38:
+ 437              	.LBB28:
+ 154:Pantalla.cpp  ****         if(avance > 1.0f)
+ 438              		.loc 2 154 9 is_stmt 1 view .LVU126
+ 154:Pantalla.cpp  ****         if(avance > 1.0f)
+ 439              		.loc 2 154 34 is_stmt 0 view .LVU127
+ 440 00aa 77EE667A 		vsub.f32	s15, s14, s13
+ 158:Pantalla.cpp  **** 
+ 441              		.loc 2 158 15 view .LVU128
+ 442 00ae 7325     		movs	r5, #115
+ 154:Pantalla.cpp  ****         if(avance > 1.0f)
+ 443              		.loc 2 154 15 view .LVU129
+ 444 00b0 87EEA67A 		vdiv.f32	s14, s15, s13
+ 445              	.LVL30:
+ 155:Pantalla.cpp  ****             avance = 1.0f;
+ 446              		.loc 2 155 9 is_stmt 1 view .LVU130
+ 447 00b4 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 156:Pantalla.cpp  ****         // empieza rapido y frena al llegar, para que se vea mas natural
+ 448              		.loc 2 156 20 is_stmt 0 view .LVU131
+ 449 00b8 B4EE677A 		vcmp.f32	s14, s15
+ 450 00bc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 451 00c0 37FE877A 		vselgt.f32	s14, s15, s14
+ 452              	.LVL31:
+ 158:Pantalla.cpp  **** 
+ 453              		.loc 2 158 9 is_stmt 1 view .LVU132
+ 158:Pantalla.cpp  **** 
+ 454              		.loc 2 158 36 is_stmt 0 view .LVU133
+ 455 00c4 37EEC77A 		vsub.f32	s14, s15, s14
+ 456              	.LVL32:
+ 158:Pantalla.cpp  **** 
+ 457              		.loc 2 158 15 view .LVU134
+ 458 00c8 E7EE477A 		vfms.f32	s15, s14, s14
+ 459              	.LVL33:
+ 158:Pantalla.cpp  **** 
+ 460              		.loc 2 158 15 view .LVU135
+ 461 00cc B0EE678A 		vmov.f32	s16, s15
+ 462              	.LVL34:
+ 160:Pantalla.cpp  ****         const float centroY = PANTALLA_ALTO * 0.5f;
+ 463              		.loc 2 160 9 is_stmt 1 view .LVU136
+ 161:Pantalla.cpp  ****         for(int linea = 0; linea < CANTIDAD_LINEAS; linea++)
+ 464              		.loc 2 161 9 view .LVU137
+ 162:Pantalla.cpp  ****         {
+ 465              		.loc 2 162 9 view .LVU138
+ 466              	.LBB29:
+ 162:Pantalla.cpp  ****         {
+ 467              		.loc 2 162 34 view .LVU139
+ 468              	.L20:
+ 469              	.LBB30:
+ 164:Pantalla.cpp  ****             {
+ 470              		.loc 2 164 30 view .LVU140
+ 471              	.LBB31:
+ 167:Pantalla.cpp  ****                 int   x        = (int)(centroX + (destinoX - centroX) * suave);
+ 472              		.loc 2 167 53 is_stmt 0 view .LVU141
+ 473 00d0 07EE905A 		vmov	s15, r5	@ int
+ 474              	.LBE31:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 14
+
+
+ 164:Pantalla.cpp  ****             {
+ 475              		.loc 2 164 21 view .LVU142
+ 476 00d4 0026     		movs	r6, #0
+ 477              	.LBB34:
+ 167:Pantalla.cpp  ****                 int   x        = (int)(centroX + (destinoX - centroX) * suave);
+ 478              		.loc 2 167 53 view .LVU143
+ 479 00d6 B8EEE77A 		vcvt.f32.s32	s14, s15
+ 169:Pantalla.cpp  ****                 tft.Circulo(x, y, 1, COLOR_BLANCO);
+ 480              		.loc 2 169 60 view .LVU144
+ 481 00da DFED1A7A 		vldr.32	s15, .L29+16
+ 482 00de 37EE677A 		vsub.f32	s14, s14, s15
+ 169:Pantalla.cpp  ****                 tft.Circulo(x, y, 1, COLOR_BLANCO);
+ 483              		.loc 2 169 48 view .LVU145
+ 484 00e2 E7EE087A 		vfma.f32	s15, s14, s16
+ 169:Pantalla.cpp  ****                 tft.Circulo(x, y, 1, COLOR_BLANCO);
+ 485              		.loc 2 169 23 view .LVU146
+ 486 00e6 FDEEE78A 		vcvt.s32.f32	s17, s15
+ 487              	.LVL35:
+ 488              	.L19:
+ 166:Pantalla.cpp  ****                 float destinoY = (float)LineaY(linea);
+ 489              		.loc 2 166 17 is_stmt 1 discriminator 2 view .LVU147
+ 167:Pantalla.cpp  ****                 int   x        = (int)(centroX + (destinoX - centroX) * suave);
+ 490              		.loc 2 167 17 discriminator 2 view .LVU148
+ 491              	.LBB32:
+ 492              	.LBI32:
+ 184:Pantalla.cpp  **** 
+ 185:Pantalla.cpp  **** void Pantalla::DibujarNeutro()
+ 186:Pantalla.cpp  **** {
+ 187:Pantalla.cpp  ****     // de derecha a izquierda, cada audio con su color
+ 188:Pantalla.cpp  ****     DibujarLineas(-desplazamiento, -1);
+ 189:Pantalla.cpp  ****     DibujarContador();
+ 190:Pantalla.cpp  ****     // el json usa "neutro" tambien mientras se reproduce la mezcla
+ 191:Pantalla.cpp  ****     TextoAbajoDerecha("neutro");
+ 192:Pantalla.cpp  **** 
+ 193:Pantalla.cpp  ****     // aviso: sin tarjeta, la mezcla se pierde al apagar
+ 194:Pantalla.cpp  ****     if(!sdCard->haySD)
+ 195:Pantalla.cpp  ****         tft.Texto(10, 10, "sin sd", Font_11x18, COLOR_GRIS);
+ 196:Pantalla.cpp  **** }
+ 197:Pantalla.cpp  **** 
+ 198:Pantalla.cpp  **** void Pantalla::DibujarGrabacion()
+ 199:Pantalla.cpp  **** {
+ 200:Pantalla.cpp  ****     float grabados = SEGUNDOS_GRABACION - grabar->SegundosRestantes();
+ 201:Pantalla.cpp  ****     float radio    = RadioEsfera(grabados);
+ 202:Pantalla.cpp  **** 
+ 203:Pantalla.cpp  ****     // esfera de puntos ordenados en 9 anillos (como lineas de latitud).
+ 204:Pantalla.cpp  ****     // cada anillo tiene un color: naranjo, azul, amarillo, verde claro,
+ 205:Pantalla.cpp  ****     // rosado al centro, y de vuelta en espejo hacia abajo
+ 206:Pantalla.cpp  ****     static const int colorDeAnillo[9] = {0, 1, 2, 3, 4, 3, 2, 1, 0};
+ 207:Pantalla.cpp  ****     const float      centroX          = PANTALLA_ANCHO * 0.5f;
+ 208:Pantalla.cpp  ****     const float      centroY          = PANTALLA_ALTO * 0.5f;
+ 209:Pantalla.cpp  ****     for(int anillo = 0; anillo < 9; anillo++)
+ 210:Pantalla.cpp  ****     {
+ 211:Pantalla.cpp  ****         // latitudes de 80 a -80 grados, de 20 en 20
+ 212:Pantalla.cpp  ****         float latitud = (80.0f - 20.0f * anillo) * PI_F / 180.0f;
+ 213:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 214:Pantalla.cpp  ****         float alto    = sinf(latitud);
+ 215:Pantalla.cpp  ****         // mas puntos en los anillos grandes para que queden parejos
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 15
+
+
+ 216:Pantalla.cpp  ****         int puntos = (int)(36.0f * ancho + 0.5f);
+ 217:Pantalla.cpp  ****         if(puntos < 6)
+ 218:Pantalla.cpp  ****             puntos = 6;
+ 219:Pantalla.cpp  **** 
+ 220:Pantalla.cpp  ****         for(int k = 0; k < puntos; k++)
+ 221:Pantalla.cpp  ****         {
+ 222:Pantalla.cpp  ****             float longitud = TWOPI_F * k / puntos;
+ 223:Pantalla.cpp  ****             float x        = ancho * sinf(longitud);
+ 224:Pantalla.cpp  ****             float frente   = ancho * cosf(longitud); // 1 = mira a la camara
+ 225:Pantalla.cpp  ****             // solo se ve la mitad de adelante de la esfera
+ 226:Pantalla.cpp  ****             if(frente <= 0.05f)
+ 227:Pantalla.cpp  ****                 continue;
+ 228:Pantalla.cpp  ****             // los puntos de adelante son mas grandes, como en el pdf
+ 229:Pantalla.cpp  ****             int tamano = (int)((1.0f + 4.5f * frente) * radio / 90.0f + 0.5f);
+ 230:Pantalla.cpp  ****             if(tamano < 1)
+ 231:Pantalla.cpp  ****                 tamano = 1;
+ 232:Pantalla.cpp  ****             tft.Circulo((int)(centroX + x * radio),
+ 233:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 234:Pantalla.cpp  ****                         tamano,
+ 235:Pantalla.cpp  ****                         COLOR_ESFERA + colorDeAnillo[anillo]);
+ 236:Pantalla.cpp  ****         }
+ 237:Pantalla.cpp  ****     }
+ 238:Pantalla.cpp  **** 
+ 239:Pantalla.cpp  ****     // cuenta regresiva 00:06 -> 00:00
+ 240:Pantalla.cpp  ****     int  restantes = (int)ceilf(grabar->SegundosRestantes());
+ 241:Pantalla.cpp  ****     char tiempo[8];
+ 242:Pantalla.cpp  ****     // minutos y segundos, siempre con 2 cifras: "00:06"
+ 243:Pantalla.cpp  ****     EscribirNumero(tiempo, restantes / 60, 2);
+ 244:Pantalla.cpp  ****     tiempo[2] = ':';
+ 245:Pantalla.cpp  ****     EscribirNumero(tiempo + 3, restantes % 60, 2);
+ 246:Pantalla.cpp  ****     TextoArribaDerecha(tiempo, COLOR_BLANCO);
+ 247:Pantalla.cpp  ****     TextoAbajoDerecha("Grabando");
+ 248:Pantalla.cpp  **** }
+ 249:Pantalla.cpp  **** 
+ 250:Pantalla.cpp  **** void Pantalla::DibujarEdicion()
+ 251:Pantalla.cpp  **** {
+ 252:Pantalla.cpp  ****     int posicion = modoEditar->posicion;
+ 253:Pantalla.cpp  **** 
+ 254:Pantalla.cpp  ****     // de izquierda a derecha y todo del color del efecto
+ 255:Pantalla.cpp  ****     DibujarLineas(desplazamiento, posicion);
+ 256:Pantalla.cpp  **** 
+ 257:Pantalla.cpp  ****     // el nombre del efecto va en su mismo color (pdfs/visuales.pdf)
+ 258:Pantalla.cpp  ****     TextoArribaDerecha(modoEditar->efectoActual->nombre, COLOR_EFECTO + posicion);
+ 259:Pantalla.cpp  **** 
+ 260:Pantalla.cpp  ****     // al confirmar un efecto aparece "guardado" por un momento
+ 261:Pantalla.cpp  ****     uint32_t ahora = System::GetNow();
+ 262:Pantalla.cpp  ****     if(modoEditar->cantidadGuardados != guardadosVistos)
+ 263:Pantalla.cpp  ****     {
+ 264:Pantalla.cpp  ****         guardadosVistos = modoEditar->cantidadGuardados;
+ 265:Pantalla.cpp  ****         momentoGuardado = ahora;
+ 266:Pantalla.cpp  ****     }
+ 267:Pantalla.cpp  ****     if(momentoGuardado != 0 && ahora - momentoGuardado < MS_TEXTO_GUARDADO)
+ 268:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 269:Pantalla.cpp  ****         TextoAbajoDerecha(modoEditar->audioCortado ? "guardado 24s" : "guardado");
+ 270:Pantalla.cpp  ****     else
+ 271:Pantalla.cpp  ****         TextoAbajoDerecha("editar...");
+ 272:Pantalla.cpp  **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 16
+
+
+ 273:Pantalla.cpp  **** 
+ 274:Pantalla.cpp  **** void Pantalla::DibujarGuardado()
+ 275:Pantalla.cpp  **** {
+ 276:Pantalla.cpp  ****     // se juntan los efectos usados en la edicion
+ 277:Pantalla.cpp  ****     int      usados[CANTIDAD_POSICIONES];
+ 278:Pantalla.cpp  ****     int      cantidad = 0;
+ 279:Pantalla.cpp  ****     uint16_t bits     = modoEditar->efectosUsados;
+ 280:Pantalla.cpp  ****     for(int p = 1; p < CANTIDAD_POSICIONES; p++)
+ 281:Pantalla.cpp  ****         if(bits & (1 << p))
+ 282:Pantalla.cpp  ****             usados[cantidad++] = p;
+ 283:Pantalla.cpp  **** 
+ 284:Pantalla.cpp  ****     // cada 300 ms todo cambia al color del siguiente efecto usado.
+ 285:Pantalla.cpp  ****     // si no se uso ninguno, queda del color de neutro
+ 286:Pantalla.cpp  ****     int color = POSICION_NEUTRO;
+ 287:Pantalla.cpp  ****     if(cantidad > 0)
+ 288:Pantalla.cpp  ****         color = usados[(System::GetNow() / 300) % cantidad];
+ 289:Pantalla.cpp  **** 
+ 290:Pantalla.cpp  ****     // la composicion de neutro, congelada (desplazamiento no avanza)
+ 291:Pantalla.cpp  ****     DibujarLineas(-desplazamiento, color);
+ 292:Pantalla.cpp  ****     DibujarContador();
+ 293:Pantalla.cpp  **** }
+ 294:Pantalla.cpp  **** 
+ 295:Pantalla.cpp  **** // =============================================================
+ 296:Pantalla.cpp  **** //  ayudantes
+ 297:Pantalla.cpp  **** // =============================================================
+ 298:Pantalla.cpp  **** 
+ 299:Pantalla.cpp  **** int Pantalla::LineaY(int linea)
+ 493              		.loc 2 299 5 discriminator 2 view .LVU149
+ 494              	.LBB33:
+ 300:Pantalla.cpp  **** {
+ 301:Pantalla.cpp  ****     // 3 lineas juntas en la zona central, como en el pdf
+ 302:Pantalla.cpp  ****     return 115 + linea * 19;
+ 495              		.loc 2 302 5 discriminator 2 view .LVU150
+ 496              		.loc 2 302 5 is_stmt 0 discriminator 2 view .LVU151
+ 497              	.LBE33:
+ 498              	.LBE32:
+ 168:Pantalla.cpp  ****                 int   y        = (int)(centroY + (destinoY - centroY) * suave);
+ 499              		.loc 2 168 17 is_stmt 1 discriminator 2 view .LVU152
+ 166:Pantalla.cpp  ****                 float destinoY = (float)LineaY(linea);
+ 500              		.loc 2 166 37 is_stmt 0 discriminator 2 view .LVU153
+ 501 00ea 07EE906A 		vmov	s15, r6	@ int
+ 502 00ee B6EE007A 		vmov.f32	s14, #5.0e-1
+ 168:Pantalla.cpp  ****                 int   y        = (int)(centroY + (destinoY - centroY) * suave);
+ 503              		.loc 2 168 60 discriminator 2 view .LVU154
+ 504 00f2 DFED156A 		vldr.32	s13, .L29+20
+ 170:Pantalla.cpp  ****             }
+ 505              		.loc 2 170 28 discriminator 2 view .LVU155
+ 506 00f6 0123     		movs	r3, #1
+ 166:Pantalla.cpp  ****                 float destinoY = (float)LineaY(linea);
+ 507              		.loc 2 166 37 discriminator 2 view .LVU156
+ 508 00f8 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 509              	.LBE34:
+ 164:Pantalla.cpp  ****             {
+ 510              		.loc 2 164 13 discriminator 2 view .LVU157
+ 511 00fc 0136     		adds	r6, r6, #1
+ 512              	.LVL36:
+ 513              	.LBB35:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 17
+
+
+ 170:Pantalla.cpp  ****             }
+ 514              		.loc 2 170 28 discriminator 2 view .LVU158
+ 515 00fe 18EE902A 		vmov	r2, s17	@ int
+ 516 0102 2046     		mov	r0, r4
+ 517 0104 0093     		str	r3, [sp]
+ 166:Pantalla.cpp  ****                 float destinoY = (float)LineaY(linea);
+ 518              		.loc 2 166 37 discriminator 2 view .LVU159
+ 519 0106 77EE877A 		vadd.f32	s15, s15, s14
+ 168:Pantalla.cpp  ****                 int   y        = (int)(centroY + (destinoY - centroY) * suave);
+ 520              		.loc 2 168 60 discriminator 2 view .LVU160
+ 521 010a 9FED107A 		vldr.32	s14, .L29+24
+ 522 010e A7EEA67A 		vfma.f32	s14, s15, s13
+ 168:Pantalla.cpp  ****                 int   y        = (int)(centroY + (destinoY - centroY) * suave);
+ 523              		.loc 2 168 48 discriminator 2 view .LVU161
+ 524 0112 DFED0F7A 		vldr.32	s15, .L29+28
+ 525 0116 E7EE087A 		vfma.f32	s15, s14, s16
+ 526              	.LVL37:
+ 169:Pantalla.cpp  ****                 tft.Circulo(x, y, 1, COLOR_BLANCO);
+ 527              		.loc 2 169 17 is_stmt 1 discriminator 2 view .LVU162
+ 170:Pantalla.cpp  ****             }
+ 528              		.loc 2 170 17 discriminator 2 view .LVU163
+ 170:Pantalla.cpp  ****             }
+ 529              		.loc 2 170 28 is_stmt 0 discriminator 2 view .LVU164
+ 530 011a FDEEE77A 		vcvt.s32.f32	s15, s15
+ 531              	.LVL38:
+ 170:Pantalla.cpp  ****             }
+ 532              		.loc 2 170 28 discriminator 2 view .LVU165
+ 533 011e 17EE901A 		vmov	r1, s15	@ int
+ 534 0122 FFF7FEFF 		bl	_ZN15PantallaILI93417CirculoEiiih
+ 535              	.LVL39:
+ 170:Pantalla.cpp  ****             }
+ 536              		.loc 2 170 28 discriminator 2 view .LVU166
+ 537              	.LBE35:
+ 164:Pantalla.cpp  ****             {
+ 538              		.loc 2 164 13 is_stmt 1 discriminator 2 view .LVU167
+ 164:Pantalla.cpp  ****             {
+ 539              		.loc 2 164 30 discriminator 2 view .LVU168
+ 540 0126 3C2E     		cmp	r6, #60
+ 541 0128 DFD1     		bne	.L19
+ 542              	.LBE30:
+ 162:Pantalla.cpp  ****         {
+ 543              		.loc 2 162 9 discriminator 2 view .LVU169
+ 162:Pantalla.cpp  ****         {
+ 544              		.loc 2 162 34 discriminator 2 view .LVU170
+ 545 012a 1335     		adds	r5, r5, #19
+ 546              	.LVL40:
+ 162:Pantalla.cpp  ****         {
+ 547              		.loc 2 162 34 is_stmt 0 discriminator 2 view .LVU171
+ 548 012c AC2D     		cmp	r5, #172
+ 549 012e CFD1     		bne	.L20
+ 550 0130 92E7     		b	.L16
+ 551              	.L30:
+ 552 0132 00BF     		.align	2
+ 553              	.L29:
+ 554 0134 00007A44 		.word	1148846080
+ 555 0138 00000000 		.word	Font_16x26
+ 556 013c 00000000 		.word	.LC0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 18
+
+
+ 557 0140 00004843 		.word	1128792064
+ 558 0144 0000F042 		.word	1123024896
+ 559 0148 ABAAAA40 		.word	1084926635
+ 560 014c 000020C3 		.word	-1021313024
+ 561 0150 00002043 		.word	1126170624
+ 562              	.LBE29:
+ 563              	.LBE28:
+ 564              	.LBE38:
+ 565              		.cfi_endproc
+ 566              	.LFE5392:
+ 568              		.section	.text._ZN8Pantalla6LineaYEi,"ax",%progbits
+ 569              		.align	1
+ 570              		.global	_ZN8Pantalla6LineaYEi
+ 571              		.syntax unified
+ 572              		.thumb
+ 573              		.thumb_func
+ 574              		.fpu fpv5-d16
+ 576              	_ZN8Pantalla6LineaYEi:
+ 577              	.LVL41:
+ 578              	.LFB5397:
+ 300:Pantalla.cpp  ****     // 3 lineas juntas en la zona central, como en el pdf
+ 579              		.loc 2 300 1 is_stmt 1 view -0
+ 580              		.cfi_startproc
+ 581              		@ args = 0, pretend = 0, frame = 0
+ 582              		@ frame_needed = 0, uses_anonymous_args = 0
+ 583              		@ link register save eliminated.
+ 584              		.loc 2 302 5 view .LVU173
+ 585              		.loc 2 302 24 is_stmt 0 view .LVU174
+ 586 0000 1320     		movs	r0, #19
+ 587              	.LVL42:
+ 588              		.loc 2 302 24 view .LVU175
+ 589 0002 4843     		muls	r0, r1, r0
+ 303:Pantalla.cpp  **** }
+ 590              		.loc 2 303 1 view .LVU176
+ 591 0004 7330     		adds	r0, r0, #115
+ 592 0006 7047     		bx	lr
+ 593              		.cfi_endproc
+ 594              	.LFE5397:
+ 596              		.section	.text._ZN8Pantalla18RadioSegunDuracionEm,"ax",%progbits
+ 597              		.align	1
+ 598              		.global	_ZN8Pantalla18RadioSegunDuracionEm
+ 599              		.syntax unified
+ 600              		.thumb
+ 601              		.thumb_func
+ 602              		.fpu fpv5-d16
+ 604              	_ZN8Pantalla18RadioSegunDuracionEm:
+ 605              	.LVL43:
+ 606              	.LFB5398:
+ 304:Pantalla.cpp  **** 
+ 305:Pantalla.cpp  **** int Pantalla::RadioSegunDuracion(uint32_t largo)
+ 306:Pantalla.cpp  **** {
+ 607              		.loc 2 306 1 is_stmt 1 view -0
+ 608              		.cfi_startproc
+ 609              		@ args = 0, pretend = 0, frame = 0
+ 610              		@ frame_needed = 0, uses_anonymous_args = 0
+ 611              		@ link register save eliminated.
+ 307:Pantalla.cpp  ****     // de 1 s (pequeno) a 6 s (maximo); mas de 6 s tambien es maximo.
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 19
+
+
+ 308:Pantalla.cpp  ****     // el radio nunca pasa de 2,66 pixeles por segundo de audio, asi dos
+ 309:Pantalla.cpp  ****     // audios seguidos de una misma linea no se tocan (ver DibujarLineas)
+ 310:Pantalla.cpp  ****     static const int radios[6] = {2, 3, 4, 5, 6, 7};
+ 612              		.loc 2 310 5 view .LVU178
+ 311:Pantalla.cpp  ****     int segundos = (int)ceilf((float)largo / SAMPLE_RATE);
+ 613              		.loc 2 311 5 view .LVU179
+ 614              		.loc 2 311 31 is_stmt 0 view .LVU180
+ 615 0000 07EE901A 		vmov	s15, r1	@ int
+ 616              		.loc 2 311 30 view .LVU181
+ 617 0004 DFED0B6A 		vldr.32	s13, .L33
+ 312:Pantalla.cpp  ****     if(segundos < 1)
+ 313:Pantalla.cpp  ****         segundos = 1;
+ 314:Pantalla.cpp  ****     if(segundos > 6)
+ 315:Pantalla.cpp  ****         segundos = 6;
+ 316:Pantalla.cpp  ****     return radios[segundos - 1];
+ 317:Pantalla.cpp  **** }
+ 618              		.loc 2 317 1 view .LVU182
+ 619 0008 0B4A     		ldr	r2, .L33+4
+ 311:Pantalla.cpp  ****     int segundos = (int)ceilf((float)largo / SAMPLE_RATE);
+ 620              		.loc 2 311 31 view .LVU183
+ 621 000a B8EE677A 		vcvt.f32.u32	s14, s15
+ 311:Pantalla.cpp  ****     int segundos = (int)ceilf((float)largo / SAMPLE_RATE);
+ 622              		.loc 2 311 30 view .LVU184
+ 623 000e C7EE267A 		vdiv.f32	s15, s14, s13
+ 624 0012 FAFE677A 		vrintp.f32	s15, s15
+ 625              	.LVL44:
+ 312:Pantalla.cpp  ****     if(segundos < 1)
+ 626              		.loc 2 312 5 is_stmt 1 view .LVU185
+ 311:Pantalla.cpp  ****     int segundos = (int)ceilf((float)largo / SAMPLE_RATE);
+ 627              		.loc 2 311 9 is_stmt 0 view .LVU186
+ 628 0016 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 629              	.LVL45:
+ 311:Pantalla.cpp  ****     int segundos = (int)ceilf((float)largo / SAMPLE_RATE);
+ 630              		.loc 2 311 9 view .LVU187
+ 631 001a 17EE903A 		vmov	r3, s15	@ int
+ 632 001e 062B     		cmp	r3, #6
+ 633 0020 A8BF     		it	ge
+ 634 0022 0623     		movge	r3, #6
+ 635              	.LVL46:
+ 316:Pantalla.cpp  **** }
+ 636              		.loc 2 316 5 is_stmt 1 view .LVU188
+ 316:Pantalla.cpp  **** }
+ 637              		.loc 2 316 28 is_stmt 0 view .LVU189
+ 638 0024 012B     		cmp	r3, #1
+ 639 0026 B8BF     		it	lt
+ 640 0028 0123     		movlt	r3, #1
+ 641              	.LVL47:
+ 316:Pantalla.cpp  **** }
+ 642              		.loc 2 316 31 view .LVU190
+ 643 002a 013B     		subs	r3, r3, #1
+ 644              		.loc 2 317 1 view .LVU191
+ 645 002c 52F82300 		ldr	r0, [r2, r3, lsl #2]
+ 646              	.LVL48:
+ 647              		.loc 2 317 1 view .LVU192
+ 648 0030 7047     		bx	lr
+ 649              	.L34:
+ 650 0032 00BF     		.align	2
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 20
+
+
+ 651              	.L33:
+ 652 0034 0000FA46 		.word	1190789120
+ 653 0038 00000000 		.word	.LANCHOR2
+ 654              		.cfi_endproc
+ 655              	.LFE5398:
+ 657              		.section	.text._ZN8Pantalla11RadioEsferaEf,"ax",%progbits
+ 658              		.align	1
+ 659              		.global	_ZN8Pantalla11RadioEsferaEf
+ 660              		.syntax unified
+ 661              		.thumb
+ 662              		.thumb_func
+ 663              		.fpu fpv5-d16
+ 665              	_ZN8Pantalla11RadioEsferaEf:
+ 666              	.LVL49:
+ 667              	.LFB5399:
+ 318:Pantalla.cpp  **** 
+ 319:Pantalla.cpp  **** float Pantalla::RadioEsfera(float segundosGrabados)
+ 320:Pantalla.cpp  **** {
+ 668              		.loc 2 320 1 is_stmt 1 view -0
+ 669              		.cfi_startproc
+ 670              		@ args = 0, pretend = 0, frame = 0
+ 671              		@ frame_needed = 0, uses_anonymous_args = 0
+ 672              		@ link register save eliminated.
+ 321:Pantalla.cpp  ****     // tamano de la esfera en cada segundo, medido en pdfs/visuales.pdf:
+ 322:Pantalla.cpp  ****     // crece hasta el segundo 2 y despues se va achicando hasta el final
+ 323:Pantalla.cpp  ****     static const float radios[7] = {59, 75, 90, 79, 79, 58, 39};
+ 673              		.loc 2 323 5 view .LVU194
+ 324:Pantalla.cpp  ****     if(segundosGrabados <= 0.0f)
+ 674              		.loc 2 324 5 view .LVU195
+ 675 0000 B5EEC00A 		vcmpe.f32	s0, #0
+ 676 0004 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 677 0008 1CD9     		bls	.L37
+ 325:Pantalla.cpp  ****         return radios[0];
+ 326:Pantalla.cpp  ****     if(segundosGrabados >= 6.0f)
+ 678              		.loc 2 326 5 view .LVU196
+ 679 000a F1EE087A 		vmov.f32	s15, #6.0e+0
+ 680 000e B4EEE70A 		vcmpe.f32	s0, s15
+ 681 0012 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 682 0016 18DA     		bge	.L38
+ 683              	.LVL50:
+ 684              	.LBB41:
+ 685              	.LBI41:
+ 319:Pantalla.cpp  **** {
+ 686              		.loc 2 319 7 view .LVU197
+ 687              	.LBB42:
+ 327:Pantalla.cpp  ****         return radios[6];
+ 328:Pantalla.cpp  ****     // entre dos segundos se mezclan los dos tamanos, para que el cambio
+ 329:Pantalla.cpp  ****     // sea suave y no a saltos
+ 330:Pantalla.cpp  ****     int   segundo  = (int)segundosGrabados;
+ 688              		.loc 2 330 5 view .LVU198
+ 689              		.loc 2 330 11 is_stmt 0 view .LVU199
+ 690 0018 FDEEC07A 		vcvt.s32.f32	s15, s0
+ 331:Pantalla.cpp  ****     float fraccion = segundosGrabados - segundo;
+ 332:Pantalla.cpp  ****     return radios[segundo] + (radios[segundo + 1] - radios[segundo]) * fraccion;
+ 691              		.loc 2 332 26 view .LVU200
+ 692 001c 0C4B     		ldr	r3, .L39
+ 330:Pantalla.cpp  ****     float fraccion = segundosGrabados - segundo;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 21
+
+
+ 693              		.loc 2 330 11 view .LVU201
+ 694 001e 17EE902A 		vmov	r2, s15	@ int
+ 695              	.LVL51:
+ 331:Pantalla.cpp  ****     float fraccion = segundosGrabados - segundo;
+ 696              		.loc 2 331 5 is_stmt 1 view .LVU202
+ 697              		.loc 2 332 5 view .LVU203
+ 331:Pantalla.cpp  ****     float fraccion = segundosGrabados - segundo;
+ 698              		.loc 2 331 39 is_stmt 0 view .LVU204
+ 699 0022 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 700              		.loc 2 332 26 view .LVU205
+ 701 0026 03EB8201 		add	r1, r3, r2, lsl #2
+ 331:Pantalla.cpp  ****     float fraccion = segundosGrabados - segundo;
+ 702              		.loc 2 331 11 view .LVU206
+ 703 002a 70EE677A 		vsub.f32	s15, s0, s15
+ 704              	.LVL52:
+ 705              		.loc 2 332 26 view .LVU207
+ 706 002e 91ED007A 		vldr.32	s14, [r1]
+ 707              		.loc 2 332 51 view .LVU208
+ 708 0032 D1ED016A 		vldr.32	s13, [r1, #4]
+ 709 0036 76EEC76A 		vsub.f32	s13, s13, s14
+ 710              		.loc 2 332 72 view .LVU209
+ 711 003a A7EEA67A 		vfma.f32	s14, s15, s13
+ 712 003e B0EE470A 		vmov.f32	s0, s14
+ 713              	.LVL53:
+ 714              		.loc 2 332 72 view .LVU210
+ 715 0042 7047     		bx	lr
+ 716              	.LVL54:
+ 717              	.L37:
+ 718              		.loc 2 332 72 view .LVU211
+ 719              	.LBE42:
+ 720              	.LBE41:
+ 325:Pantalla.cpp  ****     if(segundosGrabados >= 6.0f)
+ 721              		.loc 2 325 24 view .LVU212
+ 722 0044 9FED030A 		vldr.32	s0, .L39+4
+ 723              	.LVL55:
+ 325:Pantalla.cpp  ****     if(segundosGrabados >= 6.0f)
+ 724              		.loc 2 325 24 view .LVU213
+ 725 0048 7047     		bx	lr
+ 726              	.LVL56:
+ 727              	.L38:
+ 327:Pantalla.cpp  ****     // entre dos segundos se mezclan los dos tamanos, para que el cambio
+ 728              		.loc 2 327 24 view .LVU214
+ 729 004a 9FED030A 		vldr.32	s0, .L39+8
+ 730              	.LVL57:
+ 333:Pantalla.cpp  **** }
+ 731              		.loc 2 333 1 view .LVU215
+ 732 004e 7047     		bx	lr
+ 733              	.L40:
+ 734              		.align	2
+ 735              	.L39:
+ 736 0050 00000000 		.word	.LANCHOR3
+ 737 0054 00006C42 		.word	1114374144
+ 738 0058 00001C42 		.word	1109131264
+ 739              		.cfi_endproc
+ 740              	.LFE5399:
+ 742              		.section	.text._ZN8Pantalla22DibujarCirculoRepetidoEfiih,"ax",%progbits
+ 743              		.align	1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 22
+
+
+ 744              		.global	_ZN8Pantalla22DibujarCirculoRepetidoEfiih
+ 745              		.syntax unified
+ 746              		.thumb
+ 747              		.thumb_func
+ 748              		.fpu fpv5-d16
+ 750              	_ZN8Pantalla22DibujarCirculoRepetidoEfiih:
+ 751              	.LVL58:
+ 752              	.LFB5400:
+ 334:Pantalla.cpp  **** 
+ 335:Pantalla.cpp  **** void Pantalla::DibujarCirculoRepetido(float x, int y, int radio, uint8_t color)
+ 336:Pantalla.cpp  **** {
+ 753              		.loc 2 336 1 is_stmt 1 view -0
+ 754              		.cfi_startproc
+ 755              		@ args = 0, pretend = 0, frame = 8
+ 756              		@ frame_needed = 0, uses_anonymous_args = 0
+ 757              		.loc 2 336 1 is_stmt 0 view .LVU217
+ 758 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 759              		.cfi_def_cfa_offset 20
+ 760              		.cfi_offset 4, -20
+ 761              		.cfi_offset 5, -16
+ 762              		.cfi_offset 6, -12
+ 763              		.cfi_offset 7, -8
+ 764              		.cfi_offset 14, -4
+ 765 0002 2DED028B 		vpush.64	{d8}
+ 766              		.cfi_def_cfa_offset 28
+ 767              		.cfi_offset 80, -28
+ 768              		.cfi_offset 81, -24
+ 769 0006 B0EE408A 		vmov.f32	s16, s0
+ 770 000a 85B0     		sub	sp, sp, #20
+ 771              		.cfi_def_cfa_offset 48
+ 772 000c 0D46     		mov	r5, r1
+ 773 000e 1446     		mov	r4, r2
+ 774 0010 1E46     		mov	r6, r3
+ 775              	.LVL59:
+ 776              	.L44:
+ 337:Pantalla.cpp  ****     // las lineas dan la vuelta: un circulo que sale por un borde aparece
+ 338:Pantalla.cpp  ****     // por el otro. por eso se dibuja tambien una pantalla mas alla
+ 339:Pantalla.cpp  ****     while(x < 0.0f)
+ 777              		.loc 2 339 5 is_stmt 1 view .LVU218
+ 778              		.loc 2 339 13 view .LVU219
+ 779 0012 B5EEC08A 		vcmpe.f32	s16, #0
+ 780 0016 DFED227A 		vldr.32	s15, .L56
+ 781 001a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 782 001e 02D5     		bpl	.L42
+ 340:Pantalla.cpp  ****         x += PANTALLA_ANCHO;
+ 783              		.loc 2 340 9 view .LVU220
+ 784              		.loc 2 340 11 is_stmt 0 view .LVU221
+ 785 0020 38EE278A 		vadd.f32	s16, s16, s15
+ 786              	.LVL60:
+ 339:Pantalla.cpp  ****         x += PANTALLA_ANCHO;
+ 787              		.loc 2 339 5 view .LVU222
+ 788 0024 F5E7     		b	.L44
+ 789              	.L42:
+ 341:Pantalla.cpp  ****     while(x >= PANTALLA_ANCHO)
+ 790              		.loc 2 341 5 is_stmt 1 view .LVU223
+ 791              		.loc 2 341 13 view .LVU224
+ 792 0026 B4EEE78A 		vcmpe.f32	s16, s15
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 23
+
+
+ 793 002a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 794 002e 02DB     		blt	.L55
+ 342:Pantalla.cpp  ****         x -= PANTALLA_ANCHO;
+ 795              		.loc 2 342 9 view .LVU225
+ 796              		.loc 2 342 11 is_stmt 0 view .LVU226
+ 797 0030 38EE678A 		vsub.f32	s16, s16, s15
+ 798              	.LVL61:
+ 341:Pantalla.cpp  ****     while(x >= PANTALLA_ANCHO)
+ 799              		.loc 2 341 5 view .LVU227
+ 800 0034 F7E7     		b	.L42
+ 801              	.L55:
+ 343:Pantalla.cpp  ****     tft.Circulo((int)x, y, radio, color);
+ 802              		.loc 2 343 5 is_stmt 1 view .LVU228
+ 803              		.loc 2 343 16 is_stmt 0 view .LVU229
+ 804 0036 FDEEC87A 		vcvt.s32.f32	s15, s16
+ 805 003a 2346     		mov	r3, r4
+ 806              	.LVL62:
+ 807              		.loc 2 343 16 view .LVU230
+ 808 003c 2A46     		mov	r2, r5
+ 809              	.LVL63:
+ 810              		.loc 2 343 16 view .LVU231
+ 811 003e 0096     		str	r6, [sp]
+ 812 0040 0390     		str	r0, [sp, #12]
+ 813 0042 17EE901A 		vmov	r1, s15	@ int
+ 814              	.LVL64:
+ 815              		.loc 2 343 16 view .LVU232
+ 816 0046 17EE907A 		vmov	r7, s15	@ int
+ 817 004a FFF7FEFF 		bl	_ZN15PantallaILI93417CirculoEiiih
+ 818              	.LVL65:
+ 344:Pantalla.cpp  ****     if(x < radio)
+ 819              		.loc 2 344 5 is_stmt 1 view .LVU233
+ 820              		.loc 2 344 10 is_stmt 0 view .LVU234
+ 821 004e 07EE904A 		vmov	s15, r4	@ int
+ 822              		.loc 2 344 5 view .LVU235
+ 823 0052 0398     		ldr	r0, [sp, #12]
+ 824              		.loc 2 344 10 view .LVU236
+ 825 0054 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 826              		.loc 2 344 5 view .LVU237
+ 827 0058 F4EEC87A 		vcmpe.f32	s15, s16
+ 828 005c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 829 0060 07DD     		ble	.L47
+ 345:Pantalla.cpp  ****         tft.Circulo((int)x + PANTALLA_ANCHO, y, radio, color);
+ 830              		.loc 2 345 9 is_stmt 1 view .LVU238
+ 831              		.loc 2 345 20 is_stmt 0 view .LVU239
+ 832 0062 2346     		mov	r3, r4
+ 833 0064 2A46     		mov	r2, r5
+ 834 0066 07F5A071 		add	r1, r7, #320
+ 835 006a 0096     		str	r6, [sp]
+ 836 006c FFF7FEFF 		bl	_ZN15PantallaILI93417CirculoEiiih
+ 837              	.LVL66:
+ 838 0070 0398     		ldr	r0, [sp, #12]
+ 839              	.L47:
+ 346:Pantalla.cpp  ****     if(x > PANTALLA_ANCHO - radio)
+ 840              		.loc 2 346 5 is_stmt 1 view .LVU240
+ 841              		.loc 2 346 27 is_stmt 0 view .LVU241
+ 842 0072 C4F5A073 		rsb	r3, r4, #320
+ 843 0076 07EE903A 		vmov	s15, r3	@ int
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 24
+
+
+ 844              		.loc 2 346 10 view .LVU242
+ 845 007a F8EEE77A 		vcvt.f32.s32	s15, s15
+ 846              		.loc 2 346 5 view .LVU243
+ 847 007e F4EEC87A 		vcmpe.f32	s15, s16
+ 848 0082 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 849 0086 06D5     		bpl	.L41
+ 347:Pantalla.cpp  ****         tft.Circulo((int)x - PANTALLA_ANCHO, y, radio, color);
+ 850              		.loc 2 347 9 is_stmt 1 view .LVU244
+ 851              		.loc 2 347 20 is_stmt 0 view .LVU245
+ 852 0088 2346     		mov	r3, r4
+ 853 008a 2A46     		mov	r2, r5
+ 854 008c A7F5A071 		sub	r1, r7, #320
+ 855 0090 0096     		str	r6, [sp]
+ 856 0092 FFF7FEFF 		bl	_ZN15PantallaILI93417CirculoEiiih
+ 857              	.LVL67:
+ 858              	.L41:
+ 348:Pantalla.cpp  **** }
+ 859              		.loc 2 348 1 view .LVU246
+ 860 0096 05B0     		add	sp, sp, #20
+ 861              		.cfi_def_cfa_offset 28
+ 862              		@ sp needed
+ 863 0098 BDEC028B 		vldm	sp!, {d8}
+ 864              		.cfi_restore 80
+ 865              		.cfi_restore 81
+ 866              		.cfi_def_cfa_offset 20
+ 867              	.LVL68:
+ 868              		.loc 2 348 1 view .LVU247
+ 869 009c F0BD     		pop	{r4, r5, r6, r7, pc}
+ 870              	.LVL69:
+ 871              	.L57:
+ 872              		.loc 2 348 1 view .LVU248
+ 873 009e 00BF     		.align	2
+ 874              	.L56:
+ 875 00a0 0000A043 		.word	1134559232
+ 876              		.cfi_endproc
+ 877              	.LFE5400:
+ 879              		.section	.text._ZN8Pantalla13DibujarLineasEfi,"ax",%progbits
+ 880              		.align	1
+ 881              		.global	_ZN8Pantalla13DibujarLineasEfi
+ 882              		.syntax unified
+ 883              		.thumb
+ 884              		.thumb_func
+ 885              		.fpu fpv5-d16
+ 887              	_ZN8Pantalla13DibujarLineasEfi:
+ 888              	.LVL70:
+ 889              	.LFB5401:
+ 349:Pantalla.cpp  **** 
+ 350:Pantalla.cpp  **** void Pantalla::DibujarLineas(float corrimiento, int colorFijo)
+ 351:Pantalla.cpp  **** {
+ 890              		.loc 2 351 1 is_stmt 1 view -0
+ 891              		.cfi_startproc
+ 892              		@ args = 0, pretend = 0, frame = 184
+ 893              		@ frame_needed = 0, uses_anonymous_args = 0
+ 352:Pantalla.cpp  ****     // que segundos de cada linea estan ocupados por un audio
+ 353:Pantalla.cpp  ****     bool ocupado[CANTIDAD_LINEAS][CANTIDAD_SEGMENTOS] = {};
+ 894              		.loc 2 353 5 view .LVU250
+ 351:Pantalla.cpp  ****     // que segundos de cada linea estan ocupados por un audio
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 25
+
+
+ 895              		.loc 2 351 1 is_stmt 0 view .LVU251
+ 896 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 897              		.cfi_def_cfa_offset 32
+ 898              		.cfi_offset 4, -32
+ 899              		.cfi_offset 5, -28
+ 900              		.cfi_offset 6, -24
+ 901              		.cfi_offset 7, -20
+ 902              		.cfi_offset 8, -16
+ 903              		.cfi_offset 9, -12
+ 904              		.cfi_offset 10, -8
+ 905              		.cfi_offset 14, -4
+ 906 0004 2DED028B 		vpush.64	{d8}
+ 907              		.cfi_def_cfa_offset 40
+ 908              		.cfi_offset 80, -40
+ 909              		.cfi_offset 81, -36
+ 910 0008 AEB0     		sub	sp, sp, #184
+ 911              		.cfi_def_cfa_offset 224
+ 351:Pantalla.cpp  ****     // que segundos de cada linea estan ocupados por un audio
+ 912              		.loc 2 351 1 view .LVU252
+ 913 000a 0446     		mov	r4, r0
+ 914 000c 0D46     		mov	r5, r1
+ 915              		.loc 2 353 10 view .LVU253
+ 916 000e B422     		movs	r2, #180
+ 917 0010 0021     		movs	r1, #0
+ 918              	.LVL71:
+ 919              		.loc 2 353 10 view .LVU254
+ 920 0012 01A8     		add	r0, sp, #4
+ 921              	.LVL72:
+ 351:Pantalla.cpp  ****     // que segundos de cada linea estan ocupados por un audio
+ 922              		.loc 2 351 1 view .LVU255
+ 923 0014 B0EE408A 		vmov.f32	s16, s0
+ 924              		.loc 2 353 10 view .LVU256
+ 925 0018 FFF7FEFF 		bl	memset
+ 926              	.LVL73:
+ 354:Pantalla.cpp  ****     for(int i = 0; i < audiosVisibles; i++)
+ 927              		.loc 2 354 5 is_stmt 1 view .LVU257
+ 928              	.LBB43:
+ 929              		.loc 2 354 24 is_stmt 0 view .LVU258
+ 930 001c D4F8F0C5 		ldr	ip, [r4, #1520]
+ 931              		.loc 2 354 13 view .LVU259
+ 932 0020 0020     		movs	r0, #0
+ 933              	.LVL74:
+ 934              	.L62:
+ 935              		.loc 2 354 22 is_stmt 1 discriminator 1 view .LVU260
+ 936 0022 8445     		cmp	ip, r0
+ 937 0024 31DD     		ble	.L59
+ 938              	.LBB44:
+ 355:Pantalla.cpp  ****     {
+ 356:Pantalla.cpp  ****         const AudioGuardado& audio = mezcla->audios[i];
+ 939              		.loc 2 356 9 view .LVU261
+ 940              		.loc 2 356 38 is_stmt 0 view .LVU262
+ 941 0026 D4F8C875 		ldr	r7, [r4, #1480]
+ 942              	.LVL75:
+ 357:Pantalla.cpp  ****         int segmentos = (int)ceilf((float)audio.largo / MUESTRAS_POR_SEGMENTO);
+ 943              		.loc 2 357 9 is_stmt 1 view .LVU263
+ 944 002a 1426     		movs	r6, #20
+ 945              		.loc 2 357 35 is_stmt 0 view .LVU264
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 26
+
+
+ 946 002c DFED4D6A 		vldr.32	s13, .L75
+ 947              	.LBB45:
+ 358:Pantalla.cpp  ****         if(segmentos > CANTIDAD_SEGMENTOS)
+ 359:Pantalla.cpp  ****             segmentos = CANTIDAD_SEGMENTOS;
+ 360:Pantalla.cpp  ****         for(int k = 0; k < segmentos; k++)
+ 948              		.loc 2 360 17 view .LVU265
+ 949 0030 4FF0000E 		mov	lr, #0
+ 950 0034 06FB0076 		mla	r6, r6, r0, r7
+ 951              	.LBE45:
+ 357:Pantalla.cpp  ****         int segmentos = (int)ceilf((float)audio.largo / MUESTRAS_POR_SEGMENTO);
+ 952              		.loc 2 357 36 view .LVU266
+ 953 0038 D6ED027A 		vldr.32	s15, [r6, #8]	@ int
+ 954 003c B8EE677A 		vcvt.f32.u32	s14, s15
+ 357:Pantalla.cpp  ****         int segmentos = (int)ceilf((float)audio.largo / MUESTRAS_POR_SEGMENTO);
+ 955              		.loc 2 357 35 view .LVU267
+ 956 0040 C7EE267A 		vdiv.f32	s15, s14, s13
+ 957 0044 FAFE677A 		vrintp.f32	s15, s15
+ 357:Pantalla.cpp  ****         int segmentos = (int)ceilf((float)audio.largo / MUESTRAS_POR_SEGMENTO);
+ 958              		.loc 2 357 13 view .LVU268
+ 959 0048 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 960 004c 17EE903A 		vmov	r3, s15	@ int
+ 961              	.LVL76:
+ 358:Pantalla.cpp  ****         if(segmentos > CANTIDAD_SEGMENTOS)
+ 962              		.loc 2 358 9 is_stmt 1 view .LVU269
+ 963 0050 3C2B     		cmp	r3, #60
+ 964 0052 A8BF     		it	ge
+ 965 0054 3C23     		movge	r3, #60
+ 966              	.LVL77:
+ 967              		.loc 2 360 9 view .LVU270
+ 968              	.L61:
+ 969              	.LBB46:
+ 970              		.loc 2 360 26 discriminator 3 view .LVU271
+ 971 0056 7345     		cmp	r3, lr
+ 972 0058 15DD     		ble	.L60
+ 361:Pantalla.cpp  ****             ocupado[audio.linea][(audio.segmento + k) % CANTIDAD_SEGMENTOS] = true;
+ 973              		.loc 2 361 13 discriminator 2 view .LVU272
+ 974              		.loc 2 361 27 is_stmt 0 discriminator 2 view .LVU273
+ 975 005a 1422     		movs	r2, #20
+ 976              		.loc 2 361 55 discriminator 2 view .LVU274
+ 977 005c 4FF03C08 		mov	r8, #60
+ 978              		.loc 2 361 27 discriminator 2 view .LVU275
+ 979 0060 02FB0072 		mla	r2, r2, r0, r7
+ 980              		.loc 2 361 77 discriminator 2 view .LVU276
+ 981 0064 D168     		ldr	r1, [r2, #12]
+ 982              		.loc 2 361 50 discriminator 2 view .LVU277
+ 983 0066 7268     		ldr	r2, [r6, #4]
+ 984 0068 7244     		add	r2, r2, lr
+ 985              		.loc 2 361 55 discriminator 2 view .LVU278
+ 986 006a 92FBF8F9 		sdiv	r9, r2, r8
+ 987 006e 08FB1922 		mls	r2, r8, r9, r2
+ 988              		.loc 2 361 77 discriminator 2 view .LVU279
+ 989 0072 0DF1B809 		add	r9, sp, #184
+ 990 0076 08FB0191 		mla	r1, r8, r1, r9
+ 991 007a 0A44     		add	r2, r2, r1
+ 992 007c 0121     		movs	r1, #1
+ 360:Pantalla.cpp  ****             ocupado[audio.linea][(audio.segmento + k) % CANTIDAD_SEGMENTOS] = true;
+ 993              		.loc 2 360 9 discriminator 2 view .LVU280
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 27
+
+
+ 994 007e 8E44     		add	lr, lr, r1
+ 995              	.LVL78:
+ 996              		.loc 2 361 77 discriminator 2 view .LVU281
+ 997 0080 02F8B41C 		strb	r1, [r2, #-180]
+ 360:Pantalla.cpp  ****             ocupado[audio.linea][(audio.segmento + k) % CANTIDAD_SEGMENTOS] = true;
+ 998              		.loc 2 360 9 is_stmt 1 discriminator 2 view .LVU282
+ 999              	.LVL79:
+ 360:Pantalla.cpp  ****             ocupado[audio.linea][(audio.segmento + k) % CANTIDAD_SEGMENTOS] = true;
+ 1000              		.loc 2 360 9 is_stmt 0 discriminator 2 view .LVU283
+ 1001 0084 E7E7     		b	.L61
+ 1002              	.L60:
+ 360:Pantalla.cpp  ****             ocupado[audio.linea][(audio.segmento + k) % CANTIDAD_SEGMENTOS] = true;
+ 1003              		.loc 2 360 9 discriminator 2 view .LVU284
+ 1004              	.LBE46:
+ 1005              	.LBE44:
+ 354:Pantalla.cpp  ****     {
+ 1006              		.loc 2 354 5 is_stmt 1 discriminator 2 view .LVU285
+ 1007 0086 0130     		adds	r0, r0, #1
+ 1008              	.LVL80:
+ 354:Pantalla.cpp  ****     {
+ 1009              		.loc 2 354 5 is_stmt 0 discriminator 2 view .LVU286
+ 1010 0088 CBE7     		b	.L62
+ 1011              	.LVL81:
+ 1012              	.L59:
+ 354:Pantalla.cpp  ****     {
+ 1013              		.loc 2 354 5 discriminator 2 view .LVU287
+ 1014              	.LBE43:
+ 362:Pantalla.cpp  ****     }
+ 363:Pantalla.cpp  **** 
+ 364:Pantalla.cpp  ****     // un punto pequeno en cada segundo libre, para que se vean las 3
+ 365:Pantalla.cpp  ****     // lineas aunque haya pocos audios (los puntos blancos del pdf)
+ 366:Pantalla.cpp  ****     uint8_t colorPunto
+ 1015              		.loc 2 366 5 is_stmt 1 view .LVU288
+ 1016              		.loc 2 366 13 is_stmt 0 view .LVU289
+ 1017 008a 002D     		cmp	r5, #0
+ 1018 008c 01AE     		add	r6, sp, #4
+ 1019 008e 4FF07307 		mov	r7, #115
+ 1020 0092 AABF     		itet	ge
+ 1021 0094 05F10308 		addge	r8, r5, #3
+ 1022 0098 4FF00108 		movlt	r8, #1
+ 1023 009c 5FFA88F8 		uxtbge	r8, r8
+ 1024              	.LVL82:
+ 367:Pantalla.cpp  ****         = (colorFijo >= 0) ? (uint8_t)(COLOR_EFECTO + colorFijo) : COLOR_BLANCO;
+ 368:Pantalla.cpp  ****     for(int linea = 0; linea < CANTIDAD_LINEAS; linea++)
+ 1025              		.loc 2 368 5 is_stmt 1 view .LVU290
+ 1026              	.LBB47:
+ 1027              		.loc 2 368 30 view .LVU291
+ 1028              	.L66:
+ 1029              	.LBB48:
+ 369:Pantalla.cpp  ****         for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 1030              		.loc 2 369 26 view .LVU292
+ 1031              	.LBE48:
+ 1032              	.LBE47:
+ 366:Pantalla.cpp  ****         = (colorFijo >= 0) ? (uint8_t)(COLOR_EFECTO + colorFijo) : COLOR_BLANCO;
+ 1033              		.loc 2 366 13 is_stmt 0 view .LVU293
+ 1034 00a0 B246     		mov	r10, r6
+ 1035              	.LBB51:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 28
+
+
+ 1036              	.LBB49:
+ 1037              		.loc 2 369 17 view .LVU294
+ 1038 00a2 4FF00009 		mov	r9, #0
+ 1039              	.LVL83:
+ 1040              	.L65:
+ 370:Pantalla.cpp  ****             if(!ocupado[linea][s])
+ 1041              		.loc 2 370 13 is_stmt 1 view .LVU295
+ 1042              		.loc 2 370 33 is_stmt 0 view .LVU296
+ 1043 00a6 1AF8013B 		ldrb	r3, [r10], #1	@ zero_extendqisi2
+ 1044              		.loc 2 370 13 view .LVU297
+ 1045 00aa 9BB9     		cbnz	r3, .L64
+ 371:Pantalla.cpp  ****                 DibujarCirculoRepetido((s + 0.5f) * PIXELES_POR_SEGMENTO + corrimiento,
+ 1046              		.loc 2 371 17 is_stmt 1 view .LVU298
+ 1047              	.LVL84:
+ 1048              		.loc 2 371 17 is_stmt 0 view .LVU299
+ 1049              	.LBE49:
+ 1050              	.LBE51:
+ 302:Pantalla.cpp  **** }
+ 1051              		.loc 2 302 5 is_stmt 1 view .LVU300
+ 1052              	.LBB52:
+ 1053              	.LBB50:
+ 1054              		.loc 2 371 43 is_stmt 0 view .LVU301
+ 1055 00ac 07EE909A 		vmov	s15, r9	@ int
+ 1056 00b0 B6EE007A 		vmov.f32	s14, #5.0e-1
+ 1057              		.loc 2 371 39 view .LVU302
+ 1058 00b4 B0EE480A 		vmov.f32	s0, s16
+ 1059 00b8 4346     		mov	r3, r8
+ 1060              		.loc 2 371 43 view .LVU303
+ 1061 00ba F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1062              		.loc 2 371 39 view .LVU304
+ 1063 00be 0122     		movs	r2, #1
+ 1064 00c0 3946     		mov	r1, r7
+ 1065 00c2 2046     		mov	r0, r4
+ 1066              		.loc 2 371 43 view .LVU305
+ 1067 00c4 77EE877A 		vadd.f32	s15, s15, s14
+ 1068              		.loc 2 371 39 view .LVU306
+ 1069 00c8 9FED277A 		vldr.32	s14, .L75+4
+ 1070 00cc A7EE870A 		vfma.f32	s0, s15, s14
+ 1071 00d0 FFF7FEFF 		bl	_ZN8Pantalla22DibujarCirculoRepetidoEfiih
+ 1072              	.LVL85:
+ 1073              	.L64:
+ 369:Pantalla.cpp  ****             if(!ocupado[linea][s])
+ 1074              		.loc 2 369 9 is_stmt 1 discriminator 2 view .LVU307
+ 1075 00d4 09F10109 		add	r9, r9, #1
+ 1076              	.LVL86:
+ 369:Pantalla.cpp  ****             if(!ocupado[linea][s])
+ 1077              		.loc 2 369 26 discriminator 2 view .LVU308
+ 1078 00d8 B9F13C0F 		cmp	r9, #60
+ 1079 00dc E3D1     		bne	.L65
+ 1080              	.LBE50:
+ 368:Pantalla.cpp  ****         for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 1081              		.loc 2 368 5 discriminator 2 view .LVU309
+ 368:Pantalla.cpp  ****         for(int s = 0; s < CANTIDAD_SEGMENTOS; s++)
+ 1082              		.loc 2 368 30 discriminator 2 view .LVU310
+ 1083 00de 1337     		adds	r7, r7, #19
+ 1084 00e0 3C36     		adds	r6, r6, #60
+ 1085 00e2 AC2F     		cmp	r7, #172
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 29
+
+
+ 1086 00e4 DCD1     		bne	.L66
+ 1087              	.LBE52:
+ 1088              	.LBB53:
+ 372:Pantalla.cpp  ****                                        LineaY(linea),
+ 373:Pantalla.cpp  ****                                        1,
+ 374:Pantalla.cpp  ****                                        colorPunto);
+ 375:Pantalla.cpp  **** 
+ 376:Pantalla.cpp  ****     // un circulo por audio, al centro del tiempo que dura. asi, dentro de
+ 377:Pantalla.cpp  ****     // una misma linea, los audios mantienen su separacion
+ 378:Pantalla.cpp  ****     for(int i = 0; i < audiosVisibles; i++)
+ 1089              		.loc 2 378 13 is_stmt 0 view .LVU311
+ 1090 00e6 0026     		movs	r6, #0
+ 1091              	.LVL87:
+ 1092              	.L69:
+ 1093              		.loc 2 378 22 is_stmt 1 discriminator 2 view .LVU312
+ 1094 00e8 D4F8F035 		ldr	r3, [r4, #1520]
+ 1095 00ec B342     		cmp	r3, r6
+ 1096 00ee 33DD     		ble	.L58
+ 1097              	.LBB54:
+ 379:Pantalla.cpp  ****     {
+ 380:Pantalla.cpp  ****         const AudioGuardado& audio = mezcla->audios[i];
+ 1098              		.loc 2 380 9 view .LVU313
+ 1099              		.loc 2 380 38 is_stmt 0 view .LVU314
+ 1100 00f0 D4F8C885 		ldr	r8, [r4, #1480]
+ 1101              	.LVL88:
+ 381:Pantalla.cpp  ****         float segundos = (float)audio.largo / MUESTRAS_POR_SEGMENTO;
+ 1102              		.loc 2 381 9 is_stmt 1 view .LVU315
+ 1103 00f4 1423     		movs	r3, #20
+ 382:Pantalla.cpp  ****         float centro   = (audio.segmento + segundos * 0.5f) * PIXELES_POR_SEGMENTO;
+ 1104              		.loc 2 382 15 is_stmt 0 view .LVU316
+ 1105 00f6 9FED1C0A 		vldr.32	s0, .L75+4
+ 383:Pantalla.cpp  ****         int   color    = (colorFijo >= 0) ? colorFijo : audio.ultimoEfecto;
+ 1106              		.loc 2 383 43 view .LVU317
+ 1107 00fa 002D     		cmp	r5, #0
+ 1108 00fc 03FB0683 		mla	r3, r3, r6, r8
+ 384:Pantalla.cpp  ****         DibujarCirculoRepetido(centro + corrimiento,
+ 1109              		.loc 2 384 31 view .LVU318
+ 1110 0100 2046     		mov	r0, r4
+ 1111 0102 A8BF     		it	ge
+ 1112 0104 2F46     		movge	r7, r5
+ 381:Pantalla.cpp  ****         float centro   = (audio.segmento + segundos * 0.5f) * PIXELES_POR_SEGMENTO;
+ 1113              		.loc 2 381 39 view .LVU319
+ 1114 0106 9968     		ldr	r1, [r3, #8]
+ 1115              	.LVL89:
+ 382:Pantalla.cpp  ****         int   color    = (colorFijo >= 0) ? colorFijo : audio.ultimoEfecto;
+ 1116              		.loc 2 382 9 is_stmt 1 view .LVU320
+ 383:Pantalla.cpp  ****         DibujarCirculoRepetido(centro + corrimiento,
+ 1117              		.loc 2 383 43 is_stmt 0 view .LVU321
+ 1118 0108 B8BF     		it	lt
+ 1119 010a 5F69     		ldrlt	r7, [r3, #20]
+ 381:Pantalla.cpp  ****         float centro   = (audio.segmento + segundos * 0.5f) * PIXELES_POR_SEGMENTO;
+ 1120              		.loc 2 381 26 view .LVU322
+ 1121 010c 07EE901A 		vmov	s15, r1	@ int
+ 1122 0110 B8EE677A 		vcvt.f32.u32	s14, s15
+ 381:Pantalla.cpp  ****         float centro   = (audio.segmento + segundos * 0.5f) * PIXELES_POR_SEGMENTO;
+ 1123              		.loc 2 381 15 view .LVU323
+ 1124 0114 DFED137A 		vldr.32	s15, .L75
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 30
+
+
+ 1125 0118 C7EE276A 		vdiv.f32	s13, s14, s15
+ 1126              	.LVL90:
+ 382:Pantalla.cpp  ****         int   color    = (colorFijo >= 0) ? colorFijo : audio.ultimoEfecto;
+ 1127              		.loc 2 382 42 view .LVU324
+ 1128 011c D3ED017A 		vldr.32	s15, [r3, #4]	@ int
+ 1129 0120 B6EE007A 		vmov.f32	s14, #5.0e-1
+ 1130 0124 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1131 0128 E6EE877A 		vfma.f32	s15, s13, s14
+ 382:Pantalla.cpp  ****         int   color    = (colorFijo >= 0) ? colorFijo : audio.ultimoEfecto;
+ 1132              		.loc 2 382 15 view .LVU325
+ 1133 012c 67EE807A 		vmul.f32	s15, s15, s0
+ 1134              	.LVL91:
+ 383:Pantalla.cpp  ****         DibujarCirculoRepetido(centro + corrimiento,
+ 1135              		.loc 2 383 9 is_stmt 1 view .LVU326
+ 1136              		.loc 2 384 9 view .LVU327
+ 1137              		.loc 2 384 31 is_stmt 0 view .LVU328
+ 1138 0130 38EE270A 		vadd.f32	s0, s16, s15
+ 1139              	.LVL92:
+ 1140              	.LBB55:
+ 1141              	.LBI55:
+ 299:Pantalla.cpp  **** {
+ 1142              		.loc 2 299 5 is_stmt 1 view .LVU329
+ 1143              	.LBB56:
+ 302:Pantalla.cpp  **** }
+ 1144              		.loc 2 302 5 view .LVU330
+ 302:Pantalla.cpp  **** }
+ 1145              		.loc 2 302 5 is_stmt 0 view .LVU331
+ 1146              	.LBE56:
+ 1147              	.LBE55:
+ 1148              		.loc 2 384 31 view .LVU332
+ 1149 0134 FFF7FEFF 		bl	_ZN8Pantalla18RadioSegunDuracionEm
+ 1150              	.LVL93:
+ 385:Pantalla.cpp  ****                                LineaY(audio.linea),
+ 1151              		.loc 2 385 45 view .LVU333
+ 1152 0138 1421     		movs	r1, #20
+ 1153              	.LVL94:
+ 384:Pantalla.cpp  ****                                LineaY(audio.linea),
+ 1154              		.loc 2 384 31 view .LVU334
+ 1155 013a 0246     		mov	r2, r0
+ 1156              	.LBB59:
+ 1157              	.LBB57:
+ 302:Pantalla.cpp  **** }
+ 1158              		.loc 2 302 24 view .LVU335
+ 1159 013c 1320     		movs	r0, #19
+ 1160              	.LBE57:
+ 1161              	.LBE59:
+ 384:Pantalla.cpp  ****                                LineaY(audio.linea),
+ 1162              		.loc 2 384 31 view .LVU336
+ 1163 013e FB1C     		adds	r3, r7, #3
+ 1164              		.loc 2 385 45 view .LVU337
+ 1165 0140 01FB0688 		mla	r8, r1, r6, r8
+ 1166              	.LVL95:
+ 1167              		.loc 2 385 45 view .LVU338
+ 1168              	.LBE54:
+ 378:Pantalla.cpp  ****     {
+ 1169              		.loc 2 378 5 view .LVU339
+ 1170 0144 0136     		adds	r6, r6, #1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 31
+
+
+ 1171              	.LVL96:
+ 1172              	.LBB61:
+ 384:Pantalla.cpp  ****                                LineaY(audio.linea),
+ 1173              		.loc 2 384 31 view .LVU340
+ 1174 0146 DBB2     		uxtb	r3, r3
+ 1175              	.LBB60:
+ 1176              	.LBB58:
+ 302:Pantalla.cpp  **** }
+ 1177              		.loc 2 302 24 view .LVU341
+ 1178 0148 D8F80C10 		ldr	r1, [r8, #12]
+ 1179 014c 4143     		muls	r1, r0, r1
+ 1180              	.LBE58:
+ 1181              	.LBE60:
+ 384:Pantalla.cpp  ****                                LineaY(audio.linea),
+ 1182              		.loc 2 384 31 view .LVU342
+ 1183 014e 2046     		mov	r0, r4
+ 1184 0150 7331     		adds	r1, r1, #115
+ 1185 0152 FFF7FEFF 		bl	_ZN8Pantalla22DibujarCirculoRepetidoEfiih
+ 1186              	.LVL97:
+ 1187              	.LBE61:
+ 378:Pantalla.cpp  ****     {
+ 1188              		.loc 2 378 5 is_stmt 1 view .LVU343
+ 378:Pantalla.cpp  ****     {
+ 1189              		.loc 2 378 5 is_stmt 0 view .LVU344
+ 1190 0156 C7E7     		b	.L69
+ 1191              	.LVL98:
+ 1192              	.L58:
+ 378:Pantalla.cpp  ****     {
+ 1193              		.loc 2 378 5 view .LVU345
+ 1194              	.LBE53:
+ 386:Pantalla.cpp  ****                                RadioSegunDuracion(audio.largo),
+ 387:Pantalla.cpp  ****                                COLOR_EFECTO + color);
+ 388:Pantalla.cpp  ****     }
+ 389:Pantalla.cpp  **** }
+ 1195              		.loc 2 389 1 view .LVU346
+ 1196 0158 2EB0     		add	sp, sp, #184
+ 1197              		.cfi_def_cfa_offset 40
+ 1198              		@ sp needed
+ 1199 015a BDEC028B 		vldm	sp!, {d8}
+ 1200              		.cfi_restore 80
+ 1201              		.cfi_restore 81
+ 1202              		.cfi_def_cfa_offset 32
+ 1203              	.LVL99:
+ 1204              		.loc 2 389 1 view .LVU347
+ 1205 015e BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 1206              	.LVL100:
+ 1207              	.L76:
+ 1208              		.loc 2 389 1 view .LVU348
+ 1209 0162 00BF     		.align	2
+ 1210              	.L75:
+ 1211 0164 0000FA46 		.word	1190789120
+ 1212 0168 ABAAAA40 		.word	1084926635
+ 1213              		.cfi_endproc
+ 1214              	.LFE5401:
+ 1216              		.section	.text._ZN8Pantalla18TextoArribaDerechaEPKch,"ax",%progbits
+ 1217              		.align	1
+ 1218              		.global	_ZN8Pantalla18TextoArribaDerechaEPKch
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 32
+
+
+ 1219              		.syntax unified
+ 1220              		.thumb
+ 1221              		.thumb_func
+ 1222              		.fpu fpv5-d16
+ 1224              	_ZN8Pantalla18TextoArribaDerechaEPKch:
+ 1225              	.LVL101:
+ 1226              	.LFB5403:
+ 390:Pantalla.cpp  **** 
+ 391:Pantalla.cpp  **** void Pantalla::DibujarContador()
+ 392:Pantalla.cpp  **** {
+ 393:Pantalla.cpp  ****     // contador "x/60". queda fijo mientras las lineas se mueven
+ 394:Pantalla.cpp  ****     char contador[8];
+ 395:Pantalla.cpp  ****     int  letras        = EscribirNumero(contador, audiosVisibles);
+ 396:Pantalla.cpp  ****     contador[letras++] = '/';
+ 397:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 398:Pantalla.cpp  ****     TextoArribaDerecha(contador, COLOR_BLANCO);
+ 399:Pantalla.cpp  **** }
+ 400:Pantalla.cpp  **** 
+ 401:Pantalla.cpp  **** void Pantalla::TextoArribaDerecha(const char* texto, uint8_t color)
+ 402:Pantalla.cpp  **** {
+ 1227              		.loc 2 402 1 is_stmt 1 view -0
+ 1228              		.cfi_startproc
+ 1229              		@ args = 0, pretend = 0, frame = 8
+ 1230              		@ frame_needed = 0, uses_anonymous_args = 0
+ 403:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1231              		.loc 2 403 5 view .LVU350
+ 402:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1232              		.loc 2 402 1 is_stmt 0 view .LVU351
+ 1233 0000 30B5     		push	{r4, r5, lr}
+ 1234              		.cfi_def_cfa_offset 12
+ 1235              		.cfi_offset 4, -12
+ 1236              		.cfi_offset 5, -8
+ 1237              		.cfi_offset 14, -4
+ 1238 0002 85B0     		sub	sp, sp, #20
+ 1239              		.cfi_def_cfa_offset 32
+ 402:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1240              		.loc 2 402 1 view .LVU352
+ 1241 0004 0446     		mov	r4, r0
+ 1242              		.loc 2 403 28 view .LVU353
+ 1243 0006 0846     		mov	r0, r1
+ 1244              	.LVL102:
+ 402:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1245              		.loc 2 402 1 view .LVU354
+ 1246 0008 1546     		mov	r5, r2
+ 1247              		.loc 2 403 28 view .LVU355
+ 1248 000a 0391     		str	r1, [sp, #12]
+ 1249 000c FFF7FEFF 		bl	strlen
+ 1250              	.LVL103:
+ 404:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho, 10, texto, Font_11x18, color);
+ 1251              		.loc 2 404 5 is_stmt 1 view .LVU356
+ 403:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1252              		.loc 2 403 49 is_stmt 0 view .LVU357
+ 1253 0010 064A     		ldr	r2, .L78
+ 1254              	.LVL104:
+ 1255              		.loc 2 404 14 view .LVU358
+ 1256 0012 039B     		ldr	r3, [sp, #12]
+ 403:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 33
+
+
+ 1257              		.loc 2 403 49 view .LVU359
+ 1258 0014 1178     		ldrb	r1, [r2]	@ zero_extendqisi2
+ 403:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1259              		.loc 2 403 9 view .LVU360
+ 1260 0016 4143     		muls	r1, r0, r1
+ 1261              	.LVL105:
+ 1262              		.loc 2 404 14 view .LVU361
+ 1263 0018 2046     		mov	r0, r4
+ 1264 001a CDE90025 		strd	r2, r5, [sp]
+ 1265 001e C1F59B71 		rsb	r1, r1, #310
+ 1266              	.LVL106:
+ 1267              		.loc 2 404 14 view .LVU362
+ 1268 0022 0A22     		movs	r2, #10
+ 1269              		.loc 2 404 14 view .LVU363
+ 1270 0024 FFF7FEFF 		bl	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+ 1271              	.LVL107:
+ 405:Pantalla.cpp  **** }
+ 1272              		.loc 2 405 1 view .LVU364
+ 1273 0028 05B0     		add	sp, sp, #20
+ 1274              		.cfi_def_cfa_offset 12
+ 1275              		@ sp needed
+ 1276 002a 30BD     		pop	{r4, r5, pc}
+ 1277              	.LVL108:
+ 1278              	.L79:
+ 1279              		.loc 2 405 1 view .LVU365
+ 1280              		.align	2
+ 1281              	.L78:
+ 1282 002c 00000000 		.word	Font_11x18
+ 1283              		.cfi_endproc
+ 1284              	.LFE5403:
+ 1286              		.section	.text._ZN8Pantalla15DibujarContadorEv,"ax",%progbits
+ 1287              		.align	1
+ 1288              		.global	_ZN8Pantalla15DibujarContadorEv
+ 1289              		.syntax unified
+ 1290              		.thumb
+ 1291              		.thumb_func
+ 1292              		.fpu fpv5-d16
+ 1294              	_ZN8Pantalla15DibujarContadorEv:
+ 1295              	.LVL109:
+ 1296              	.LFB5402:
+ 392:Pantalla.cpp  ****     // contador "x/60". queda fijo mientras las lineas se mueven
+ 1297              		.loc 2 392 1 is_stmt 1 view -0
+ 1298              		.cfi_startproc
+ 1299              		@ args = 0, pretend = 0, frame = 8
+ 1300              		@ frame_needed = 0, uses_anonymous_args = 0
+ 394:Pantalla.cpp  ****     int  letras        = EscribirNumero(contador, audiosVisibles);
+ 1301              		.loc 2 394 5 view .LVU367
+ 395:Pantalla.cpp  ****     contador[letras++] = '/';
+ 1302              		.loc 2 395 5 view .LVU368
+ 392:Pantalla.cpp  ****     // contador "x/60". queda fijo mientras las lineas se mueven
+ 1303              		.loc 2 392 1 is_stmt 0 view .LVU369
+ 1304 0000 13B5     		push	{r0, r1, r4, lr}
+ 1305              		.cfi_def_cfa_offset 16
+ 1306              		.cfi_offset 4, -8
+ 1307              		.cfi_offset 14, -4
+ 395:Pantalla.cpp  ****     contador[letras++] = '/';
+ 1308              		.loc 2 395 40 view .LVU370
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 34
+
+
+ 1309 0002 0122     		movs	r2, #1
+ 392:Pantalla.cpp  ****     // contador "x/60". queda fijo mientras las lineas se mueven
+ 1310              		.loc 2 392 1 view .LVU371
+ 1311 0004 0446     		mov	r4, r0
+ 395:Pantalla.cpp  ****     contador[letras++] = '/';
+ 1312              		.loc 2 395 40 view .LVU372
+ 1313 0006 D0F8F015 		ldr	r1, [r0, #1520]
+ 1314 000a 6846     		mov	r0, sp
+ 1315              	.LVL110:
+ 395:Pantalla.cpp  ****     contador[letras++] = '/';
+ 1316              		.loc 2 395 40 view .LVU373
+ 1317 000c FFF7FEFF 		bl	_Z14EscribirNumeroPcmi
+ 1318              	.LVL111:
+ 396:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 1319              		.loc 2 396 5 is_stmt 1 view .LVU374
+ 396:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 1320              		.loc 2 396 24 is_stmt 0 view .LVU375
+ 1321 0010 02AB     		add	r3, sp, #8
+ 1322 0012 2F22     		movs	r2, #47
+ 397:Pantalla.cpp  ****     TextoArribaDerecha(contador, COLOR_BLANCO);
+ 1323              		.loc 2 397 19 view .LVU376
+ 1324 0014 3C21     		movs	r1, #60
+ 396:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 1325              		.loc 2 396 24 view .LVU377
+ 1326 0016 0344     		add	r3, r3, r0
+ 396:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 1327              		.loc 2 396 20 view .LVU378
+ 1328 0018 0130     		adds	r0, r0, #1
+ 1329              	.LVL112:
+ 396:Pantalla.cpp  ****     EscribirNumero(contador + letras, MAXIMO_AUDIOS);
+ 1330              		.loc 2 396 24 view .LVU379
+ 1331 001a 03F8082C 		strb	r2, [r3, #-8]
+ 397:Pantalla.cpp  ****     TextoArribaDerecha(contador, COLOR_BLANCO);
+ 1332              		.loc 2 397 5 is_stmt 1 view .LVU380
+ 397:Pantalla.cpp  ****     TextoArribaDerecha(contador, COLOR_BLANCO);
+ 1333              		.loc 2 397 19 is_stmt 0 view .LVU381
+ 1334 001e 6844     		add	r0, r0, sp
+ 1335              	.LVL113:
+ 397:Pantalla.cpp  ****     TextoArribaDerecha(contador, COLOR_BLANCO);
+ 1336              		.loc 2 397 19 view .LVU382
+ 1337 0020 0122     		movs	r2, #1
+ 1338 0022 FFF7FEFF 		bl	_Z14EscribirNumeroPcmi
+ 1339              	.LVL114:
+ 398:Pantalla.cpp  **** }
+ 1340              		.loc 2 398 5 is_stmt 1 view .LVU383
+ 398:Pantalla.cpp  **** }
+ 1341              		.loc 2 398 23 is_stmt 0 view .LVU384
+ 1342 0026 0122     		movs	r2, #1
+ 1343 0028 6946     		mov	r1, sp
+ 1344 002a 2046     		mov	r0, r4
+ 1345 002c FFF7FEFF 		bl	_ZN8Pantalla18TextoArribaDerechaEPKch
+ 1346              	.LVL115:
+ 399:Pantalla.cpp  **** 
+ 1347              		.loc 2 399 1 view .LVU385
+ 1348 0030 02B0     		add	sp, sp, #8
+ 1349              		.cfi_def_cfa_offset 8
+ 1350              		@ sp needed
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 35
+
+
+ 1351 0032 10BD     		pop	{r4, pc}
+ 399:Pantalla.cpp  **** 
+ 1352              		.loc 2 399 1 view .LVU386
+ 1353              		.cfi_endproc
+ 1354              	.LFE5402:
+ 1356              		.section	.text._ZN8Pantalla15DibujarGuardadoEv,"ax",%progbits
+ 1357              		.align	1
+ 1358              		.global	_ZN8Pantalla15DibujarGuardadoEv
+ 1359              		.syntax unified
+ 1360              		.thumb
+ 1361              		.thumb_func
+ 1362              		.fpu fpv5-d16
+ 1364              	_ZN8Pantalla15DibujarGuardadoEv:
+ 1365              	.LVL116:
+ 1366              	.LFB5396:
+ 275:Pantalla.cpp  ****     // se juntan los efectos usados en la edicion
+ 1367              		.loc 2 275 1 is_stmt 1 view -0
+ 1368              		.cfi_startproc
+ 1369              		@ args = 0, pretend = 0, frame = 40
+ 1370              		@ frame_needed = 0, uses_anonymous_args = 0
+ 277:Pantalla.cpp  ****     int      cantidad = 0;
+ 1371              		.loc 2 277 5 view .LVU388
+ 278:Pantalla.cpp  ****     uint16_t bits     = modoEditar->efectosUsados;
+ 1372              		.loc 2 278 5 view .LVU389
+ 279:Pantalla.cpp  ****     for(int p = 1; p < CANTIDAD_POSICIONES; p++)
+ 1373              		.loc 2 279 5 view .LVU390
+ 279:Pantalla.cpp  ****     for(int p = 1; p < CANTIDAD_POSICIONES; p++)
+ 1374              		.loc 2 279 14 is_stmt 0 view .LVU391
+ 1375 0000 D0F8D035 		ldr	r3, [r0, #1488]
+ 275:Pantalla.cpp  ****     // se juntan los efectos usados en la edicion
+ 1376              		.loc 2 275 1 view .LVU392
+ 1377 0004 30B5     		push	{r4, r5, lr}
+ 1378              		.cfi_def_cfa_offset 12
+ 1379              		.cfi_offset 4, -12
+ 1380              		.cfi_offset 5, -8
+ 1381              		.cfi_offset 14, -4
+ 279:Pantalla.cpp  ****     for(int p = 1; p < CANTIDAD_POSICIONES; p++)
+ 1382              		.loc 2 279 14 view .LVU393
+ 1383 0006 B3F84A20 		ldrh	r2, [r3, #74]
+ 1384              	.LVL117:
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1385              		.loc 2 280 5 is_stmt 1 view .LVU394
+ 1386              	.LBB62:
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1387              		.loc 2 280 22 view .LVU395
+ 1388              	.LBE62:
+ 275:Pantalla.cpp  ****     // se juntan los efectos usados en la edicion
+ 1389              		.loc 2 275 1 is_stmt 0 view .LVU396
+ 1390 000a 8BB0     		sub	sp, sp, #44
+ 1391              		.cfi_def_cfa_offset 56
+ 275:Pantalla.cpp  ****     // se juntan los efectos usados en la edicion
+ 1392              		.loc 2 275 1 view .LVU397
+ 1393 000c 0546     		mov	r5, r0
+ 1394              	.LBB63:
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1395              		.loc 2 280 13 view .LVU398
+ 1396 000e 0123     		movs	r3, #1
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 36
+
+
+ 1397              	.LBE63:
+ 278:Pantalla.cpp  ****     uint16_t bits     = modoEditar->efectosUsados;
+ 1398              		.loc 2 278 14 view .LVU399
+ 1399 0010 0024     		movs	r4, #0
+ 1400              	.LVL118:
+ 1401              	.L83:
+ 1402              	.LBB64:
+ 281:Pantalla.cpp  ****             usados[cantidad++] = p;
+ 1403              		.loc 2 281 9 is_stmt 1 view .LVU400
+ 281:Pantalla.cpp  ****             usados[cantidad++] = p;
+ 1404              		.loc 2 281 17 is_stmt 0 view .LVU401
+ 1405 0012 42FA03F1 		asr	r1, r2, r3
+ 281:Pantalla.cpp  ****             usados[cantidad++] = p;
+ 1406              		.loc 2 281 9 view .LVU402
+ 1407 0016 C907     		lsls	r1, r1, #31
+ 282:Pantalla.cpp  **** 
+ 1408              		.loc 2 282 13 is_stmt 1 view .LVU403
+ 1409              	.LVL119:
+ 282:Pantalla.cpp  **** 
+ 1410              		.loc 2 282 32 is_stmt 0 view .LVU404
+ 1411 0018 41BF     		itttt	mi
+ 1412 001a 0AA9     		addmi	r1, sp, #40
+ 1413 001c 01EB8401 		addmi	r1, r1, r4, lsl #2
+ 282:Pantalla.cpp  **** 
+ 1414              		.loc 2 282 28 view .LVU405
+ 1415 0020 0134     		addmi	r4, r4, #1
+ 1416              	.LVL120:
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1417              		.loc 2 280 5 is_stmt 1 view .LVU406
+ 282:Pantalla.cpp  **** 
+ 1418              		.loc 2 282 32 is_stmt 0 view .LVU407
+ 1419 0022 41F8243C 		strmi	r3, [r1, #-36]
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1420              		.loc 2 280 5 view .LVU408
+ 1421 0026 0133     		adds	r3, r3, #1
+ 1422              	.LVL121:
+ 280:Pantalla.cpp  ****         if(bits & (1 << p))
+ 1423              		.loc 2 280 22 is_stmt 1 view .LVU409
+ 1424 0028 092B     		cmp	r3, #9
+ 1425 002a F2D1     		bne	.L83
+ 1426              	.LBE64:
+ 286:Pantalla.cpp  ****     if(cantidad > 0)
+ 1427              		.loc 2 286 5 view .LVU410
+ 1428              	.LVL122:
+ 287:Pantalla.cpp  ****         color = usados[(System::GetNow() / 300) % cantidad];
+ 1429              		.loc 2 287 5 view .LVU411
+ 1430 002c 74B1     		cbz	r4, .L84
+ 288:Pantalla.cpp  **** 
+ 1431              		.loc 2 288 9 view .LVU412
+ 288:Pantalla.cpp  **** 
+ 1432              		.loc 2 288 39 is_stmt 0 view .LVU413
+ 1433 002e FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
+ 1434              	.LVL123:
+ 288:Pantalla.cpp  **** 
+ 1435              		.loc 2 288 42 view .LVU414
+ 1436 0032 4FF49673 		mov	r3, #300
+ 288:Pantalla.cpp  **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 37
+
+
+ 1437              		.loc 2 288 15 view .LVU415
+ 1438 0036 0AAA     		add	r2, sp, #40
+ 288:Pantalla.cpp  **** 
+ 1439              		.loc 2 288 42 view .LVU416
+ 1440 0038 B0FBF3F3 		udiv	r3, r0, r3
+ 288:Pantalla.cpp  **** 
+ 1441              		.loc 2 288 49 view .LVU417
+ 1442 003c B3FBF4F1 		udiv	r1, r3, r4
+ 1443 0040 04FB1133 		mls	r3, r4, r1, r3
+ 288:Pantalla.cpp  **** 
+ 1444              		.loc 2 288 15 view .LVU418
+ 1445 0044 02EB8303 		add	r3, r2, r3, lsl #2
+ 1446 0048 53F8244C 		ldr	r4, [r3, #-36]
+ 1447              	.LVL124:
+ 1448              	.L84:
+ 291:Pantalla.cpp  ****     DibujarContador();
+ 1449              		.loc 2 291 5 is_stmt 1 view .LVU419
+ 291:Pantalla.cpp  ****     DibujarContador();
+ 1450              		.loc 2 291 20 is_stmt 0 view .LVU420
+ 1451 004c 05F2EC53 		addw	r3, r5, #1516
+ 291:Pantalla.cpp  ****     DibujarContador();
+ 1452              		.loc 2 291 18 view .LVU421
+ 1453 0050 2846     		mov	r0, r5
+ 1454 0052 2146     		mov	r1, r4
+ 1455 0054 93ED000A 		vldr.32	s0, [r3]
+ 1456 0058 B1EE400A 		vneg.f32	s0, s0
+ 1457 005c FFF7FEFF 		bl	_ZN8Pantalla13DibujarLineasEfi
+ 1458              	.LVL125:
+ 292:Pantalla.cpp  **** }
+ 1459              		.loc 2 292 5 is_stmt 1 view .LVU422
+ 292:Pantalla.cpp  **** }
+ 1460              		.loc 2 292 20 is_stmt 0 view .LVU423
+ 1461 0060 2846     		mov	r0, r5
+ 293:Pantalla.cpp  **** 
+ 1462              		.loc 2 293 1 view .LVU424
+ 1463 0062 0BB0     		add	sp, sp, #44
+ 1464              		.cfi_def_cfa_offset 12
+ 1465              		@ sp needed
+ 1466 0064 BDE83040 		pop	{r4, r5, lr}
+ 1467              		.cfi_restore 14
+ 1468              		.cfi_restore 5
+ 1469              		.cfi_restore 4
+ 1470              		.cfi_def_cfa_offset 0
+ 1471              	.LVL126:
+ 292:Pantalla.cpp  **** }
+ 1472              		.loc 2 292 20 view .LVU425
+ 1473 0068 FFF7FEBF 		b	_ZN8Pantalla15DibujarContadorEv
+ 1474              	.LVL127:
+ 292:Pantalla.cpp  **** }
+ 1475              		.loc 2 292 20 view .LVU426
+ 1476              		.cfi_endproc
+ 1477              	.LFE5396:
+ 1479              		.section	.text._ZN8Pantalla17TextoAbajoDerechaEPKc,"ax",%progbits
+ 1480              		.align	1
+ 1481              		.global	_ZN8Pantalla17TextoAbajoDerechaEPKc
+ 1482              		.syntax unified
+ 1483              		.thumb
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 38
+
+
+ 1484              		.thumb_func
+ 1485              		.fpu fpv5-d16
+ 1487              	_ZN8Pantalla17TextoAbajoDerechaEPKc:
+ 1488              	.LVL128:
+ 1489              	.LFB5404:
+ 406:Pantalla.cpp  **** 
+ 407:Pantalla.cpp  **** void Pantalla::TextoAbajoDerecha(const char* texto)
+ 408:Pantalla.cpp  **** {
+ 1490              		.loc 2 408 1 is_stmt 1 view -0
+ 1491              		.cfi_startproc
+ 1492              		@ args = 0, pretend = 0, frame = 8
+ 1493              		@ frame_needed = 0, uses_anonymous_args = 0
+ 409:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1494              		.loc 2 409 5 view .LVU428
+ 408:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1495              		.loc 2 408 1 is_stmt 0 view .LVU429
+ 1496 0000 30B5     		push	{r4, r5, lr}
+ 1497              		.cfi_def_cfa_offset 12
+ 1498              		.cfi_offset 4, -12
+ 1499              		.cfi_offset 5, -8
+ 1500              		.cfi_offset 14, -4
+ 410:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 411:Pantalla.cpp  ****               PANTALLA_ALTO - 10 - Font_11x18.FontHeight,
+ 1501              		.loc 2 411 47 view .LVU430
+ 1502 0002 0B4D     		ldr	r5, .L93
+ 408:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1503              		.loc 2 408 1 view .LVU431
+ 1504 0004 85B0     		sub	sp, sp, #20
+ 1505              		.cfi_def_cfa_offset 32
+ 408:Pantalla.cpp  ****     int ancho = (int)strlen(texto) * Font_11x18.FontWidth;
+ 1506              		.loc 2 408 1 view .LVU432
+ 1507 0006 0446     		mov	r4, r0
+ 409:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1508              		.loc 2 409 28 view .LVU433
+ 1509 0008 0846     		mov	r0, r1
+ 1510              	.LVL129:
+ 409:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1511              		.loc 2 409 28 view .LVU434
+ 1512 000a 0391     		str	r1, [sp, #12]
+ 1513 000c FFF7FEFF 		bl	strlen
+ 1514              	.LVL130:
+ 410:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1515              		.loc 2 410 5 is_stmt 1 view .LVU435
+ 409:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1516              		.loc 2 409 49 is_stmt 0 view .LVU436
+ 1517 0010 2978     		ldrb	r1, [r5]	@ zero_extendqisi2
+ 1518              		.loc 2 411 47 view .LVU437
+ 1519 0012 6A78     		ldrb	r2, [r5, #1]	@ zero_extendqisi2
+ 409:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1520              		.loc 2 409 9 view .LVU438
+ 1521 0014 4843     		muls	r0, r1, r0
+ 1522              	.LVL131:
+ 410:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1523              		.loc 2 410 14 view .LVU439
+ 1524 0016 0121     		movs	r1, #1
+ 1525 0018 039B     		ldr	r3, [sp, #12]
+ 1526 001a C2F1E602 		rsb	r2, r2, #230
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 39
+
+
+ 1527 001e CDE90051 		strd	r5, r1, [sp]
+ 1528 0022 C0F59B71 		rsb	r1, r0, #310
+ 1529 0026 2046     		mov	r0, r4
+ 1530              	.LVL132:
+ 410:Pantalla.cpp  ****     tft.Texto(PANTALLA_ANCHO - 10 - ancho,
+ 1531              		.loc 2 410 14 view .LVU440
+ 1532 0028 FFF7FEFF 		bl	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+ 1533              	.LVL133:
+ 412:Pantalla.cpp  ****               texto,
+ 413:Pantalla.cpp  ****               Font_11x18,
+ 414:Pantalla.cpp  ****               COLOR_BLANCO);
+ 415:Pantalla.cpp  **** }
+ 1534              		.loc 2 415 1 view .LVU441
+ 1535 002c 05B0     		add	sp, sp, #20
+ 1536              		.cfi_def_cfa_offset 12
+ 1537              		@ sp needed
+ 1538 002e 30BD     		pop	{r4, r5, pc}
+ 1539              	.LVL134:
+ 1540              	.L94:
+ 1541              		.loc 2 415 1 view .LVU442
+ 1542              		.align	2
+ 1543              	.L93:
+ 1544 0030 00000000 		.word	Font_11x18
+ 1545              		.cfi_endproc
+ 1546              	.LFE5404:
+ 1548              		.section	.rodata._ZN8Pantalla13DibujarNeutroEv.str1.1,"aMS",%progbits,1
+ 1549              	.LC1:
+ 1550 0000 6E657574 		.ascii	"neutro\000"
+ 1550      726F00
+ 1551              	.LC2:
+ 1552 0007 73696E20 		.ascii	"sin sd\000"
+ 1552      736400
+ 1553              		.section	.text._ZN8Pantalla13DibujarNeutroEv,"ax",%progbits
+ 1554              		.align	1
+ 1555              		.global	_ZN8Pantalla13DibujarNeutroEv
+ 1556              		.syntax unified
+ 1557              		.thumb
+ 1558              		.thumb_func
+ 1559              		.fpu fpv5-d16
+ 1561              	_ZN8Pantalla13DibujarNeutroEv:
+ 1562              	.LVL135:
+ 1563              	.LFB5393:
+ 186:Pantalla.cpp  ****     // de derecha a izquierda, cada audio con su color
+ 1564              		.loc 2 186 1 is_stmt 1 view -0
+ 1565              		.cfi_startproc
+ 1566              		@ args = 0, pretend = 0, frame = 0
+ 1567              		@ frame_needed = 0, uses_anonymous_args = 0
+ 188:Pantalla.cpp  ****     DibujarContador();
+ 1568              		.loc 2 188 5 view .LVU444
+ 188:Pantalla.cpp  ****     DibujarContador();
+ 1569              		.loc 2 188 20 is_stmt 0 view .LVU445
+ 1570 0000 00F2EC53 		addw	r3, r0, #1516
+ 188:Pantalla.cpp  ****     DibujarContador();
+ 1571              		.loc 2 188 18 view .LVU446
+ 1572 0004 93ED000A 		vldr.32	s0, [r3]
+ 186:Pantalla.cpp  ****     // de derecha a izquierda, cada audio con su color
+ 1573              		.loc 2 186 1 view .LVU447
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 40
+
+
+ 1574 0008 13B5     		push	{r0, r1, r4, lr}
+ 1575              		.cfi_def_cfa_offset 16
+ 1576              		.cfi_offset 4, -8
+ 1577              		.cfi_offset 14, -4
+ 186:Pantalla.cpp  ****     // de derecha a izquierda, cada audio con su color
+ 1578              		.loc 2 186 1 view .LVU448
+ 1579 000a 0446     		mov	r4, r0
+ 188:Pantalla.cpp  ****     DibujarContador();
+ 1580              		.loc 2 188 18 view .LVU449
+ 1581 000c B1EE400A 		vneg.f32	s0, s0
+ 1582 0010 4FF0FF31 		mov	r1, #-1
+ 1583 0014 FFF7FEFF 		bl	_ZN8Pantalla13DibujarLineasEfi
+ 1584              	.LVL136:
+ 189:Pantalla.cpp  ****     // el json usa "neutro" tambien mientras se reproduce la mezcla
+ 1585              		.loc 2 189 5 is_stmt 1 view .LVU450
+ 189:Pantalla.cpp  ****     // el json usa "neutro" tambien mientras se reproduce la mezcla
+ 1586              		.loc 2 189 20 is_stmt 0 view .LVU451
+ 1587 0018 2046     		mov	r0, r4
+ 1588 001a FFF7FEFF 		bl	_ZN8Pantalla15DibujarContadorEv
+ 1589              	.LVL137:
+ 191:Pantalla.cpp  **** 
+ 1590              		.loc 2 191 5 is_stmt 1 view .LVU452
+ 191:Pantalla.cpp  **** 
+ 1591              		.loc 2 191 22 is_stmt 0 view .LVU453
+ 1592 001e 0A49     		ldr	r1, .L97
+ 1593 0020 2046     		mov	r0, r4
+ 1594 0022 FFF7FEFF 		bl	_ZN8Pantalla17TextoAbajoDerechaEPKc
+ 1595              	.LVL138:
+ 194:Pantalla.cpp  ****         tft.Texto(10, 10, "sin sd", Font_11x18, COLOR_GRIS);
+ 1596              		.loc 2 194 5 is_stmt 1 view .LVU454
+ 194:Pantalla.cpp  ****         tft.Texto(10, 10, "sin sd", Font_11x18, COLOR_GRIS);
+ 1597              		.loc 2 194 17 is_stmt 0 view .LVU455
+ 1598 0026 D4F8D435 		ldr	r3, [r4, #1492]
+ 194:Pantalla.cpp  ****         tft.Texto(10, 10, "sin sd", Font_11x18, COLOR_GRIS);
+ 1599              		.loc 2 194 5 view .LVU456
+ 1600 002a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1601 002c 4BB9     		cbnz	r3, .L95
+ 1602              	.LVL139:
+ 1603              	.LBB67:
+ 1604              	.LBI67:
+ 185:Pantalla.cpp  **** {
+ 1605              		.loc 2 185 6 is_stmt 1 view .LVU457
+ 1606              	.LBB68:
+ 195:Pantalla.cpp  **** }
+ 1607              		.loc 2 195 9 view .LVU458
+ 195:Pantalla.cpp  **** }
+ 1608              		.loc 2 195 18 is_stmt 0 view .LVU459
+ 1609 002e 0223     		movs	r3, #2
+ 1610 0030 0A22     		movs	r2, #10
+ 1611 0032 2046     		mov	r0, r4
+ 1612 0034 0193     		str	r3, [sp, #4]
+ 1613 0036 1146     		mov	r1, r2
+ 1614 0038 044B     		ldr	r3, .L97+4
+ 1615 003a 0093     		str	r3, [sp]
+ 1616 003c 044B     		ldr	r3, .L97+8
+ 1617 003e FFF7FEFF 		bl	_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+ 1618              	.LVL140:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 41
+
+
+ 1619              	.L95:
+ 195:Pantalla.cpp  **** }
+ 1620              		.loc 2 195 18 view .LVU460
+ 1621              	.LBE68:
+ 1622              	.LBE67:
+ 196:Pantalla.cpp  **** 
+ 1623              		.loc 2 196 1 view .LVU461
+ 1624 0042 02B0     		add	sp, sp, #8
+ 1625              		.cfi_def_cfa_offset 8
+ 1626              		@ sp needed
+ 1627 0044 10BD     		pop	{r4, pc}
+ 1628              	.LVL141:
+ 1629              	.L98:
+ 196:Pantalla.cpp  **** 
+ 1630              		.loc 2 196 1 view .LVU462
+ 1631 0046 00BF     		.align	2
+ 1632              	.L97:
+ 1633 0048 00000000 		.word	.LC1
+ 1634 004c 00000000 		.word	Font_11x18
+ 1635 0050 07000000 		.word	.LC2
+ 1636              		.cfi_endproc
+ 1637              	.LFE5393:
+ 1639              		.section	.rodata._ZN8Pantalla16DibujarGrabacionEv.str1.1,"aMS",%progbits,1
+ 1640              	.LC3:
+ 1641 0000 47726162 		.ascii	"Grabando\000"
+ 1641      616E646F 
+ 1641      00
+ 1642              		.section	.text._ZN8Pantalla16DibujarGrabacionEv,"ax",%progbits
+ 1643              		.align	1
+ 1644              		.global	_ZN8Pantalla16DibujarGrabacionEv
+ 1645              		.syntax unified
+ 1646              		.thumb
+ 1647              		.thumb_func
+ 1648              		.fpu fpv5-d16
+ 1650              	_ZN8Pantalla16DibujarGrabacionEv:
+ 1651              	.LVL142:
+ 1652              	.LFB5394:
+ 199:Pantalla.cpp  ****     float grabados = SEGUNDOS_GRABACION - grabar->SegundosRestantes();
+ 1653              		.loc 2 199 1 is_stmt 1 view -0
+ 1654              		.cfi_startproc
+ 1655              		@ args = 0, pretend = 0, frame = 8
+ 1656              		@ frame_needed = 0, uses_anonymous_args = 0
+ 200:Pantalla.cpp  ****     float radio    = RadioEsfera(grabados);
+ 1657              		.loc 2 200 5 view .LVU464
+ 199:Pantalla.cpp  ****     float grabados = SEGUNDOS_GRABACION - grabar->SegundosRestantes();
+ 1658              		.loc 2 199 1 is_stmt 0 view .LVU465
+ 1659 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 1660              		.cfi_def_cfa_offset 24
+ 1661              		.cfi_offset 4, -24
+ 1662              		.cfi_offset 5, -20
+ 1663              		.cfi_offset 6, -16
+ 1664              		.cfi_offset 7, -12
+ 1665              		.cfi_offset 8, -8
+ 1666              		.cfi_offset 14, -4
+ 1667 0004 0446     		mov	r4, r0
+ 200:Pantalla.cpp  ****     float radio    = RadioEsfera(grabados);
+ 1668              		.loc 2 200 68 view .LVU466
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 42
+
+
+ 1669 0006 D0F8CC05 		ldr	r0, [r0, #1484]
+ 1670              	.LVL143:
+ 1671              	.LBB69:
+ 209:Pantalla.cpp  ****     {
+ 1672              		.loc 2 209 13 view .LVU467
+ 1673 000a 4FF00008 		mov	r8, #0
+ 1674              	.LBE69:
+ 199:Pantalla.cpp  ****     float grabados = SEGUNDOS_GRABACION - grabar->SegundosRestantes();
+ 1675              		.loc 2 199 1 view .LVU468
+ 1676 000e 2DED068B 		vpush.64	{d8, d9, d10}
+ 1677              		.cfi_def_cfa_offset 48
+ 1678              		.cfi_offset 80, -48
+ 1679              		.cfi_offset 81, -44
+ 1680              		.cfi_offset 82, -40
+ 1681              		.cfi_offset 83, -36
+ 1682              		.cfi_offset 84, -32
+ 1683              		.cfi_offset 85, -28
+ 1684 0012 84B0     		sub	sp, sp, #16
+ 1685              		.cfi_def_cfa_offset 64
+ 200:Pantalla.cpp  ****     float radio    = RadioEsfera(grabados);
+ 1686              		.loc 2 200 68 view .LVU469
+ 1687 0014 FFF7FEFF 		bl	_ZN6Grabar17SegundosRestantesEv
+ 1688              	.LVL144:
+ 201:Pantalla.cpp  **** 
+ 1689              		.loc 2 201 5 is_stmt 1 view .LVU470
+ 201:Pantalla.cpp  **** 
+ 1690              		.loc 2 201 33 is_stmt 0 view .LVU471
+ 1691 0018 F1EE087A 		vmov.f32	s15, #6.0e+0
+ 1692 001c 2046     		mov	r0, r4
+ 1693 001e 37EEC00A 		vsub.f32	s0, s15, s0
+ 1694              	.LVL145:
+ 201:Pantalla.cpp  **** 
+ 1695              		.loc 2 201 33 view .LVU472
+ 1696 0022 FFF7FEFF 		bl	_ZN8Pantalla11RadioEsferaEf
+ 1697              	.LVL146:
+ 201:Pantalla.cpp  **** 
+ 1698              		.loc 2 201 33 view .LVU473
+ 1699 0026 B0EE408A 		vmov.f32	s16, s0
+ 1700              	.LVL147:
+ 206:Pantalla.cpp  ****     const float      centroX          = PANTALLA_ANCHO * 0.5f;
+ 1701              		.loc 2 206 5 is_stmt 1 view .LVU474
+ 207:Pantalla.cpp  ****     const float      centroY          = PANTALLA_ALTO * 0.5f;
+ 1702              		.loc 2 207 5 view .LVU475
+ 208:Pantalla.cpp  ****     for(int anillo = 0; anillo < 9; anillo++)
+ 1703              		.loc 2 208 5 view .LVU476
+ 209:Pantalla.cpp  ****     {
+ 1704              		.loc 2 209 5 view .LVU477
+ 1705              	.LBB74:
+ 209:Pantalla.cpp  ****     {
+ 1706              		.loc 2 209 32 view .LVU478
+ 1707              	.L102:
+ 1708              	.LBB70:
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1709              		.loc 2 212 9 view .LVU479
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1710              		.loc 2 212 32 is_stmt 0 view .LVU480
+ 1711 002a 07EE108A 		vmov	s14, r8	@ int
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 43
+
+
+ 1712 002e F3EE046A 		vmov.f32	s13, #2.0e+1
+ 1713 0032 DFED577A 		vldr.32	s15, .L105
+ 216:Pantalla.cpp  ****         if(puntos < 6)
+ 1714              		.loc 2 216 42 view .LVU481
+ 1715 0036 F6EE009A 		vmov.f32	s19, #5.0e-1
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1716              		.loc 2 212 32 view .LVU482
+ 1717 003a B8EEC77A 		vcvt.f32.s32	s14, s14
+ 1718              	.LBB71:
+ 220:Pantalla.cpp  ****         {
+ 1719              		.loc 2 220 17 view .LVU483
+ 1720 003e 0027     		movs	r7, #0
+ 1721              	.LBE71:
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1722              		.loc 2 212 32 view .LVU484
+ 1723 0040 E7EE667A 		vfms.f32	s15, s14, s13
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1724              		.loc 2 212 50 view .LVU485
+ 1725 0044 9FED537A 		vldr.32	s14, .L105+4
+ 1726 0048 67EE877A 		vmul.f32	s15, s15, s14
+ 212:Pantalla.cpp  ****         float ancho   = cosf(latitud); // los anillos de los polos son chicos
+ 1727              		.loc 2 212 15 view .LVU486
+ 1728 004c 9FED527A 		vldr.32	s14, .L105+8
+ 1729 0050 87EE879A 		vdiv.f32	s18, s15, s14
+ 1730              	.LVL148:
+ 213:Pantalla.cpp  ****         float alto    = sinf(latitud);
+ 1731              		.loc 2 213 9 is_stmt 1 view .LVU487
+ 213:Pantalla.cpp  ****         float alto    = sinf(latitud);
+ 1732              		.loc 2 213 29 is_stmt 0 view .LVU488
+ 1733 0054 B0EE490A 		vmov.f32	s0, s18
+ 1734 0058 FFF7FEFF 		bl	cosf
+ 1735              	.LVL149:
+ 1736 005c F0EE408A 		vmov.f32	s17, s0
+ 1737              	.LVL150:
+ 214:Pantalla.cpp  ****         // mas puntos en los anillos grandes para que queden parejos
+ 1738              		.loc 2 214 9 is_stmt 1 view .LVU489
+ 214:Pantalla.cpp  ****         // mas puntos en los anillos grandes para que queden parejos
+ 1739              		.loc 2 214 29 is_stmt 0 view .LVU490
+ 1740 0060 B0EE490A 		vmov.f32	s0, s18
+ 1741              	.LVL151:
+ 214:Pantalla.cpp  ****         // mas puntos en los anillos grandes para que queden parejos
+ 1742              		.loc 2 214 29 view .LVU491
+ 1743 0064 FFF7FEFF 		bl	sinf
+ 1744              	.LVL152:
+ 216:Pantalla.cpp  ****         if(puntos < 6)
+ 1745              		.loc 2 216 42 view .LVU492
+ 1746 0068 F0EE697A 		vmov.f32	s15, s19
+ 1747 006c 9FED4B7A 		vldr.32	s14, .L105+12
+ 214:Pantalla.cpp  ****         // mas puntos en los anillos grandes para que queden parejos
+ 1748              		.loc 2 214 29 view .LVU493
+ 1749 0070 B0EE409A 		vmov.f32	s18, s0
+ 1750              	.LVL153:
+ 216:Pantalla.cpp  ****         if(puntos < 6)
+ 1751              		.loc 2 216 9 is_stmt 1 view .LVU494
+ 216:Pantalla.cpp  ****         if(puntos < 6)
+ 1752              		.loc 2 216 42 is_stmt 0 view .LVU495
+ 1753 0074 E8EE877A 		vfma.f32	s15, s17, s14
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 44
+
+
+ 216:Pantalla.cpp  ****         if(puntos < 6)
+ 1754              		.loc 2 216 13 view .LVU496
+ 1755 0078 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 1756 007c 17EE905A 		vmov	r5, s15	@ int
+ 1757              	.LVL154:
+ 217:Pantalla.cpp  ****             puntos = 6;
+ 1758              		.loc 2 217 9 is_stmt 1 view .LVU497
+ 1759 0080 062D     		cmp	r5, #6
+ 1760 0082 B8BF     		it	lt
+ 1761 0084 0625     		movlt	r5, #6
+ 1762              	.LVL155:
+ 220:Pantalla.cpp  ****         {
+ 1763              		.loc 2 220 9 view .LVU498
+ 1764              	.LBB73:
+ 220:Pantalla.cpp  ****         {
+ 1765              		.loc 2 220 26 view .LVU499
+ 1766              	.L101:
+ 1767              	.LBB72:
+ 222:Pantalla.cpp  ****             float x        = ancho * sinf(longitud);
+ 1768              		.loc 2 222 13 view .LVU500
+ 222:Pantalla.cpp  ****             float x        = ancho * sinf(longitud);
+ 1769              		.loc 2 222 38 is_stmt 0 view .LVU501
+ 1770 0086 07EE907A 		vmov	s15, r7	@ int
+ 1771 008a 9FED457A 		vldr.32	s14, .L105+16
+ 1772 008e F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1773 0092 67EE877A 		vmul.f32	s15, s15, s14
+ 222:Pantalla.cpp  ****             float x        = ancho * sinf(longitud);
+ 1774              		.loc 2 222 42 view .LVU502
+ 1775 0096 07EE105A 		vmov	s14, r5	@ int
+ 1776 009a B8EEC77A 		vcvt.f32.s32	s14, s14
+ 222:Pantalla.cpp  ****             float x        = ancho * sinf(longitud);
+ 1777              		.loc 2 222 19 view .LVU503
+ 1778 009e 87EE87AA 		vdiv.f32	s20, s15, s14
+ 1779              	.LVL156:
+ 223:Pantalla.cpp  ****             float frente   = ancho * cosf(longitud); // 1 = mira a la camara
+ 1780              		.loc 2 223 13 is_stmt 1 view .LVU504
+ 224:Pantalla.cpp  ****             // solo se ve la mitad de adelante de la esfera
+ 1781              		.loc 2 224 13 view .LVU505
+ 224:Pantalla.cpp  ****             // solo se ve la mitad de adelante de la esfera
+ 1782              		.loc 2 224 42 is_stmt 0 view .LVU506
+ 1783 00a2 B0EE4A0A 		vmov.f32	s0, s20
+ 1784 00a6 FFF7FEFF 		bl	cosf
+ 1785              	.LVL157:
+ 224:Pantalla.cpp  ****             // solo se ve la mitad de adelante de la esfera
+ 1786              		.loc 2 224 19 view .LVU507
+ 1787 00aa 60EE287A 		vmul.f32	s15, s0, s17
+ 1788              	.LVL158:
+ 226:Pantalla.cpp  ****                 continue;
+ 1789              		.loc 2 226 13 is_stmt 1 view .LVU508
+ 1790 00ae 9FED3D7A 		vldr.32	s14, .L105+20
+ 1791 00b2 F4EEC77A 		vcmpe.f32	s15, s14
+ 1792 00b6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1793 00ba 35D9     		bls	.L100
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1794              		.loc 2 229 13 view .LVU509
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1795              		.loc 2 229 38 is_stmt 0 view .LVU510
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 45
+
+
+ 1796 00bc F1EE026A 		vmov.f32	s13, #4.5e+0
+ 1797 00c0 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 223:Pantalla.cpp  ****             float frente   = ancho * cosf(longitud); // 1 = mira a la camara
+ 1798              		.loc 2 223 42 view .LVU511
+ 1799 00c4 B0EE4A0A 		vmov.f32	s0, s20
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1800              		.loc 2 229 38 view .LVU512
+ 1801 00c8 A7EEA67A 		vfma.f32	s14, s15, s13
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1802              		.loc 2 229 63 view .LVU513
+ 1803 00cc DFED366A 		vldr.32	s13, .L105+24
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1804              		.loc 2 229 55 view .LVU514
+ 1805 00d0 27EE087A 		vmul.f32	s14, s14, s16
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1806              		.loc 2 229 63 view .LVU515
+ 1807 00d4 C7EE267A 		vdiv.f32	s15, s14, s13
+ 1808              	.LVL159:
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1809              		.loc 2 229 71 view .LVU516
+ 1810 00d8 77EEA97A 		vadd.f32	s15, s15, s19
+ 229:Pantalla.cpp  ****             if(tamano < 1)
+ 1811              		.loc 2 229 17 view .LVU517
+ 1812 00dc FDEEE77A 		vcvt.s32.f32	s15, s15
+ 1813 00e0 17EE906A 		vmov	r6, s15	@ int
+ 1814              	.LVL160:
+ 230:Pantalla.cpp  ****                 tamano = 1;
+ 1815              		.loc 2 230 13 is_stmt 1 view .LVU518
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1816              		.loc 2 232 13 view .LVU519
+ 223:Pantalla.cpp  ****             float frente   = ancho * cosf(longitud); // 1 = mira a la camara
+ 1817              		.loc 2 223 42 is_stmt 0 view .LVU520
+ 1818 00e4 FFF7FEFF 		bl	sinf
+ 1819              	.LVL161:
+ 223:Pantalla.cpp  ****             float frente   = ancho * cosf(longitud); // 1 = mira a la camara
+ 1820              		.loc 2 223 19 view .LVU521
+ 1821 00e8 20EE280A 		vmul.f32	s0, s0, s17
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1822              		.loc 2 232 39 view .LVU522
+ 1823 00ec DFED2F7A 		vldr.32	s15, .L105+28
+ 233:Pantalla.cpp  ****                         tamano,
+ 1824              		.loc 2 233 39 view .LVU523
+ 1825 00f0 9FED2F7A 		vldr.32	s14, .L105+32
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1826              		.loc 2 232 24 view .LVU524
+ 1827 00f4 012E     		cmp	r6, #1
+ 235:Pantalla.cpp  ****         }
+ 1828              		.loc 2 235 60 view .LVU525
+ 1829 00f6 2F4B     		ldr	r3, .L105+36
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1830              		.loc 2 232 24 view .LVU526
+ 1831 00f8 2046     		mov	r0, r4
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1832              		.loc 2 232 39 view .LVU527
+ 1833 00fa E8EE007A 		vfma.f32	s15, s16, s0
+ 233:Pantalla.cpp  ****                         tamano,
+ 1834              		.loc 2 233 39 view .LVU528
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 46
+
+
+ 1835 00fe A8EE497A 		vfms.f32	s14, s16, s18
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1836              		.loc 2 232 24 view .LVU529
+ 1837 0102 53F82830 		ldr	r3, [r3, r8, lsl #2]
+ 1838 0106 03F10C03 		add	r3, r3, #12
+ 1839 010a DBB2     		uxtb	r3, r3
+ 1840 010c FDEEE77A 		vcvt.s32.f32	s15, s15
+ 1841 0110 BDEEC77A 		vcvt.s32.f32	s14, s14
+ 1842 0114 0093     		str	r3, [sp]
+ 1843 0116 3346     		mov	r3, r6
+ 1844 0118 B8BF     		it	lt
+ 1845 011a 0123     		movlt	r3, #1
+ 1846 011c 17EE901A 		vmov	r1, s15	@ int
+ 1847 0120 17EE102A 		vmov	r2, s14	@ int
+ 1848 0124 FFF7FEFF 		bl	_ZN15PantallaILI93417CirculoEiiih
+ 1849              	.LVL162:
+ 1850              	.L100:
+ 232:Pantalla.cpp  ****                         (int)(centroY - alto * radio),
+ 1851              		.loc 2 232 24 view .LVU530
+ 1852              	.LBE72:
+ 220:Pantalla.cpp  ****         {
+ 1853              		.loc 2 220 9 is_stmt 1 discriminator 2 view .LVU531
+ 1854 0128 0137     		adds	r7, r7, #1
+ 1855              	.LVL163:
+ 220:Pantalla.cpp  ****         {
+ 1856              		.loc 2 220 26 discriminator 2 view .LVU532
+ 1857 012a BD42     		cmp	r5, r7
+ 1858 012c ABD1     		bne	.L101
+ 1859              	.LBE73:
+ 1860              	.LBE70:
+ 209:Pantalla.cpp  ****     {
+ 1861              		.loc 2 209 5 discriminator 2 view .LVU533
+ 1862 012e 08F10108 		add	r8, r8, #1
+ 1863              	.LVL164:
+ 209:Pantalla.cpp  ****     {
+ 1864              		.loc 2 209 32 discriminator 2 view .LVU534
+ 1865 0132 B8F1090F 		cmp	r8, #9
+ 1866 0136 7FF478AF 		bne	.L102
+ 1867              	.LBE74:
+ 240:Pantalla.cpp  ****     char tiempo[8];
+ 1868              		.loc 2 240 5 view .LVU535
+ 240:Pantalla.cpp  ****     char tiempo[8];
+ 1869              		.loc 2 240 32 is_stmt 0 view .LVU536
+ 1870 013a D4F8CC05 		ldr	r0, [r4, #1484]
+ 243:Pantalla.cpp  ****     tiempo[2] = ':';
+ 1871              		.loc 2 243 38 view .LVU537
+ 1872 013e 3C27     		movs	r7, #60
+ 1873              	.LVL165:
+ 240:Pantalla.cpp  ****     char tiempo[8];
+ 1874              		.loc 2 240 32 view .LVU538
+ 1875 0140 FFF7FEFF 		bl	_ZN6Grabar17SegundosRestantesEv
+ 1876              	.LVL166:
+ 1877 0144 BAFE400A 		vrintp.f32	s0, s0
+ 240:Pantalla.cpp  ****     char tiempo[8];
+ 1878              		.loc 2 240 60 view .LVU539
+ 1879 0148 FDEEC07A 		vcvt.s32.f32	s15, s0
+ 243:Pantalla.cpp  ****     tiempo[2] = ':';
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 47
+
+
+ 1880              		.loc 2 243 19 view .LVU540
+ 1881 014c 0222     		movs	r2, #2
+ 1882 014e 02A8     		add	r0, sp, #8
+ 240:Pantalla.cpp  ****     char tiempo[8];
+ 1883              		.loc 2 240 60 view .LVU541
+ 1884 0150 17EE905A 		vmov	r5, s15	@ int
+ 1885              	.LVL167:
+ 241:Pantalla.cpp  ****     // minutos y segundos, siempre con 2 cifras: "00:06"
+ 1886              		.loc 2 241 5 is_stmt 1 view .LVU542
+ 243:Pantalla.cpp  ****     tiempo[2] = ':';
+ 1887              		.loc 2 243 5 view .LVU543
+ 243:Pantalla.cpp  ****     tiempo[2] = ':';
+ 1888              		.loc 2 243 38 is_stmt 0 view .LVU544
+ 1889 0154 95FBF7F6 		sdiv	r6, r5, r7
+ 243:Pantalla.cpp  ****     tiempo[2] = ':';
+ 1890              		.loc 2 243 19 view .LVU545
+ 1891 0158 3146     		mov	r1, r6
+ 1892 015a FFF7FEFF 		bl	_Z14EscribirNumeroPcmi
+ 1893              	.LVL168:
+ 244:Pantalla.cpp  ****     EscribirNumero(tiempo + 3, restantes % 60, 2);
+ 1894              		.loc 2 244 5 is_stmt 1 view .LVU546
+ 244:Pantalla.cpp  ****     EscribirNumero(tiempo + 3, restantes % 60, 2);
+ 1895              		.loc 2 244 15 is_stmt 0 view .LVU547
+ 1896 015e 3A23     		movs	r3, #58
+ 245:Pantalla.cpp  ****     TextoArribaDerecha(tiempo, COLOR_BLANCO);
+ 1897              		.loc 2 245 19 view .LVU548
+ 1898 0160 07FB1651 		mls	r1, r7, r6, r5
+ 1899 0164 0222     		movs	r2, #2
+ 1900 0166 0DF10B00 		add	r0, sp, #11
+ 244:Pantalla.cpp  ****     EscribirNumero(tiempo + 3, restantes % 60, 2);
+ 1901              		.loc 2 244 15 view .LVU549
+ 1902 016a 8DF80A30 		strb	r3, [sp, #10]
+ 245:Pantalla.cpp  ****     TextoArribaDerecha(tiempo, COLOR_BLANCO);
+ 1903              		.loc 2 245 5 is_stmt 1 view .LVU550
+ 245:Pantalla.cpp  ****     TextoArribaDerecha(tiempo, COLOR_BLANCO);
+ 1904              		.loc 2 245 19 is_stmt 0 view .LVU551
+ 1905 016e FFF7FEFF 		bl	_Z14EscribirNumeroPcmi
+ 1906              	.LVL169:
+ 246:Pantalla.cpp  ****     TextoAbajoDerecha("Grabando");
+ 1907              		.loc 2 246 5 is_stmt 1 view .LVU552
+ 246:Pantalla.cpp  ****     TextoAbajoDerecha("Grabando");
+ 1908              		.loc 2 246 23 is_stmt 0 view .LVU553
+ 1909 0172 0122     		movs	r2, #1
+ 1910 0174 02A9     		add	r1, sp, #8
+ 1911 0176 2046     		mov	r0, r4
+ 1912 0178 FFF7FEFF 		bl	_ZN8Pantalla18TextoArribaDerechaEPKch
+ 1913              	.LVL170:
+ 247:Pantalla.cpp  **** }
+ 1914              		.loc 2 247 5 is_stmt 1 view .LVU554
+ 247:Pantalla.cpp  **** }
+ 1915              		.loc 2 247 22 is_stmt 0 view .LVU555
+ 1916 017c 0E49     		ldr	r1, .L105+40
+ 1917 017e 2046     		mov	r0, r4
+ 1918 0180 FFF7FEFF 		bl	_ZN8Pantalla17TextoAbajoDerechaEPKc
+ 1919              	.LVL171:
+ 248:Pantalla.cpp  **** 
+ 1920              		.loc 2 248 1 view .LVU556
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 48
+
+
+ 1921 0184 04B0     		add	sp, sp, #16
+ 1922              		.cfi_def_cfa_offset 48
+ 1923              		@ sp needed
+ 1924 0186 BDEC068B 		vldm	sp!, {d8-d10}
+ 1925              		.cfi_restore 84
+ 1926              		.cfi_restore 85
+ 1927              		.cfi_restore 82
+ 1928              		.cfi_restore 83
+ 1929              		.cfi_restore 80
+ 1930              		.cfi_restore 81
+ 1931              		.cfi_def_cfa_offset 24
+ 1932              	.LVL172:
+ 248:Pantalla.cpp  **** 
+ 1933              		.loc 2 248 1 view .LVU557
+ 1934 018a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1935              	.LVL173:
+ 1936              	.L106:
+ 248:Pantalla.cpp  **** 
+ 1937              		.loc 2 248 1 view .LVU558
+ 1938 018e 00BF     		.align	2
+ 1939              	.L105:
+ 1940 0190 0000A042 		.word	1117782016
+ 1941 0194 DB0F4940 		.word	1078530011
+ 1942 0198 00003443 		.word	1127481344
+ 1943 019c 00001042 		.word	1108344832
+ 1944 01a0 DB0FC940 		.word	1086918619
+ 1945 01a4 CDCC4C3D 		.word	1028443341
+ 1946 01a8 0000B442 		.word	1119092736
+ 1947 01ac 00002043 		.word	1126170624
+ 1948 01b0 0000F042 		.word	1123024896
+ 1949 01b4 00000000 		.word	.LANCHOR4
+ 1950 01b8 00000000 		.word	.LC3
+ 1951              		.cfi_endproc
+ 1952              	.LFE5394:
+ 1954              		.section	.rodata._ZN8Pantalla14DibujarEdicionEv.str1.1,"aMS",%progbits,1
+ 1955              	.LC4:
+ 1956 0000 67756172 		.ascii	"guardado 24s\000"
+ 1956      6461646F 
+ 1956      20323473 
+ 1956      00
+ 1957              	.LC5:
+ 1958 000d 67756172 		.ascii	"guardado\000"
+ 1958      6461646F 
+ 1958      00
+ 1959              	.LC6:
+ 1960 0016 65646974 		.ascii	"editar...\000"
+ 1960      61722E2E 
+ 1960      2E00
+ 1961              		.section	.text._ZN8Pantalla14DibujarEdicionEv,"ax",%progbits
+ 1962              		.align	1
+ 1963              		.global	_ZN8Pantalla14DibujarEdicionEv
+ 1964              		.syntax unified
+ 1965              		.thumb
+ 1966              		.thumb_func
+ 1967              		.fpu fpv5-d16
+ 1969              	_ZN8Pantalla14DibujarEdicionEv:
+ 1970              	.LVL174:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 49
+
+
+ 1971              	.LFB5395:
+ 251:Pantalla.cpp  ****     int posicion = modoEditar->posicion;
+ 1972              		.loc 2 251 1 is_stmt 1 view -0
+ 1973              		.cfi_startproc
+ 1974              		@ args = 0, pretend = 0, frame = 0
+ 1975              		@ frame_needed = 0, uses_anonymous_args = 0
+ 252:Pantalla.cpp  **** 
+ 1976              		.loc 2 252 5 view .LVU560
+ 251:Pantalla.cpp  ****     int posicion = modoEditar->posicion;
+ 1977              		.loc 2 251 1 is_stmt 0 view .LVU561
+ 1978 0000 38B5     		push	{r3, r4, r5, lr}
+ 1979              		.cfi_def_cfa_offset 16
+ 1980              		.cfi_offset 3, -16
+ 1981              		.cfi_offset 4, -12
+ 1982              		.cfi_offset 5, -8
+ 1983              		.cfi_offset 14, -4
+ 252:Pantalla.cpp  **** 
+ 1984              		.loc 2 252 9 view .LVU562
+ 1985 0002 D0F8D035 		ldr	r3, [r0, #1488]
+ 251:Pantalla.cpp  ****     int posicion = modoEditar->posicion;
+ 1986              		.loc 2 251 1 view .LVU563
+ 1987 0006 0446     		mov	r4, r0
+ 252:Pantalla.cpp  **** 
+ 1988              		.loc 2 252 9 view .LVU564
+ 1989 0008 5D6B     		ldr	r5, [r3, #52]
+ 1990              	.LVL175:
+ 255:Pantalla.cpp  **** 
+ 1991              		.loc 2 255 5 is_stmt 1 view .LVU565
+ 255:Pantalla.cpp  **** 
+ 1992              		.loc 2 255 18 is_stmt 0 view .LVU566
+ 1993 000a 00F2EC53 		addw	r3, r0, #1516
+ 1994 000e 2946     		mov	r1, r5
+ 1995 0010 93ED000A 		vldr.32	s0, [r3]
+ 1996 0014 FFF7FEFF 		bl	_ZN8Pantalla13DibujarLineasEfi
+ 1997              	.LVL176:
+ 258:Pantalla.cpp  **** 
+ 1998              		.loc 2 258 5 is_stmt 1 view .LVU567
+ 258:Pantalla.cpp  **** 
+ 1999              		.loc 2 258 36 is_stmt 0 view .LVU568
+ 2000 0018 D4F8D035 		ldr	r3, [r4, #1488]
+ 258:Pantalla.cpp  **** 
+ 2001              		.loc 2 258 23 view .LVU569
+ 2002 001c EA1C     		adds	r2, r5, #3
+ 2003 001e 2046     		mov	r0, r4
+ 2004 0020 9B6B     		ldr	r3, [r3, #56]
+ 2005 0022 D2B2     		uxtb	r2, r2
+ 2006 0024 5968     		ldr	r1, [r3, #4]
+ 2007 0026 FFF7FEFF 		bl	_ZN8Pantalla18TextoArribaDerechaEPKch
+ 2008              	.LVL177:
+ 261:Pantalla.cpp  ****     if(modoEditar->cantidadGuardados != guardadosVistos)
+ 2009              		.loc 2 261 5 is_stmt 1 view .LVU570
+ 261:Pantalla.cpp  ****     if(modoEditar->cantidadGuardados != guardadosVistos)
+ 2010              		.loc 2 261 36 is_stmt 0 view .LVU571
+ 2011 002a FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
+ 2012              	.LVL178:
+ 262:Pantalla.cpp  ****     {
+ 2013              		.loc 2 262 5 is_stmt 1 view .LVU572
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 50
+
+
+ 262:Pantalla.cpp  ****     {
+ 2014              		.loc 2 262 8 is_stmt 0 view .LVU573
+ 2015 002e D4F8D035 		ldr	r3, [r4, #1488]
+ 262:Pantalla.cpp  ****     {
+ 2016              		.loc 2 262 5 view .LVU574
+ 2017 0032 D4F8F425 		ldr	r2, [r4, #1524]
+ 262:Pantalla.cpp  ****     {
+ 2018              		.loc 2 262 20 view .LVU575
+ 2019 0036 196D     		ldr	r1, [r3, #80]
+ 262:Pantalla.cpp  ****     {
+ 2020              		.loc 2 262 5 view .LVU576
+ 2021 0038 9142     		cmp	r1, r2
+ 2022 003a 04D0     		beq	.L108
+ 264:Pantalla.cpp  ****         momentoGuardado = ahora;
+ 2023              		.loc 2 264 9 is_stmt 1 view .LVU577
+ 264:Pantalla.cpp  ****         momentoGuardado = ahora;
+ 2024              		.loc 2 264 39 is_stmt 0 view .LVU578
+ 2025 003c 1A6D     		ldr	r2, [r3, #80]
+ 265:Pantalla.cpp  ****     }
+ 2026              		.loc 2 265 25 view .LVU579
+ 2027 003e C4F8F805 		str	r0, [r4, #1528]
+ 264:Pantalla.cpp  ****         momentoGuardado = ahora;
+ 2028              		.loc 2 264 25 view .LVU580
+ 2029 0042 C4F8F425 		str	r2, [r4, #1524]
+ 265:Pantalla.cpp  ****     }
+ 2030              		.loc 2 265 9 is_stmt 1 view .LVU581
+ 2031              	.L108:
+ 267:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 2032              		.loc 2 267 5 view .LVU582
+ 267:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 2033              		.loc 2 267 8 is_stmt 0 view .LVU583
+ 2034 0046 D4F8F825 		ldr	r2, [r4, #1528]
+ 267:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 2035              		.loc 2 267 5 view .LVU584
+ 2036 004a 8AB1     		cbz	r2, .L109
+ 267:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 2037              		.loc 2 267 38 discriminator 1 view .LVU585
+ 2038 004c 801A     		subs	r0, r0, r2
+ 2039              	.LVL179:
+ 267:Pantalla.cpp  ****         // si el audio paso de 24 s y se corto, se avisa
+ 2040              		.loc 2 267 29 discriminator 1 view .LVU586
+ 2041 004e 40F2DB52 		movw	r2, #1499
+ 2042 0052 9042     		cmp	r0, r2
+ 2043 0054 0CD8     		bhi	.L109
+ 269:Pantalla.cpp  ****     else
+ 2044              		.loc 2 269 9 is_stmt 1 view .LVU587
+ 269:Pantalla.cpp  ****     else
+ 2045              		.loc 2 269 26 is_stmt 0 view .LVU588
+ 2046 0056 93F85410 		ldrb	r1, [r3, #84]	@ zero_extendqisi2
+ 2047 005a 064A     		ldr	r2, .L116
+ 2048 005c 064B     		ldr	r3, .L116+4
+ 2049 005e 0029     		cmp	r1, #0
+ 2050 0060 14BF     		ite	ne
+ 2051 0062 1146     		movne	r1, r2
+ 2052 0064 1946     		moveq	r1, r3
+ 2053              	.L115:
+ 271:Pantalla.cpp  **** }
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 51
+
+
+ 2054              		.loc 2 271 26 view .LVU589
+ 2055 0066 2046     		mov	r0, r4
+ 272:Pantalla.cpp  **** 
+ 2056              		.loc 2 272 1 view .LVU590
+ 2057 0068 BDE83840 		pop	{r3, r4, r5, lr}
+ 2058              		.cfi_remember_state
+ 2059              		.cfi_restore 14
+ 2060              		.cfi_restore 5
+ 2061              		.cfi_restore 4
+ 2062              		.cfi_restore 3
+ 2063              		.cfi_def_cfa_offset 0
+ 2064              	.LVL180:
+ 271:Pantalla.cpp  **** }
+ 2065              		.loc 2 271 26 view .LVU591
+ 2066 006c FFF7FEBF 		b	_ZN8Pantalla17TextoAbajoDerechaEPKc
+ 2067              	.LVL181:
+ 2068              	.L109:
+ 2069              		.cfi_restore_state
+ 271:Pantalla.cpp  **** }
+ 2070              		.loc 2 271 9 is_stmt 1 view .LVU592
+ 271:Pantalla.cpp  **** }
+ 2071              		.loc 2 271 26 is_stmt 0 view .LVU593
+ 2072 0070 0249     		ldr	r1, .L116+8
+ 2073 0072 F8E7     		b	.L115
+ 2074              	.L117:
+ 2075              		.align	2
+ 2076              	.L116:
+ 2077 0074 00000000 		.word	.LC4
+ 2078 0078 0D000000 		.word	.LC5
+ 2079 007c 16000000 		.word	.LC6
+ 2080              		.cfi_endproc
+ 2081              	.LFE5395:
+ 2083              		.section	.text._ZN8Pantalla10ActualizarEv,"ax",%progbits
+ 2084              		.align	1
+ 2085              		.global	_ZN8Pantalla10ActualizarEv
+ 2086              		.syntax unified
+ 2087              		.thumb
+ 2088              		.thumb_func
+ 2089              		.fpu fpv5-d16
+ 2091              	_ZN8Pantalla10ActualizarEv:
+ 2092              	.LVL182:
+ 2093              	.LFB5391:
+  66:Pantalla.cpp  ****     uint32_t ahora = System::GetNow();
+ 2094              		.loc 2 66 1 is_stmt 1 view -0
+ 2095              		.cfi_startproc
+ 2096              		@ args = 0, pretend = 0, frame = 0
+ 2097              		@ frame_needed = 0, uses_anonymous_args = 0
+  67:Pantalla.cpp  **** 
+ 2098              		.loc 2 67 5 view .LVU595
+  66:Pantalla.cpp  ****     uint32_t ahora = System::GetNow();
+ 2099              		.loc 2 66 1 is_stmt 0 view .LVU596
+ 2100 0000 38B5     		push	{r3, r4, r5, lr}
+ 2101              		.cfi_def_cfa_offset 16
+ 2102              		.cfi_offset 3, -16
+ 2103              		.cfi_offset 4, -12
+ 2104              		.cfi_offset 5, -8
+ 2105              		.cfi_offset 14, -4
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 52
+
+
+  66:Pantalla.cpp  ****     uint32_t ahora = System::GetNow();
+ 2106              		.loc 2 66 1 view .LVU597
+ 2107 0002 0446     		mov	r4, r0
+  67:Pantalla.cpp  **** 
+ 2108              		.loc 2 67 36 view .LVU598
+ 2109 0004 FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
+ 2110              	.LVL183:
+  71:Pantalla.cpp  ****     {
+ 2111              		.loc 2 71 5 is_stmt 1 view .LVU599
+ 2112 0008 94F8C435 		ldrb	r3, [r4, #1476]	@ zero_extendqisi2
+ 2113 000c 23B9     		cbnz	r3, .L119
+  73:Pantalla.cpp  ****         return;
+ 2114              		.loc 2 73 9 view .LVU600
+  73:Pantalla.cpp  ****         return;
+ 2115              		.loc 2 73 21 is_stmt 0 view .LVU601
+ 2116 000e D4F8D835 		ldr	r3, [r4, #1496]
+ 2117 0012 C4F8DC35 		str	r3, [r4, #1500]
+  74:Pantalla.cpp  ****     }
+ 2118              		.loc 2 74 9 is_stmt 1 view .LVU602
+ 2119              	.L118:
+ 130:Pantalla.cpp  **** 
+ 2120              		.loc 2 130 1 is_stmt 0 view .LVU603
+ 2121 0016 38BD     		pop	{r3, r4, r5, pc}
+ 2122              	.LVL184:
+ 2123              	.L119:
+  77:Pantalla.cpp  ****         return;
+ 2124              		.loc 2 77 5 is_stmt 1 view .LVU604
+  77:Pantalla.cpp  ****         return;
+ 2125              		.loc 2 77 14 is_stmt 0 view .LVU605
+ 2126 0018 D4F8E435 		ldr	r3, [r4, #1508]
+ 2127 001c C31A     		subs	r3, r0, r3
+  77:Pantalla.cpp  ****         return;
+ 2128              		.loc 2 77 5 view .LVU606
+ 2129 001e 272B     		cmp	r3, #39
+ 2130 0020 F9D9     		bls	.L118
+  81:Pantalla.cpp  ****     if(segundos > 0.2f)
+ 2131              		.loc 2 81 5 is_stmt 1 view .LVU607
+  81:Pantalla.cpp  ****     if(segundos > 0.2f)
+ 2132              		.loc 2 81 22 is_stmt 0 view .LVU608
+ 2133 0022 07EE903A 		vmov	s15, r3	@ int
+  81:Pantalla.cpp  ****     if(segundos > 0.2f)
+ 2134              		.loc 2 81 11 view .LVU609
+ 2135 0026 DFED426A 		vldr.32	s13, .L144
+  87:Pantalla.cpp  ****     {
+ 2136              		.loc 2 87 8 view .LVU610
+ 2137 002a D4F8D835 		ldr	r3, [r4, #1496]
+  89:Pantalla.cpp  ****         if(brillo <= 0.0f)
+ 2138              		.loc 2 89 16 view .LVU611
+ 2139 002e 04F5BC65 		add	r5, r4, #1504
+  81:Pantalla.cpp  ****     if(segundos > 0.2f)
+ 2140              		.loc 2 81 22 view .LVU612
+ 2141 0032 F8EE677A 		vcvt.f32.u32	s15, s15
+  87:Pantalla.cpp  ****     {
+ 2142              		.loc 2 87 5 view .LVU613
+ 2143 0036 D4F8DC25 		ldr	r2, [r4, #1500]
+  84:Pantalla.cpp  **** 
+ 2144              		.loc 2 84 18 view .LVU614
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 53
+
+
+ 2145 003a C4F8E405 		str	r0, [r4, #1508]
+  81:Pantalla.cpp  ****     if(segundos > 0.2f)
+ 2146              		.loc 2 81 11 view .LVU615
+ 2147 003e 87EEA67A 		vdiv.f32	s14, s15, s13
+ 2148              	.LVL185:
+  82:Pantalla.cpp  ****         segundos = 0.2f;
+ 2149              		.loc 2 82 5 is_stmt 1 view .LVU616
+ 2150 0042 DFED3C7A 		vldr.32	s15, .L144+4
+  83:Pantalla.cpp  ****     ultimoCuadro = ahora;
+ 2151              		.loc 2 83 18 is_stmt 0 view .LVU617
+ 2152 0046 B4EE677A 		vcmp.f32	s14, s15
+ 2153 004a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 2154 004e 37FE877A 		vselgt.f32	s14, s15, s14
+ 2155              	.LVL186:
+  84:Pantalla.cpp  **** 
+ 2156              		.loc 2 84 5 is_stmt 1 view .LVU618
+  87:Pantalla.cpp  ****     {
+ 2157              		.loc 2 87 5 view .LVU619
+ 2158 0052 9342     		cmp	r3, r2
+  89:Pantalla.cpp  ****         if(brillo <= 0.0f)
+ 2159              		.loc 2 89 16 is_stmt 0 view .LVU620
+ 2160 0054 D5ED007A 		vldr.32	s15, [r5]
+  87:Pantalla.cpp  ****     {
+ 2161              		.loc 2 87 5 view .LVU621
+ 2162 0058 3ED0     		beq	.L123
+  89:Pantalla.cpp  ****         if(brillo <= 0.0f)
+ 2163              		.loc 2 89 9 is_stmt 1 view .LVU622
+  89:Pantalla.cpp  ****         if(brillo <= 0.0f)
+ 2164              		.loc 2 89 16 is_stmt 0 view .LVU623
+ 2165 005a F1EE006A 		vmov.f32	s13, #4.0e+0
+ 2166 005e E7EE667A 		vfms.f32	s15, s14, s13
+  90:Pantalla.cpp  ****         {
+ 2167              		.loc 2 90 9 is_stmt 1 view .LVU624
+ 2168 0062 F5EEC07A 		vcmpe.f32	s15, #0
+ 2169 0066 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 2170 006a 11D9     		bls	.L124
+ 2171              	.L142:
+ 105:Pantalla.cpp  ****         if(brillo > 1.0f)
+ 2172              		.loc 2 105 16 is_stmt 0 view .LVU625
+ 2173 006c C5ED007A 		vstr.32	s15, [r5]
+ 2174              	.L125:
+ 113:Pantalla.cpp  ****     {
+ 2175              		.loc 2 113 5 is_stmt 1 view .LVU626
+ 2176 0070 D4F8DC35 		ldr	r3, [r4, #1500]
+ 2177 0074 042B     		cmp	r3, #4
+ 2178 0076 1BD1     		bne	.L127
+ 2179              	.LVL187:
+ 2180              	.L130:
+ 120:Pantalla.cpp  ****     switch(vistaActual)
+ 2181              		.loc 2 120 5 view .LVU627
+ 120:Pantalla.cpp  ****     switch(vistaActual)
+ 2182              		.loc 2 120 16 is_stmt 0 view .LVU628
+ 2183 0078 2046     		mov	r0, r4
+ 2184              	.LVL188:
+ 120:Pantalla.cpp  ****     switch(vistaActual)
+ 2185              		.loc 2 120 16 view .LVU629
+ 2186 007a FFF7FEFF 		bl	_ZN15PantallaILI93417LimpiarEv
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 54
+
+
+ 2187              	.LVL189:
+ 121:Pantalla.cpp  ****     {
+ 2188              		.loc 2 121 5 is_stmt 1 view .LVU630
+ 2189 007e D4F8DC35 		ldr	r3, [r4, #1500]
+ 2190 0082 042B     		cmp	r3, #4
+ 2191 0084 3DD8     		bhi	.L133
+ 2192 0086 DFE803F0 		tbb	[pc, r3]
+ 2193              	.L135:
+ 2194 008a 39       		.byte	(.L139-.L135)/2
+ 2195 008b 43       		.byte	(.L138-.L135)/2
+ 2196 008c 47       		.byte	(.L137-.L135)/2
+ 2197 008d 4B       		.byte	(.L136-.L135)/2
+ 2198 008e 4F       		.byte	(.L134-.L135)/2
+ 2199              	.LVL190:
+ 2200 008f 00       		.p2align 1
+ 2201              	.L124:
+  92:Pantalla.cpp  ****             vistaActual = vistaPedida;
+ 2202              		.loc 2 92 13 view .LVU631
+  92:Pantalla.cpp  ****             vistaActual = vistaPedida;
+ 2203              		.loc 2 92 25 is_stmt 0 view .LVU632
+ 2204 0090 0022     		movs	r2, #0
+  95:Pantalla.cpp  ****             {
+ 2205              		.loc 2 95 13 view .LVU633
+ 2206 0092 032B     		cmp	r3, #3
+  92:Pantalla.cpp  ****             vistaActual = vistaPedida;
+ 2207              		.loc 2 92 25 view .LVU634
+ 2208 0094 2A60     		str	r2, [r5]	@ float
+  93:Pantalla.cpp  ****             inicioVista = ahora;
+ 2209              		.loc 2 93 13 is_stmt 1 view .LVU635
+  93:Pantalla.cpp  ****             inicioVista = ahora;
+ 2210              		.loc 2 93 25 is_stmt 0 view .LVU636
+ 2211 0096 C4F8DC35 		str	r3, [r4, #1500]
+  94:Pantalla.cpp  ****             if(vistaActual == VISTA_EDICION)
+ 2212              		.loc 2 94 13 is_stmt 1 view .LVU637
+  94:Pantalla.cpp  ****             if(vistaActual == VISTA_EDICION)
+ 2213              		.loc 2 94 25 is_stmt 0 view .LVU638
+ 2214 009a C4F8E805 		str	r0, [r4, #1512]
+  95:Pantalla.cpp  ****             {
+ 2215              		.loc 2 95 13 is_stmt 1 view .LVU639
+ 2216 009e E7D1     		bne	.L125
+  98:Pantalla.cpp  ****                 momentoGuardado = 0;
+ 2217              		.loc 2 98 17 view .LVU640
+  98:Pantalla.cpp  ****                 momentoGuardado = 0;
+ 2218              		.loc 2 98 35 is_stmt 0 view .LVU641
+ 2219 00a0 D4F8D035 		ldr	r3, [r4, #1488]
+  98:Pantalla.cpp  ****                 momentoGuardado = 0;
+ 2220              		.loc 2 98 47 view .LVU642
+ 2221 00a4 1B6D     		ldr	r3, [r3, #80]
+  98:Pantalla.cpp  ****                 momentoGuardado = 0;
+ 2222              		.loc 2 98 33 view .LVU643
+ 2223 00a6 C4F8F435 		str	r3, [r4, #1524]
+  99:Pantalla.cpp  ****             }
+ 2224              		.loc 2 99 17 is_stmt 1 view .LVU644
+  99:Pantalla.cpp  ****             }
+ 2225              		.loc 2 99 33 is_stmt 0 view .LVU645
+ 2226 00aa 0023     		movs	r3, #0
+ 2227 00ac C4F8F835 		str	r3, [r4, #1528]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 55
+
+
+ 113:Pantalla.cpp  ****     {
+ 2228              		.loc 2 113 5 is_stmt 1 view .LVU646
+ 2229              	.L127:
+ 115:Pantalla.cpp  ****         if(desplazamiento >= PANTALLA_ANCHO)
+ 2230              		.loc 2 115 9 view .LVU647
+ 115:Pantalla.cpp  ****         if(desplazamiento >= PANTALLA_ANCHO)
+ 2231              		.loc 2 115 24 is_stmt 0 view .LVU648
+ 2232 00b0 04F2EC53 		addw	r3, r4, #1516
+ 2233 00b4 DFED206A 		vldr.32	s13, .L144+8
+ 2234 00b8 D3ED007A 		vldr.32	s15, [r3]
+ 2235 00bc E7EE267A 		vfma.f32	s15, s14, s13
+ 116:Pantalla.cpp  ****             desplazamiento -= PANTALLA_ANCHO;
+ 2236              		.loc 2 116 9 is_stmt 1 view .LVU649
+ 2237 00c0 9FED1E7A 		vldr.32	s14, .L144+12
+ 2238              	.LVL191:
+ 116:Pantalla.cpp  ****             desplazamiento -= PANTALLA_ANCHO;
+ 2239              		.loc 2 116 9 is_stmt 0 view .LVU650
+ 2240 00c4 F4EEC77A 		vcmpe.f32	s15, s14
+ 2241 00c8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 117:Pantalla.cpp  ****     }
+ 2242              		.loc 2 117 13 is_stmt 1 view .LVU651
+ 117:Pantalla.cpp  ****     }
+ 2243              		.loc 2 117 28 is_stmt 0 view .LVU652
+ 2244 00cc A8BF     		it	ge
+ 2245 00ce 77EEC77A 		vsubge.f32	s15, s15, s14
+ 2246 00d2 C3ED007A 		vstr.32	s15, [r3]
+ 2247 00d6 CFE7     		b	.L130
+ 2248              	.LVL192:
+ 2249              	.L123:
+ 103:Pantalla.cpp  ****     {
+ 2250              		.loc 2 103 10 is_stmt 1 view .LVU653
+ 2251 00d8 F7EE006A 		vmov.f32	s13, #1.0e+0
+ 2252 00dc F4EEE67A 		vcmpe.f32	s15, s13
+ 2253 00e0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 2254 00e4 C4D5     		bpl	.L125
+ 105:Pantalla.cpp  ****         if(brillo > 1.0f)
+ 2255              		.loc 2 105 9 view .LVU654
+ 105:Pantalla.cpp  ****         if(brillo > 1.0f)
+ 2256              		.loc 2 105 16 is_stmt 0 view .LVU655
+ 2257 00e6 B1EE006A 		vmov.f32	s12, #4.0e+0
+ 2258 00ea E7EE067A 		vfma.f32	s15, s14, s12
+ 106:Pantalla.cpp  ****             brillo = 1.0f;
+ 2259              		.loc 2 106 9 is_stmt 1 view .LVU656
+ 105:Pantalla.cpp  ****         if(brillo > 1.0f)
+ 2260              		.loc 2 105 16 is_stmt 0 view .LVU657
+ 2261 00ee F4EEE67A 		vcmpe.f32	s15, s13
+ 2262 00f2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 2263 00f6 76FEA77A 		vselgt.f32	s15, s13, s15
+ 2264 00fa B7E7     		b	.L142
+ 2265              	.LVL193:
+ 2266              	.L139:
+ 123:Pantalla.cpp  ****         case VISTA_NEUTRO: DibujarNeutro(); break;
+ 2267              		.loc 2 123 9 is_stmt 1 view .LVU658
+ 123:Pantalla.cpp  ****         case VISTA_NEUTRO: DibujarNeutro(); break;
+ 2268              		.loc 2 123 34 view .LVU659
+ 123:Pantalla.cpp  ****         case VISTA_NEUTRO: DibujarNeutro(); break;
+ 2269              		.loc 2 123 53 is_stmt 0 view .LVU660
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 56
+
+
+ 2270 00fc 2046     		mov	r0, r4
+ 2271 00fe FFF7FEFF 		bl	_ZN8Pantalla19DibujarPresentacionEv
+ 2272              	.LVL194:
+ 123:Pantalla.cpp  ****         case VISTA_NEUTRO: DibujarNeutro(); break;
+ 2273              		.loc 2 123 57 is_stmt 1 view .LVU661
+ 2274              	.L133:
+ 129:Pantalla.cpp  **** }
+ 2275              		.loc 2 129 5 view .LVU662
+ 129:Pantalla.cpp  **** }
+ 2276              		.loc 2 129 19 is_stmt 0 view .LVU663
+ 2277 0102 95ED000A 		vldr.32	s0, [r5]
+ 2278 0106 2046     		mov	r0, r4
+ 130:Pantalla.cpp  **** 
+ 2279              		.loc 2 130 1 view .LVU664
+ 2280 0108 BDE83840 		pop	{r3, r4, r5, lr}
+ 2281              		.cfi_remember_state
+ 2282              		.cfi_restore 14
+ 2283              		.cfi_restore 5
+ 2284              		.cfi_restore 4
+ 2285              		.cfi_restore 3
+ 2286              		.cfi_def_cfa_offset 0
+ 2287              	.LVL195:
+ 129:Pantalla.cpp  **** }
+ 2288              		.loc 2 129 19 view .LVU665
+ 2289 010c FFF7FEBF 		b	_ZN15PantallaILI934110EnviarTodoEf
+ 2290              	.LVL196:
+ 2291              	.L138:
+ 2292              		.cfi_restore_state
+ 124:Pantalla.cpp  ****         case VISTA_GRABACION: DibujarGrabacion(); break;
+ 2293              		.loc 2 124 9 is_stmt 1 view .LVU666
+ 124:Pantalla.cpp  ****         case VISTA_GRABACION: DibujarGrabacion(); break;
+ 2294              		.loc 2 124 28 view .LVU667
+ 124:Pantalla.cpp  ****         case VISTA_GRABACION: DibujarGrabacion(); break;
+ 2295              		.loc 2 124 41 is_stmt 0 view .LVU668
+ 2296 0110 2046     		mov	r0, r4
+ 2297 0112 FFF7FEFF 		bl	_ZN8Pantalla13DibujarNeutroEv
+ 2298              	.LVL197:
+ 124:Pantalla.cpp  ****         case VISTA_GRABACION: DibujarGrabacion(); break;
+ 2299              		.loc 2 124 45 is_stmt 1 view .LVU669
+ 2300 0116 F4E7     		b	.L133
+ 2301              	.L137:
+ 125:Pantalla.cpp  ****         case VISTA_EDICION: DibujarEdicion(); break;
+ 2302              		.loc 2 125 9 view .LVU670
+ 125:Pantalla.cpp  ****         case VISTA_EDICION: DibujarEdicion(); break;
+ 2303              		.loc 2 125 31 view .LVU671
+ 125:Pantalla.cpp  ****         case VISTA_EDICION: DibujarEdicion(); break;
+ 2304              		.loc 2 125 47 is_stmt 0 view .LVU672
+ 2305 0118 2046     		mov	r0, r4
+ 2306 011a FFF7FEFF 		bl	_ZN8Pantalla16DibujarGrabacionEv
+ 2307              	.LVL198:
+ 125:Pantalla.cpp  ****         case VISTA_EDICION: DibujarEdicion(); break;
+ 2308              		.loc 2 125 51 is_stmt 1 view .LVU673
+ 2309 011e F0E7     		b	.L133
+ 2310              	.L136:
+ 126:Pantalla.cpp  ****         case VISTA_GUARDADO: DibujarGuardado(); break;
+ 2311              		.loc 2 126 9 view .LVU674
+ 126:Pantalla.cpp  ****         case VISTA_GUARDADO: DibujarGuardado(); break;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 57
+
+
+ 2312              		.loc 2 126 29 view .LVU675
+ 126:Pantalla.cpp  ****         case VISTA_GUARDADO: DibujarGuardado(); break;
+ 2313              		.loc 2 126 43 is_stmt 0 view .LVU676
+ 2314 0120 2046     		mov	r0, r4
+ 2315 0122 FFF7FEFF 		bl	_ZN8Pantalla14DibujarEdicionEv
+ 2316              	.LVL199:
+ 126:Pantalla.cpp  ****         case VISTA_GUARDADO: DibujarGuardado(); break;
+ 2317              		.loc 2 126 47 is_stmt 1 view .LVU677
+ 2318 0126 ECE7     		b	.L133
+ 2319              	.L134:
+ 127:Pantalla.cpp  ****     }
+ 2320              		.loc 2 127 9 view .LVU678
+ 127:Pantalla.cpp  ****     }
+ 2321              		.loc 2 127 30 view .LVU679
+ 127:Pantalla.cpp  ****     }
+ 2322              		.loc 2 127 45 is_stmt 0 view .LVU680
+ 2323 0128 2046     		mov	r0, r4
+ 2324 012a FFF7FEFF 		bl	_ZN8Pantalla15DibujarGuardadoEv
+ 2325              	.LVL200:
+ 127:Pantalla.cpp  ****     }
+ 2326              		.loc 2 127 49 is_stmt 1 view .LVU681
+ 2327 012e E8E7     		b	.L133
+ 2328              	.L145:
+ 2329              		.align	2
+ 2330              	.L144:
+ 2331 0130 00007A44 		.word	1148846080
+ 2332 0134 CDCC4C3E 		.word	1045220557
+ 2333 0138 ABAAAA40 		.word	1084926635
+ 2334 013c 0000A043 		.word	1134559232
+ 2335              		.cfi_endproc
+ 2336              	.LFE5391:
+ 2338              		.section	.rodata._ZL14COLORES_ESFERA,"a"
+ 2339              		.set	.LANCHOR1,. + 0
+ 2342              	_ZL14COLORES_ESFERA:
+ 2343 0000 F3       		.byte	-13
+ 2344 0001 82       		.byte	-126
+ 2345 0002 32       		.byte	50
+ 2346 0003 55       		.byte	85
+ 2347 0004 5F       		.byte	95
+ 2348 0005 EB       		.byte	-21
+ 2349 0006 F5       		.byte	-11
+ 2350 0007 E1       		.byte	-31
+ 2351 0008 1E       		.byte	30
+ 2352 0009 A5       		.byte	-91
+ 2353 000a EB       		.byte	-21
+ 2354 000b 7D       		.byte	125
+ 2355 000c E8       		.byte	-24
+ 2356 000d 16       		.byte	22
+ 2357 000e 6E       		.byte	110
+ 2358              		.section	.rodata._ZL15COLORES_EFECTOS,"a"
+ 2359              		.set	.LANCHOR0,. + 0
+ 2362              	_ZL15COLORES_EFECTOS:
+ 2363 0000 F0       		.byte	-16
+ 2364 0001 44       		.byte	68
+ 2365 0002 55       		.byte	85
+ 2366 0003 83       		.byte	-125
+ 2367 0004 D6       		.byte	-42
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 58
+
+
+ 2368 0005 4A       		.byte	74
+ 2369 0006 9B       		.byte	-101
+ 2370 0007 4A       		.byte	74
+ 2371 0008 CB       		.byte	-53
+ 2372 0009 35       		.byte	53
+ 2373 000a 4F       		.byte	79
+ 2374 000b E8       		.byte	-24
+ 2375 000c F4       		.byte	-12
+ 2376 000d D7       		.byte	-41
+ 2377 000e 35       		.byte	53
+ 2378 000f 65       		.byte	101
+ 2379 0010 D8       		.byte	-40
+ 2380 0011 E8       		.byte	-24
+ 2381 0012 F3       		.byte	-13
+ 2382 0013 9A       		.byte	-102
+ 2383 0014 35       		.byte	53
+ 2384 0015 FF       		.byte	-1
+ 2385 0016 FF       		.byte	-1
+ 2386 0017 FF       		.byte	-1
+ 2387 0018 F2       		.byte	-14
+ 2388 0019 7B       		.byte	123
+ 2389 001a C1       		.byte	-63
+ 2390              		.section	.rodata._ZZN8Pantalla11RadioEsferaEfE6radios,"a"
+ 2391              		.align	2
+ 2392              		.set	.LANCHOR3,. + 0
+ 2395              	_ZZN8Pantalla11RadioEsferaEfE6radios:
+ 2396 0000 00006C42 		.word	1114374144
+ 2397 0004 00009642 		.word	1117126656
+ 2398 0008 0000B442 		.word	1119092736
+ 2399 000c 00009E42 		.word	1117650944
+ 2400 0010 00009E42 		.word	1117650944
+ 2401 0014 00006842 		.word	1114112000
+ 2402 0018 00001C42 		.word	1109131264
+ 2403              		.section	.rodata._ZZN8Pantalla16DibujarGrabacionEvE13colorDeAnillo,"a"
+ 2404              		.align	2
+ 2405              		.set	.LANCHOR4,. + 0
+ 2408              	_ZZN8Pantalla16DibujarGrabacionEvE13colorDeAnillo:
+ 2409 0000 00000000 		.word	0
+ 2410 0004 01000000 		.word	1
+ 2411 0008 02000000 		.word	2
+ 2412 000c 03000000 		.word	3
+ 2413 0010 04000000 		.word	4
+ 2414 0014 03000000 		.word	3
+ 2415 0018 02000000 		.word	2
+ 2416 001c 01000000 		.word	1
+ 2417 0020 00000000 		.word	0
+ 2418              		.section	.rodata._ZZN8Pantalla18RadioSegunDuracionEmE6radios,"a"
+ 2419              		.align	2
+ 2420              		.set	.LANCHOR2,. + 0
+ 2423              	_ZZN8Pantalla18RadioSegunDuracionEmE6radios:
+ 2424 0000 02000000 		.word	2
+ 2425 0004 03000000 		.word	3
+ 2426 0008 04000000 		.word	4
+ 2427 000c 05000000 		.word	5
+ 2428 0010 06000000 		.word	6
+ 2429 0014 07000000 		.word	7
+ 2430              		.text
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 59
+
+
+ 2431              	.Letext0:
+ 2432              		.file 3 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 2433              		.file 4 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 2434              		.file 5 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 2435              		.file 6 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 2436              		.file 7 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 2437              		.file 8 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 2438              		.file 9 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 2439              		.file 10 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ 2440              		.file 11 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 2441              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 2442              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 2443              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 2444              		.file 15 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 2445              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 2446              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\uses_alloc
+ 2447              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\tuple"
+ 2448              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\functional"
+ 2449              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdarg"
+ 2450              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 2451              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 2452              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstddef"
+ 2453              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 2454              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 2455              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 2456              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_tempbu
+ 2457              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 2458              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 2459              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 2460              		.file 31 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 2461              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 2462              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 2463              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 2464              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 2465              		.file 36 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_core.h"
+ 2466              		.file 37 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/tim.h"
+ 2467              		.file 38 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/sys/system.h"
+ 2468              		.file 39 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/gpio.h"
+ 2469              		.file 40 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/per/spi.h"
+ 2470              		.file 41 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 2471              		.file 42 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 2472              		.file 43 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 2473              		.file 44 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_seed.h"
+ 2474              		.file 45 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 2475              		.file 46 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 2476              		.file 47 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/oled_fonts.h"
+ 2477              		.file 48 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 2478              		.file 49 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/in
+ 2479              		.file 50 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff
+ 2480              		.file 51 "PantallaILI9341.h"
+ 2481              		.file 52 "ajustes.h"
+ 2482              		.file 53 "Mezcla.h"
+ 2483              		.file 54 "Grabar.h"
+ 2484              		.file 55 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 2485              		.file 56 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 2486              		.file 57 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 2487              		.file 58 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 60
+
+
+ 2488              		.file 59 "ModoEditar.h"
+ 2489              		.file 60 "SDCard.h"
+ 2490              		.file 61 "Pantalla.h"
+ 2491              		.file 62 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 61
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Pantalla.cpp
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:17     .text._Z14EscribirNumeroPcmi:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:25     .text._Z14EscribirNumeroPcmi:00000000 _Z14EscribirNumeroPcmi
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:114    .text._ZN8Pantalla7IniciarEPh:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:121    .text._ZN8Pantalla7IniciarEPh:00000000 _ZN8Pantalla7IniciarEPh
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:282    .text._ZN8Pantalla7IniciarEPh:000000b4 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:292    .text._ZN8Pantalla19DibujarPresentacionEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:299    .text._ZN8Pantalla19DibujarPresentacionEv:00000000 _ZN8Pantalla19DibujarPresentacionEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:554    .text._ZN8Pantalla19DibujarPresentacionEv:00000134 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:569    .text._ZN8Pantalla6LineaYEi:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:576    .text._ZN8Pantalla6LineaYEi:00000000 _ZN8Pantalla6LineaYEi
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:597    .text._ZN8Pantalla18RadioSegunDuracionEm:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:604    .text._ZN8Pantalla18RadioSegunDuracionEm:00000000 _ZN8Pantalla18RadioSegunDuracionEm
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:652    .text._ZN8Pantalla18RadioSegunDuracionEm:00000034 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:658    .text._ZN8Pantalla11RadioEsferaEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:665    .text._ZN8Pantalla11RadioEsferaEf:00000000 _ZN8Pantalla11RadioEsferaEf
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:736    .text._ZN8Pantalla11RadioEsferaEf:00000050 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:743    .text._ZN8Pantalla22DibujarCirculoRepetidoEfiih:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:750    .text._ZN8Pantalla22DibujarCirculoRepetidoEfiih:00000000 _ZN8Pantalla22DibujarCirculoRepetidoEfiih
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:875    .text._ZN8Pantalla22DibujarCirculoRepetidoEfiih:000000a0 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:880    .text._ZN8Pantalla13DibujarLineasEfi:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:887    .text._ZN8Pantalla13DibujarLineasEfi:00000000 _ZN8Pantalla13DibujarLineasEfi
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1211   .text._ZN8Pantalla13DibujarLineasEfi:00000164 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1217   .text._ZN8Pantalla18TextoArribaDerechaEPKch:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1224   .text._ZN8Pantalla18TextoArribaDerechaEPKch:00000000 _ZN8Pantalla18TextoArribaDerechaEPKch
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1282   .text._ZN8Pantalla18TextoArribaDerechaEPKch:0000002c $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1287   .text._ZN8Pantalla15DibujarContadorEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1294   .text._ZN8Pantalla15DibujarContadorEv:00000000 _ZN8Pantalla15DibujarContadorEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1357   .text._ZN8Pantalla15DibujarGuardadoEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1364   .text._ZN8Pantalla15DibujarGuardadoEv:00000000 _ZN8Pantalla15DibujarGuardadoEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1480   .text._ZN8Pantalla17TextoAbajoDerechaEPKc:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1487   .text._ZN8Pantalla17TextoAbajoDerechaEPKc:00000000 _ZN8Pantalla17TextoAbajoDerechaEPKc
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1544   .text._ZN8Pantalla17TextoAbajoDerechaEPKc:00000030 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1554   .text._ZN8Pantalla13DibujarNeutroEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1561   .text._ZN8Pantalla13DibujarNeutroEv:00000000 _ZN8Pantalla13DibujarNeutroEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1633   .text._ZN8Pantalla13DibujarNeutroEv:00000048 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1643   .text._ZN8Pantalla16DibujarGrabacionEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1650   .text._ZN8Pantalla16DibujarGrabacionEv:00000000 _ZN8Pantalla16DibujarGrabacionEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1940   .text._ZN8Pantalla16DibujarGrabacionEv:00000190 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1962   .text._ZN8Pantalla14DibujarEdicionEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:1969   .text._ZN8Pantalla14DibujarEdicionEv:00000000 _ZN8Pantalla14DibujarEdicionEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2077   .text._ZN8Pantalla14DibujarEdicionEv:00000074 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2084   .text._ZN8Pantalla10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2091   .text._ZN8Pantalla10ActualizarEv:00000000 _ZN8Pantalla10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2194   .text._ZN8Pantalla10ActualizarEv:0000008a $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2331   .text._ZN8Pantalla10ActualizarEv:00000130 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2342   .rodata._ZL14COLORES_ESFERA:00000000 _ZL14COLORES_ESFERA
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2362   .rodata._ZL15COLORES_EFECTOS:00000000 _ZL15COLORES_EFECTOS
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2391   .rodata._ZZN8Pantalla11RadioEsferaEfE6radios:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2395   .rodata._ZZN8Pantalla11RadioEsferaEfE6radios:00000000 _ZZN8Pantalla11RadioEsferaEfE6radios
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2404   .rodata._ZZN8Pantalla16DibujarGrabacionEvE13colorDeAnillo:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2408   .rodata._ZZN8Pantalla16DibujarGrabacionEvE13colorDeAnillo:00000000 _ZZN8Pantalla16DibujarGrabacionEvE13colorDeAnillo
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2419   .rodata._ZZN8Pantalla18RadioSegunDuracionEmE6radios:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2423   .rodata._ZZN8Pantalla18RadioSegunDuracionEmE6radios:00000000 _ZZN8Pantalla18RadioSegunDuracionEmE6radios
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2200   .text._ZN8Pantalla10ActualizarEv:0000008f $d
+C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s:2200   .text._ZN8Pantalla10ActualizarEv:00000090 $t
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\ccJrc9nL.s 			page 62
+
+
+
+UNDEFINED SYMBOLS
+_ZN15PantallaILI93417IniciarEPh
+_ZN15PantallaILI934112DefinirColorEhhhh
+_ZN5daisy6System6GetNowEv
+_ZN15PantallaILI93415TextoEiiPKcRK7FontDefh
+_ZN15PantallaILI934110RectanguloEiiiih
+_ZN15PantallaILI93417CirculoEiiih
+Font_16x26
+memset
+strlen
+Font_11x18
+_ZN6Grabar17SegundosRestantesEv
+cosf
+sinf
+_ZN15PantallaILI93417LimpiarEv
+_ZN15PantallaILI934110EnviarTodoEf

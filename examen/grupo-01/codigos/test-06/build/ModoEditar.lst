@@ -1,0 +1,2416 @@
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"ModoEditar.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN7daisysp8ReverbScD2Ev,"axG",%progbits,_ZN7daisysp8ReverbScD5Ev,comdat
+  17              		.align	1
+  18              		.weak	_ZN7daisysp8ReverbScD2Ev
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN7daisysp8ReverbScD2Ev:
+  26              	.LVL0:
+  27              	.LFB5263:
+  28              		.file 1 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects/reverbsc.h
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** Copyright (c) 2023 Electrosmith, Corp, Sean Costello, Istvan Varga, Paul Batchelor
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** Use of this source code is governed by the LGPL V2.1
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** https://opensource.org/license/lgpl-2-1/
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #ifndef DSYSP_REVERBSC_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #define DSYSP_REVERBSC_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** #define DSY_REVERBSC_MAX_SIZE 98936
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** namespace daisysp
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /**Delay line for internal reverb use
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** */
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** typedef struct
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    write_pos;         /**< write position */
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    buffer_size;       /**< buffer size */
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos;          /**< read position */
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos_frac;     /**< fractional component of read pos */
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    read_pos_frac_inc; /**< increment for fractional */
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    dummy;             /**<  dummy var */
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    seed_val;          /**< randseed */
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     int    rand_line_cnt;     /**< number of random lines */
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     float  filter_state;      /**< state of filter */
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     float *buf;               /**< buffer ptr */
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 2
+
+
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** } ReverbScDl;
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** 
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** /** Stereo Reverb */
+  34:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** class ReverbSc
+  35:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h **** {
+  36:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****   public:
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ReverbSc() {}
+  38:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ~ReverbSc() {}
+  29              		.loc 1 38 5 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              		.loc 1 38 18 is_stmt 0 view .LVU1
+  35 0000 7047     		bx	lr
+  36              		.cfi_endproc
+  37              	.LFE5263:
+  39              		.weak	_ZN7daisysp8ReverbScD1Ev
+  40              		.thumb_set _ZN7daisysp8ReverbScD1Ev,_ZN7daisysp8ReverbScD2Ev
+  41              		.section	.text._ZN15EfectoPulsacionD2Ev,"axG",%progbits,_ZN15EfectoPulsacionD5Ev,comdat
+  42              		.align	1
+  43              		.weak	_ZN15EfectoPulsacionD2Ev
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.fpu fpv5-d16
+  49              	_ZN15EfectoPulsacionD2Ev:
+  50              	.LVL1:
+  51              	.LFB5948:
+  52              		.file 2 "efectos/EfectoPulsacion.h"
+   1:efectos/EfectoPulsacion.h **** // =============================================================
+   2:efectos/EfectoPulsacion.h **** //  EfectoPulsacion.h  -  posicion 5, color amarillo
+   3:efectos/EfectoPulsacion.h **** // =============================================================
+   4:efectos/EfectoPulsacion.h **** //  tremolo: el volumen sube y baja de forma repetida
+   5:efectos/EfectoPulsacion.h **** //    perilla 1 -> rapidez de la oscilacion (0,5 hz a 15 hz)
+   6:efectos/EfectoPulsacion.h **** //    perilla 2 -> profundidad (0 = no cambia, 1 = llega al silencio)
+   7:efectos/EfectoPulsacion.h **** // =============================================================
+   8:efectos/EfectoPulsacion.h **** #pragma once
+   9:efectos/EfectoPulsacion.h **** #include "Efecto.h"
+  10:efectos/EfectoPulsacion.h **** 
+  11:efectos/EfectoPulsacion.h **** class EfectoPulsacion : public Efecto
+  53              		.loc 2 11 7 is_stmt 1 view -0
+  54              		.cfi_startproc
+  55              		@ args = 0, pretend = 0, frame = 0
+  56              		@ frame_needed = 0, uses_anonymous_args = 0
+  57              		@ link register save eliminated.
+  58              	.LBB34:
+  59              	.LBI34:
+  60              		.file 3 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects/tremolo.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 3
+
+
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #ifndef DSY_TREMOLO_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #define DSY_TREMOLO_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include <stdint.h>
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #ifdef __cplusplus
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include <math.h>
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** #include "Synthesis/oscillator.h"
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /** @file tremolo.h */
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** 
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** namespace daisysp
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** {
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** /**  
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @brief Tremolo effect.
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @author Ben Sergentanis
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     @date Jan 2021
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     Based on https://christianfloisand.wordpress.com/2012/04/18/coding-some-tremolo/ \n
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** */
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** class Tremolo
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h **** {
+  31:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****   public:
+  32:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     Tremolo() {}
+  33:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\tremolo.h ****     ~Tremolo() {}
+  61              		.loc 3 33 5 view .LVU3
+  62              	.LBB35:
+  63              	.LBI35:
+  64              		.file 4 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis/oscillator.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifndef DSY_OSCILLATOR_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #define DSY_OSCILLATOR_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include <stdint.h>
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #include "Utility/dsp.h"
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** #ifdef __cplusplus
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** 
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** namespace daisysp
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** /** Synthesis of several waveforms, including polyBLEP bandlimited waveforms.
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** */
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** class Oscillator
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h **** {
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****   public:
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     Oscillator() {}
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Synthesis\oscillator.h ****     ~Oscillator() {}
+  65              		.loc 4 24 5 view .LVU4
+  66              		.loc 4 24 5 is_stmt 0 view .LVU5
+  67              	.LBE35:
+  68              	.LBE34:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 4
+
+
+  69              		.loc 2 11 7 view .LVU6
+  70 0000 7047     		bx	lr
+  71              		.cfi_endproc
+  72              	.LFE5948:
+  74              		.weak	_ZN15EfectoPulsacionD1Ev
+  75              		.thumb_set _ZN15EfectoPulsacionD1Ev,_ZN15EfectoPulsacionD2Ev
+  76              		.section	.text._ZN16EfectoTrituradorD2Ev,"axG",%progbits,_ZN16EfectoTrituradorD5Ev,comdat
+  77              		.align	1
+  78              		.weak	_ZN16EfectoTrituradorD2Ev
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  82              		.fpu fpv5-d16
+  84              	_ZN16EfectoTrituradorD2Ev:
+  85              	.LVL2:
+  86              	.LFB5951:
+  87              		.file 5 "efectos/EfectoTriturador.h"
+   1:efectos/EfectoTriturador.h **** // =============================================================
+   2:efectos/EfectoTriturador.h **** //  EfectoTriturador.h  -  posicion 6, color celeste
+   3:efectos/EfectoTriturador.h **** // =============================================================
+   4:efectos/EfectoTriturador.h **** //  bit crushing: baja la calidad del audio hasta volverlo aspero
+   5:efectos/EfectoTriturador.h **** //    perilla 1 -> menos bits (0 = limpio, 1 = muy sucio)
+   6:efectos/EfectoTriturador.h **** //    perilla 2 -> menos muestras por segundo (0 = limpio, 0,95 = maximo)
+   7:efectos/EfectoTriturador.h **** // =============================================================
+   8:efectos/EfectoTriturador.h **** #pragma once
+   9:efectos/EfectoTriturador.h **** #include "Efecto.h"
+  10:efectos/EfectoTriturador.h **** 
+  11:efectos/EfectoTriturador.h **** class EfectoTriturador : public Efecto
+  88              		.loc 5 11 7 is_stmt 1 view -0
+  89              		.cfi_startproc
+  90              		@ args = 0, pretend = 0, frame = 0
+  91              		@ frame_needed = 0, uses_anonymous_args = 0
+  92              		@ link register save eliminated.
+  93              	.LBB36:
+  94              	.LBI36:
+  95              		.file 6 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects/decimator.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #ifndef DECIMATOR_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #define DECIMATOR_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #include <stdint.h>
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** #ifdef __cplusplus
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** 
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** namespace daisysp
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** {
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** /** Performs downsampling and bitcrush effects
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** */
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** class Decimator
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h **** {
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****   public:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 5
+
+
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     Decimator() {}
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Effects\decimator.h ****     ~Decimator() {}
+  96              		.loc 6 23 5 view .LVU8
+  97              		.loc 6 23 5 is_stmt 0 view .LVU9
+  98              	.LBE36:
+  99              		.loc 5 11 7 view .LVU10
+ 100 0000 7047     		bx	lr
+ 101              		.cfi_endproc
+ 102              	.LFE5951:
+ 104              		.weak	_ZN16EfectoTrituradorD1Ev
+ 105              		.thumb_set _ZN16EfectoTrituradorD1Ev,_ZN16EfectoTrituradorD2Ev
+ 106              		.section	.text._ZN12EfectoRobotoD2Ev,"axG",%progbits,_ZN12EfectoRobotoD5Ev,comdat
+ 107              		.align	1
+ 108              		.weak	_ZN12EfectoRobotoD2Ev
+ 109              		.syntax unified
+ 110              		.thumb
+ 111              		.thumb_func
+ 112              		.fpu fpv5-d16
+ 114              	_ZN12EfectoRobotoD2Ev:
+ 115              	.LVL3:
+ 116              	.LFB5954:
+ 117              		.file 7 "efectos/EfectoRoboto.h"
+   1:efectos/EfectoRoboto.h **** // =============================================================
+   2:efectos/EfectoRoboto.h **** //  EfectoRoboto.h  -  posicion 7, color naranjo
+   3:efectos/EfectoRoboto.h **** // =============================================================
+   4:efectos/EfectoRoboto.h **** //  ring modulator: multiplica el audio por una onda seno, lo que lo
+   5:efectos/EfectoRoboto.h **** //  vuelve metalico o robotico
+   6:efectos/EfectoRoboto.h **** //    perilla 1 -> frecuencia de la onda (20 hz a 2000 hz)
+   7:efectos/EfectoRoboto.h **** //    perilla 2 -> mezcla seco / mojado (0 a 1)
+   8:efectos/EfectoRoboto.h **** // =============================================================
+   9:efectos/EfectoRoboto.h **** #pragma once
+  10:efectos/EfectoRoboto.h **** #include "Efecto.h"
+  11:efectos/EfectoRoboto.h **** 
+  12:efectos/EfectoRoboto.h **** class EfectoRoboto : public Efecto
+ 118              		.loc 7 12 7 is_stmt 1 view -0
+ 119              		.cfi_startproc
+ 120              		@ args = 0, pretend = 0, frame = 0
+ 121              		@ frame_needed = 0, uses_anonymous_args = 0
+ 122              		@ link register save eliminated.
+ 123              	.LBB37:
+ 124              	.LBI37:
+ 125              		.loc 4 24 5 view .LVU12
+ 126              		.loc 4 24 5 is_stmt 0 view .LVU13
+ 127              	.LBE37:
+ 128              		.loc 7 12 7 view .LVU14
+ 129 0000 7047     		bx	lr
+ 130              		.cfi_endproc
+ 131              	.LFE5954:
+ 133              		.weak	_ZN12EfectoRobotoD1Ev
+ 134              		.thumb_set _ZN12EfectoRobotoD1Ev,_ZN12EfectoRobotoD2Ev
+ 135              		.section	.text._ZN12EfectoFiltroD2Ev,"axG",%progbits,_ZN12EfectoFiltroD5Ev,comdat
+ 136              		.align	1
+ 137              		.weak	_ZN12EfectoFiltroD2Ev
+ 138              		.syntax unified
+ 139              		.thumb
+ 140              		.thumb_func
+ 141              		.fpu fpv5-d16
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 6
+
+
+ 143              	_ZN12EfectoFiltroD2Ev:
+ 144              	.LVL4:
+ 145              	.LFB5957:
+ 146              		.file 8 "efectos/EfectoFiltro.h"
+   1:efectos/EfectoFiltro.h **** // =============================================================
+   2:efectos/EfectoFiltro.h **** //  EfectoFiltro.h  -  posicion 9, color rosado
+   3:efectos/EfectoFiltro.h **** // =============================================================
+   4:efectos/EfectoFiltro.h **** //  pasa altos y pasa bajos en serie (como en test-05)
+   5:efectos/EfectoFiltro.h **** //    perilla 1 -> corte del pasa altos (20 hz a 5000 hz): quita graves
+   6:efectos/EfectoFiltro.h **** //    perilla 2 -> corte del pasa bajos (200 hz a 14000 hz): quita agudos
+   7:efectos/EfectoFiltro.h **** //
+   8:efectos/EfectoFiltro.h **** //  con la perilla 1 a la izquierda y la 2 a la derecha el audio suena
+   9:efectos/EfectoFiltro.h **** //  casi igual que el original
+  10:efectos/EfectoFiltro.h **** // =============================================================
+  11:efectos/EfectoFiltro.h **** #pragma once
+  12:efectos/EfectoFiltro.h **** #include "Efecto.h"
+  13:efectos/EfectoFiltro.h **** 
+  14:efectos/EfectoFiltro.h **** class EfectoFiltro : public Efecto
+ 147              		.loc 8 14 7 is_stmt 1 view -0
+ 148              		.cfi_startproc
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151              		@ link register save eliminated.
+ 152              	.LBB38:
+ 153              	.LBI38:
+ 154              		.file 9 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters/svf.h"
+   1:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** /*
+   2:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Copyright (c) 2020 Electrosmith, Corp
+   3:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+   4:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Use of this source code is governed by an MIT-style
+   5:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** license that can be found in the LICENSE file or at
+   6:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** https://opensource.org/licenses/MIT.
+   7:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** */
+   8:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+   9:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #pragma once
+  10:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #ifndef DSY_SVF_H
+  11:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** #define DSY_SVF_H
+  12:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  13:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** namespace daisysp
+  14:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** {
+  15:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** /**      Double Sampled, Stable State Variable Filter
+  16:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  17:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Credit to Andrew Simper from musicdsp.org
+  18:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  19:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** This is his "State Variable Filter (Double Sampled, Stable)"
+  20:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  21:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Additional thanks to Laurent de Soras for stability limit, and 
+  22:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Stefan Diedrichsen for the correct notch output
+  23:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** 
+  24:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** Ported by: Stephen Hensley
+  25:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** */
+  26:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** class Svf
+  27:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h **** {
+  28:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****   public:
+  29:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     Svf() {}
+  30:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Filters\svf.h ****     ~Svf() {}
+ 155              		.loc 9 30 5 view .LVU16
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 7
+
+
+ 156              		.loc 9 30 5 is_stmt 0 view .LVU17
+ 157              	.LBE38:
+ 158              	.LBB39:
+ 159              	.LBI39:
+ 160              		.loc 9 30 5 is_stmt 1 view .LVU18
+ 161              		.loc 9 30 5 is_stmt 0 view .LVU19
+ 162              	.LBE39:
+ 163              		.loc 8 14 7 view .LVU20
+ 164 0000 7047     		bx	lr
+ 165              		.cfi_endproc
+ 166              	.LFE5957:
+ 168              		.weak	_ZN12EfectoFiltroD1Ev
+ 169              		.thumb_set _ZN12EfectoFiltroD1Ev,_ZN12EfectoFiltroD2Ev
+ 170              		.section	.text._ZN10ModoEditar11SeleccionarEi,"ax",%progbits
+ 171              		.align	1
+ 172              		.global	_ZN10ModoEditar11SeleccionarEi
+ 173              		.syntax unified
+ 174              		.thumb
+ 175              		.thumb_func
+ 176              		.fpu fpv5-d16
+ 178              	_ZN10ModoEditar11SeleccionarEi:
+ 179              	.LVL5:
+ 180              	.LFB5375:
+ 181              		.file 10 "ModoEditar.cpp"
+   1:ModoEditar.cpp **** #include "daisy.h" // solo para DSY_SDRAM_BSS (memoria sdram)
+   2:ModoEditar.cpp **** #include "ModoEditar.h"
+   3:ModoEditar.cpp **** #include "efectos/EfectoAscenso.h"
+   4:ModoEditar.cpp **** #include "efectos/EfectoRebote.h"
+   5:ModoEditar.cpp **** #include "efectos/EfectoTono.h"
+   6:ModoEditar.cpp **** #include "efectos/EfectoPulsacion.h"
+   7:ModoEditar.cpp **** #include "efectos/EfectoTriturador.h"
+   8:ModoEditar.cpp **** #include "efectos/EfectoRoboto.h"
+   9:ModoEditar.cpp **** #include "efectos/EfectoVelocidad.h"
+  10:ModoEditar.cpp **** #include "efectos/EfectoFiltro.h"
+  11:ModoEditar.cpp **** #include <cmath>
+  12:ModoEditar.cpp **** 
+  13:ModoEditar.cpp **** // ---------- memoria grande -> sdram ----------
+  14:ModoEditar.cpp **** // 2 audios de hasta 24 s (lo que dura uno de 6 s a velocidad 0,25x).
+  15:ModoEditar.cpp **** // 24 s a 32 khz en int16_t = 1,5 mb cada uno
+  16:ModoEditar.cpp **** static int16_t DSY_SDRAM_BSS           memoriaA[MUESTRAS_MAXIMAS_AUDIO];
+  17:ModoEditar.cpp **** static int16_t DSY_SDRAM_BSS           memoriaB[MUESTRAS_MAXIMAS_AUDIO];
+  18:ModoEditar.cpp **** static daisysp::ReverbSc DSY_SDRAM_BSS memoriaReverb;
+  19:ModoEditar.cpp **** 
+  20:ModoEditar.cpp **** // ---------- los 9 efectos, en el orden del encoder ----------
+  21:ModoEditar.cpp **** static Efecto           efectoNeutro("Neutro");
+  22:ModoEditar.cpp **** static EfectoAscenso    efectoAscenso;
+  23:ModoEditar.cpp **** static EfectoRebote     efectoRebote(&memoriaReverb);
+  24:ModoEditar.cpp **** static EfectoTono       efectoTono;
+  25:ModoEditar.cpp **** static EfectoPulsacion  efectoPulsacion;
+  26:ModoEditar.cpp **** static EfectoTriturador efectoTriturador;
+  27:ModoEditar.cpp **** static EfectoRoboto     efectoRoboto;
+  28:ModoEditar.cpp **** static EfectoVelocidad  efectoVelocidad;
+  29:ModoEditar.cpp **** static EfectoFiltro     efectoFiltro;
+  30:ModoEditar.cpp **** 
+  31:ModoEditar.cpp **** // =============================================================
+  32:ModoEditar.cpp **** void ModoEditar::Iniciar(float sampleRateNuevo)
+  33:ModoEditar.cpp **** {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 8
+
+
+  34:ModoEditar.cpp ****     sampleRate = sampleRateNuevo;
+  35:ModoEditar.cpp **** 
+  36:ModoEditar.cpp ****     // el orden debe coincidir con PosicionEfecto de ajustes.h
+  37:ModoEditar.cpp ****     efectos[POSICION_NEUTRO]     = &efectoNeutro;
+  38:ModoEditar.cpp ****     efectos[POSICION_ASCENSO]    = &efectoAscenso;
+  39:ModoEditar.cpp ****     efectos[POSICION_REBOTE]     = &efectoRebote;
+  40:ModoEditar.cpp ****     efectos[POSICION_TONO]       = &efectoTono;
+  41:ModoEditar.cpp ****     efectos[POSICION_PULSACION]  = &efectoPulsacion;
+  42:ModoEditar.cpp ****     efectos[POSICION_TRITURADOR] = &efectoTriturador;
+  43:ModoEditar.cpp ****     efectos[POSICION_ROBOTO]     = &efectoRoboto;
+  44:ModoEditar.cpp ****     efectos[POSICION_VELOCIDAD]  = &efectoVelocidad;
+  45:ModoEditar.cpp ****     efectos[POSICION_FILTRO]     = &efectoFiltro;
+  46:ModoEditar.cpp **** 
+  47:ModoEditar.cpp ****     for(int i = 0; i < CANTIDAD_POSICIONES; i++)
+  48:ModoEditar.cpp ****         efectos[i]->Iniciar(sampleRate);
+  49:ModoEditar.cpp **** 
+  50:ModoEditar.cpp ****     audioBase           = memoriaA;
+  51:ModoEditar.cpp ****     audioTrabajo        = memoriaB;
+  52:ModoEditar.cpp ****     largo               = 0;
+  53:ModoEditar.cpp ****     posicionLectura     = 0.0;
+  54:ModoEditar.cpp ****     ocupado             = true; // no hay audio todavia
+  55:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+  56:ModoEditar.cpp ****     efectosUsados       = 0;
+  57:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+  58:ModoEditar.cpp ****     cantidadGuardados   = 0;
+  59:ModoEditar.cpp ****     audioCortado        = false;
+  60:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+  61:ModoEditar.cpp **** }
+  62:ModoEditar.cpp **** 
+  63:ModoEditar.cpp **** // estado inicial del readme: el audio suena en bucle, sin alteraciones,
+  64:ModoEditar.cpp **** // y el encoder parte en la primera posicion
+  65:ModoEditar.cpp **** void ModoEditar::Entrar(size_t largoSonido)
+  66:ModoEditar.cpp **** {
+  67:ModoEditar.cpp ****     ocupado = true; // silencio mientras se prepara
+  68:ModoEditar.cpp **** 
+  69:ModoEditar.cpp ****     if(largoSonido > MUESTRAS_MAXIMAS_AUDIO)
+  70:ModoEditar.cpp ****         largoSonido = MUESTRAS_MAXIMAS_AUDIO;
+  71:ModoEditar.cpp ****     largo = largoSonido;
+  72:ModoEditar.cpp **** 
+  73:ModoEditar.cpp ****     posicionLectura     = 0.0;
+  74:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+  75:ModoEditar.cpp ****     efectosUsados       = 0;
+  76:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+  77:ModoEditar.cpp ****     audioCortado        = false;
+  78:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+  79:ModoEditar.cpp **** 
+  80:ModoEditar.cpp ****     ocupado = false;
+  81:ModoEditar.cpp **** }
+  82:ModoEditar.cpp **** 
+  83:ModoEditar.cpp **** void ModoEditar::Seleccionar(int nuevaPosicion)
+  84:ModoEditar.cpp **** {
+ 182              		.loc 10 84 1 is_stmt 1 view -0
+ 183              		.cfi_startproc
+ 184              		@ args = 0, pretend = 0, frame = 0
+ 185              		@ frame_needed = 0, uses_anonymous_args = 0
+ 186              		@ link register save eliminated.
+  85:ModoEditar.cpp ****     posicion     = nuevaPosicion;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 9
+
+
+ 187              		.loc 10 85 5 view .LVU22
+ 188              		.loc 10 85 18 is_stmt 0 view .LVU23
+ 189 0000 4163     		str	r1, [r0, #52]
+  86:ModoEditar.cpp ****     efectoActual = efectos[posicion];
+ 190              		.loc 10 86 5 is_stmt 1 view .LVU24
+ 191              		.loc 10 86 36 is_stmt 0 view .LVU25
+ 192 0002 0431     		adds	r1, r1, #4
+ 193              	.LVL6:
+ 194              		.loc 10 86 36 view .LVU26
+ 195 0004 50F82130 		ldr	r3, [r0, r1, lsl #2]
+ 196              		.loc 10 86 18 view .LVU27
+ 197 0008 8363     		str	r3, [r0, #56]
+  87:ModoEditar.cpp ****     // se reinicia para que no suene un resto de la ultima vez que se uso
+  88:ModoEditar.cpp ****     // (por ejemplo la cola del rebote)
+  89:ModoEditar.cpp ****     efectoActual->Reiniciar();
+ 198              		.loc 10 89 5 is_stmt 1 view .LVU28
+ 199              		.loc 10 89 28 is_stmt 0 view .LVU29
+ 200 000a 1846     		mov	r0, r3
+ 201              	.LVL7:
+ 202              		.loc 10 89 28 view .LVU30
+ 203 000c FFF7FEBF 		b	_ZN6Efecto9ReiniciarEv
+ 204              	.LVL8:
+ 205              		.loc 10 89 28 view .LVU31
+ 206              		.cfi_endproc
+ 207              	.LFE5375:
+ 209              		.section	.text._ZN10ModoEditar7IniciarEf,"ax",%progbits
+ 210              		.align	1
+ 211              		.global	_ZN10ModoEditar7IniciarEf
+ 212              		.syntax unified
+ 213              		.thumb
+ 214              		.thumb_func
+ 215              		.fpu fpv5-d16
+ 217              	_ZN10ModoEditar7IniciarEf:
+ 218              	.LVL9:
+ 219              	.LFB5373:
+  33:ModoEditar.cpp ****     sampleRate = sampleRateNuevo;
+ 220              		.loc 10 33 1 is_stmt 1 view -0
+ 221              		.cfi_startproc
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+  34:ModoEditar.cpp **** 
+ 224              		.loc 10 34 5 view .LVU33
+  37:ModoEditar.cpp ****     efectos[POSICION_ASCENSO]    = &efectoAscenso;
+ 225              		.loc 10 37 34 is_stmt 0 view .LVU34
+ 226 0000 1D4B     		ldr	r3, .L10
+  33:ModoEditar.cpp ****     sampleRate = sampleRateNuevo;
+ 227              		.loc 10 33 1 view .LVU35
+ 228 0002 70B5     		push	{r4, r5, r6, lr}
+ 229              		.cfi_def_cfa_offset 16
+ 230              		.cfi_offset 4, -16
+ 231              		.cfi_offset 5, -12
+ 232              		.cfi_offset 6, -8
+ 233              		.cfi_offset 14, -4
+  37:ModoEditar.cpp ****     efectos[POSICION_ASCENSO]    = &efectoAscenso;
+ 234              		.loc 10 37 34 view .LVU36
+ 235 0004 0361     		str	r3, [r0, #16]
+  33:ModoEditar.cpp ****     sampleRate = sampleRateNuevo;
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 10
+
+
+ 236              		.loc 10 33 1 view .LVU37
+ 237 0006 0446     		mov	r4, r0
+  38:ModoEditar.cpp ****     efectos[POSICION_REBOTE]     = &efectoRebote;
+ 238              		.loc 10 38 34 view .LVU38
+ 239 0008 1C4B     		ldr	r3, .L10+4
+ 240 000a 00F11005 		add	r5, r0, #16
+ 241 000e 00F13406 		add	r6, r0, #52
+  34:ModoEditar.cpp **** 
+ 242              		.loc 10 34 16 view .LVU39
+ 243 0012 80ED000A 		vstr.32	s0, [r0]
+  37:ModoEditar.cpp ****     efectos[POSICION_ASCENSO]    = &efectoAscenso;
+ 244              		.loc 10 37 5 is_stmt 1 view .LVU40
+  38:ModoEditar.cpp ****     efectos[POSICION_REBOTE]     = &efectoRebote;
+ 245              		.loc 10 38 5 view .LVU41
+  38:ModoEditar.cpp ****     efectos[POSICION_REBOTE]     = &efectoRebote;
+ 246              		.loc 10 38 34 is_stmt 0 view .LVU42
+ 247 0016 4361     		str	r3, [r0, #20]
+  39:ModoEditar.cpp ****     efectos[POSICION_TONO]       = &efectoTono;
+ 248              		.loc 10 39 5 is_stmt 1 view .LVU43
+  39:ModoEditar.cpp ****     efectos[POSICION_TONO]       = &efectoTono;
+ 249              		.loc 10 39 34 is_stmt 0 view .LVU44
+ 250 0018 194B     		ldr	r3, .L10+8
+ 251 001a 8361     		str	r3, [r0, #24]
+  40:ModoEditar.cpp ****     efectos[POSICION_PULSACION]  = &efectoPulsacion;
+ 252              		.loc 10 40 5 is_stmt 1 view .LVU45
+  40:ModoEditar.cpp ****     efectos[POSICION_PULSACION]  = &efectoPulsacion;
+ 253              		.loc 10 40 34 is_stmt 0 view .LVU46
+ 254 001c 194B     		ldr	r3, .L10+12
+ 255 001e C361     		str	r3, [r0, #28]
+  41:ModoEditar.cpp ****     efectos[POSICION_TRITURADOR] = &efectoTriturador;
+ 256              		.loc 10 41 5 is_stmt 1 view .LVU47
+  41:ModoEditar.cpp ****     efectos[POSICION_TRITURADOR] = &efectoTriturador;
+ 257              		.loc 10 41 34 is_stmt 0 view .LVU48
+ 258 0020 194B     		ldr	r3, .L10+16
+ 259 0022 0362     		str	r3, [r0, #32]
+  42:ModoEditar.cpp ****     efectos[POSICION_ROBOTO]     = &efectoRoboto;
+ 260              		.loc 10 42 5 is_stmt 1 view .LVU49
+  42:ModoEditar.cpp ****     efectos[POSICION_ROBOTO]     = &efectoRoboto;
+ 261              		.loc 10 42 34 is_stmt 0 view .LVU50
+ 262 0024 194B     		ldr	r3, .L10+20
+ 263 0026 4362     		str	r3, [r0, #36]
+  43:ModoEditar.cpp ****     efectos[POSICION_VELOCIDAD]  = &efectoVelocidad;
+ 264              		.loc 10 43 5 is_stmt 1 view .LVU51
+  43:ModoEditar.cpp ****     efectos[POSICION_VELOCIDAD]  = &efectoVelocidad;
+ 265              		.loc 10 43 34 is_stmt 0 view .LVU52
+ 266 0028 194B     		ldr	r3, .L10+24
+ 267 002a 8362     		str	r3, [r0, #40]
+  44:ModoEditar.cpp ****     efectos[POSICION_FILTRO]     = &efectoFiltro;
+ 268              		.loc 10 44 5 is_stmt 1 view .LVU53
+  44:ModoEditar.cpp ****     efectos[POSICION_FILTRO]     = &efectoFiltro;
+ 269              		.loc 10 44 34 is_stmt 0 view .LVU54
+ 270 002c 194B     		ldr	r3, .L10+28
+ 271 002e C362     		str	r3, [r0, #44]
+  45:ModoEditar.cpp **** 
+ 272              		.loc 10 45 5 is_stmt 1 view .LVU55
+  45:ModoEditar.cpp **** 
+ 273              		.loc 10 45 34 is_stmt 0 view .LVU56
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 11
+
+
+ 274 0030 194B     		ldr	r3, .L10+32
+ 275 0032 0363     		str	r3, [r0, #48]
+  47:ModoEditar.cpp ****         efectos[i]->Iniciar(sampleRate);
+ 276              		.loc 10 47 5 is_stmt 1 view .LVU57
+ 277              	.LVL10:
+ 278              	.LBB40:
+  47:ModoEditar.cpp ****         efectos[i]->Iniciar(sampleRate);
+ 279              		.loc 10 47 22 view .LVU58
+ 280              	.L8:
+  48:ModoEditar.cpp **** 
+ 281              		.loc 10 48 9 discriminator 2 view .LVU59
+  48:ModoEditar.cpp **** 
+ 282              		.loc 10 48 28 is_stmt 0 discriminator 2 view .LVU60
+ 283 0034 55F8040B 		ldr	r0, [r5], #4
+ 284 0038 94ED000A 		vldr.32	s0, [r4]
+ 285 003c FFF7FEFF 		bl	_ZN6Efecto7IniciarEf
+ 286              	.LVL11:
+  47:ModoEditar.cpp ****         efectos[i]->Iniciar(sampleRate);
+ 287              		.loc 10 47 5 is_stmt 1 discriminator 2 view .LVU61
+  47:ModoEditar.cpp ****         efectos[i]->Iniciar(sampleRate);
+ 288              		.loc 10 47 22 discriminator 2 view .LVU62
+ 289 0040 B542     		cmp	r5, r6
+ 290 0042 F7D1     		bne	.L8
+ 291              	.LBE40:
+  50:ModoEditar.cpp ****     audioTrabajo        = memoriaB;
+ 292              		.loc 10 50 5 view .LVU63
+  50:ModoEditar.cpp ****     audioTrabajo        = memoriaB;
+ 293              		.loc 10 50 25 is_stmt 0 view .LVU64
+ 294 0044 154B     		ldr	r3, .L10+36
+  53:ModoEditar.cpp ****     ocupado             = true; // no hay audio todavia
+ 295              		.loc 10 53 25 view .LVU65
+ 296 0046 0022     		movs	r2, #0
+  52:ModoEditar.cpp ****     posicionLectura     = 0.0;
+ 297              		.loc 10 52 25 view .LVU66
+ 298 0048 0021     		movs	r1, #0
+  60:ModoEditar.cpp **** }
+ 299              		.loc 10 60 16 view .LVU67
+ 300 004a 2046     		mov	r0, r4
+  50:ModoEditar.cpp ****     audioTrabajo        = memoriaB;
+ 301              		.loc 10 50 25 view .LVU68
+ 302 004c 6360     		str	r3, [r4, #4]
+  51:ModoEditar.cpp ****     largo               = 0;
+ 303              		.loc 10 51 5 is_stmt 1 view .LVU69
+  51:ModoEditar.cpp ****     largo               = 0;
+ 304              		.loc 10 51 25 is_stmt 0 view .LVU70
+ 305 004e 144B     		ldr	r3, .L10+40
+  52:ModoEditar.cpp ****     posicionLectura     = 0.0;
+ 306              		.loc 10 52 25 view .LVU71
+ 307 0050 E160     		str	r1, [r4, #12]
+  51:ModoEditar.cpp ****     largo               = 0;
+ 308              		.loc 10 51 25 view .LVU72
+ 309 0052 A360     		str	r3, [r4, #8]
+  52:ModoEditar.cpp ****     posicionLectura     = 0.0;
+ 310              		.loc 10 52 5 is_stmt 1 view .LVU73
+  53:ModoEditar.cpp ****     ocupado             = true; // no hay audio todavia
+ 311              		.loc 10 53 5 view .LVU74
+  53:ModoEditar.cpp ****     ocupado             = true; // no hay audio todavia
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 12
+
+
+ 312              		.loc 10 53 25 is_stmt 0 view .LVU75
+ 313 0054 0023     		movs	r3, #0
+  56:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+ 314              		.loc 10 56 25 view .LVU76
+ 315 0056 A4F84A10 		strh	r1, [r4, #74]	@ movhi
+  57:ModoEditar.cpp ****     cantidadGuardados   = 0;
+ 316              		.loc 10 57 25 view .LVU77
+ 317 005a E164     		str	r1, [r4, #76]
+  59:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+ 318              		.loc 10 59 25 view .LVU78
+ 319 005c 84F85410 		strb	r1, [r4, #84]
+  53:ModoEditar.cpp ****     ocupado             = true; // no hay audio todavia
+ 320              		.loc 10 53 25 view .LVU79
+ 321 0060 C4E91023 		strd	r2, [r4, #64]
+  54:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 322              		.loc 10 54 5 is_stmt 1 view .LVU80
+  54:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 323              		.loc 10 54 25 is_stmt 0 view .LVU81
+ 324 0064 0123     		movs	r3, #1
+ 325 0066 84F84830 		strb	r3, [r4, #72]
+  55:ModoEditar.cpp ****     efectosUsados       = 0;
+ 326              		.loc 10 55 5 is_stmt 1 view .LVU82
+  55:ModoEditar.cpp ****     efectosUsados       = 0;
+ 327              		.loc 10 55 25 is_stmt 0 view .LVU83
+ 328 006a 84F84910 		strb	r1, [r4, #73]
+  56:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+ 329              		.loc 10 56 5 is_stmt 1 view .LVU84
+  57:ModoEditar.cpp ****     cantidadGuardados   = 0;
+ 330              		.loc 10 57 5 view .LVU85
+  58:ModoEditar.cpp ****     audioCortado        = false;
+ 331              		.loc 10 58 5 view .LVU86
+  58:ModoEditar.cpp ****     audioCortado        = false;
+ 332              		.loc 10 58 25 is_stmt 0 view .LVU87
+ 333 006e 2165     		str	r1, [r4, #80]
+  59:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+ 334              		.loc 10 59 5 is_stmt 1 view .LVU88
+  60:ModoEditar.cpp **** }
+ 335              		.loc 10 60 5 view .LVU89
+  61:ModoEditar.cpp **** 
+ 336              		.loc 10 61 1 is_stmt 0 view .LVU90
+ 337 0070 BDE87040 		pop	{r4, r5, r6, lr}
+ 338              		.cfi_restore 14
+ 339              		.cfi_restore 6
+ 340              		.cfi_restore 5
+ 341              		.cfi_restore 4
+ 342              		.cfi_def_cfa_offset 0
+ 343              	.LVL12:
+  60:ModoEditar.cpp **** }
+ 344              		.loc 10 60 16 view .LVU91
+ 345 0074 FFF7FEBF 		b	_ZN10ModoEditar11SeleccionarEi
+ 346              	.LVL13:
+ 347              	.L11:
+  60:ModoEditar.cpp **** }
+ 348              		.loc 10 60 16 view .LVU92
+ 349              		.align	2
+ 350              	.L10:
+ 351 0078 00000000 		.word	.LANCHOR0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 13
+
+
+ 352 007c 00000000 		.word	.LANCHOR1
+ 353 0080 00000000 		.word	.LANCHOR2
+ 354 0084 00000000 		.word	_ZL10efectoTono
+ 355 0088 00000000 		.word	.LANCHOR3
+ 356 008c 00000000 		.word	.LANCHOR4
+ 357 0090 00000000 		.word	.LANCHOR5
+ 358 0094 00000000 		.word	.LANCHOR6
+ 359 0098 00000000 		.word	.LANCHOR7
+ 360 009c 447B1D00 		.word	_ZL8memoriaA
+ 361 00a0 440B0600 		.word	_ZL8memoriaB
+ 362              		.cfi_endproc
+ 363              	.LFE5373:
+ 365              		.section	.text._ZN10ModoEditar6EntrarEj,"ax",%progbits
+ 366              		.align	1
+ 367              		.global	_ZN10ModoEditar6EntrarEj
+ 368              		.syntax unified
+ 369              		.thumb
+ 370              		.thumb_func
+ 371              		.fpu fpv5-d16
+ 373              	_ZN10ModoEditar6EntrarEj:
+ 374              	.LVL14:
+ 375              	.LFB5374:
+  66:ModoEditar.cpp ****     ocupado = true; // silencio mientras se prepara
+ 376              		.loc 10 66 1 is_stmt 1 view -0
+ 377              		.cfi_startproc
+ 378              		@ args = 0, pretend = 0, frame = 0
+ 379              		@ frame_needed = 0, uses_anonymous_args = 0
+  67:ModoEditar.cpp **** 
+ 380              		.loc 10 67 5 view .LVU94
+  66:ModoEditar.cpp ****     ocupado = true; // silencio mientras se prepara
+ 381              		.loc 10 66 1 is_stmt 0 view .LVU95
+ 382 0000 38B5     		push	{r3, r4, r5, lr}
+ 383              		.cfi_def_cfa_offset 16
+ 384              		.cfi_offset 3, -16
+ 385              		.cfi_offset 4, -12
+ 386              		.cfi_offset 5, -8
+ 387              		.cfi_offset 14, -4
+  67:ModoEditar.cpp **** 
+ 388              		.loc 10 67 13 view .LVU96
+ 389 0002 0123     		movs	r3, #1
+  74:ModoEditar.cpp ****     efectosUsados       = 0;
+ 390              		.loc 10 74 25 view .LVU97
+ 391 0004 0025     		movs	r5, #0
+  73:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 392              		.loc 10 73 25 view .LVU98
+ 393 0006 0022     		movs	r2, #0
+  66:ModoEditar.cpp ****     ocupado = true; // silencio mientras se prepara
+ 394              		.loc 10 66 1 view .LVU99
+ 395 0008 0446     		mov	r4, r0
+  67:ModoEditar.cpp **** 
+ 396              		.loc 10 67 13 view .LVU100
+ 397 000a 80F84830 		strb	r3, [r0, #72]
+  69:ModoEditar.cpp ****         largoSonido = MUESTRAS_MAXIMAS_AUDIO;
+ 398              		.loc 10 69 5 is_stmt 1 view .LVU101
+ 399              	.LVL15:
+  71:ModoEditar.cpp **** 
+ 400              		.loc 10 71 5 view .LVU102
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 14
+
+
+  71:ModoEditar.cpp **** 
+ 401              		.loc 10 71 11 is_stmt 0 view .LVU103
+ 402 000e 0A4B     		ldr	r3, .L13
+  74:ModoEditar.cpp ****     efectosUsados       = 0;
+ 403              		.loc 10 74 25 view .LVU104
+ 404 0010 80F84950 		strb	r5, [r0, #73]
+  71:ModoEditar.cpp **** 
+ 405              		.loc 10 71 11 view .LVU105
+ 406 0014 9942     		cmp	r1, r3
+ 407 0016 94BF     		ite	ls
+ 408 0018 C160     		strls	r1, [r0, #12]
+ 409 001a C360     		strhi	r3, [r0, #12]
+ 410              	.LVL16:
+  73:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 411              		.loc 10 73 5 is_stmt 1 view .LVU106
+  73:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 412              		.loc 10 73 25 is_stmt 0 view .LVU107
+ 413 001c 0023     		movs	r3, #0
+  78:ModoEditar.cpp **** 
+ 414              		.loc 10 78 16 view .LVU108
+ 415 001e 2946     		mov	r1, r5
+  75:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+ 416              		.loc 10 75 25 view .LVU109
+ 417 0020 A0F84A50 		strh	r5, [r0, #74]	@ movhi
+  76:ModoEditar.cpp ****     audioCortado        = false;
+ 418              		.loc 10 76 25 view .LVU110
+ 419 0024 C564     		str	r5, [r0, #76]
+  77:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+ 420              		.loc 10 77 25 view .LVU111
+ 421 0026 80F85450 		strb	r5, [r0, #84]
+  73:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 422              		.loc 10 73 25 view .LVU112
+ 423 002a C0E91023 		strd	r2, [r0, #64]
+  74:ModoEditar.cpp ****     efectosUsados       = 0;
+ 424              		.loc 10 74 5 is_stmt 1 view .LVU113
+  75:ModoEditar.cpp ****     ultimoEfecto        = POSICION_NEUTRO;
+ 425              		.loc 10 75 5 view .LVU114
+  76:ModoEditar.cpp ****     audioCortado        = false;
+ 426              		.loc 10 76 5 view .LVU115
+  77:ModoEditar.cpp ****     Seleccionar(POSICION_NEUTRO);
+ 427              		.loc 10 77 5 view .LVU116
+  78:ModoEditar.cpp **** 
+ 428              		.loc 10 78 5 view .LVU117
+  78:ModoEditar.cpp **** 
+ 429              		.loc 10 78 16 is_stmt 0 view .LVU118
+ 430 002e FFF7FEFF 		bl	_ZN10ModoEditar11SeleccionarEi
+ 431              	.LVL17:
+  80:ModoEditar.cpp **** }
+ 432              		.loc 10 80 5 is_stmt 1 view .LVU119
+  80:ModoEditar.cpp **** }
+ 433              		.loc 10 80 13 is_stmt 0 view .LVU120
+ 434 0032 84F84850 		strb	r5, [r4, #72]
+  81:ModoEditar.cpp **** 
+ 435              		.loc 10 81 1 view .LVU121
+ 436 0036 38BD     		pop	{r3, r4, r5, pc}
+ 437              	.LVL18:
+ 438              	.L14:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 15
+
+
+  81:ModoEditar.cpp **** 
+ 439              		.loc 10 81 1 view .LVU122
+ 440              		.align	2
+ 441              	.L13:
+ 442 0038 00B80B00 		.word	768000
+ 443              		.cfi_endproc
+ 444              	.LFE5374:
+ 446              		.section	.text._ZN10ModoEditar13LeerControlesEibff,"ax",%progbits
+ 447              		.align	1
+ 448              		.global	_ZN10ModoEditar13LeerControlesEibff
+ 449              		.syntax unified
+ 450              		.thumb
+ 451              		.thumb_func
+ 452              		.fpu fpv5-d16
+ 454              	_ZN10ModoEditar13LeerControlesEibff:
+ 455              	.LVL19:
+ 456              	.LFB5376:
+  90:ModoEditar.cpp **** }
+  91:ModoEditar.cpp **** 
+  92:ModoEditar.cpp **** // =============================================================
+  93:ModoEditar.cpp **** //  en el audio (callback)
+  94:ModoEditar.cpp **** // =============================================================
+  95:ModoEditar.cpp **** void ModoEditar::LeerControles(int   giroEncoder,
+  96:ModoEditar.cpp ****                                bool  guardarEdicion,
+  97:ModoEditar.cpp ****                                float perilla1,
+  98:ModoEditar.cpp ****                                float perilla2)
+  99:ModoEditar.cpp **** {
+ 457              		.loc 10 99 1 is_stmt 1 view -0
+ 458              		.cfi_startproc
+ 459              		@ args = 0, pretend = 0, frame = 8
+ 460              		@ frame_needed = 0, uses_anonymous_args = 0
+ 100:ModoEditar.cpp ****     if(ocupado)
+ 461              		.loc 10 100 5 view .LVU124
+ 462              		.loc 10 100 8 is_stmt 0 view .LVU125
+ 463 0000 90F84830 		ldrb	r3, [r0, #72]	@ zero_extendqisi2
+  99:ModoEditar.cpp ****     if(ocupado)
+ 464              		.loc 10 99 1 view .LVU126
+ 465 0004 37B5     		push	{r0, r1, r2, r4, r5, lr}
+ 466              		.cfi_def_cfa_offset 24
+ 467              		.cfi_offset 4, -12
+ 468              		.cfi_offset 5, -8
+ 469              		.cfi_offset 14, -4
+  99:ModoEditar.cpp ****     if(ocupado)
+ 470              		.loc 10 99 1 view .LVU127
+ 471 0006 0446     		mov	r4, r0
+ 472 0008 1546     		mov	r5, r2
+ 473              		.loc 10 100 5 view .LVU128
+ 474 000a FBB9     		cbnz	r3, .L15
+ 101:ModoEditar.cpp ****         return;
+ 102:ModoEditar.cpp **** 
+ 103:ModoEditar.cpp ****     // girar el encoder: siguiente o anterior. de la 9 vuelve a la 1 para
+ 104:ModoEditar.cpp ****     // no tener que devolverse
+ 105:ModoEditar.cpp ****     if(giroEncoder != 0)
+ 475              		.loc 10 105 5 is_stmt 1 view .LVU129
+ 476              	.LBB41:
+ 477 000c 99B1     		cbz	r1, .L18
+ 478              	.LBB42:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 16
+
+
+ 106:ModoEditar.cpp ****     {
+ 107:ModoEditar.cpp ****         int nueva = (posicion + giroEncoder) % CANTIDAD_POSICIONES;
+ 479              		.loc 10 107 9 view .LVU130
+ 480              		.loc 10 107 31 is_stmt 0 view .LVU131
+ 481 000e 436B     		ldr	r3, [r0, #52]
+ 482 0010 CDED010A 		vstr.32	s1, [sp, #4]	@ int
+ 483 0014 1944     		add	r1, r1, r3
+ 484              	.LVL20:
+ 485              		.loc 10 107 13 view .LVU132
+ 486 0016 0923     		movs	r3, #9
+ 487 0018 8DED000A 		vstr.32	s0, [sp]	@ int
+ 488 001c 91FBF3F3 		sdiv	r3, r1, r3
+ 489 0020 03EBC303 		add	r3, r3, r3, lsl #3
+ 490              	.LVL21:
+ 108:ModoEditar.cpp ****         if(nueva < 0)
+ 491              		.loc 10 108 9 is_stmt 1 view .LVU133
+ 492 0024 C91A     		subs	r1, r1, r3
+ 493              	.LVL22:
+ 109:ModoEditar.cpp ****             nueva += CANTIDAD_POSICIONES;
+ 494              		.loc 10 109 13 view .LVU134
+ 495              		.loc 10 109 19 is_stmt 0 view .LVU135
+ 496 0026 48BF     		it	mi
+ 497 0028 0931     		addmi	r1, r1, #9
+ 498              	.LVL23:
+ 110:ModoEditar.cpp ****         Seleccionar(nueva);
+ 499              		.loc 10 110 9 is_stmt 1 view .LVU136
+ 500              		.loc 10 110 20 is_stmt 0 view .LVU137
+ 501 002a FFF7FEFF 		bl	_ZN10ModoEditar11SeleccionarEi
+ 502              	.LVL24:
+ 503              		.loc 10 110 20 view .LVU138
+ 504 002e DDED010A 		vldr.32	s1, [sp, #4]	@ int
+ 505 0032 9DED000A 		vldr.32	s0, [sp]	@ int
+ 506              	.L18:
+ 507              		.loc 10 110 20 view .LVU139
+ 508              	.LBE42:
+ 509              	.LBE41:
+ 111:ModoEditar.cpp ****     }
+ 112:ModoEditar.cpp **** 
+ 113:ModoEditar.cpp ****     // las perillas siempre mandan: al volver a un efecto se usa la
+ 114:ModoEditar.cpp ****     // posicion actual de la perilla (modo editar del readme)
+ 115:ModoEditar.cpp ****     efectoActual->CambiarParametros(perilla1, perilla2);
+ 510              		.loc 10 115 5 is_stmt 1 view .LVU140
+ 511              		.loc 10 115 36 is_stmt 0 view .LVU141
+ 512 0036 A06B     		ldr	r0, [r4, #56]
+ 513 0038 FFF7FEFF 		bl	_ZN6Efecto17CambiarParametrosEff
+ 514              	.LVL25:
+ 116:ModoEditar.cpp **** 
+ 117:ModoEditar.cpp ****     // en neutro no hay nada que aplicar
+ 118:ModoEditar.cpp ****     if(guardarEdicion && posicion != POSICION_NEUTRO)
+ 515              		.loc 10 118 5 is_stmt 1 view .LVU142
+ 516 003c 35B1     		cbz	r5, .L15
+ 517              		.loc 10 118 23 is_stmt 0 discriminator 1 view .LVU143
+ 518 003e 636B     		ldr	r3, [r4, #52]
+ 519 0040 23B1     		cbz	r3, .L15
+ 119:ModoEditar.cpp ****     {
+ 120:ModoEditar.cpp ****         // aplicar el efecto a todo el audio toma tiempo: se deja pedido y
+ 121:ModoEditar.cpp ****         // lo hace el programa principal
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 17
+
+
+ 122:ModoEditar.cpp ****         ocupado             = true;
+ 520              		.loc 10 122 9 is_stmt 1 view .LVU144
+ 521              		.loc 10 122 29 is_stmt 0 view .LVU145
+ 522 0042 0123     		movs	r3, #1
+ 523 0044 84F84830 		strb	r3, [r4, #72]
+ 123:ModoEditar.cpp ****         pedirGuardarEdicion = true;
+ 524              		.loc 10 123 9 is_stmt 1 view .LVU146
+ 525              		.loc 10 123 29 is_stmt 0 view .LVU147
+ 526 0048 84F84930 		strb	r3, [r4, #73]
+ 527              	.L15:
+ 124:ModoEditar.cpp ****     }
+ 125:ModoEditar.cpp **** }
+ 528              		.loc 10 125 1 view .LVU148
+ 529 004c 03B0     		add	sp, sp, #12
+ 530              		.cfi_def_cfa_offset 12
+ 531              		@ sp needed
+ 532 004e 30BD     		pop	{r4, r5, pc}
+ 533              		.loc 10 125 1 view .LVU149
+ 534              		.cfi_endproc
+ 535              	.LFE5376:
+ 537              		.section	.text._ZN10ModoEditar9LeerAudioEd,"ax",%progbits
+ 538              		.align	1
+ 539              		.global	_ZN10ModoEditar9LeerAudioEd
+ 540              		.syntax unified
+ 541              		.thumb
+ 542              		.thumb_func
+ 543              		.fpu fpv5-d16
+ 545              	_ZN10ModoEditar9LeerAudioEd:
+ 546              	.LVL26:
+ 547              	.LFB5378:
+ 126:ModoEditar.cpp **** 
+ 127:ModoEditar.cpp **** float ModoEditar::SiguienteMuestra()
+ 128:ModoEditar.cpp **** {
+ 129:ModoEditar.cpp ****     if(ocupado || largo < 2)
+ 130:ModoEditar.cpp ****         return 0.0f;
+ 131:ModoEditar.cpp **** 
+ 132:ModoEditar.cpp ****     efectoActual->posicionAudio = posicionLectura;
+ 133:ModoEditar.cpp ****     efectoActual->largoAudio    = (double)largo;
+ 134:ModoEditar.cpp ****     float salida = efectoActual->Modificar(LeerAudio(posicionLectura));
+ 135:ModoEditar.cpp **** 
+ 136:ModoEditar.cpp ****     // el audio suena en bucle: al llegar al final vuelve al inicio
+ 137:ModoEditar.cpp ****     posicionLectura += efectoActual->Velocidad();
+ 138:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ 139:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 140:ModoEditar.cpp **** 
+ 141:ModoEditar.cpp ****     return salida;
+ 142:ModoEditar.cpp **** }
+ 143:ModoEditar.cpp **** 
+ 144:ModoEditar.cpp **** // lee entre dos muestras cuando la velocidad no es 1x
+ 145:ModoEditar.cpp **** // (por ejemplo 10,5 = la mitad entre la muestra 10 y la 11)
+ 146:ModoEditar.cpp **** float ModoEditar::LeerAudio(double posicionAudio)
+ 147:ModoEditar.cpp **** {
+ 548              		.loc 10 147 1 is_stmt 1 view -0
+ 549              		.cfi_startproc
+ 550              		@ args = 0, pretend = 0, frame = 0
+ 551              		@ frame_needed = 0, uses_anonymous_args = 0
+ 552              		@ link register save eliminated.
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 18
+
+
+ 148:ModoEditar.cpp ****     size_t i = (size_t)posicionAudio;
+ 553              		.loc 10 148 5 view .LVU151
+ 554              		.loc 10 148 12 is_stmt 0 view .LVU152
+ 555 0000 FCEEC07B 		vcvt.u32.f64	s15, d0
+ 149:ModoEditar.cpp ****     if(i >= largo)
+ 556              		.loc 10 149 13 view .LVU153
+ 557 0004 C168     		ldr	r1, [r0, #12]
+ 558              	.LBB43:
+ 559              	.LBB44:
+ 560              		.file 11 "ajustes.h"
+   1:ajustes.h     **** // =============================================================
+   2:ajustes.h     **** //  ajustes.h  -  valores generales del dispositivo
+   3:ajustes.h     **** // =============================================================
+   4:ajustes.h     **** //  se juntan aqui para que cualquier cambio de diseno (duracion de la
+   5:ajustes.h     **** //  grabacion, cantidad de audios, colores) se haga en un solo lugar y
+   6:ajustes.h     **** //  no haya que buscarlo dentro de cada archivo
+   7:ajustes.h     **** // =============================================================
+   8:ajustes.h     **** #pragma once
+   9:ajustes.h     **** #include <cstddef>
+  10:ajustes.h     **** #include <cstdint>
+  11:ajustes.h     **** 
+  12:ajustes.h     **** // 32.000 muestras por segundo en vez de 48.000: todos los audios ocupan
+  13:ajustes.h     **** // un tercio menos de memoria. el sonido llega hasta 16 khz, que alcanza
+  14:ajustes.h     **** // para la voz y calza con el caracter lo-fi del proyecto
+  15:ajustes.h     **** constexpr float SAMPLE_RATE = 32000.0f;
+  16:ajustes.h     **** 
+  17:ajustes.h     **** // ---------- grabacion ----------
+  18:ajustes.h     **** // el readme (coreografia y audio) dice que cada sonido dura 6 segundos
+  19:ajustes.h     **** constexpr int SEGUNDOS_GRABACION = 6;
+  20:ajustes.h     **** // se exige medio segundo minimo para que un doble click no grabe
+  21:ajustes.h     **** // un sonido casi vacio (modo grabar del readme)
+  22:ajustes.h     **** constexpr float SEGUNDOS_MINIMOS_GRABACION = 0.5f;
+  23:ajustes.h     **** 
+  24:ajustes.h     **** // ---------- mezcla ----------
+  25:ajustes.h     **** // el ciclo de reproduccion dura 60 segundos (seccion audio del readme)
+  26:ajustes.h     **** constexpr int SEGUNDOS_MEZCLA = 60;
+  27:ajustes.h     **** // los audios pueden empezar en 60 segmentos, uno por segundo
+  28:ajustes.h     **** constexpr int CANTIDAD_SEGMENTOS = 60;
+  29:ajustes.h     **** // el contador de la pantalla es x/60: cada segmento recibe un solo audio
+  30:ajustes.h     **** constexpr int MAXIMO_AUDIOS = 60;
+  31:ajustes.h     **** // al editar, un audio puede durar como maximo 24 s: es lo que dura un
+  32:ajustes.h     **** // audio de 6 s a velocidad 0,25x. el bucle general sigue durando 60 s
+  33:ajustes.h     **** constexpr int SEGUNDOS_MAXIMOS_AUDIO = 24;
+  34:ajustes.h     **** 
+  35:ajustes.h     **** constexpr size_t MUESTRAS_GRABACION = (size_t)SAMPLE_RATE * SEGUNDOS_GRABACION;
+  36:ajustes.h     **** constexpr size_t MUESTRAS_MEZCLA    = (size_t)SAMPLE_RATE * SEGUNDOS_MEZCLA;
+  37:ajustes.h     **** constexpr size_t MUESTRAS_MAXIMAS_AUDIO
+  38:ajustes.h     ****     = (size_t)SAMPLE_RATE * SEGUNDOS_MAXIMOS_AUDIO;
+  39:ajustes.h     **** constexpr size_t MUESTRAS_POR_SEGMENTO = MUESTRAS_MEZCLA / CANTIDAD_SEGMENTOS;
+  40:ajustes.h     **** 
+  41:ajustes.h     **** // ---------- formato de las muestras guardadas ----------
+  42:ajustes.h     **** // los audios se guardan como numeros enteros de 16 bits (int16_t, de
+  43:ajustes.h     **** // -32768 a 32767) en vez de float (32 bits): ocupan la mitad de memoria.
+  44:ajustes.h     **** // para trabajar con los efectos se pasan a float (-1 a 1) y de vuelta
+  45:ajustes.h     **** 
+  46:ajustes.h     **** inline int16_t MuestraAEntero(float muestra)
+  47:ajustes.h     **** {
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 19
+
+
+  48:ajustes.h     ****     // lo que pasa de -1 o 1 se recorta: es lo mismo que haria la salida
+  49:ajustes.h     ****     // de audio del pod, asi lo guardado suena igual a lo escuchado
+  50:ajustes.h     ****     if(muestra > 1.0f)
+  51:ajustes.h     ****         muestra = 1.0f;
+  52:ajustes.h     ****     if(muestra < -1.0f)
+  53:ajustes.h     ****         muestra = -1.0f;
+  54:ajustes.h     ****     return (int16_t)(muestra * 32767.0f);
+  55:ajustes.h     **** }
+  56:ajustes.h     **** 
+  57:ajustes.h     **** inline float EnteroAMuestra(int16_t entero)
+  58:ajustes.h     **** {
+  59:ajustes.h     ****     return (float)entero / 32768.0f;
+ 561              		.loc 11 59 28 view .LVU154
+ 562 0006 DFED155A 		vldr.32	s11, .L34
+ 563              	.LBE44:
+ 564              	.LBE43:
+ 148:ModoEditar.cpp ****     if(i >= largo)
+ 565              		.loc 10 148 12 view .LVU155
+ 566 000a 17EE903A 		vmov	r3, s15	@ int
+ 567              	.LVL27:
+ 568              		.loc 10 149 5 is_stmt 1 view .LVU156
+ 569 000e 9942     		cmp	r1, r3
+ 150:ModoEditar.cpp ****         i = largo - 1;
+ 570              		.loc 10 150 9 view .LVU157
+ 571              		.loc 10 150 11 is_stmt 0 view .LVU158
+ 572 0010 98BF     		it	ls
+ 573 0012 01F1FF33 		addls	r3, r1, #-1
+ 574              	.LVL28:
+ 151:ModoEditar.cpp ****     size_t siguiente = (i + 1 < largo) ? i + 1 : 0;
+ 575              		.loc 10 151 5 is_stmt 1 view .LVU159
+ 576              		.loc 10 151 27 is_stmt 0 view .LVU160
+ 577 0016 5A1C     		adds	r2, r3, #1
+ 152:ModoEditar.cpp ****     float  fraccion  = (float)(posicionAudio - (double)i);
+ 578              		.loc 10 152 48 view .LVU161
+ 579 0018 06EE903A 		vmov	s13, r3	@ int
+ 151:ModoEditar.cpp ****     size_t siguiente = (i + 1 < largo) ? i + 1 : 0;
+ 580              		.loc 10 151 40 view .LVU162
+ 581 001c 9142     		cmp	r1, r2
+ 582 001e 98BF     		it	ls
+ 583 0020 0022     		movls	r2, #0
+ 584              	.LVL29:
+ 585              		.loc 10 152 5 is_stmt 1 view .LVU163
+ 153:ModoEditar.cpp ****     float actual = EnteroAMuestra(audioBase[i]);
+ 586              		.loc 10 153 5 view .LVU164
+ 587              		.loc 10 153 35 is_stmt 0 view .LVU165
+ 588 0022 4168     		ldr	r1, [r0, #4]
+ 589              	.LVL30:
+ 590              	.LBB50:
+ 591              	.LBI50:
+  57:ajustes.h     **** {
+ 592              		.loc 11 57 14 is_stmt 1 view .LVU166
+ 593              	.LBB51:
+ 594              		.loc 11 59 5 view .LVU167
+ 595              	.LBE51:
+ 596              	.LBE50:
+ 152:ModoEditar.cpp ****     float  fraccion  = (float)(posicionAudio - (double)i);
+ 597              		.loc 10 152 48 is_stmt 0 view .LVU168
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 20
+
+
+ 598 0024 B8EE666B 		vcvt.f64.u32	d6, s13
+ 599              	.LBB55:
+ 600              	.LBB45:
+ 601              		.loc 11 59 12 view .LVU169
+ 602 0028 31F91220 		ldrsh	r2, [r1, r2, lsl #1]
+ 603              	.LVL31:
+ 604              		.loc 11 59 12 view .LVU170
+ 605              	.LBE45:
+ 606              	.LBE55:
+ 607              	.LBB56:
+ 608              	.LBB52:
+ 609 002c 31F91300 		ldrsh	r0, [r1, r3, lsl #1]
+ 610              	.LVL32:
+ 611              		.loc 11 59 12 view .LVU171
+ 612              	.LBE52:
+ 613              	.LBE56:
+ 614              	.LBB57:
+ 615              	.LBB46:
+ 616 0030 07EE902A 		vmov	s15, r2	@ int
+ 617              	.LBE46:
+ 618              	.LBE57:
+ 152:ModoEditar.cpp ****     float  fraccion  = (float)(posicionAudio - (double)i);
+ 619              		.loc 10 152 46 view .LVU172
+ 620 0034 30EE460B 		vsub.f64	d0, d0, d6
+ 621              	.LVL33:
+ 622              	.LBB58:
+ 623              	.LBB53:
+ 624              		.loc 11 59 12 view .LVU173
+ 625 0038 07EE100A 		vmov	s14, r0	@ int
+ 626              	.LBE53:
+ 627              	.LBE58:
+ 628              	.LBB59:
+ 629              	.LBB47:
+ 630 003c F8EEE77A 		vcvt.f32.s32	s15, s15
+ 631              	.LBE47:
+ 632              	.LBE59:
+ 633              	.LBB60:
+ 634              	.LBB54:
+ 635 0040 B8EEC77A 		vcvt.f32.s32	s14, s14
+ 636              	.LVL34:
+ 637              		.loc 11 59 12 view .LVU174
+ 638              	.LBE54:
+ 639              	.LBE60:
+ 154:ModoEditar.cpp ****     float proxima = EnteroAMuestra(audioBase[siguiente]);
+ 640              		.loc 10 154 5 is_stmt 1 view .LVU175
+ 641              	.LBB61:
+ 642              	.LBI43:
+  57:ajustes.h     **** {
+ 643              		.loc 11 57 14 view .LVU176
+ 644              	.LBB48:
+ 645              		.loc 11 59 5 view .LVU177
+ 646              		.loc 11 59 5 is_stmt 0 view .LVU178
+ 647              	.LBE48:
+ 648              	.LBE61:
+ 155:ModoEditar.cpp ****     return actual + (proxima - actual) * fraccion;
+ 649              		.loc 10 155 5 is_stmt 1 view .LVU179
+ 152:ModoEditar.cpp ****     float actual = EnteroAMuestra(audioBase[i]);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 21
+
+
+ 650              		.loc 10 152 12 is_stmt 0 view .LVU180
+ 651 0044 B7EEC00B 		vcvt.f32.f64	s0, d0
+ 652              	.LVL35:
+ 653              	.LBB62:
+ 654              	.LBB49:
+ 655              		.loc 11 59 28 view .LVU181
+ 656 0048 67EEA57A 		vmul.f32	s15, s15, s11
+ 657              	.LBE49:
+ 658              	.LBE62:
+ 659              		.loc 10 155 30 view .LVU182
+ 660 004c E7EE657A 		vfms.f32	s15, s14, s11
+ 661              		.loc 10 155 40 view .LVU183
+ 662 0050 20EE270A 		vmul.f32	s0, s0, s15
+ 663              	.LVL36:
+ 156:ModoEditar.cpp **** }
+ 664              		.loc 10 156 1 view .LVU184
+ 665 0054 A7EE250A 		vfma.f32	s0, s14, s11
+ 666 0058 7047     		bx	lr
+ 667              	.L35:
+ 668 005a 00BF     		.align	2
+ 669              	.L34:
+ 670 005c 00000038 		.word	939524096
+ 671              		.cfi_endproc
+ 672              	.LFE5378:
+ 674              		.section	.text._ZN10ModoEditar16SiguienteMuestraEv,"ax",%progbits
+ 675              		.align	1
+ 676              		.global	_ZN10ModoEditar16SiguienteMuestraEv
+ 677              		.syntax unified
+ 678              		.thumb
+ 679              		.thumb_func
+ 680              		.fpu fpv5-d16
+ 682              	_ZN10ModoEditar16SiguienteMuestraEv:
+ 683              	.LVL37:
+ 684              	.LFB5377:
+ 128:ModoEditar.cpp ****     if(ocupado || largo < 2)
+ 685              		.loc 10 128 1 is_stmt 1 view -0
+ 686              		.cfi_startproc
+ 687              		@ args = 0, pretend = 0, frame = 0
+ 688              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129:ModoEditar.cpp ****         return 0.0f;
+ 689              		.loc 10 129 5 view .LVU186
+ 128:ModoEditar.cpp ****     if(ocupado || largo < 2)
+ 690              		.loc 10 128 1 is_stmt 0 view .LVU187
+ 691 0000 38B5     		push	{r3, r4, r5, lr}
+ 692              		.cfi_def_cfa_offset 16
+ 693              		.cfi_offset 3, -16
+ 694              		.cfi_offset 4, -12
+ 695              		.cfi_offset 5, -8
+ 696              		.cfi_offset 14, -4
+ 129:ModoEditar.cpp ****         return 0.0f;
+ 697              		.loc 10 129 8 view .LVU188
+ 698 0002 90F84830 		ldrb	r3, [r0, #72]	@ zero_extendqisi2
+ 128:ModoEditar.cpp ****     if(ocupado || largo < 2)
+ 699              		.loc 10 128 1 view .LVU189
+ 700 0006 0446     		mov	r4, r0
+ 701 0008 2DED028B 		vpush.64	{d8}
+ 702              		.cfi_def_cfa_offset 24
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 22
+
+
+ 703              		.cfi_offset 80, -24
+ 704              		.cfi_offset 81, -20
+ 129:ModoEditar.cpp ****         return 0.0f;
+ 705              		.loc 10 129 16 view .LVU190
+ 706 000c 8BBB     		cbnz	r3, .L41
+ 129:ModoEditar.cpp ****         return 0.0f;
+ 707              		.loc 10 129 19 discriminator 2 view .LVU191
+ 708 000e C368     		ldr	r3, [r0, #12]
+ 129:ModoEditar.cpp ****         return 0.0f;
+ 709              		.loc 10 129 16 discriminator 2 view .LVU192
+ 710 0010 012B     		cmp	r3, #1
+ 711 0012 2ED9     		bls	.L41
+ 132:ModoEditar.cpp ****     efectoActual->largoAudio    = (double)largo;
+ 712              		.loc 10 132 5 is_stmt 1 view .LVU193
+ 133:ModoEditar.cpp ****     float salida = efectoActual->Modificar(LeerAudio(posicionLectura));
+ 713              		.loc 10 133 35 is_stmt 0 view .LVU194
+ 714 0014 07EE903A 		vmov	s15, r3	@ int
+ 132:ModoEditar.cpp ****     efectoActual->largoAudio    = (double)largo;
+ 715              		.loc 10 132 5 view .LVU195
+ 716 0018 856B     		ldr	r5, [r0, #56]
+ 132:ModoEditar.cpp ****     efectoActual->largoAudio    = (double)largo;
+ 717              		.loc 10 132 35 view .LVU196
+ 718 001a 90ED100B 		vldr.64	d0, [r0, #64]
+ 133:ModoEditar.cpp ****     float salida = efectoActual->Modificar(LeerAudio(posicionLectura));
+ 719              		.loc 10 133 35 view .LVU197
+ 720 001e B8EE677B 		vcvt.f64.u32	d7, s15
+ 132:ModoEditar.cpp ****     efectoActual->largoAudio    = (double)largo;
+ 721              		.loc 10 132 33 view .LVU198
+ 722 0022 85ED060B 		vstr.64	d0, [r5, #24]
+ 133:ModoEditar.cpp ****     float salida = efectoActual->Modificar(LeerAudio(posicionLectura));
+ 723              		.loc 10 133 5 is_stmt 1 view .LVU199
+ 133:ModoEditar.cpp ****     float salida = efectoActual->Modificar(LeerAudio(posicionLectura));
+ 724              		.loc 10 133 35 is_stmt 0 view .LVU200
+ 725 0026 85ED087B 		vstr.64	d7, [r5, #32]
+ 134:ModoEditar.cpp **** 
+ 726              		.loc 10 134 5 is_stmt 1 view .LVU201
+ 134:ModoEditar.cpp **** 
+ 727              		.loc 10 134 43 is_stmt 0 view .LVU202
+ 728 002a FFF7FEFF 		bl	_ZN10ModoEditar9LeerAudioEd
+ 729              	.LVL38:
+ 134:ModoEditar.cpp **** 
+ 730              		.loc 10 134 70 view .LVU203
+ 731 002e 2B68     		ldr	r3, [r5]
+ 134:ModoEditar.cpp **** 
+ 732              		.loc 10 134 43 view .LVU204
+ 733 0030 2846     		mov	r0, r5
+ 734 0032 1B68     		ldr	r3, [r3]
+ 735 0034 9847     		blx	r3
+ 736              	.LVL39:
+ 137:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ 737              		.loc 10 137 24 view .LVU205
+ 738 0036 A06B     		ldr	r0, [r4, #56]
+ 134:ModoEditar.cpp **** 
+ 739              		.loc 10 134 43 view .LVU206
+ 740 0038 B0EE408A 		vmov.f32	s16, s0
+ 741              	.LVL40:
+ 137:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 23
+
+
+ 742              		.loc 10 137 5 is_stmt 1 view .LVU207
+ 137:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ 743              		.loc 10 137 48 is_stmt 0 view .LVU208
+ 744 003c 0368     		ldr	r3, [r0]
+ 137:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ 745              		.loc 10 137 47 view .LVU209
+ 746 003e 5B68     		ldr	r3, [r3, #4]
+ 747 0040 9847     		blx	r3
+ 748              	.LVL41:
+ 137:ModoEditar.cpp ****     while(posicionLectura >= (double)largo)
+ 749              		.loc 10 137 21 view .LVU210
+ 750 0042 B7EEC00A 		vcvt.f64.f32	d0, s0
+ 751 0046 94ED107B 		vldr.64	d7, [r4, #64]
+ 752 004a 37EE007B 		vadd.f64	d7, d7, d0
+ 753 004e 84ED107B 		vstr.64	d7, [r4, #64]
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 754              		.loc 10 138 30 view .LVU211
+ 755 0052 D4ED037A 		vldr.32	s15, [r4, #12]	@ int
+ 756 0056 B8EE676B 		vcvt.f64.u32	d6, s15
+ 757              	.L39:
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 758              		.loc 10 138 5 is_stmt 1 view .LVU212
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 759              		.loc 10 138 27 view .LVU213
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 760              		.loc 10 138 11 is_stmt 0 view .LVU214
+ 761 005a 94ED107B 		vldr.64	d7, [r4, #64]
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 762              		.loc 10 138 27 view .LVU215
+ 763 005e B4EEC67B 		vcmpe.f64	d7, d6
+ 764 0062 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 765 0066 06DB     		blt	.L36
+ 139:ModoEditar.cpp **** 
+ 766              		.loc 10 139 9 is_stmt 1 view .LVU216
+ 139:ModoEditar.cpp **** 
+ 767              		.loc 10 139 25 is_stmt 0 view .LVU217
+ 768 0068 37EE467B 		vsub.f64	d7, d7, d6
+ 769 006c 84ED107B 		vstr.64	d7, [r4, #64]
+ 138:ModoEditar.cpp ****         posicionLectura -= (double)largo;
+ 770              		.loc 10 138 5 view .LVU218
+ 771 0070 F3E7     		b	.L39
+ 772              	.LVL42:
+ 773              	.L41:
+ 130:ModoEditar.cpp **** 
+ 774              		.loc 10 130 16 view .LVU219
+ 775 0072 9FED038A 		vldr.32	s16, .L43
+ 776              	.LVL43:
+ 777              	.L36:
+ 142:ModoEditar.cpp **** 
+ 778              		.loc 10 142 1 view .LVU220
+ 779 0076 B0EE480A 		vmov.f32	s0, s16
+ 780 007a BDEC028B 		vldm	sp!, {d8}
+ 781              		.cfi_restore 80
+ 782              		.cfi_restore 81
+ 783              		.cfi_def_cfa_offset 16
+ 784 007e 38BD     		pop	{r3, r4, r5, pc}
+ 785              	.LVL44:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 24
+
+
+ 786              	.L44:
+ 142:ModoEditar.cpp **** 
+ 787              		.loc 10 142 1 view .LVU221
+ 788              		.align	2
+ 789              	.L43:
+ 790 0080 00000000 		.word	0
+ 791              		.cfi_endproc
+ 792              	.LFE5377:
+ 794              		.section	.text._ZN10ModoEditar13AplicarEfectoEP6Efecto,"ax",%progbits
+ 795              		.align	1
+ 796              		.global	_ZN10ModoEditar13AplicarEfectoEP6Efecto
+ 797              		.syntax unified
+ 798              		.thumb
+ 799              		.thumb_func
+ 800              		.fpu fpv5-d16
+ 802              	_ZN10ModoEditar13AplicarEfectoEP6Efecto:
+ 803              	.LVL45:
+ 804              	.LFB5380:
+ 157:ModoEditar.cpp **** 
+ 158:ModoEditar.cpp **** // =============================================================
+ 159:ModoEditar.cpp **** //  en el programa principal
+ 160:ModoEditar.cpp **** // =============================================================
+ 161:ModoEditar.cpp **** void ModoEditar::Actualizar()
+ 162:ModoEditar.cpp **** {
+ 163:ModoEditar.cpp ****     if(!pedirGuardarEdicion)
+ 164:ModoEditar.cpp ****         return;
+ 165:ModoEditar.cpp ****     pedirGuardarEdicion = false;
+ 166:ModoEditar.cpp **** 
+ 167:ModoEditar.cpp ****     size_t largoNuevo = AplicarEfecto(efectoActual);
+ 168:ModoEditar.cpp **** 
+ 169:ModoEditar.cpp ****     // el audio con el efecto pasa a ser el audio que suena. desde aqui
+ 170:ModoEditar.cpp ****     // ya no se puede volver atras (el pescado ya esta cocinado)
+ 171:ModoEditar.cpp ****     int16_t* auxiliar = audioBase;
+ 172:ModoEditar.cpp ****     audioBase        = audioTrabajo;
+ 173:ModoEditar.cpp ****     audioTrabajo     = auxiliar;
+ 174:ModoEditar.cpp ****     largo            = largoNuevo;
+ 175:ModoEditar.cpp **** 
+ 176:ModoEditar.cpp ****     efectosUsados |= (uint16_t)(1 << posicion);
+ 177:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 178:ModoEditar.cpp ****     cantidadGuardados++;
+ 179:ModoEditar.cpp **** 
+ 180:ModoEditar.cpp ****     // el readme (luces, punto 7) dice que despues de guardar se sigue en
+ 181:ModoEditar.cpp ****     // el mismo efecto. por eso el efecto sigue sonando encima del audio
+ 182:ModoEditar.cpp ****     // ya modificado, y volver a presionar lo aplica otra vez
+ 183:ModoEditar.cpp ****     efectoActual->Reiniciar();
+ 184:ModoEditar.cpp ****     posicionLectura = 0.0;
+ 185:ModoEditar.cpp ****     ocupado         = false;
+ 186:ModoEditar.cpp **** }
+ 187:ModoEditar.cpp **** 
+ 188:ModoEditar.cpp **** // aplica el efecto a todo el audio de una vez (no en tiempo real), asi
+ 189:ModoEditar.cpp **** // lo que se guarda es igual a lo que se escucho. idea de test-04
+ 190:ModoEditar.cpp **** size_t ModoEditar::AplicarEfecto(Efecto* efecto)
+ 191:ModoEditar.cpp **** {
+ 805              		.loc 10 191 1 is_stmt 1 view -0
+ 806              		.cfi_startproc
+ 807              		@ args = 0, pretend = 0, frame = 0
+ 808              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 25
+
+
+ 192:ModoEditar.cpp ****     // sin restos de antes y con los parametros elegidos
+ 193:ModoEditar.cpp ****     efecto->Reiniciar();
+ 809              		.loc 10 193 5 view .LVU223
+ 191:ModoEditar.cpp ****     // sin restos de antes y con los parametros elegidos
+ 810              		.loc 10 191 1 is_stmt 0 view .LVU224
+ 811 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 812              		.cfi_def_cfa_offset 24
+ 813              		.cfi_offset 4, -24
+ 814              		.cfi_offset 5, -20
+ 815              		.cfi_offset 6, -16
+ 816              		.cfi_offset 7, -12
+ 817              		.cfi_offset 8, -8
+ 818              		.cfi_offset 14, -4
+ 819 0004 0646     		mov	r6, r0
+ 820              		.loc 10 193 22 view .LVU225
+ 821 0006 0846     		mov	r0, r1
+ 822              	.LVL46:
+ 191:ModoEditar.cpp ****     // sin restos de antes y con los parametros elegidos
+ 823              		.loc 10 191 1 view .LVU226
+ 824 0008 0C46     		mov	r4, r1
+ 194:ModoEditar.cpp ****     efecto->largoAudio = (double)largo;
+ 195:ModoEditar.cpp **** 
+ 196:ModoEditar.cpp ****     size_t n        = 0;
+ 825              		.loc 10 196 12 view .LVU227
+ 826 000a 0025     		movs	r5, #0
+ 191:ModoEditar.cpp ****     // sin restos de antes y con los parametros elegidos
+ 827              		.loc 10 191 1 view .LVU228
+ 828 000c 2DED028B 		vpush.64	{d8}
+ 829              		.cfi_def_cfa_offset 32
+ 830              		.cfi_offset 80, -32
+ 831              		.cfi_offset 81, -28
+ 193:ModoEditar.cpp ****     efecto->largoAudio = (double)largo;
+ 832              		.loc 10 193 22 view .LVU229
+ 833 0010 FFF7FEFF 		bl	_ZN6Efecto9ReiniciarEv
+ 834              	.LVL47:
+ 194:ModoEditar.cpp ****     efecto->largoAudio = (double)largo;
+ 835              		.loc 10 194 5 is_stmt 1 view .LVU230
+ 194:ModoEditar.cpp ****     efecto->largoAudio = (double)largo;
+ 836              		.loc 10 194 26 is_stmt 0 view .LVU231
+ 837 0014 D6ED037A 		vldr.32	s15, [r6, #12]	@ int
+ 197:ModoEditar.cpp ****     double posicion = 0.0;
+ 838              		.loc 10 197 12 view .LVU232
+ 839 0018 9FED4D8B 		vldr.64	d8, .L70
+ 194:ModoEditar.cpp ****     efecto->largoAudio = (double)largo;
+ 840              		.loc 10 194 26 view .LVU233
+ 841 001c B8EE677B 		vcvt.f64.u32	d7, s15
+ 842 0020 84ED087B 		vstr.64	d7, [r4, #32]
+ 196:ModoEditar.cpp ****     double posicion = 0.0;
+ 843              		.loc 10 196 5 is_stmt 1 view .LVU234
+ 844              	.LVL48:
+ 845              		.loc 10 197 5 view .LVU235
+ 846              	.L50:
+ 198:ModoEditar.cpp **** 
+ 199:ModoEditar.cpp ****     // 1) una vuelta completa del audio, a la velocidad del efecto
+ 200:ModoEditar.cpp ****     while(posicion < (double)largo && n < MUESTRAS_MAXIMAS_AUDIO)
+ 847              		.loc 10 200 5 view .LVU236
+ 848              		.loc 10 200 36 view .LVU237
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 26
+
+
+ 849              		.loc 10 200 22 is_stmt 0 view .LVU238
+ 850 0024 D6ED037A 		vldr.32	s15, [r6, #12]	@ int
+ 201:ModoEditar.cpp ****     {
+ 202:ModoEditar.cpp ****         efecto->posicionAudio = posicion;
+ 203:ModoEditar.cpp ****         audioTrabajo[n] = MuestraAEntero(efecto->Modificar(LeerAudio(posicion)));
+ 851              		.loc 10 203 79 view .LVU239
+ 852 0028 2768     		ldr	r7, [r4]
+ 200:ModoEditar.cpp ****     {
+ 853              		.loc 10 200 22 view .LVU240
+ 854 002a B8EE677B 		vcvt.f64.u32	d7, s15
+ 200:ModoEditar.cpp ****     {
+ 855              		.loc 10 200 36 view .LVU241
+ 856 002e B4EEC87B 		vcmpe.f64	d7, d8
+ 857 0032 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 858 0036 34DD     		ble	.L46
+ 200:ModoEditar.cpp ****     {
+ 859              		.loc 10 200 36 discriminator 1 view .LVU242
+ 860 0038 474B     		ldr	r3, .L70+8
+ 861 003a 9D42     		cmp	r5, r3
+ 862 003c 31D0     		beq	.L46
+ 202:ModoEditar.cpp ****         audioTrabajo[n] = MuestraAEntero(efecto->Modificar(LeerAudio(posicion)));
+ 863              		.loc 10 202 9 is_stmt 1 view .LVU243
+ 864              		.loc 10 203 41 is_stmt 0 view .LVU244
+ 865 003e B0EE480B 		vmov.f64	d0, d8
+ 866 0042 3046     		mov	r0, r6
+ 202:ModoEditar.cpp ****         audioTrabajo[n] = MuestraAEntero(efecto->Modificar(LeerAudio(posicion)));
+ 867              		.loc 10 202 31 view .LVU245
+ 868 0044 84ED068B 		vstr.64	d8, [r4, #24]
+ 869              		.loc 10 203 9 is_stmt 1 view .LVU246
+ 870              		.loc 10 203 41 is_stmt 0 view .LVU247
+ 871 0048 FFF7FEFF 		bl	_ZN10ModoEditar9LeerAudioEd
+ 872              	.LVL49:
+ 873 004c 3B68     		ldr	r3, [r7]
+ 874 004e 2046     		mov	r0, r4
+ 875 0050 9847     		blx	r3
+ 876              	.LVL50:
+ 877              	.LBB70:
+ 878              	.LBB71:
+  50:ajustes.h     ****         muestra = 1.0f;
+ 879              		.loc 11 50 5 view .LVU248
+ 880 0052 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 881              	.LBE71:
+ 882              	.LBE70:
+ 883              		.loc 10 203 23 view .LVU249
+ 884 0056 6B00     		lsls	r3, r5, #1
+ 885 0058 B268     		ldr	r2, [r6, #8]
+ 886              	.LVL51:
+ 887              	.LBB75:
+ 888              	.LBI70:
+  46:ajustes.h     **** {
+ 889              		.loc 11 46 16 is_stmt 1 view .LVU250
+ 890              	.LBB72:
+  50:ajustes.h     ****         muestra = 1.0f;
+ 891              		.loc 11 50 5 view .LVU251
+ 892 005a B4EEE70A 		vcmpe.f32	s0, s15
+ 893 005e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 894 0062 1BDC     		bgt	.L57
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 27
+
+
+  52:ajustes.h     ****         muestra = -1.0f;
+ 895              		.loc 11 52 5 view .LVU252
+ 896 0064 FFEE007A 		vmov.f32	s15, #-1.0e+0
+  53:ajustes.h     ****     return (int16_t)(muestra * 32767.0f);
+ 897              		.loc 11 53 17 is_stmt 0 view .LVU253
+ 898 0068 B4EE670A 		vcmp.f32	s0, s15
+ 899 006c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 900 0070 48BF     		it	mi
+ 901 0072 B0EE670A 		vmovmi.f32	s0, s15
+ 902              	.LVL52:
+ 903              	.L48:
+  54:ajustes.h     **** }
+ 904              		.loc 11 54 5 is_stmt 1 view .LVU254
+  54:ajustes.h     **** }
+ 905              		.loc 11 54 30 is_stmt 0 view .LVU255
+ 906 0076 DFED397A 		vldr.32	s15, .L70+12
+ 907              	.LBE72:
+ 908              	.LBE75:
+ 204:ModoEditar.cpp ****         n++;
+ 205:ModoEditar.cpp ****         posicion += efecto->Velocidad();
+ 909              		.loc 10 205 38 view .LVU256
+ 910 007a 2046     		mov	r0, r4
+ 204:ModoEditar.cpp ****         n++;
+ 911              		.loc 10 204 10 view .LVU257
+ 912 007c 0135     		adds	r5, r5, #1
+ 913              	.LVL53:
+ 914              	.LBB76:
+ 915              	.LBB73:
+  54:ajustes.h     **** }
+ 916              		.loc 11 54 30 view .LVU258
+ 917 007e 20EE270A 		vmul.f32	s0, s0, s15
+  54:ajustes.h     **** }
+ 918              		.loc 11 54 40 view .LVU259
+ 919 0082 BDEEC00A 		vcvt.s32.f32	s0, s0
+ 920 0086 10EE101A 		vmov	r1, s0	@ int
+ 921 008a D152     		strh	r1, [r2, r3]	@ movhi
+ 922              	.LBE73:
+ 923              	.LBE76:
+ 204:ModoEditar.cpp ****         n++;
+ 924              		.loc 10 204 9 is_stmt 1 view .LVU260
+ 925              	.LVL54:
+ 926              		.loc 10 205 9 view .LVU261
+ 927              		.loc 10 205 39 is_stmt 0 view .LVU262
+ 928 008c 2368     		ldr	r3, [r4]
+ 929              		.loc 10 205 38 view .LVU263
+ 930 008e 5B68     		ldr	r3, [r3, #4]
+ 931 0090 9847     		blx	r3
+ 932              	.LVL55:
+ 933              		.loc 10 205 18 view .LVU264
+ 934 0092 B7EEC00A 		vcvt.f64.f32	d0, s0
+ 935 0096 38EE008B 		vadd.f64	d8, d8, d0
+ 936              	.LVL56:
+ 200:ModoEditar.cpp ****     {
+ 937              		.loc 10 200 5 view .LVU265
+ 938 009a C3E7     		b	.L50
+ 939              	.LVL57:
+ 940              	.L57:
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 28
+
+
+ 941              	.LBB77:
+ 942              	.LBB74:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 943              		.loc 11 51 17 view .LVU266
+ 944 009c B0EE670A 		vmov.f32	s0, s15
+ 945              	.LVL58:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 946              		.loc 11 51 17 view .LVU267
+ 947 00a0 E9E7     		b	.L48
+ 948              	.L46:
+  51:ajustes.h     ****     if(muestra < -1.0f)
+ 949              		.loc 11 51 17 view .LVU268
+ 950              	.LBE74:
+ 951              	.LBE77:
+ 206:ModoEditar.cpp ****     }
+ 207:ModoEditar.cpp **** 
+ 208:ModoEditar.cpp ****     // si se lleno la memoria antes de terminar la vuelta, el audio se corto
+ 209:ModoEditar.cpp ****     audioCortado = posicion < (double)largo;
+ 952              		.loc 10 209 5 is_stmt 1 view .LVU269
+ 200:ModoEditar.cpp ****     {
+ 953              		.loc 10 200 20 is_stmt 0 view .LVU270
+ 954 00a2 B4EEC87B 		vcmpe.f64	d7, d8
+ 955              	.LBB78:
+ 210:ModoEditar.cpp **** 
+ 211:ModoEditar.cpp ****     // 2) la cola: se sigue grabando lo que el efecto suena despues del
+ 212:ModoEditar.cpp ****     // final, hasta que pase 0,1 s bajo -70 db (casi silencio)
+ 213:ModoEditar.cpp ****     if(efecto->SigueSonando())
+ 956              		.loc 10 213 28 view .LVU271
+ 957 00a6 2046     		mov	r0, r4
+ 958              	.LBE78:
+ 200:ModoEditar.cpp ****     {
+ 959              		.loc 10 200 20 view .LVU272
+ 960 00a8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 961 00ac CCBF     		ite	gt
+ 962 00ae 0123     		movgt	r3, #1
+ 963 00b0 0023     		movle	r3, #0
+ 964 00b2 86F85430 		strb	r3, [r6, #84]
+ 965              		.loc 10 213 5 is_stmt 1 view .LVU273
+ 966              	.LBB89:
+ 967              		.loc 10 213 28 is_stmt 0 view .LVU274
+ 968 00b6 BB68     		ldr	r3, [r7, #8]
+ 969 00b8 9847     		blx	r3
+ 970              	.LVL59:
+ 971              		.loc 10 213 5 view .LVU275
+ 972 00ba 0028     		cmp	r0, #0
+ 973 00bc 3DD0     		beq	.L51
+ 974              	.LBB79:
+ 214:ModoEditar.cpp ****     {
+ 215:ModoEditar.cpp ****         const float  umbral   = 0.0003f;
+ 975              		.loc 10 215 9 is_stmt 1 view .LVU276
+ 976              	.LVL60:
+ 216:ModoEditar.cpp ****         const size_t silencio = (size_t)(sampleRate * 0.1f);
+ 977              		.loc 10 216 9 view .LVU277
+ 978              		.loc 10 216 53 is_stmt 0 view .LVU278
+ 979 00be D6ED007A 		vldr.32	s15, [r6]
+ 217:ModoEditar.cpp ****         size_t       callados = 0;
+ 980              		.loc 10 217 22 view .LVU279
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 29
+
+
+ 981 00c2 0027     		movs	r7, #0
+ 216:ModoEditar.cpp ****         const size_t silencio = (size_t)(sampleRate * 0.1f);
+ 982              		.loc 10 216 53 view .LVU280
+ 983 00c4 9FED267A 		vldr.32	s14, .L70+16
+ 984 00c8 67EE877A 		vmul.f32	s15, s15, s14
+ 216:ModoEditar.cpp ****         const size_t silencio = (size_t)(sampleRate * 0.1f);
+ 985              		.loc 10 216 22 view .LVU281
+ 986 00cc FCEEE77A 		vcvt.u32.f32	s15, s15
+ 987 00d0 17EE908A 		vmov	r8, s15	@ int
+ 988              	.LVL61:
+ 989              		.loc 10 217 9 is_stmt 1 view .LVU282
+ 990              	.L56:
+ 218:ModoEditar.cpp ****         while(n < MUESTRAS_MAXIMAS_AUDIO)
+ 991              		.loc 10 218 9 view .LVU283
+ 992              		.loc 10 218 17 view .LVU284
+ 993 00d4 204B     		ldr	r3, .L70+8
+ 994 00d6 9D42     		cmp	r5, r3
+ 995 00d8 2FD0     		beq	.L51
+ 996              	.LBB80:
+ 219:ModoEditar.cpp ****         {
+ 220:ModoEditar.cpp ****             float muestra   = efecto->Modificar(0.0f);
+ 997              		.loc 10 220 13 view .LVU285
+ 998              		.loc 10 220 53 is_stmt 0 view .LVU286
+ 999 00da 2368     		ldr	r3, [r4]
+ 1000              		.loc 10 220 48 view .LVU287
+ 1001 00dc 2046     		mov	r0, r4
+ 1002 00de 9FED210A 		vldr.32	s0, .L70+20
+ 1003 00e2 1B68     		ldr	r3, [r3]
+ 1004 00e4 9847     		blx	r3
+ 1005              	.LVL62:
+ 221:ModoEditar.cpp ****             audioTrabajo[n] = MuestraAEntero(muestra);
+ 1006              		.loc 10 221 13 is_stmt 1 view .LVU288
+ 1007              	.LBB81:
+ 1008              	.LBB82:
+  50:ajustes.h     ****         muestra = 1.0f;
+ 1009              		.loc 11 50 5 is_stmt 0 view .LVU289
+ 1010 00e6 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 1011              	.LBE82:
+ 1012              	.LBE81:
+ 1013              		.loc 10 221 27 view .LVU290
+ 1014 00ea 6B00     		lsls	r3, r5, #1
+ 1015 00ec B268     		ldr	r2, [r6, #8]
+ 1016              	.LVL63:
+ 1017              	.LBB86:
+ 1018              	.LBI81:
+  46:ajustes.h     **** {
+ 1019              		.loc 11 46 16 is_stmt 1 view .LVU291
+ 1020              	.LBB83:
+  50:ajustes.h     ****         muestra = 1.0f;
+ 1021              		.loc 11 50 5 view .LVU292
+ 1022 00ee B4EEE70A 		vcmpe.f32	s0, s15
+ 1023 00f2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1024 00f6 08DC     		bgt	.L52
+  52:ajustes.h     ****         muestra = -1.0f;
+ 1025              		.loc 11 52 5 view .LVU293
+ 1026 00f8 FFEE007A 		vmov.f32	s15, #-1.0e+0
+ 1027 00fc B4EEE70A 		vcmpe.f32	s0, s15
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 30
+
+
+ 1028 0100 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1029 0104 58BF     		it	pl
+ 1030 0106 F0EE407A 		vmovpl.f32	s15, s0
+ 1031              	.L52:
+ 1032              	.LVL64:
+  54:ajustes.h     **** }
+ 1033              		.loc 11 54 5 view .LVU294
+  54:ajustes.h     **** }
+ 1034              		.loc 11 54 30 is_stmt 0 view .LVU295
+ 1035 010a 9FED147A 		vldr.32	s14, .L70+12
+ 1036              	.LBE83:
+ 1037              	.LBE86:
+ 222:ModoEditar.cpp ****             n++;
+ 223:ModoEditar.cpp ****             callados = (fabsf(muestra) < umbral) ? callados + 1 : 0;
+ 1038              		.loc 10 223 30 view .LVU296
+ 1039 010e B0EEC00A 		vabs.f32	s0, s0
+ 1040              	.LVL65:
+ 222:ModoEditar.cpp ****             n++;
+ 1041              		.loc 10 222 14 view .LVU297
+ 1042 0112 0135     		adds	r5, r5, #1
+ 1043              	.LVL66:
+ 1044              	.LBB87:
+ 1045              	.LBB84:
+  54:ajustes.h     **** }
+ 1046              		.loc 11 54 30 view .LVU298
+ 1047 0114 67EE877A 		vmul.f32	s15, s15, s14
+  54:ajustes.h     **** }
+ 1048              		.loc 11 54 40 view .LVU299
+ 1049 0118 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 1050 011c 17EE901A 		vmov	r1, s15	@ int
+ 1051              	.LBE84:
+ 1052              	.LBE87:
+ 1053              		.loc 10 223 50 view .LVU300
+ 1054 0120 DFED117A 		vldr.32	s15, .L70+24
+ 1055 0124 B4EEE70A 		vcmpe.f32	s0, s15
+ 1056              	.LBB88:
+ 1057              	.LBB85:
+  54:ajustes.h     **** }
+ 1058              		.loc 11 54 40 view .LVU301
+ 1059 0128 D152     		strh	r1, [r2, r3]	@ movhi
+ 1060              	.LBE85:
+ 1061              	.LBE88:
+ 222:ModoEditar.cpp ****             n++;
+ 1062              		.loc 10 222 13 is_stmt 1 view .LVU302
+ 1063              	.LVL67:
+ 1064              		.loc 10 223 13 view .LVU303
+ 1065              		.loc 10 223 50 is_stmt 0 view .LVU304
+ 1066 012a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1067 012e 4CBF     		ite	mi
+ 1068 0130 0137     		addmi	r7, r7, #1
+ 1069              	.LVL68:
+ 1070              		.loc 10 223 50 view .LVU305
+ 1071 0132 0027     		movpl	r7, #0
+ 1072              	.LVL69:
+ 224:ModoEditar.cpp ****             if(callados >= silencio)
+ 1073              		.loc 10 224 13 is_stmt 1 view .LVU306
+ 1074 0134 4745     		cmp	r7, r8
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 31
+
+
+ 1075 0136 CDD3     		bcc	.L56
+ 225:ModoEditar.cpp ****             {
+ 226:ModoEditar.cpp ****                 n -= callados; // se quita el silencio del final
+ 1076              		.loc 10 226 17 view .LVU307
+ 1077              		.loc 10 226 19 is_stmt 0 view .LVU308
+ 1078 0138 ED1B     		subs	r5, r5, r7
+ 1079              	.LVL70:
+ 227:ModoEditar.cpp ****                 break;
+ 1080              		.loc 10 227 17 is_stmt 1 view .LVU309
+ 1081              	.L51:
+ 1082              		.loc 10 227 17 is_stmt 0 view .LVU310
+ 1083              	.LBE80:
+ 1084              	.LBE79:
+ 1085              	.LBE89:
+ 228:ModoEditar.cpp ****             }
+ 229:ModoEditar.cpp ****         }
+ 230:ModoEditar.cpp ****     }
+ 231:ModoEditar.cpp **** 
+ 232:ModoEditar.cpp ****     // un audio de menos de 2 muestras no se puede leer en bucle
+ 233:ModoEditar.cpp ****     if(n < 2)
+ 1086              		.loc 10 233 5 is_stmt 1 view .LVU311
+ 234:ModoEditar.cpp ****         n = 2;
+ 235:ModoEditar.cpp ****     return n;
+ 1087              		.loc 10 235 5 view .LVU312
+ 236:ModoEditar.cpp **** }
+ 1088              		.loc 10 236 1 is_stmt 0 view .LVU313
+ 1089 013a 022D     		cmp	r5, #2
+ 1090 013c 2846     		mov	r0, r5
+ 1091 013e BDEC028B 		vldm	sp!, {d8}
+ 1092              		.cfi_restore 80
+ 1093              		.cfi_restore 81
+ 1094              		.cfi_def_cfa_offset 24
+ 1095              	.LVL71:
+ 1096              		.loc 10 236 1 view .LVU314
+ 1097 0142 38BF     		it	cc
+ 1098 0144 0220     		movcc	r0, #2
+ 1099 0146 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1100              	.LVL72:
+ 1101              	.L71:
+ 1102              		.loc 10 236 1 view .LVU315
+ 1103 014a 00BFAFF3 		.align	3
+ 1103      0080
+ 1104              	.L70:
+ 1105 0150 00000000 		.word	0
+ 1106 0154 00000000 		.word	0
+ 1107 0158 00B80B00 		.word	768000
+ 1108 015c 00FEFF46 		.word	1191181824
+ 1109 0160 CDCCCC3D 		.word	1036831949
+ 1110 0164 00000000 		.word	0
+ 1111 0168 52499D39 		.word	966609234
+ 1112              		.cfi_endproc
+ 1113              	.LFE5380:
+ 1115              		.section	.text._ZN10ModoEditar10ActualizarEv,"ax",%progbits
+ 1116              		.align	1
+ 1117              		.global	_ZN10ModoEditar10ActualizarEv
+ 1118              		.syntax unified
+ 1119              		.thumb
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 32
+
+
+ 1120              		.thumb_func
+ 1121              		.fpu fpv5-d16
+ 1123              	_ZN10ModoEditar10ActualizarEv:
+ 1124              	.LVL73:
+ 1125              	.LFB5379:
+ 162:ModoEditar.cpp ****     if(!pedirGuardarEdicion)
+ 1126              		.loc 10 162 1 is_stmt 1 view -0
+ 1127              		.cfi_startproc
+ 1128              		@ args = 0, pretend = 0, frame = 0
+ 1129              		@ frame_needed = 0, uses_anonymous_args = 0
+ 163:ModoEditar.cpp ****         return;
+ 1130              		.loc 10 163 5 view .LVU317
+ 162:ModoEditar.cpp ****     if(!pedirGuardarEdicion)
+ 1131              		.loc 10 162 1 is_stmt 0 view .LVU318
+ 1132 0000 38B5     		push	{r3, r4, r5, lr}
+ 1133              		.cfi_def_cfa_offset 16
+ 1134              		.cfi_offset 3, -16
+ 1135              		.cfi_offset 4, -12
+ 1136              		.cfi_offset 5, -8
+ 1137              		.cfi_offset 14, -4
+ 163:ModoEditar.cpp ****         return;
+ 1138              		.loc 10 163 9 view .LVU319
+ 1139 0002 90F84930 		ldrb	r3, [r0, #73]	@ zero_extendqisi2
+ 162:ModoEditar.cpp ****     if(!pedirGuardarEdicion)
+ 1140              		.loc 10 162 1 view .LVU320
+ 1141 0006 0446     		mov	r4, r0
+ 163:ModoEditar.cpp ****         return;
+ 1142              		.loc 10 163 5 view .LVU321
+ 1143 0008 FBB1     		cbz	r3, .L72
+ 165:ModoEditar.cpp **** 
+ 1144              		.loc 10 165 5 is_stmt 1 view .LVU322
+ 165:ModoEditar.cpp **** 
+ 1145              		.loc 10 165 25 is_stmt 0 view .LVU323
+ 1146 000a 0025     		movs	r5, #0
+ 167:ModoEditar.cpp **** 
+ 1147              		.loc 10 167 38 view .LVU324
+ 1148 000c 816B     		ldr	r1, [r0, #56]
+ 165:ModoEditar.cpp **** 
+ 1149              		.loc 10 165 25 view .LVU325
+ 1150 000e 80F84950 		strb	r5, [r0, #73]
+ 167:ModoEditar.cpp **** 
+ 1151              		.loc 10 167 5 is_stmt 1 view .LVU326
+ 167:ModoEditar.cpp **** 
+ 1152              		.loc 10 167 38 is_stmt 0 view .LVU327
+ 1153 0012 FFF7FEFF 		bl	_ZN10ModoEditar13AplicarEfectoEP6Efecto
+ 1154              	.LVL74:
+ 171:ModoEditar.cpp ****     audioBase        = audioTrabajo;
+ 1155              		.loc 10 171 5 is_stmt 1 view .LVU328
+ 176:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 1156              		.loc 10 176 19 is_stmt 0 view .LVU329
+ 1157 0016 B4F84A10 		ldrh	r1, [r4, #74]
+ 174:ModoEditar.cpp **** 
+ 1158              		.loc 10 174 22 view .LVU330
+ 1159 001a E060     		str	r0, [r4, #12]
+ 183:ModoEditar.cpp ****     posicionLectura = 0.0;
+ 1160              		.loc 10 183 28 view .LVU331
+ 1161 001c A06B     		ldr	r0, [r4, #56]
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 33
+
+
+ 1162              	.LVL75:
+ 172:ModoEditar.cpp ****     audioTrabajo     = auxiliar;
+ 1163              		.loc 10 172 22 view .LVU332
+ 1164 001e D4E90132 		ldrd	r3, r2, [r4, #4]
+ 173:ModoEditar.cpp ****     largo            = largoNuevo;
+ 1165              		.loc 10 173 22 view .LVU333
+ 1166 0022 C4E90123 		strd	r2, r3, [r4, #4]
+ 174:ModoEditar.cpp **** 
+ 1167              		.loc 10 174 5 is_stmt 1 view .LVU334
+ 176:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 1168              		.loc 10 176 5 view .LVU335
+ 176:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 1169              		.loc 10 176 38 is_stmt 0 view .LVU336
+ 1170 0026 626B     		ldr	r2, [r4, #52]
+ 176:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 1171              		.loc 10 176 35 view .LVU337
+ 1172 0028 0123     		movs	r3, #1
+ 1173 002a 9340     		lsls	r3, r3, r2
+ 177:ModoEditar.cpp ****     cantidadGuardados++;
+ 1174              		.loc 10 177 18 view .LVU338
+ 1175 002c E264     		str	r2, [r4, #76]
+ 176:ModoEditar.cpp ****     ultimoEfecto = posicion;
+ 1176              		.loc 10 176 19 view .LVU339
+ 1177 002e 0B43     		orrs	r3, r3, r1
+ 1178 0030 A4F84A30 		strh	r3, [r4, #74]	@ movhi
+ 177:ModoEditar.cpp ****     cantidadGuardados++;
+ 1179              		.loc 10 177 5 is_stmt 1 view .LVU340
+ 178:ModoEditar.cpp **** 
+ 1180              		.loc 10 178 5 view .LVU341
+ 1181 0034 236D     		ldr	r3, [r4, #80]
+ 178:ModoEditar.cpp **** 
+ 1182              		.loc 10 178 22 is_stmt 0 view .LVU342
+ 1183 0036 0133     		adds	r3, r3, #1
+ 1184 0038 2365     		str	r3, [r4, #80]
+ 183:ModoEditar.cpp ****     posicionLectura = 0.0;
+ 1185              		.loc 10 183 5 is_stmt 1 view .LVU343
+ 183:ModoEditar.cpp ****     posicionLectura = 0.0;
+ 1186              		.loc 10 183 28 is_stmt 0 view .LVU344
+ 1187 003a FFF7FEFF 		bl	_ZN6Efecto9ReiniciarEv
+ 1188              	.LVL76:
+ 184:ModoEditar.cpp ****     ocupado         = false;
+ 1189              		.loc 10 184 5 is_stmt 1 view .LVU345
+ 184:ModoEditar.cpp ****     ocupado         = false;
+ 1190              		.loc 10 184 21 is_stmt 0 view .LVU346
+ 1191 003e 0022     		movs	r2, #0
+ 1192 0040 0023     		movs	r3, #0
+ 185:ModoEditar.cpp **** }
+ 1193              		.loc 10 185 21 view .LVU347
+ 1194 0042 84F84850 		strb	r5, [r4, #72]
+ 184:ModoEditar.cpp ****     ocupado         = false;
+ 1195              		.loc 10 184 21 view .LVU348
+ 1196 0046 C4E91023 		strd	r2, [r4, #64]
+ 185:ModoEditar.cpp **** }
+ 1197              		.loc 10 185 5 is_stmt 1 view .LVU349
+ 1198              	.L72:
+ 186:ModoEditar.cpp **** 
+ 1199              		.loc 10 186 1 is_stmt 0 view .LVU350
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 34
+
+
+ 1200 004a 38BD     		pop	{r3, r4, r5, pc}
+ 186:ModoEditar.cpp **** 
+ 1201              		.loc 10 186 1 view .LVU351
+ 1202              		.cfi_endproc
+ 1203              	.LFE5379:
+ 1205              		.section	.rodata._GLOBAL__sub_I__ZN10ModoEditar7IniciarEf.str1.1,"aMS",%progbits,1
+ 1206              	.LC0:
+ 1207 0000 4E657574 		.ascii	"Neutro\000"
+ 1207      726F00
+ 1208              		.section	.text.startup._GLOBAL__sub_I__ZN10ModoEditar7IniciarEf,"ax",%progbits
+ 1209              		.align	1
+ 1210              		.syntax unified
+ 1211              		.thumb
+ 1212              		.thumb_func
+ 1213              		.fpu fpv5-d16
+ 1215              	_GLOBAL__sub_I__ZN10ModoEditar7IniciarEf:
+ 1216              	.LFB5959:
+ 1217              		.loc 10 236 1 is_stmt 1 view -0
+ 1218              		.cfi_startproc
+ 1219              		@ args = 0, pretend = 0, frame = 0
+ 1220              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1221              	.LBB94:
+ 1222              	.LBI94:
+ 1223              		.loc 10 236 1 view .LVU353
+ 1224              	.LVL77:
+ 1225              	.LBB95:
+ 1226              	.LBB96:
+ 1227              	.LBI96:
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ~ReverbSc() {}
+ 1228              		.loc 1 37 5 view .LVU354
+  37:C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/DaisySP-LGPL/Source/Effects\reverbsc.h ****     ~ReverbSc() {}
+ 1229              		.loc 1 37 5 is_stmt 0 view .LVU355
+ 1230              	.LBE96:
+ 1231              	.LBE95:
+ 1232              	.LBE94:
+ 1233              		.loc 10 236 1 view .LVU356
+ 1234 0000 10B5     		push	{r4, lr}
+ 1235              		.cfi_def_cfa_offset 8
+ 1236              		.cfi_offset 4, -8
+ 1237              		.cfi_offset 14, -4
+ 1238              	.LBB99:
+ 1239              	.LBB97:
+  18:ModoEditar.cpp **** 
+ 1240              		.loc 10 18 40 view .LVU357
+ 1241 0002 1E4C     		ldr	r4, .L78
+ 1242 0004 1E4A     		ldr	r2, .L78+4
+ 1243 0006 1F49     		ldr	r1, .L78+8
+ 1244 0008 2046     		mov	r0, r4
+ 1245 000a FFF7FEFF 		bl	__aeabi_atexit
+ 1246              	.LVL78:
+  21:ModoEditar.cpp **** static EfectoAscenso    efectoAscenso;
+ 1247              		.loc 10 21 46 view .LVU358
+ 1248 000e 1E49     		ldr	r1, .L78+12
+ 1249 0010 1E48     		ldr	r0, .L78+16
+ 1250 0012 FFF7FEFF 		bl	_ZN6EfectoC1EPKc
+ 1251              	.LVL79:
+  22:ModoEditar.cpp **** static EfectoRebote     efectoRebote(&memoriaReverb);
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 35
+
+
+ 1252              		.loc 10 22 25 view .LVU359
+ 1253 0016 1E48     		ldr	r0, .L78+20
+ 1254 0018 FFF7FEFF 		bl	_ZN13EfectoAscensoC1Ev
+ 1255              	.LVL80:
+  23:ModoEditar.cpp **** static EfectoTono       efectoTono;
+ 1256              		.loc 10 23 52 view .LVU360
+ 1257 001c 2146     		mov	r1, r4
+ 1258 001e 1D48     		ldr	r0, .L78+24
+  25:ModoEditar.cpp **** static EfectoTriturador efectoTriturador;
+ 1259              		.loc 10 25 25 view .LVU361
+ 1260 0020 1D4C     		ldr	r4, .L78+28
+  23:ModoEditar.cpp **** static EfectoTono       efectoTono;
+ 1261              		.loc 10 23 52 view .LVU362
+ 1262 0022 FFF7FEFF 		bl	_ZN12EfectoReboteC1EPN7daisysp8ReverbScE
+ 1263              	.LVL81:
+  24:ModoEditar.cpp **** static EfectoPulsacion  efectoPulsacion;
+ 1264              		.loc 10 24 25 view .LVU363
+ 1265 0026 1D48     		ldr	r0, .L78+32
+ 1266 0028 FFF7FEFF 		bl	_ZN10EfectoTonoC1Ev
+ 1267              	.LVL82:
+  25:ModoEditar.cpp **** static EfectoTriturador efectoTriturador;
+ 1268              		.loc 10 25 25 view .LVU364
+ 1269 002c 2046     		mov	r0, r4
+ 1270 002e FFF7FEFF 		bl	_ZN15EfectoPulsacionC1Ev
+ 1271              	.LVL83:
+ 1272 0032 2046     		mov	r0, r4
+  26:ModoEditar.cpp **** static EfectoRoboto     efectoRoboto;
+ 1273              		.loc 10 26 25 view .LVU365
+ 1274 0034 1A4C     		ldr	r4, .L78+36
+  25:ModoEditar.cpp **** static EfectoTriturador efectoTriturador;
+ 1275              		.loc 10 25 25 view .LVU366
+ 1276 0036 124A     		ldr	r2, .L78+4
+ 1277 0038 1A49     		ldr	r1, .L78+40
+ 1278 003a FFF7FEFF 		bl	__aeabi_atexit
+ 1279              	.LVL84:
+  26:ModoEditar.cpp **** static EfectoRoboto     efectoRoboto;
+ 1280              		.loc 10 26 25 view .LVU367
+ 1281 003e 2046     		mov	r0, r4
+ 1282 0040 FFF7FEFF 		bl	_ZN16EfectoTrituradorC1Ev
+ 1283              	.LVL85:
+ 1284 0044 2046     		mov	r0, r4
+  27:ModoEditar.cpp **** static EfectoVelocidad  efectoVelocidad;
+ 1285              		.loc 10 27 25 view .LVU368
+ 1286 0046 184C     		ldr	r4, .L78+44
+  26:ModoEditar.cpp **** static EfectoRoboto     efectoRoboto;
+ 1287              		.loc 10 26 25 view .LVU369
+ 1288 0048 0D4A     		ldr	r2, .L78+4
+ 1289 004a 1849     		ldr	r1, .L78+48
+ 1290 004c FFF7FEFF 		bl	__aeabi_atexit
+ 1291              	.LVL86:
+  27:ModoEditar.cpp **** static EfectoVelocidad  efectoVelocidad;
+ 1292              		.loc 10 27 25 view .LVU370
+ 1293 0050 2046     		mov	r0, r4
+ 1294 0052 FFF7FEFF 		bl	_ZN12EfectoRobotoC1Ev
+ 1295              	.LVL87:
+ 1296 0056 0A4A     		ldr	r2, .L78+4
+ 1297 0058 1549     		ldr	r1, .L78+52
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 36
+
+
+ 1298 005a 2046     		mov	r0, r4
+  29:ModoEditar.cpp **** 
+ 1299              		.loc 10 29 25 view .LVU371
+ 1300 005c 154C     		ldr	r4, .L78+56
+  27:ModoEditar.cpp **** static EfectoVelocidad  efectoVelocidad;
+ 1301              		.loc 10 27 25 view .LVU372
+ 1302 005e FFF7FEFF 		bl	__aeabi_atexit
+ 1303              	.LVL88:
+  28:ModoEditar.cpp **** static EfectoFiltro     efectoFiltro;
+ 1304              		.loc 10 28 25 view .LVU373
+ 1305 0062 1548     		ldr	r0, .L78+60
+ 1306 0064 FFF7FEFF 		bl	_ZN15EfectoVelocidadC1Ev
+ 1307              	.LVL89:
+  29:ModoEditar.cpp **** 
+ 1308              		.loc 10 29 25 view .LVU374
+ 1309 0068 2046     		mov	r0, r4
+ 1310 006a FFF7FEFF 		bl	_ZN12EfectoFiltroC1Ev
+ 1311              	.LVL90:
+ 1312 006e 2046     		mov	r0, r4
+ 1313 0070 034A     		ldr	r2, .L78+4
+ 1314 0072 1249     		ldr	r1, .L78+64
+ 1315              	.LBE97:
+ 1316              	.LBE99:
+ 1317              		.loc 10 236 1 view .LVU375
+ 1318 0074 BDE81040 		pop	{r4, lr}
+ 1319              		.cfi_restore 14
+ 1320              		.cfi_restore 4
+ 1321              		.cfi_def_cfa_offset 0
+ 1322              	.LBB100:
+ 1323              	.LBB98:
+  29:ModoEditar.cpp **** 
+ 1324              		.loc 10 29 25 view .LVU376
+ 1325 0078 FFF7FEBF 		b	__aeabi_atexit
+ 1326              	.LVL91:
+ 1327              	.L79:
+ 1328              		.align	2
+ 1329              	.L78:
+ 1330 007c 00000000 		.word	_ZL13memoriaReverb
+ 1331 0080 00000000 		.word	__dso_handle
+ 1332 0084 00000000 		.word	_ZN7daisysp8ReverbScD1Ev
+ 1333 0088 00000000 		.word	.LC0
+ 1334 008c 00000000 		.word	.LANCHOR0
+ 1335 0090 00000000 		.word	.LANCHOR1
+ 1336 0094 00000000 		.word	.LANCHOR2
+ 1337 0098 00000000 		.word	.LANCHOR3
+ 1338 009c 00000000 		.word	_ZL10efectoTono
+ 1339 00a0 00000000 		.word	.LANCHOR4
+ 1340 00a4 00000000 		.word	_ZN15EfectoPulsacionD1Ev
+ 1341 00a8 00000000 		.word	.LANCHOR5
+ 1342 00ac 00000000 		.word	_ZN16EfectoTrituradorD1Ev
+ 1343 00b0 00000000 		.word	_ZN12EfectoRobotoD1Ev
+ 1344 00b4 00000000 		.word	.LANCHOR7
+ 1345 00b8 00000000 		.word	.LANCHOR6
+ 1346 00bc 00000000 		.word	_ZN12EfectoFiltroD1Ev
+ 1347              	.LBE98:
+ 1348              	.LBE100:
+ 1349              		.cfi_endproc
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 37
+
+
+ 1350              	.LFE5959:
+ 1352              		.section	.init_array,"aw",%init_array
+ 1353              		.align	2
+ 1354 0000 00000000 		.word	_GLOBAL__sub_I__ZN10ModoEditar7IniciarEf(target1)
+ 1355              		.section	.bss._ZL10efectoTono,"aw",%nobits
+ 1356              		.align	3
+ 1359              	_ZL10efectoTono:
+ 1360 0000 00000000 		.space	16448
+ 1360      00000000 
+ 1360      00000000 
+ 1360      00000000 
+ 1360      00000000 
+ 1361              		.section	.bss._ZL12efectoFiltro,"aw",%nobits
+ 1362              		.align	3
+ 1363              		.set	.LANCHOR7,. + 0
+ 1366              	_ZL12efectoFiltro:
+ 1367 0000 00000000 		.space	192
+ 1367      00000000 
+ 1367      00000000 
+ 1367      00000000 
+ 1367      00000000 
+ 1368              		.section	.bss._ZL12efectoNeutro,"aw",%nobits
+ 1369              		.align	3
+ 1370              		.set	.LANCHOR0,. + 0
+ 1373              	_ZL12efectoNeutro:
+ 1374 0000 00000000 		.space	40
+ 1374      00000000 
+ 1374      00000000 
+ 1374      00000000 
+ 1374      00000000 
+ 1375              		.section	.bss._ZL12efectoRebote,"aw",%nobits
+ 1376              		.align	3
+ 1377              		.set	.LANCHOR2,. + 0
+ 1380              	_ZL12efectoRebote:
+ 1381 0000 00000000 		.space	48
+ 1381      00000000 
+ 1381      00000000 
+ 1381      00000000 
+ 1381      00000000 
+ 1382              		.section	.bss._ZL12efectoRoboto,"aw",%nobits
+ 1383              		.align	3
+ 1384              		.set	.LANCHOR5,. + 0
+ 1387              	_ZL12efectoRoboto:
+ 1388 0000 00000000 		.space	88
+ 1388      00000000 
+ 1388      00000000 
+ 1388      00000000 
+ 1388      00000000 
+ 1389              		.section	.bss._ZL13efectoAscenso,"aw",%nobits
+ 1390              		.align	3
+ 1391              		.set	.LANCHOR1,. + 0
+ 1394              	_ZL13efectoAscenso:
+ 1395 0000 00000000 		.space	48
+ 1395      00000000 
+ 1395      00000000 
+ 1395      00000000 
+ 1395      00000000 
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 38
+
+
+ 1396              		.section	.bss._ZL15efectoPulsacion,"aw",%nobits
+ 1397              		.align	3
+ 1398              		.set	.LANCHOR3,. + 0
+ 1401              	_ZL15efectoPulsacion:
+ 1402 0000 00000000 		.space	96
+ 1402      00000000 
+ 1402      00000000 
+ 1402      00000000 
+ 1402      00000000 
+ 1403              		.section	.bss._ZL15efectoVelocidad,"aw",%nobits
+ 1404              		.align	3
+ 1405              		.set	.LANCHOR6,. + 0
+ 1408              	_ZL15efectoVelocidad:
+ 1409 0000 00000000 		.space	56
+ 1409      00000000 
+ 1409      00000000 
+ 1409      00000000 
+ 1409      00000000 
+ 1410              		.section	.bss._ZL16efectoTriturador,"aw",%nobits
+ 1411              		.align	3
+ 1412              		.set	.LANCHOR4,. + 0
+ 1415              	_ZL16efectoTriturador:
+ 1416 0000 00000000 		.space	80
+ 1416      00000000 
+ 1416      00000000 
+ 1416      00000000 
+ 1416      00000000 
+ 1417              		.section	.sdram_bss,"aw"
+ 1418              		.align	2
+ 1421              	_ZL13memoriaReverb:
+ 1422 0000 00000000 		.space	396100
+ 1422      00000000 
+ 1422      00000000 
+ 1422      00000000 
+ 1422      00000000 
+ 1425              	_ZL8memoriaB:
+ 1426 60b44 00000000 		.space	1536000
+ 1426      00000000 
+ 1426      00000000 
+ 1426      00000000 
+ 1426      00000000 
+ 1429              	_ZL8memoriaA:
+ 1430 1d7b44 00000000 		.space	1536000
+ 1430      00000000 
+ 1430      00000000 
+ 1430      00000000 
+ 1430      00000000 
+ 1431              		.text
+ 1432              	.Letext0:
+ 1433              		.file 12 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1434              		.file 13 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_stdint.h"
+ 1435              		.file 14 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdint.h"
+ 1436              		.file 15 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stddef.h"
+ 1437              		.file 16 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cmath"
+ 1438              		.file 17 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\std_abs.h"
+ 1439              		.file 18 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdlib"
+ 1440              		.file 19 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdint"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 39
+
+
+ 1441              		.file 20 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\type_traits"
+ 1442              		.file 21 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\debug\\debug.h"
+ 1443              		.file 22 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\arm-none-eabi\\t
+ 1444              		.file 23 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\algorithmf
+ 1445              		.file 24 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_pair.h
+ 1446              		.file 25 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\exception_
+ 1447              		.file 26 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\uses_alloc
+ 1448              		.file 27 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\tuple"
+ 1449              		.file 28 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\functional"
+ 1450              		.file 29 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdarg"
+ 1451              		.file 30 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstdio"
+ 1452              		.file 31 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstring"
+ 1453              		.file 32 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cstddef"
+ 1454              		.file 33 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\cwchar"
+ 1455              		.file 34 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\clocale"
+ 1456              		.file 35 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\basic_stri
+ 1457              		.file 36 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\stl_tempbu
+ 1458              		.file 37 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\bits\\predefined
+ 1459              		.file 38 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\_types.h"
+ 1460              		.file 39 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\reent.h"
+ 1461              		.file 40 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\sys\\lock.h"
+ 1462              		.file 41 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\math.h"
+ 1463              		.file 42 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdlib.h"
+ 1464              		.file 43 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\math.h"
+ 1465              		.file 44 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\c++\\10.2.1\\stdlib.h"
+ 1466              		.file 45 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/daisy_core.h"
+ 1467              		.file 46 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 1468              		.file 47 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 1469              		.file 48 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 1470              		.file 49 "c:\\program files\\daisytoolchain\\lib\\gcc\\arm-none-eabi\\10.2.1\\include\\stdarg.h"
+ 1471              		.file 50 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\stdio.h"
+ 1472              		.file 51 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\string.h"
+ 1473              		.file 52 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/in
+ 1474              		.file 53 "C:/Users/Hp/Documents/GitHub/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff
+ 1475              		.file 54 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Control/adenv.h"
+ 1476              		.file 55 "C:/Users/Hp/Documents/GitHub/DaisyExamples/DaisySP/Source/Utility/dsp.h"
+ 1477              		.file 56 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\wchar.h"
+ 1478              		.file 57 "c:\\program files\\daisytoolchain\\arm-none-eabi\\include\\locale.h"
+ 1479              		.file 58 "ModoEditar.h"
+ 1480              		.file 59 "efectos/Efecto.h"
+ 1481              		.file 60 "efectos/EfectoTono.h"
+ 1482              		.file 61 "<built-in>"
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 40
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 ModoEditar.cpp
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:17     .text._ZN7daisysp8ReverbScD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:25     .text._ZN7daisysp8ReverbScD2Ev:00000000 _ZN7daisysp8ReverbScD2Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:25     .text._ZN7daisysp8ReverbScD2Ev:00000000 _ZN7daisysp8ReverbScD1Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:42     .text._ZN15EfectoPulsacionD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:49     .text._ZN15EfectoPulsacionD2Ev:00000000 _ZN15EfectoPulsacionD2Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:49     .text._ZN15EfectoPulsacionD2Ev:00000000 _ZN15EfectoPulsacionD1Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:77     .text._ZN16EfectoTrituradorD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:84     .text._ZN16EfectoTrituradorD2Ev:00000000 _ZN16EfectoTrituradorD2Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:84     .text._ZN16EfectoTrituradorD2Ev:00000000 _ZN16EfectoTrituradorD1Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:107    .text._ZN12EfectoRobotoD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:114    .text._ZN12EfectoRobotoD2Ev:00000000 _ZN12EfectoRobotoD2Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:114    .text._ZN12EfectoRobotoD2Ev:00000000 _ZN12EfectoRobotoD1Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:136    .text._ZN12EfectoFiltroD2Ev:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:143    .text._ZN12EfectoFiltroD2Ev:00000000 _ZN12EfectoFiltroD2Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:143    .text._ZN12EfectoFiltroD2Ev:00000000 _ZN12EfectoFiltroD1Ev
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:171    .text._ZN10ModoEditar11SeleccionarEi:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:178    .text._ZN10ModoEditar11SeleccionarEi:00000000 _ZN10ModoEditar11SeleccionarEi
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:210    .text._ZN10ModoEditar7IniciarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:217    .text._ZN10ModoEditar7IniciarEf:00000000 _ZN10ModoEditar7IniciarEf
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:351    .text._ZN10ModoEditar7IniciarEf:00000078 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1359   .bss._ZL10efectoTono:00000000 _ZL10efectoTono
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1429   .sdram_bss:001d7b44 _ZL8memoriaA
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1425   .sdram_bss:00060b44 _ZL8memoriaB
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:366    .text._ZN10ModoEditar6EntrarEj:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:373    .text._ZN10ModoEditar6EntrarEj:00000000 _ZN10ModoEditar6EntrarEj
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:442    .text._ZN10ModoEditar6EntrarEj:00000038 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:447    .text._ZN10ModoEditar13LeerControlesEibff:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:454    .text._ZN10ModoEditar13LeerControlesEibff:00000000 _ZN10ModoEditar13LeerControlesEibff
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:538    .text._ZN10ModoEditar9LeerAudioEd:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:545    .text._ZN10ModoEditar9LeerAudioEd:00000000 _ZN10ModoEditar9LeerAudioEd
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:670    .text._ZN10ModoEditar9LeerAudioEd:0000005c $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:675    .text._ZN10ModoEditar16SiguienteMuestraEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:682    .text._ZN10ModoEditar16SiguienteMuestraEv:00000000 _ZN10ModoEditar16SiguienteMuestraEv
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:790    .text._ZN10ModoEditar16SiguienteMuestraEv:00000080 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:795    .text._ZN10ModoEditar13AplicarEfectoEP6Efecto:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:802    .text._ZN10ModoEditar13AplicarEfectoEP6Efecto:00000000 _ZN10ModoEditar13AplicarEfectoEP6Efecto
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1105   .text._ZN10ModoEditar13AplicarEfectoEP6Efecto:00000150 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1116   .text._ZN10ModoEditar10ActualizarEv:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1123   .text._ZN10ModoEditar10ActualizarEv:00000000 _ZN10ModoEditar10ActualizarEv
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1209   .text.startup._GLOBAL__sub_I__ZN10ModoEditar7IniciarEf:00000000 $t
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1215   .text.startup._GLOBAL__sub_I__ZN10ModoEditar7IniciarEf:00000000 _GLOBAL__sub_I__ZN10ModoEditar7IniciarEf
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1330   .text.startup._GLOBAL__sub_I__ZN10ModoEditar7IniciarEf:0000007c $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1421   .sdram_bss:00000000 _ZL13memoriaReverb
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1353   .init_array:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1356   .bss._ZL10efectoTono:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1362   .bss._ZL12efectoFiltro:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1366   .bss._ZL12efectoFiltro:00000000 _ZL12efectoFiltro
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1369   .bss._ZL12efectoNeutro:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1373   .bss._ZL12efectoNeutro:00000000 _ZL12efectoNeutro
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1376   .bss._ZL12efectoRebote:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1380   .bss._ZL12efectoRebote:00000000 _ZL12efectoRebote
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1383   .bss._ZL12efectoRoboto:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1387   .bss._ZL12efectoRoboto:00000000 _ZL12efectoRoboto
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1390   .bss._ZL13efectoAscenso:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1394   .bss._ZL13efectoAscenso:00000000 _ZL13efectoAscenso
+ARM GAS  C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s 			page 41
+
+
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1397   .bss._ZL15efectoPulsacion:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1401   .bss._ZL15efectoPulsacion:00000000 _ZL15efectoPulsacion
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1404   .bss._ZL15efectoVelocidad:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1408   .bss._ZL15efectoVelocidad:00000000 _ZL15efectoVelocidad
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1411   .bss._ZL16efectoTriturador:00000000 $d
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1415   .bss._ZL16efectoTriturador:00000000 _ZL16efectoTriturador
+C:\Users\Hp\AppData\Local\Temp\cc5X3abm.s:1418   .sdram_bss:00000000 $d
+                           .group:00000000 _ZN7daisysp8ReverbScD5Ev
+                           .group:00000000 _ZN15EfectoPulsacionD5Ev
+                           .group:00000000 _ZN16EfectoTrituradorD5Ev
+                           .group:00000000 _ZN12EfectoRobotoD5Ev
+                           .group:00000000 _ZN12EfectoFiltroD5Ev
+
+UNDEFINED SYMBOLS
+_ZN6Efecto9ReiniciarEv
+_ZN6Efecto7IniciarEf
+_ZN6Efecto17CambiarParametrosEff
+__aeabi_atexit
+_ZN6EfectoC1EPKc
+_ZN13EfectoAscensoC1Ev
+_ZN12EfectoReboteC1EPN7daisysp8ReverbScE
+_ZN10EfectoTonoC1Ev
+_ZN15EfectoPulsacionC1Ev
+_ZN16EfectoTrituradorC1Ev
+_ZN12EfectoRobotoC1Ev
+_ZN15EfectoVelocidadC1Ev
+_ZN12EfectoFiltroC1Ev
+__dso_handle
