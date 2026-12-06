@@ -30,7 +30,7 @@ Visualizar proyecto: https://wokwi.com/projects/481081755198213121
 
 ## Idea principal
 
-Insano 444 se basa en crear un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
+Insano444 se basa en crear un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
 
 El juego consiste en controlar una nave espacial que debe sobrevivir a diferentes ataques de enemigos, esquivando obstáculos y eliminando adversarios mediante disparos. A medida que transcurre el tiempo, la dificultad aumenta progresivamente, generando nuevos desafíos que exigen mayor atención y capacidad de reacción. A través de diferentes señales sonoras. El jugador podrá identificar la ubicación de los enemigos, anticipar ataques, reconocer daños en su nave y recibir información sobre su desempeño.
 
@@ -171,8 +171,6 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 ## Carcasa
 
 Nos referenciamos en consolas antiguas porque están más simplificados para el usuario. No son tan complejas de entender como las actuales, ya que sus botones eran específicos y no requerían combinaciones complejas.
-
-
 
 ---
 
