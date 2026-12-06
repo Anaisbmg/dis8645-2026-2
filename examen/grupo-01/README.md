@@ -163,7 +163,7 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 | Color | Nombre en pantalla |
 |---|---|
 | Rojo | Neutro |
-| Verde | Ascenso |
+| Verde | Ascenso y Caída |
 | Morado | Rebote |
 | Azul | Tono |
 | Amarillo | Pulsación |
@@ -280,20 +280,48 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 <br>
 
-#### Modificadores de sonido
+#### Efectos del modo Editar
 
-| Categoría | Efecto | Descripción original | Descripción simplificada | Descripción coloquial |
-| :--- | :--- | :--- | :--- | :--- |
-| Envolventes | Attack | regula en cuánto tiempo tarda el sonido en llegar a su volumen máximo desde que empieza, le importa cuándo y cómo inicia, no importa cómo termina. | tiempo que demora el sonido en aparecer desde el silencio hasta su punto máximo. | si el sonido entra de golpe o despacio. |
-| Envolventes | Release | regula en cuánto tiempo tarda el sonido en apagarse por completo desde que dejas de tocarlo, le importa cuándo y cómo termina, no cómo empezó. | tiempo que demora el sonido en desaparecer al soltarlo. | si el sonido se corta en seco o se va apagando de a poco. |
-| FX / Modulación | Pitching | modifica la altura tonal del sonido para hacerlo más agudo o más grave sin cambiar necesariamente su duración, alterando directamente la afinación de la señal. | sube o baja qué tan agudo o grave suena el audio. | dejar el sonido más finito o más grueso. |
-| FX / Modulación | Reverb | agrega rebotes y cola al sonido simulando las dimensiones de un espacio físico, cambiando la sensación de amplitud y distancia alrededor del audio. | simula el tamaño y el rebote del lugar donde suena el audio. | hacer que suene seco o con eco de un lugar grande. |
-| FX / Modulación | Trémolo | hace que el volumen suba y baje de manera repetitiva siguiendo un ritmo constante, manteniendo el tono intacto mientras oscila solo su intensidad. | oscilación rápida y repetitiva del volumen. | hacer que el volumen suba y baje rápido todo el rato. |
-| FX / Modulación | Bit crushing | reduce la resolución y la calidad digital del sonido, perdiendo detalles limpios para generar una textura áspera, granulada y sucia. | baja la calidad del audio hasta volverlo áspero y pixelado. | queda el sonido roto, sucio y con poca calidad. |
-| FX / Modulación | Ring modulator | multiplica el sonido original por otra onda interna creando frecuencias nuevas y disonantes, haciendo que pierda su forma natural y tome un carácter metálico. | cruza el audio con otra señal para volverlo metálico y disonante. | vuelve el sonido metálico, robótico o raro. |
-| FX / Modulación | Velocidad | controla qué tan rápido o lento se reproduce el audio en el tiempo, lo que al cambiar el ritmo también suele alterar qué tan agudo o grave se escucha. Al medio se puede escuchar a velocidad normal, luego dependiendo si el valor es mayor irá más rápido y si es menor irá más lento | acelera o frena el tiempo de reproducción del audio. | poner el audio más rápido o más lento. |
-| Niveles / Ganancia | Volumen de audio | regula la intensidad de un sonido o pista individual antes de juntarse con el resto, y luego se integrará con ese nivel de volumen a la mezcla de sonidos | controla qué tan fuerte suena una sola pista. | subirle o bajarle el volumen a un solo sonido sin tocar el resto. |
-| Niveles / Ganancia | Volumen general | regula la intensidad de salida de toda la mezcla, controlando el nivel final que escuchas al sumar todos los sonidos y efectos. | controla la fuerza final de todo el conjunto a la vez. | sube o baja el volumen general |
+| Color | Nombre en pantalla | Nombre técnico | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Rojo | Neutro | Bypass (sin efecto) | deja pasar el audio grabado tal como es, sin ningún procesamiento, sirviendo como punto de referencia para comparar cómo actúan los efectos. | el audio suena limpio, sin cambios. | el sonido tal cual se grabó. |
+| Verde | Ascenso | Envolvente AD cíclica (`AdEnv`) | modula el volumen del audio con una curva que sube (attack) y baja (release) de forma repetida mientras el audio suena en bucle, sin llegar nunca al silencio total (mínimo 15 %). | el volumen sube y baja en ciclos según los tiempos elegidos. | el sonido aparece y se desvanece una y otra vez. |
+| Morado | Rebote | Reverb (`ReverbSc`) | agrega rebotes y cola al sonido simulando las dimensiones de un espacio físico, cambiando la sensación de amplitud y distancia alrededor del audio. | simula el tamaño y el rebote del lugar donde suena el audio. | hacer que suene seco o con eco de un lugar grande. |
+| Azul | Tono | Pitch shifter (`PitchShifter`) | modifica la altura tonal del sonido para hacerlo más agudo o más grave sin cambiar su duración, alterando directamente la afinación de la señal. | sube o baja qué tan agudo o grave suena el audio. | dejar el sonido más finito o más grueso. |
+| Amarillo | Pulsación | Trémolo (`Tremolo`) | hace que el volumen suba y baje de manera repetitiva siguiendo un ritmo constante, manteniendo el tono intacto mientras oscila solo su intensidad. | oscilación rápida y repetitiva del volumen. | hacer que el volumen suba y baje rápido todo el rato. |
+| Celeste | Triturador | Bit crusher / decimador (`Decimator`) | reduce la resolución y la calidad digital del sonido, perdiendo detalles limpios para generar una textura áspera, granulada y sucia. | baja la calidad del audio hasta volverlo áspero y pixelado. | queda el sonido roto, sucio y con poca calidad. |
+| Naranjo | Roboto | Ring modulator (`Oscillator` seno) | multiplica el sonido original por otra onda interna creando frecuencias nuevas y disonantes, haciendo que pierda su forma natural y tome un carácter metálico. | cruza el audio con otra señal para volverlo metálico y disonante. | vuelve el sonido metálico, robótico o raro. |
+| Blanco | Velocidad | Cambio de velocidad con tono fijo (lectura variable + `PitchShifter` de compensación) | controla qué tan rápido o lento se reproduce el audio en el tiempo, compensando la afinación para que el tono se mantenga igual al original. Al medio se escucha a velocidad normal; hacia la derecha va más rápido y hacia la izquierda más lento. | acelera o frena el audio sin cambiar su tono. | poner el audio más rápido o más lento. |
+| *(pendiente)* | *Corta freq* | Filtros pasa altos + pasa bajos (`Svf`) | elimina las frecuencias bajas y altas del audio mediante dos filtros en serie, dejando pasar solo la franja de frecuencias que queda entre ambos cortes. | quita graves y agudos para dejar solo una parte del sonido. | dejar el sonido sin bajos, sin brillo o como de radio vieja. |
+
+#### Parámetros controlables de cada efecto
+
+| Nombre en pantalla | Perilla | Parámetro | Rango | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Neutro | 1 y 2 | sin función | — | — | — | — |
+| Ascenso | 1 | Attack | 0,005 s a 1,5 s | regula cuánto tiempo tarda el volumen en subir desde su punto más bajo hasta su máximo en cada ciclo; le importa cómo inicia, no cómo termina. | tiempo que demora el sonido en llegar a su punto máximo. | si el sonido entra de golpe o despacio. |
+| Caída | 2 | Release | 0,02 s a 2 s | regula cuánto tiempo tarda el volumen en bajar desde su máximo hasta su punto más bajo en cada ciclo; le importa cómo termina, no cómo empezó. | tiempo que demora el sonido en desaparecer. | si el sonido se corta en seco o se va apagando de a poco. |
+| Rebote | 1 | Feedback / tamaño | 0,30 a 0,97 | define cuánto de la señal reflejada vuelve a entrar al espacio simulado, alargando la cola y aumentando la sensación de tamaño del lugar. | qué tan grande es el espacio y cuánto dura el eco. | pieza chica o catedral. |
+| Rebote | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original (seco) y el sonido con reverb (mojado) que se escucha a la salida. | cuánto se oye el efecto frente al sonido original. | poquito eco o puro eco. |
+| Tono | 1 | Semitonos | −12 a +12 (centro = sin cambio) | desplaza la afinación del audio en semitonos, hasta una octava hacia abajo o hacia arriba; en la posición central la altura queda igual a la original. | sube o baja el tono hasta una octava. | más grave o más agudo. |
+| Tono | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original y el sonido con la altura modificada que se escucha a la salida. | cuánto se oye el tono nuevo frente al original. | solo el original, los dos juntos o solo el cambiado. |
+| Pulsación | 1 | Velocidad (rate) | 0,5 Hz a 15 Hz | define cuántas veces por segundo sube y baja el volumen. | qué tan rápido late el volumen. | late lento o tiembla rápido. |
+| Pulsación | 2 | Profundidad (depth) | 0 a 1 | define cuánto baja el volumen en cada oscilación, desde un cambio casi imperceptible hasta cortes completos. | qué tan fuerte es la oscilación. | apenas se nota o se corta entero. |
+| Triturador | 1 | Bitcrush (resolución) | 0 (limpio) a 1 (máx) | reduce la cantidad de niveles con que se describe cada muestra de audio, generando un sonido escalonado y ruidoso. | baja la definición del sonido. | sonido de videojuego antiguo. |
+| Triturador | 2 | Downsample (submuestreo) | 0 (limpio) a 0,95 (máx) | reduce la cantidad de muestras por segundo, perdiendo agudos y generando frecuencias falsas y metálicas. | baja la frecuencia de muestreo del sonido. | sonido como de radio mal sintonizada. |
+| Roboto | 1 | Frecuencia portadora | 20 Hz a 2000 Hz | define la frecuencia de la onda interna que se multiplica con el audio; valores bajos producen un temblor y valores altos un timbre metálico. | qué tan grave o agudo es el "robot". | de vibrar a sonar como campana o metal. |
+| Roboto | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original y el sonido modulado que se escucha a la salida. | cuánto se oye el efecto frente al sonido original. | poco robot o puro robot. |
+| Velocidad | 1 | Speed | 0,25x a 2x (centro = 1x) | define la velocidad de reproducción del audio: al centro es la normal, hacia la izquierda más lenta (hasta un cuarto) y hacia la derecha más rápida (hasta el doble). | qué tan rápido o lento suena el audio. | cámara lenta o adelantado. |
+| Velocidad | 2 | Inercia (suavizado) | 0,0005 (lento) a 0,1 (inmediato) | define qué tan rápido alcanza el audio la nueva velocidad al mover la perilla 1; con inercia alta el cambio es gradual, como un disco que frena o acelera. | qué tan suave es el cambio de velocidad. | cambio de golpe o como tocadiscos que frena. |
+| *Corta freq* (pendiente) | 1 | Corte pasa altos | 20 Hz a 5000 Hz | define la frecuencia bajo la cual se eliminan los sonidos graves. | cuántos graves se quitan. | sacarle los bajos. |
+| *Corta freq* (pendiente) | 2 | Corte pasa bajos | 200 Hz a 16000 Hz | define la frecuencia sobre la cual se eliminan los sonidos agudos. | cuántos agudos se quitan. | sacarle el brillo. |
+
+## Niveles / ganancia 
+
+| Parámetro | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- |
+| Volumen de audio | regula la intensidad de un sonido o pista individual antes de juntarse con el resto, y luego se integrará con ese nivel de volumen a la mezcla de sonidos. | controla qué tan fuerte suena una sola pista. | subirle o bajarle el volumen a un solo sonido sin tocar el resto. |
+| Volumen general | regula la intensidad de salida de toda la mezcla, controlando el nivel final que escuchas al sumar todos los sonidos y efectos. | controla la fuerza final de todo el conjunto a la vez. | sube o baja el volumen general. |
 
 ### Diagramas
 
