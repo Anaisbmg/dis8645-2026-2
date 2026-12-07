@@ -124,19 +124,22 @@ se detiene el sonido
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
 
-## 3 aprendizajes 
-**Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
+## Aprendizajes 
+- **Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
 
-**Toma de decisiones** entendemos como influye la necesidad y capacidad de priorizar, al priorizar ganamos tiempo para concentramos en lo que humanamente consideramos más importante 
+- **Toma de decisiones** entendemos como influye la necesidad y capacidad de priorizar, al priorizar ganamos tiempo para concentramos en lo que humanamente consideramos más importante 
 
-**Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
+- **Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
 
-**Equivocarse o fallar esta bien y este es parte del proceso**
+***Equivocarse o fallar esta bien y este es parte del proceso***
 
+## Dificultades 
+- Durante los primeros días del proyecto, **la Raspberry no encendía**. Nos preocupamos porque pensamos que la habíamos echado a perder, así que compramos otro cable para conectarla, pero ese no era el problema. Después de investigar, creímos que el led debía estar siempre encendido, pero no era así, y además el computador la detectaba sin problemas. Aprendimos que conviene probar primero antes de volvernos locas buscando una solución. 
 
-## 3 dificultades 
-*encontradas, y cómo se resolvieron
-*que parte debería ser humano y que parte ia
+- Teníamos en mente y grabamos unas **notas de guitarra**, al presentarlas, decidimos que no era lo que realmente queríamos para nuestro proyecto, así que buscamos y preguntamos cómo podríamos generar melodías propias, así Aaron Montoya nos habló sobre patatap y garageband, así fuimos  probando distintos sonidos propios desde garageband y patatap nos ayudó abrir un poco más la mente sobre las figuras
+
+- Cerca del exámen, nuestro código ya funcionaba, pero **necesitábamos conectarlo con los audios** que habíamos realizado. El audio se escuchaba muy saturado y no se escuchaba la melodía que habíamos grabado. Fue difícil, porque no sabíamos cuál era el problema, así que decidimos ordenarlo y volver a revisarlo con la mente fresca. Finalmente, según nosotras, el problema era que el sistema transmitía demasiados sonidos y demasiada información, ya que la voz tiene matices y no es un sonido continuo. Lo simplificamos para que solo detecte si hay voz o no, junto a la intensidad, y ese fue el último cambio que le hicimos al proyecto. Esta experiencia nos enseñó a que, cuando algo no está saliendo bien, tenemos que hacernos cargo, por muy encima de la fecha de entrega que estemos.
+
 
 ## Referentes
 [Ben Laposky](https://computer-arts-society.com/casarchive/computerartsthesis/index115.html) en 1950, es un generador de ondas con una cámara, el cual Laposky manipulaba las ondas, creando abstracciones electronicas. Lo tomamos como referente ya que fue uno de los primeros casos de electrónica analógica.
