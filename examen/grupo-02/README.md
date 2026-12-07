@@ -2,13 +2,26 @@
 
 # Lenguaje que existe solo cuando nos encontramos
 
-![nombre](link) hola foto proyecto aca
+<p align="center">
+  <img src="./animaciones/figuras.gif" alt="figuras" />
+</p>
 
 ## Integrantes y roles
 + ***Antonia Loch*** @antoloch
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Estuvo a cargo del diseño y construcción de la carcasa, y apoyó el desarrollo del código y la resolución de problemas durante todo el proceso.
+    
 + ***Anais Marschhausen*** @anaisbmg
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Estuvo a cargo del diseño y construcción de la carcasa, y apoyó el desarrollo del código y la resolución de problemas durante todo el proceso.
+    
 + ***Carla Nuñez*** @ccarlabelenn
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Lideró el desarrollo del código y la resolución de problemas técnicos, además de colaborar en la carcasa y el armado del proyecto. 
+      
 + ***Hugo Montoya*** @hugomontoya
+
+    Colaboración inicial: conversación del proyecto y esquemático
 
 ## Descripción conceptual del proyecto
 
@@ -50,8 +63,8 @@ cada persona se ubica frente a un objeto
 //generando una interacción humana, con la máquina como medio
 
 Si solo hay una persona participando
-Se podrán presionar uno de los botones o hablar por el micrófono y se verán la visualización pero no se podrá reproducir el sonido
-//así queda claro que la experiencia no se puede completar sola ya que no existe el sonido de la experiencia
+la máquina no reaccionara 
+//así queda claro que la experiencia no se puede completar sola 
 ```
 **Intervenir** 
 
@@ -62,45 +75,34 @@ Hablar en el micrófono
 Si se presiona un botón de a
 Se reproducirá un sonido digital predeterminado
     
-Si se hablar por el micrófono
+Si se habla por el micrófono
 Se reproducirá el sonido humano
 
 //cada botón tiene un sonido predeterminado dentro del rango
-//el micrófono se reproducirá distorsionado y existirá tres niveles dentro del rango
-//así se genera nuevas características para el sonido en común
-```
-
-**Par** 
-
-```cpp
-Para poder intervenir y ser parte de este proyecto 
-dos personas deben estar en cada parte del proyecto 
-
-si solo una participa, se podrá ver la visualización pero no se reproducirá el sonido 
-//solo si hay dos personas participando
-el sonido acompaña la visualización en el encuentro 
+//el micrófono capta la intensidad de la voz de la persona 
+//así se genera nuevas características para la visualización en común
 ```
 
 **Dualidad** 
 
 ```cpp
 Si A da sonido y el micrófono da sonido al mismo tiempo
-se fusiona sonido A con sonido del micrófono
-generando un nuevo sonido 
+se reproduce el sonido A con las caracteristicas del micrófono
+generando una nueva visualización
 
-Se transmite el nuevo sonido al parlante
+Se transmite el sonido por el parlante
 
-//ninguna persona podría haber creado este sonido por separado
+//ninguna persona podría haber creado esta vizualización por separado
 ```
 **Visualizar**
 
 ```cpp
-Los sonidos generados se proyectan en forma de oscilador en la figura de las vibraciones
+Los sonidos generados se proyectan en forma de figuras de las características entregadas
 
 
-//la figura cambia según el sonido creado de los botones y el micrófono
+//la figura cambia según el sonido de los botones y la intensidad del micrófono
 //Así la figura creada es única y representa el encuentro de las dos personas
-//Figura de botones y el micrófono fusionadas, como también el sonido
+//Figura de botones y el micrófono fusionadas
 ```
 **Unión**
 
@@ -110,7 +112,7 @@ se detiene el sonido
 
 //no se guarda nada, lo que ocurrió solo le pertenece a las personas de ese instante
 //lo que se deja ir, se va, pero antes se convierte en una relación e interacción nueva
-//cada figura es distinta e irrepetible
+//cada figura es distinta
 ```
 
 ## Esquemático  
@@ -124,19 +126,22 @@ se detiene el sonido
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
 
-## 3 aprendizajes 
-**Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
+## Aprendizajes 
+- **Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
 
-**Toma de decisiones** entendemos como influye la necesidad y capacidad de priorizar, al priorizar ganamos tiempo para concentramos en lo que humanamente consideramos más importante 
+- **Toma de decisiones** entendemos como influye la necesidad y capacidad de priorizar, al priorizar ganamos tiempo para concentramos en lo que humanamente consideramos más importante 
 
-**Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
+- **Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
 
-**Equivocarse o fallar esta bien y este es parte del proceso**
+***Equivocarse o fallar esta bien y este es parte del proceso***
 
+## Dificultades 
+- Durante los primeros días del proyecto, **la Raspberry no encendía**. Nos preocupamos porque pensamos que la habíamos echado a perder, así que compramos otro cable para conectarla, pero ese no era el problema. Después de investigar, creímos que el led debía estar siempre encendido, pero no era así, y además el computador la detectaba sin problemas. Aprendimos que conviene probar primero antes de volvernos locas buscando una solución. 
 
-## 3 dificultades 
-*encontradas, y cómo se resolvieron
-*que parte debería ser humano y que parte ia
+- Teníamos en mente y grabamos unas **notas de guitarra**, al presentarlas, decidimos que no era lo que realmente queríamos para nuestro proyecto, así que buscamos y preguntamos cómo podríamos generar melodías propias, así Aaron Montoya nos habló sobre patatap y garageband, así fuimos  probando distintos sonidos propios desde garageband y patatap nos ayudó abrir un poco más la mente sobre las figuras
+
+- Cerca del exámen, nuestro código ya funcionaba, pero **necesitábamos conectarlo con los audios** que habíamos realizado. El audio se escuchaba muy saturado y no se escuchaba la melodía que habíamos grabado. Fue difícil, porque no sabíamos cuál era el problema, así que decidimos ordenarlo y volver a revisarlo con la mente fresca. Finalmente, según nosotras, el problema era que el sistema transmitía demasiados sonidos y demasiada información, ya que la voz tiene matices y no es un sonido continuo. Lo simplificamos para que solo detecte si hay voz o no, junto a la intensidad, y ese fue el último cambio que le hicimos al proyecto. Esta experiencia nos enseñó a que, cuando algo no está saliendo bien, tenemos que hacernos cargo, por muy encima de la fecha de entrega que estemos.
+
 
 ## Referentes
 [Ben Laposky](https://computer-arts-society.com/casarchive/computerartsthesis/index115.html) en 1950, es un generador de ondas con una cámara, el cual Laposky manipulaba las ondas, creando abstracciones electronicas. Lo tomamos como referente ya que fue uno de los primeros casos de electrónica analógica.
