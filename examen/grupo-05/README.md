@@ -22,7 +22,7 @@
 
 Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
 
-## ¿Cómo funciona este sampler?
+## ¿Cómo funciona este mapa sonoro?
 
 El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
 
@@ -144,6 +144,8 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 
 ## Retroalimentación para el usuario
 
+
+
 ## Simulación en Wokwi
 
 La simulación corresponde a una prueba anterior del mapa con 21 puntos y mensajes por consola. En esa etapa se ensayaron las escaleras de resistencias y la señal de error por contacto múltiple. El montaje físico actual emplea dos MPR121, reproduce audio con el DFPlayer Mini y da prioridad al último contacto activo.
@@ -191,12 +193,28 @@ Se buscaba hacer visibles los componentes porque "a los consumidores les resulta
 
 Los textos anteriormente mencionados se encuentran en [esta página](https://yurisuzuki.com/archive/works/tube-map-radio/).
 
+Para brindar una experiencia interactiva más amable, inmersiva y libre de distracciones, optamos por construir una pieza museográfica sobre la cual habita el mapa de Santiago de Chile en cobre. Esta estructura nos permitió presentar el proyecto como un instrumento independiente, integrando sus componentes electrónicos y dejando el mapa como protagonista de la experiencia.
+
+Además, consideramos importante incorporar en la carcasa un texto que acompañara la pieza y contextualizara su propósito. De esta manera, toda la composición de la carcasa forma parte de una experiencia que no solo busca interactuar con el sonido, sino también generar una reflexión complementaria. 
+
 Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
 
 Materiales utilizados:
 - Cobre
 - Acrílico
 - Madera
+
+Y partimos de este boceto, en el cual hicimos tangible la idea de una pieza museográfica:
+
+![Case](./imagenes/case-table.jpeg)
+
+Luego fueron realizados los planos que se usaron como guías: 
+
+![planos](./imagenes/carcasa/planos-a-mano.png)
+ 
+Y por último, con las manos laboriosas de fran y nico, se hizo realidad nuestra case:
+
+![Construcción](./imagenes/carcasa/carcasa-construccion.gif)
 
 ## Clasificación de los sonidos
 
@@ -229,6 +247,28 @@ Clasificación hecha por el grupo (ver la sección de justicia acústica). La pi
 ---
 
 ## Creación del mapa y los recorridos
+
+Comenzamos registrando con la ayuda de google maps, nuestros recorridos de casa a la Universidad Diego Portales, y de allí surgió nuestros primer boceto:
+
+![KiCad proyecto](./imagenes/case-marco.jpeg)
+
+Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en los mapas oficiales de la ciudad. Para la creación de los croquis realizados para el corte en cobre, utilizamos este mapa para extraer el [contorno que limita la ciudad de Santiago de Chile](es.wikipedia.org/wiki/Archivo:Comunas_de_Santiago_(2017).svg) y este para ubicar las calles y avenidas principales de la ciudad [avenidas principales de la ciudad ](https://commons.wikimedia.org/wiki/File:Principales_calles_de_Santiago.svg). 
+
+**Recorridos estudiantes** 
+![recorridos estudiantes](./imagenes/mapas/recorridos-estudiantes.png)
+
+**Avenidas principales** 
+![Avenidas principales](./imagenes/mapas/avenidas-principales.png)
+
+**Mapa superpuesto** 
+![Mapas superpuestos](./imagenes/mapas/mapa-superpuesto.png)
+
+**Mapa oficial para corte**
+![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-cortes.png)
+
+## ¿Por qué decidimos el cobre como materialidad capacitiva y transmisora? 
+
+<br> 
 
 # Diagramas de flujo 
 ## Diagrama de flujo máquina 
@@ -394,6 +434,8 @@ Con Claude, introducimos un prompt de la realización de una tarea pequeña la c
 | Versiones de código | Imágenes del proceso tangible |
 |---|---|
 |[V1-ejercicio-de-encender-LED](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)| [v1](https://github.com/santiagocifuvelez/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-28/v1)|
+|V2-ejercicio-de-unión-de-las-dos-MPR121-para-obtener-21-pines|imagen|
+|||
 
 **Clases:**
 - MPR121 
@@ -558,6 +600,7 @@ AL MOVER EL INTERRUPTOR A OFF
 # 3 dificultades encontradas, y cómo se resolvieron
 
 - Uno de los sensores capacitivos MPR121 no estaba funcionando; se puso un LED para diagnosticar. No se encontró otra solución más que cambiarla por otro sensor; nuestra hipótesis es que cuando se soldó, parte del calor del estaño y cautín hayan causado un desperfecto.
+- Al soldar los recorridos de nuestros hogares a la universidad en cobre y probarlos en la protoboard, la sensibilidad del MPR121 se disparó, y lo que hicimos para resolverlo fue subir el TOUCH_THRESHOLD a 90 y el RELEASE_THRESHOLD a 30. 
 
 ---
 
