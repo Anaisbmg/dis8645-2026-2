@@ -144,7 +144,7 @@ se detiene el sonido
 - **Raspberry Pi Pico 2 W:** prestada por el LID.
 - **Cable micro USB:** comprado por el grupo.
 - **Protoboards:** aportadas por cada integrante del grupo.
-- **Parlante:** aportado por Carla.
+- **Parlante:** aportado por el grupo.
 - **Botones pulsadores:** comprados por el grupo.
 - **Proyector:** prestado gracias a Renata Arévalo.
 - **Cables:** comprados por el grupo.
