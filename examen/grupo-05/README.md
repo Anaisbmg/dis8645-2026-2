@@ -193,12 +193,28 @@ Se buscaba hacer visibles los componentes porque "a los consumidores les resulta
 
 Los textos anteriormente mencionados se encuentran en [esta página](https://yurisuzuki.com/archive/works/tube-map-radio/).
 
+Para brindar una experiencia interactiva más amable, inmersiva y libre de distracciones, optamos por construir una pieza museográfica sobre la cual habita el mapa de Santiago de Chile en cobre. Esta estructura nos permitió presentar el proyecto como un instrumento independiente, integrando sus componentes electrónicos y dejando el mapa como protagonista de la experiencia.
+
+Además, consideramos importante incorporar en la carcasa un texto que acompañara la pieza y contextualizara su propósito. De esta manera, toda la composición de la carcasa forma parte de una experiencia que no solo busca interactuar con el sonido, sino también generar una reflexión complementaria. 
+
 Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
 
 Materiales utilizados:
 - Cobre
 - Acrílico
 - Madera
+
+Y partimos de este boceto, en el cual hicimos tangible la idea de una pieza museográfica:
+
+![Case](./imagenes/case-table.jpeg)
+
+Luego fueron realizados los planos que se usaron como guías: 
+
+![planos](./imagenes/carcasa/planos-a-mano.png)
+ 
+Y por último, con las manos laboriosas de fran y nico, se hizo realidad nuestra case:
+
+![Construcción](./imagenes/carcasa/carcasa-construccion.gif)
 
 ## Clasificación de los sonidos
 
