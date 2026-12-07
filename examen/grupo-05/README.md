@@ -238,7 +238,12 @@ Comenzamos registrando con la ayuda de google maps, nuestros recorridos de casa 
 
 Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en los mapas oficiales de la ciudad. Para la creación de los croquis realizados para el corte en cobre, utilizamos este mapa para extraer el [contorno que limita la ciudad de Santiago de Chile](es.wikipedia.org/wiki/Archivo:Comunas_de_Santiago_(2017).svg) y este para ubicar las calles y avenidas principales de la ciudad [avenidas principales de la ciudad ](https://commons.wikimedia.org/wiki/File:Principales_calles_de_Santiago.svg). 
 
+**Recorridos estudiantes** 
 ![recorridos estudiantes](./imagenes/mapas/recorridos-estudiantes.png)
+
+**Avenidas principales** 
+![Avenidas principales](./imagenes/mapas/avenidas-principales.png)
+
 
 
 # Diagramas de flujo 
