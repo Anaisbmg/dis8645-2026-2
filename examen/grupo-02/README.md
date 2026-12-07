@@ -6,9 +6,20 @@
 
 ## Integrantes y roles
 + ***Antonia Loch*** @antoloch
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Estuvo a cargo del diseño y construcción de la carcasa, y apoyó el desarrollo del código y la resolución de problemas durante todo el proceso.
+    
 + ***Anais Marschhausen*** @anaisbmg
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Estuvo a cargo del diseño y construcción de la carcasa, y apoyó el desarrollo del código y la resolución de problemas durante todo el proceso.
+    
 + ***Carla Nuñez*** @ccarlabelenn
+
+    Participó en todas las etapas del proyecto: desde la idea y el diseño, hasta el montaje y las pruebas finales. Lideró el desarrollo del código y la resolución de problemas técnicos, además de colaborar en la carcasa y el armado del proyecto. 
+      
 + ***Hugo Montoya*** @hugomontoya
+
+    Colaboración inicial: conversación del proyecto y esquemático
 
 ## Descripción conceptual del proyecto
 
