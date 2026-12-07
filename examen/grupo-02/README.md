@@ -2,7 +2,9 @@
 
 # Lenguaje que existe solo cuando nos encontramos
 
-![nombre](link) hola foto proyecto aca
+<p align="center">
+  <img src="./animaciones/figuras.gif" alt="figuras" />
+</p>
 
 ## Integrantes y roles
 + ***Antonia Loch*** @antoloch
