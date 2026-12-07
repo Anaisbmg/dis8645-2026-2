@@ -69,8 +69,12 @@ Para el desarrollo de 9dB, rescatamos dos referentes principales que se relacion
 En primer lugar, encontramos en Looper Trouper (2020) y Conducting Memories (2013), de anGie seah, una relación directa con nuestra propuesta, tanto en su dimensión conceptual como en su materialización. Nos interesa cómo la artista recupera sonidos cotidianos de una comunidad y los traslada a un dispositivo físico que permite reproducirlos y experimentarlos fuera de su contexto original. De este referente rescatamos principalmente la utilización de botones como medio de interacción y la posibilidad de convertir un archivo de sonidos cotidianos en una experiencia tangible. Esto se aplica en 9dB a través de una interfaz que permite activar distintos registros de la vida universitaria, incorporando además la posibilidad de transformar sus características sonoras mediante un potenciómetro.
 ![imagen](imagenes/looper-trouper.png)
 
+*imagen sacada de <https://www.singaporeartmuseum.sg/Learn/Education-and-Access-Programmes/SAM-Touch-Collection/_Local/Looper-Trouper>*
+
 Por otra parte, encontramos en University of Washington Soundscape (2025), de Leo Freedman, una aproximación al paisaje sonoro como una forma de construir y representar la identidad universitaria. Nos interesa cómo el proyecto reúne sonidos asociados a distintos lugares, actividades e interacciones que forman parte de la experiencia cotidiana de sus estudiantes. De este referente rescatamos la importancia de reconocer el entorno sonoro como una dimensión representativa de la vida universitaria, entendiendo que los espacios también se construyen a partir de aquello que se escucha en ellos. En 9dB aplicamos esta perspectiva mediante la recopilación de sonidos propios de nuestra experiencia en la Escuela de Diseño de la UDP. A diferencia de este referente, que reúne sus registros en una composición sonora continua, nuestra propuesta los organiza en fragmentos independientes que pueden ser seleccionados y explorados por cada usuario.
 ![imagen](imagenes/soundscape.png)
+
+*imagen sacada de <https://artsci.washington.edu/news/2025-09/capturing-sounds-campus>*
 
 ### Interfaz
 
@@ -81,7 +85,7 @@ La interfaz está conformada por tres botones pulsadores y un potenciómetro, pe
 | Control | ¿Qué realiza? |
 | --------- | ------------------ |
 | **Botones** | Activar registros correspondientes a cada instancia de la vida universitaria, cada pulsación consecutiva de un mismo botón permite avanzar en los 3 registros, generando ciclo de reproducción |
-| **Potenciómetro** | PONER LO DEL VOLUMEN |
+| **Potenciómetro** | Regula volumen de cada grabación |
 
 ### Funcionamiento
 
@@ -124,6 +128,66 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 ![imagen](imagenes/diagrama.png)
 
 ## pseudo código
+```
+9dB
+
+// INICIO
+comunicación USB para mensajes
+configuración 3 botones como entradas con pull-up
+conversor analógico (ADC) para la perilla
+leer la perilla y calcular volumen_actual
+iniciar el DFPlayer 
+enviar volumen_actual al DFPlayer
+
+// principal
+mientras true hacer;
+
+    // 1. leer botones
+    cada botón realizar
+        leer pin (presionado = nivel LOW)
+        aplicar antirrebote 
+        registrar si es una pulsación nueva
+        registrar si está sostenido
+    FIN 
+
+    // 2. interpretar acción
+    SI los 3 botones están sostenidos entonces;
+        evento = audio secreto
+       
+    sino, SI hubo pulsación nueva entonces;
+        esperar si se suman los otros botones
+        SI no se completó la combinación entonces;
+            evento = número del botón (1, 2 o 3)
+    FIN 
+
+    // 3. elegir el audio
+    SI evento = audio secreto entonces; 
+        // casino
+    SINO SI evento = botón 1, 2 o 3 entonces;
+        SI el grupo se terminó entonces;
+            mezclar sus 3 sonidos al azar
+            evitar que el primero repita el último de la ronda anterior
+        FIN 
+        audio = siguiente sonido del grupo
+        solicitar(audio)
+    FIN
+
+    // 4. perilla = volumen
+    leer ADC y suavizar la lectura
+    volumen_calculado 
+    SI la diferencia con volumen_actual es mayor a 0.75 entonces;
+        volumen_actual = volumen_calculado
+        ENVIAR volumen al DFPlayer (como máximo cada 80 ms)
+    FIN SI
+
+    // 5. estado audio
+    SI el pin BUSY cambió entonces;
+        mostrar "Sonando" o "Silencio"
+    FIN SI
+
+    ESPERAR 5 ms
+FIN MIENTRAS
+```
 
 ## proceso investigativo
 
@@ -187,7 +251,7 @@ Además de los nueve registros principales, el proyecto contempla una décima gr
 | --------- | --------- | --------- | 
 | Martes 01 | 10:30 -  | 17:00 |
 | Miércoles 02 | 11:00 | 18:00 |
-| Viernes 04 | 10:00 | x |
+| Viernes 04 | 10:00 | 13:00 |
 
 ## BOM
 
@@ -213,6 +277,7 @@ La carcasa de 9dB fue modelada mediante Rhino, con la ayuda de Tencent, y poster
 
 Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales, alejándonos un poco de los diseños tecnológicos actuales. Esto también se relaciona con los sonidos que recopilamos para 9dB, ya que no son registros completamente limpios o intervenidos, sino que conservan sus ruidos, texturas e imperfecciones propias. De esta manera, buscamos que la forma del dispositivo acompañara la idea de conservar los sonidos tal como son, manteniendo sus características y aquello que los hace parte de la vida cotidiana universitaria.
 ![imagen](imagenes/carcasa.png)
+
 ## Proceso físico
 
 **Martes 01**
@@ -225,6 +290,19 @@ Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales
 - El día de hoy estuvimos terminando de documentar en nuestro readme los avances importantes de nuestro proyecto, además de modificar sonidos, ver la perilla, la cual en un principio queríamos que regulara el tono, debido a que este era imperceptible, decidimos cambiarlo a volumen. Finalmente terminamos de sacar fotos para documentar y categorizar ciertos sonidos los cuales no eran tan notorios para mejorarlos.
   
 ## Fotos proceso
+
+|   |   |   |   |
+| --- | --- | --- | --- |
+| ![imagen](imagenes/proceso1.jpeg) | ![imagen](imagenes/proceso2.jpeg) | ![imagen](imagenes/proceso3.jpeg) | ![imagen](imagenes/proceso4.jpeg) |
+| ![imagen](imagenes/proceso5.jpeg)  | ![imagen](imagenes/proceso6.jpeg)  | ![imagen](imagenes/proceso7.jpeg) | ![imagen](imagenes/proceso8.jpeg)  |
+| ![imagen](imagenes/proceso9.jpeg)  | ![imagen](imagenes/proceso10.jpeg)  | ![imagen](imagenes/proceso11.jpeg)  | ![imagen](imagenes/proceso12.jpeg)  |  |   |
+
+## Lugares
+
+|   |   |   |   
+| --- | --- | --- |
+| ![imagen](imagenes/lugar1.jpeg) | ![imagen](imagenes/lugar2.jpeg) | ![imagen](imagenes/lugar3.jpeg) |
+| ![imagen](imagenes/lugar4.jpeg)  | ![imagen](imagenes/lugar5.jpeg)  | ![imagen](imagenes/lugar6.jpeg) |  |   |
 
 ## Wokwi
 
