@@ -1,6 +1,6 @@
 # grupo-02
 
-# Lenguaje que existe solo cuando nos encontramos
+<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
 
 <p align="center">
   <img src="./animaciones/figuras.gif" alt="figuras" />
@@ -120,6 +120,42 @@ se detiene el sonido
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
 (boletas)
+| Material | Proveedor | Precio unitario | Enlace | Cantidad grupo-02 | Cantidad total | Precio total |  
+|---|---|---:|---|---:|---:|---:|
+| raspberry pi pico 2w | MCI Electronics | $14.990 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) | 1 | 1 | $14.990 |
+| cable micro usb | Mechatronic Store | $2.190 | [Comprar](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) | 1 | 1 | $2.190 | 
+| protoboard | Mechatronic Store | $3.790 | [Comprar](https://www.mechatronicstore.cl/breadboard-830-puntos-mb102/) | 4 | 4 | $15.160| 
+| parlante | Afel | $3.000 | [Comprar](https://afel.cl/products/mini-parlante-altavoz-de-3w) | 1 | 1 | $3.000 | 
+| boton pulsador | Afel | $100 | [Comprar](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) | 5 | 5 | $500 |
+| Proyector | Mercado Libre | $35.450 | [Comprar](https://www.mercadolibre.cl/proyector-android-h300p-philco-usb-hdmi-smart-4k-compatible-con-audio-video-imagen-textos/p/MLC61688106?p) | 1 | 1 | $48.499 | 
+| cables dupont macho-macho (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) | 1 | 1 | $1.000 | 
+| cables dupont macho-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra) | 1 | 1 | $1.000 |
+| cables dupont hembra-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) | 1 | 1 | $1.000 | 
+| cables caiman a dupont macho (kit 10) | Afel | $2.500 | [Comprar](https://afel.cl/products/kit-10-cables-caiman-a-dupont-macho) | 1 | 1 | $2.500| 
+| micrófono MAX4466 | Afel | $2.990 | [Comprar](https://afel.cl/products/modulo-microfono-amplificador-max4466) | 1 | 1 | $2.990 | 
+| acrílico | Sodimac | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
+| Amplificador PAM8403 3w x 2 con Potenciometro | Afel | $2.500 | [Comprar](https://afel.cl/products/amplificador-pam8403-3w-x-2-con-potenciometro/) | 1 | 1 | $2.500 |
+| Impresión 3D para soporte Láser | LID - UDP | — | — | — | — | $0 |
+
+ total: $110.329 
+
+ ## Origen de los materiales
+
+- **Raspberry Pi Pico 2 W:** prestada por el LID.
+- **Cable micro USB:** comprado por el grupo.
+- **Protoboards:** aportadas por cada integrante del grupo.
+- **Parlante:** aportado por el grupo.
+- **Botones pulsadores:** comprados por el grupo.
+- **Proyector:** prestado gracias a Renata Arévalo.
+- **Cables:** comprados por el grupo.
+  - Pack de 20 cables dupont macho-macho
+  - Pack de 20 cables dupont macho-hembra
+  - Pack de 20 cables dupont hembra-hembra
+  - Kit de 10 cables caimán a dupont macho
+- **Micrófono MAX4466:** comprado por el grupo.
+- **Acrílico:** comprado por Camila Ramírez.
+- **Amplificador PAM8403:** comprado por el grupo.
+- **Impresión 3D del soporte láser:** realizada gracias al LID.
 
 ## Horas de trabajo
 
@@ -144,20 +180,55 @@ se detiene el sonido
 
 
 ## Referentes
+<p align="center">
+  <img src="imagenes/benlaposky.png" alt="benlaposky" width="400">
+</p>
+
 [Ben Laposky](https://computer-arts-society.com/casarchive/computerartsthesis/index115.html) en 1950, es un generador de ondas con una cámara, el cual Laposky manipulaba las ondas, creando abstracciones electronicas. Lo tomamos como referente ya que fue uno de los primeros casos de electrónica analógica.
 
-[Wellenwanne, Carsten Nicolai](https://vimeo.com/48454665?su_via=got&signup=true) en 2001/2003/2008, son frecuencias que generan ondas visibles proyectadas en el agua, en una instalación, con luz y agua, con una estética minimalista y milimétrica.
+<p align="center">
+  <img src="imagenes/colloquyofmobiles.png" alt="colloquyofmobiles" width="400">
+</p>
 
 [Colloquy of Mobiles, Gordon Pask](https://zkm.de/en/artworks/the-colloquy-of-mobiles) en 1968, comunicación entre luz y sonido, que se satisfacen entre sí, hablando entre ellas y con las personas de alrededor.
 
+<p align="center">
+  <img src="imagenes/sam.png" alt="sam" width="400">
+</p>
+
 [SAM, Edward Ihnnatowicz](https://laboralcentrodearte.org/es/obras-y-proyectos/sam-sound-activated-mobile-1968/) en 1968, escultura que vela y espera un intercambio, generando un movimiento de la escultura con luces dependiendo de las voces de las personas al rededor.
+
+<p align="center">
+  <img src="imagenes/homage.png" alt="homage" width="400">
+</p>
 
 [Homage to New York, Jean Tinguely](https://smarthistory.org/tinguely-homage-new-york/) en 1960, es una máquina que nos habla y se refleja perfectamente la autodestrucción, o llevado a nuestro proyecto a la amnesia, consiste en una máquina que se autodestruye. 
 
-[Patatap, Jono Brandel](https://patatap.com/) en 2012, cada tecla es un sonido y una animación, la cual tiene sonidos predeterminados que van generando una visualización web.
+<p align="center">
+  <img src="imagenes/tenori.png" alt="tenori" width="400">
+</p>
 
 [Tenori-on, Toshio Iwai](https://proyectoidis.org/tenori-on/) en 2005, matriz led donde cada luz es una nota, que contiene colores planos acompañado de unas formas simples, accesible para todas personas.
 
+[Wellenwanne, Carsten Nicolai](https://vimeo.com/48454665?su_via=got&signup=true) en 2001/2003/2008, son frecuencias que generan ondas visibles proyectadas en el agua, en una instalación, con luz y agua, con una estética minimalista y milimétrica.
+
+[Patatap, Jono Brandel](https://patatap.com/) en 2012, cada tecla es un sonido y una animación, la cual tiene sonidos predeterminados que van generando una visualización web.
 
 ## bibliografía
-*en apa
+
+- Computer Arts Society. (2009). *Ben Laposky’s Oscillons* (obra original de 1950). https://computer-arts-society.com/casarchive/computerartsthesis/index115.html
+
+- Folland, T. (2020, 12 de octubre). *Jean Tinguely, Homage to New York*. Smarthistory. https://smarthistory.org/tinguely-homage-new-york/
+
+- LABoral Centro de Arte y Creación Industrial. (s. f.). *SAM (Sound-Activated Mobile)* (1968). https://laboralcentrodearte.org/es/obras-y-proyectos/sam-sound-activated-mobile-1968/
+
+- Nicolai, C. (s. f.). *Wellenwanne* (2001–2008) [Instalación]. Vimeo. https://vimeo.com/48454665
+
+- Brandel, J., & Lullatone. (2014). *Patatap: A portable animation and sound kit* [Instrumento audiovisual interactivo]. https://patatap.com/
+
+- Rosen, M. (s. f.). *The Colloquy of Mobiles* (1967–1968). ZKM | Center for Art and Media. https://zkm.de/en/artworks/the-colloquy-of-mobiles
+
+- Trilnick, C. (2005, 23 de mayo). *Tenori-on*. IDIS. https://proyectoidis.org/tenori-on/
+
+
+
