@@ -1,6 +1,6 @@
 # grupo-02
 
-# Lenguaje que existe solo cuando nos encontramos
+<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
 
 <p align="center">
   <img src="./animaciones/figuras.gif" alt="figuras" />
@@ -120,6 +120,42 @@ se detiene el sonido
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
 (boletas)
+| Material | Proveedor | Precio unitario | Enlace | Cantidad grupo-02 | Cantidad total | Precio total |  
+|---|---|---:|---|---:|---:|---:|
+| raspberry pi pico 2w | MCI Electronics | $14.990 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) | 1 | 1 | $14.990 |
+| cable micro usb | Mechatronic Store | $2.190 | [Comprar](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) | 1 | 1 | $2.190 | 
+| protoboard | Mechatronic Store | $3.790 | [Comprar](https://www.mechatronicstore.cl/breadboard-830-puntos-mb102/) | 4 | 4 | $15.160| 
+| parlante | Afel | $3.000 | [Comprar](https://afel.cl/products/mini-parlante-altavoz-de-3w) | 1 | 1 | $3.000 | 
+| boton pulsador | Afel | $100 | [Comprar](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) | 5 | 5 | $500 |
+| Proyector | Mercado Libre | $35.450 | [Comprar](https://www.mercadolibre.cl/proyector-android-h300p-philco-usb-hdmi-smart-4k-compatible-con-audio-video-imagen-textos/p/MLC61688106?p) | 1 | 1 | $48.499 | 
+| cables dupont macho-macho (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) | 1 | 1 | $1.000 | 
+| cables dupont macho-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra) | 1 | 1 | $1.000 |
+| cables dupont hembra-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) | 1 | 1 | $1.000 | 
+| cables caiman a dupont macho (kit 10) | Afel | $2.500 | [Comprar](https://afel.cl/products/kit-10-cables-caiman-a-dupont-macho) | 1 | 1 | $2.500| 
+| micrófono MAX4466 | Afel | $2.990 | [Comprar](https://afel.cl/products/modulo-microfono-amplificador-max4466) | 1 | 1 | $2.990 | 
+| acrílico | Sodimac | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
+| Amplificador PAM8403 3w x 2 con Potenciometro | Afel | $2.500 | [Comprar](https://afel.cl/products/amplificador-pam8403-3w-x-2-con-potenciometro/) | 1 | 1 | $2.500 |
+| Impresión 3D para soporte Láser | LID - UDP | — | — | — | — | $0 |
+
+ total: $110.329 
+
+ ## Origen de los materiales
+
+- **Raspberry Pi Pico 2 W:** prestada por el LID.
+- **Cable micro USB:** comprado por el grupo.
+- **Protoboards:** aportadas por cada integrante del grupo.
+- **Parlante:** aportado por Carla.
+- **Botones pulsadores:** comprados por el grupo.
+- **Proyector:** prestado gracias a Renata Arévalo.
+- **Cables:** comprados por el grupo.
+  - Pack de 20 cables dupont macho-macho
+  - Pack de 20 cables dupont macho-hembra
+  - Pack de 20 cables dupont hembra-hembra
+  - Kit de 10 cables caimán a dupont macho
+- **Micrófono MAX4466:** comprado por el grupo.
+- **Acrílico:** comprado por Camila Ramírez.
+- **Amplificador PAM8403:** comprado por el grupo.
+- **Impresión 3D del soporte láser:** realizada gracias al LID.
 
 ## Horas de trabajo
 
