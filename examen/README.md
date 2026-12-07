@@ -62,17 +62,17 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | criterio | grupo-01 | grupo-02 | grupo-03 | grupo-04 | grupo-05 | grupo-06 | grupo-07 | grupo-08 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | nombre del proyecto | ? | Lenguaje que existe solo cuando nos encontramos | Bio-Synth | Insano_444 | Te escucho sonar, Santiago. | ? | ? | ? |
-| es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ? | ? |
-| usa audios pregrabados | ? | ? | ✅ | ❌ | ✅ | ? | ? | ? |
+| es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
+| usa audios pregrabados | ? | ? | ✅ | ❌ | ✅ | ? | ✅ | ? |
 | usa síntesis de sonido en tiempo real | ? | ✅ | ? | ❌ | ❌ | ? | ? | ? |
-| usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ? | ? |
-| usa sensores (distancia, luz, movimiento, etc.) | ? | ❌ | ❌ | ✅ | ✅ | ? | ? | ? |
-| usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ? | ? |
-| usa luces o pantallas | ? | ✅ | ❌ | ✅ | ✅ | ? | ? | ? |
-| usa motores u otros actuadores | ❌ | ❌ | ❌ | ❌ | ❌ | ? | ? | ? |
-| cantidad de parlantes | ? | 1 | 1 | 1 | 1 | ? | ? | ? |
-| placa usada | ? | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | ? | ? |
-| usa conexión inalámbrica (wifi, bluetooth) | ? | ❌ | ❌ | ❌ | ❌ | ? | ? | ? |
-| alimentación (batería, usb, red eléctrica) | ? | bateria externa | ? | usb | usb | ? | ? | ? |
-| formato (objeto, instrumento, instalación, wearable) | ? | Instalación | objeto/experiencia | objeto/juego | instalación | ? | ? | ? |
-| pensado para una o varias personas | ? | Dos | 1 | 1 | 1 | ? | ? | ? |
+| usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ✅ | ? |
+| usa sensores (distancia, luz, movimiento, etc.) | ? | ❌ | ❌ | ✅ | ✅ | ? | ❌ | ? |
+| usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
+| usa luces o pantallas | ? | ✅ | ❌ | ✅ | ✅ | ? | ✅ | ? |
+| usa motores u otros actuadores | ❌ | ❌ | ❌ | ❌ | ❌ | ? | ❌ | ? |
+| cantidad de parlantes | ? | 1 | 1 | 1 | 1 | ? | 1 | ? |
+| placa usada | ? | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | Raspberry pi pico 2 w | ? |
+| usa conexión inalámbrica (wifi, bluetooth) | ? | ❌ | ❌ | ❌ | ❌ | ? | ❌ | ? |
+| alimentación (batería, usb, red eléctrica) | ? | bateria externa | ? | usb | usb | ? | usb | ? |
+| formato (objeto, instrumento, instalación, wearable) | ? | Instalación | objeto/experiencia | objeto/juego | instalación | ? | objeto | ? |
+| pensado para una o varias personas | ? | Dos | 1 | 1 | 1 | ? | 2+ | ? |
