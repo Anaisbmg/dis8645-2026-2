@@ -247,8 +247,8 @@ Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en 
 **Mapa superpuesto** 
 ![Mapas superpuestos](./imagenes/mapas/mapa-superpuesto.png)
 
-Mapa oficial para corte 
-![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-corte.png)
+**Mapa oficial para corte**
+![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-cortes.png)
 
 
 # Diagramas de flujo 
