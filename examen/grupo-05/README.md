@@ -22,7 +22,7 @@
 
 Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
 
-## ¿Cómo funciona este sampler?
+## ¿Cómo funciona este mapa sonoro?
 
 El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
 
@@ -244,6 +244,11 @@ Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en 
 **Avenidas principales** 
 ![Avenidas principales](./imagenes/mapas/avenidas-principales.png)
 
+**Mapa superpuesto** 
+![Mapas superpuestos](./imagenes/mapas/mapa-superpuesto.png)
+
+Mapa oficial para corte 
+![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-corte.png)
 
 
 # Diagramas de flujo 
@@ -576,6 +581,7 @@ AL MOVER EL INTERRUPTOR A OFF
 # 3 dificultades encontradas, y cómo se resolvieron
 
 - Uno de los sensores capacitivos MPR121 no estaba funcionando; se puso un LED para diagnosticar. No se encontró otra solución más que cambiarla por otro sensor; nuestra hipótesis es que cuando se soldó, parte del calor del estaño y cautín hayan causado un desperfecto.
+- Al soldar los recorridos de nuestros hogares a la universidad en cobre y probarlos en la protoboard, la sensibilidad del MPR121 se disparó, y lo que hicimos para resolverlo fue subir el TOUCH_THRESHOLD a 90 y el RELEASE_THRESHOLD a 30. 
 
 ---
 
@@ -654,12 +660,3 @@ Suzuki, Y. (s. f.). Tube Map Radio. https://yurisuzuki.com/archive/works/tube-ma
 Vivanco Font, E. (2022). Regulación de ruido ambiental: Casos de Chile, Unión Europea y Francia. Biblioteca del Congreso Nacional de Chile, Asesoría Técnica Parlamentaria. https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio/10221/33047/1/BCN_Regulacion_ruidos_Chile_Union_Europea_Francia_2022_FINAL.pdf
 
 Whitwell, T. (2026). 10 things to know about Goldfinger. Music Thing Modular. https://www.musicthing.co.uk/Goldfinger/
-
-| Versión | Cambio principal |
-|---|---|
-| **V1 · Prueba táctil** | Usamos un sensor MPR121 para encender y apagar un LED al tocar el cobre. |
-| **V2 · Sin código publicado** | La carpeta solo contiene un archivo vacío. |
-| **V3 · Primer prototipo sonoro** | Agregamos el DFPlayer Mini. Cada uno de los cuatro puntos táctiles reproducía un audio de prueba. |
-| **V4 · Mapa completo** | Pasamos a 21 puntos con dos sensores MPR121. Sumamos luces por recorrido y una perilla que ajustaba el volumen de ciertas pistas. |
-| **V5 · Interruptor y multitoque** (4 de diciembre) | Incorporamos el interruptor ON/OFF. Al tocar dos o más puntos, el audio se detenía y se encendía un LED de aviso. |
-| **V6 · Señales con las luces del mapa** | Reutilizamos los cuatro LEDs de recorrido para el barrido de encendido y el parpadeo rápido ante errores o toques simultáneos. |
