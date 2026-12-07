@@ -61,7 +61,7 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 
 | criterio | grupo-01 | grupo-02 | grupo-03 | grupo-04 | grupo-05 | grupo-06 | grupo-07 | grupo-08 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| nombre del proyecto | ? | Lenguaje que existe solo cuando nos encontramos | Bio-Synth | Insano_444 | Te escucho sonar, Santiago. | ? | ? | ? |
+| nombre del proyecto | ? | Lenguaje que existe solo cuando nos encontramos | Bio-Synth | Insano_444 | Te escucho sonar, Santiago. | ? | En un ratito — Para cuando me extrañes | ? |
 | es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
 | usa audios pregrabados | ? | ? | ✅ | ❌ | ✅ | ? | ✅ | ? |
 | usa síntesis de sonido en tiempo real | ? | ✅ | ? | ❌ | ❌ | ? | ❌ | ? |
