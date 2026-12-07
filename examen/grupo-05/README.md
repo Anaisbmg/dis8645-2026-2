@@ -266,6 +266,9 @@ Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en 
 **Mapa oficial para corte**
 ![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-cortes.png)
 
+## ¿Por qué decidimos el cobre como materialidad capacitiva y transmisora? 
+
+<br> 
 
 # Diagramas de flujo 
 ## Diagrama de flujo máquina 
