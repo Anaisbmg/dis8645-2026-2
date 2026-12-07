@@ -63,16 +63,16 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | nombre del proyecto | ? | Lenguaje que existe solo cuando nos encontramos | Bio-Synth | Insano_444 | Te escucho sonar, Santiago. | ? | En un ratito — Para cuando me extrañes | ? |
 | es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
-| usa audios pregrabados | ? | ? | ✅ | ❌ | ✅ | ? | ✅ | ? |
-| usa síntesis de sonido en tiempo real | ? | ✅ | ? | ❌ | ❌ | ? | ❌ | ? |
+| usa audios pregrabados | ? | ❌ | ✅ | ❌ | ✅ | ? | ✅ | ? |
+| usa síntesis de sonido en tiempo real | ? | ❌ | ? | ❌ | ❌ | ? | ❌ | ? |
 | usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ✅ | ? |
 | usa sensores (distancia, luz, movimiento, etc.) | ? | ❌ | ❌ | ✅ | ✅ | ? | ❌ | ? |
 | usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
 | usa luces o pantallas | ? | ✅ | ❌ | ✅ | ✅ | ? | ✅ | ? |
 | usa motores u otros actuadores | ❌ | ❌ | ❌ | ❌ | ❌ | ? | ❌ | ? |
 | cantidad de parlantes | ? | 1 | 1 | 1 | 1 | ? | 1 | ? |
-| placa usada | ? | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | Raspberry pi pico 2 w | ? |
-| usa conexión inalámbrica (wifi, bluetooth) | ? | ❌ | ❌ | ❌ | ❌ | ? | ❌ | ? |
-| alimentación (batería, usb, red eléctrica) | ? | bateria externa | ? | usb | usb | ? | usb | ? |
+| placa usada | ? | Raspberry pi pico 2 w y Raspberry pi 4 modelo b| Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | Raspberry pi pico 2 w | ? |
+| usa conexión inalámbrica (wifi, bluetooth) | ? | wifi | ❌ | ❌ | ❌ | ? | ❌ | ? |
+| alimentación (batería, usb, red eléctrica) | ? | red electrica | ? | usb | usb | ? | usb | ? |
 | formato (objeto, instrumento, instalación, wearable) | ? | Instalación | objeto/experiencia | objeto/juego | instalación | ? | objeto | ? |
 | pensado para una o varias personas | ? | Dos | 1 | 1 | 1 | ? | 2+ | ? |
