@@ -37,6 +37,14 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 
 ## Diagramas de flujo
 
+## Bajada de la visualización
+
+La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
+
+Decidimos que cada figura representa a un integrante del equipo. Somos cuatro personas distintas, durante el desarrollo del proyecto, compartimos frustraciones, tomamos decisiones y nos hicimos cargo de los errores juntos. Al igual que en referentes como Patatap, donde cada tecla tiene su propia animación y sonido, aquí cada una aporta su propia voz a un resultado colectivo.
+
+Nuestro proyecto trabaja bajo la amnesia de cómo las figuras aparecen y desaparecen sin dejar registro. Pero al terminar este trabajo, quedaron los lazos que creamos entre nosotros, lo que esperamos que pase con las personas que interactúen con la instalación, es la prueba viviente que el proyecto cumple lo que propone.
+
 ## Pseudocódigo
 
 **Inicio**
