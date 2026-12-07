@@ -64,7 +64,7 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | nombre del proyecto | ? | Lenguaje que existe solo cuando nos encontramos | Bio-Synth | Insano_444 | Te escucho sonar, Santiago. | ? | ? | ? |
 | es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
 | usa audios pregrabados | ? | ? | ✅ | ❌ | ✅ | ? | ✅ | ? |
-| usa síntesis de sonido en tiempo real | ? | ✅ | ? | ❌ | ❌ | ? | ? | ? |
+| usa síntesis de sonido en tiempo real | ? | ✅ | ? | ❌ | ❌ | ? | ❌ | ? |
 | usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ✅ | ? |
 | usa sensores (distancia, luz, movimiento, etc.) | ? | ❌ | ❌ | ✅ | ✅ | ? | ❌ | ? |
 | usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ? |
