@@ -159,6 +159,14 @@ se detiene el sonido
 
 ## Horas de trabajo
 
+El proyecto 3 fue nuestro gran avance de propuesta y nos dio un primer paso para el trabajo final.
+
+Después de eso, buscamos referentes y trabajamos en mejorar la idea del proyecto. Durante las clases avanzamos con lluvias de ideas sobre lo que se podría lograr y las cosas que había que descartar. También empezamos el código de a poco.
+
+En la semana de avances nos enfocamos en la compra de los materiales que necesitábamos y armamos el Excel. Luego volvimos al código y comenzamos el README.
+
+El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y el proyecto en general, y ya teníamos los modelados de las partes de la carcasa. Los días previos al examen nos enfocamos en terminar el README con lo que nos faltaba.
+
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
 
