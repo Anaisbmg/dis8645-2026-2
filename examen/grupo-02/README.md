@@ -180,18 +180,25 @@ se detiene el sonido
 
 
 ## Referentes
+![benlaposky](imagenes/benlaposky.png)
 [Ben Laposky](https://computer-arts-society.com/casarchive/computerartsthesis/index115.html) en 1950, es un generador de ondas con una cámara, el cual Laposky manipulaba las ondas, creando abstracciones electronicas. Lo tomamos como referente ya que fue uno de los primeros casos de electrónica analógica.
+
 
 [Wellenwanne, Carsten Nicolai](https://vimeo.com/48454665?su_via=got&signup=true) en 2001/2003/2008, son frecuencias que generan ondas visibles proyectadas en el agua, en una instalación, con luz y agua, con una estética minimalista y milimétrica.
 
+![colloquyofmobiles](imagenes/colloquyofmobiles.png)
+
 [Colloquy of Mobiles, Gordon Pask](https://zkm.de/en/artworks/the-colloquy-of-mobiles) en 1968, comunicación entre luz y sonido, que se satisfacen entre sí, hablando entre ellas y con las personas de alrededor.
 
+![sam](imagenes/sam.png)
 [SAM, Edward Ihnnatowicz](https://laboralcentrodearte.org/es/obras-y-proyectos/sam-sound-activated-mobile-1968/) en 1968, escultura que vela y espera un intercambio, generando un movimiento de la escultura con luces dependiendo de las voces de las personas al rededor.
 
+![homage](imagenes/homage.png)
 [Homage to New York, Jean Tinguely](https://smarthistory.org/tinguely-homage-new-york/) en 1960, es una máquina que nos habla y se refleja perfectamente la autodestrucción, o llevado a nuestro proyecto a la amnesia, consiste en una máquina que se autodestruye. 
 
 [Patatap, Jono Brandel](https://patatap.com/) en 2012, cada tecla es un sonido y una animación, la cual tiene sonidos predeterminados que van generando una visualización web.
 
+![tenori](imagenes/tenori.png)
 [Tenori-on, Toshio Iwai](https://proyectoidis.org/tenori-on/) en 2005, matriz led donde cada luz es una nota, que contiene colores planos acompañado de unas formas simples, accesible para todas personas.
 
 
