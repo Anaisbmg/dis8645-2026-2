@@ -61,8 +61,8 @@ cada persona se ubica frente a un objeto
 //generando una interacción humana, con la máquina como medio
 
 Si solo hay una persona participando
-Se podrán presionar uno de los botones o hablar por el micrófono y se verán la visualización pero no se podrá reproducir el sonido
-//así queda claro que la experiencia no se puede completar sola ya que no existe el sonido de la experiencia
+la máquina no reaccionara 
+//así queda claro que la experiencia no se puede completar sola 
 ```
 **Intervenir** 
 
@@ -73,45 +73,34 @@ Hablar en el micrófono
 Si se presiona un botón de a
 Se reproducirá un sonido digital predeterminado
     
-Si se hablar por el micrófono
+Si se habla por el micrófono
 Se reproducirá el sonido humano
 
 //cada botón tiene un sonido predeterminado dentro del rango
-//el micrófono se reproducirá distorsionado y existirá tres niveles dentro del rango
-//así se genera nuevas características para el sonido en común
-```
-
-**Par** 
-
-```cpp
-Para poder intervenir y ser parte de este proyecto 
-dos personas deben estar en cada parte del proyecto 
-
-si solo una participa, se podrá ver la visualización pero no se reproducirá el sonido 
-//solo si hay dos personas participando
-el sonido acompaña la visualización en el encuentro 
+//el micrófono capta la intensidad de la voz de la persona 
+//así se genera nuevas características para la visualización en común
 ```
 
 **Dualidad** 
 
 ```cpp
 Si A da sonido y el micrófono da sonido al mismo tiempo
-se fusiona sonido A con sonido del micrófono
-generando un nuevo sonido 
+se reproduce el sonido A con las caracteristicas del micrófono
+generando una nueva visualización
 
-Se transmite el nuevo sonido al parlante
+Se transmite el sonido por el parlante
 
-//ninguna persona podría haber creado este sonido por separado
+//ninguna persona podría haber creado esta vizualización por separado
 ```
 **Visualizar**
 
 ```cpp
-Los sonidos generados se proyectan en forma de oscilador en la figura de las vibraciones
+Los sonidos generados se proyectan en forma de figuras de las características entregadas
 
 
-//la figura cambia según el sonido creado de los botones y el micrófono
+//la figura cambia según el sonido de los botones y la intensidad del micrófono
 //Así la figura creada es única y representa el encuentro de las dos personas
-//Figura de botones y el micrófono fusionadas, como también el sonido
+//Figura de botones y el micrófono fusionadas
 ```
 **Unión**
 
@@ -121,7 +110,7 @@ se detiene el sonido
 
 //no se guarda nada, lo que ocurrió solo le pertenece a las personas de ese instante
 //lo que se deja ir, se va, pero antes se convierte en una relación e interacción nueva
-//cada figura es distinta e irrepetible
+//cada figura es distinta
 ```
 
 ## Esquemático  
