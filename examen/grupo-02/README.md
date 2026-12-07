@@ -1,10 +1,10 @@
 # grupo-02
 
-<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
-
 <p align="center">
   <img src="./animaciones/figuras.gif" alt="figuras" />
 </p>
+
+<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
 
 ## Integrantes y roles
 + ***Antonia Loch*** @antoloch
